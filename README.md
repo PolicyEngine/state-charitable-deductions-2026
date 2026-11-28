@@ -14,6 +14,8 @@ AI research agents drafted each state's summary from primary sources. A second a
 
 ## Layout
 
+- `law/`: one page per state and DC, plus `no-wage-income-tax.md` for the nine states without a wage income tax. Each page covers the starting point, conformity, the three federal changes, itemized deductions and the state's own gift provisions, with open questions marked as not confirmed.
+- `results/law-2026.csv`: one row per page, summarizing the same points.
 - `scripts/`: the household sweep (`sweep.py`, `analyze.py`) and the comparison with the law (`law_vs_model.py`).
 - `results/`: outputs, one file per run.
   - `sweep-<version>.csv`, `states-<version>.csv`: the household sweep at policyengine-us 2.2.2, 2.49.2 and 2.154.1.
