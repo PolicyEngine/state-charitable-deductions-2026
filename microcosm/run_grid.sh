@@ -11,12 +11,15 @@
 # line, and gives up at WAIT_UNTIL (epoch seconds; default 48 hours from start).
 # A configuration that ends without its meta.json failed: the batch stops there.
 # Touch microcosm/out/STOP to end the batch before its next configuration.
+# Fleet ops' size rule (2026-11-28): if two configurations in a row each leave more
+# than 10 MB in the cache, the driver touches STOP itself and says so in its log.
 cd "${0:A:h}/.."
 START_AT_GB=${START_AT_GB:-72}
 WAIT_UNTIL=${WAIT_UNTIL:-$(( $(date +%s) + 172800 ))}
 free_gb() { df -k ~ | tail -1 | awk '{printf "%.2f", $4*1024/1e9}'; }
 WS=$HOME/reviews/fleet-ops/WRITE_STOP
 blocked() { [ -e "$WS" ] || awk -v f="$(free_gb)" -v l="$START_AT_GB" 'BEGIN{exit !(f<l)}'; }
+over=0
 for c in "$@"; do
   [ -e microcosm/out/STOP ] && { print -r -- "$(date -u +%FT%TZ) STOP file present; ending before $c"; exit 0; }
   [ -e "microcosm/cache/$c/meta.json" ] && { print -r -- "$(date -u +%FT%TZ) $c already done"; continue; }
@@ -33,5 +36,12 @@ for c in "$@"; do
   if [ ! -e "microcosm/cache/$c/meta.json" ]; then
     print -r -- "$(date -u +%FT%TZ) $c FAILED (heavy_run exit $rc; no meta.json); ending the batch"; exit 1
   fi
-  print -r -- "$(date -u +%FT%TZ) end $c ($(du -sk microcosm/cache/$c | awk '{printf "%.1f MB", $1/1024}'); free $(free_gb) GB)"
+  mb=$(du -sk "microcosm/cache/$c" | awk '{printf "%.1f", $1/1024}')
+  print -r -- "$(date -u +%FT%TZ) end $c ($mb MB; free $(free_gb) GB)"
+  [ -e microcosm/out/FIRST_SIZE ] || print -r -- "$c $mb MB $(date -u +%FT%TZ)" > microcosm/out/FIRST_SIZE
+  if awk -v m="$mb" 'BEGIN{exit !(m>10)}'; then over=$((over + 1)); else over=0; fi
+  if [ $over -ge 2 ]; then
+    touch microcosm/out/STOP
+    print -r -- "$(date -u +%FT%TZ) SIZE RULE: two configurations in a row over 10 MB; touched STOP, tell Fleet ops"; exit 0
+  fi
 done
