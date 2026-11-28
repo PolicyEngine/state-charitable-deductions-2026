@@ -1,0 +1,46 @@
+{
+ "bundle": "{'bundle_id': 'us-6.20.3', 'country_id': 'us', 'policyengine_version': '6.20.3', 'model_package': 'policyengine-us', 'model_version': '2.2.2', 'data_package': 'microcosm-data', 'data_version': '0.1.0', 'default_dataset': 'populace_us_2024', 'default_dataset_uri': 'hf://policyengine/populace-us/releases/microcosm-us-2024-national/populace-us-2024-spm-20260915/populace_us_2024.h5@0ff35303e4e5c10bf1c",
+ "runs": [
+  {
+   "run": "baseline",
+   "seconds": 214.7
+  },
+  {
+   "run": "bump_100",
+   "seconds": 202.4,
+   "gift_change_weighted_mean": 99.94228863354067,
+   "gift_change_min_max": [
+    0.0,
+    100.001953125
+   ],
+   "income_tax_mean_saving_per_dollar": 0.1031,
+   "income_tax_share_units_saving": 0.6434,
+   "state_income_tax_mean_saving_per_dollar": 0.0046,
+   "state_income_tax_share_units_saving": 0.0826,
+   "local_income_tax_mean_saving_per_dollar": 0.0001,
+   "local_income_tax_share_units_saving": 0.0024
+  },
+  {
+   "run": "bump_1000",
+   "seconds": 205.6,
+   "gift_change_weighted_mean": 999.4228848772519,
+   "gift_change_min_max": [
+    0.0,
+    1000.00390625
+   ],
+   "income_tax_mean_saving_per_dollar": 0.1024,
+   "income_tax_share_units_saving": 0.6641,
+   "state_income_tax_mean_saving_per_dollar": 0.0062,
+   "state_income_tax_share_units_saving": 0.1358,
+   "local_income_tax_mean_saving_per_dollar": 0.0001,
+   "local_income_tax_share_units_saving": 0.0037
+  }
+ ],
+ "cash_dtype": "float32",
+ "head_dtype": "bool",
+ "heads_vs_tax_units": [
+  79477,
+  79729
+ ],
+ "total_seconds": 627.2
+}

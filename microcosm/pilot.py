@@ -9,7 +9,9 @@ Reports run time, input dtype, and the weighted mean marginal saving per dollar
 
 Run: heavy_run.sh giving-pilot .venv-bundle/bin/python -I microcosm/pilot.py
 """
+import gc
 import json
+import resource
 import sys
 import time
 
@@ -27,6 +29,12 @@ def taxes(sim):
     return {t: sim.calc(t, period=YEAR, map_to="tax_unit") for t in TAXES}
 
 
+def mem(label):
+    # macOS ru_maxrss is in bytes: the peak so far for this process.
+    peak = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 2**30
+    print(f"[{time.strftime('%H:%M:%S')}] {label}: peak RSS {peak:.1f} GB", file=sys.stderr, flush=True)
+
+
 out = {"bundle": None, "runs": []}
 t0 = time.time()
 base = new_sim()
@@ -40,15 +48,19 @@ n_heads = int(head.values.sum())
 n_tu = len(base.calc("tax_unit_id", period=YEAR))
 out["heads_vs_tax_units"] = [n_heads, n_tu]
 b = taxes(base)
+base_gift = base.calc("charitable_cash_donations", period=YEAR, map_to="tax_unit")
+cash_values, head_values = cash.values.copy(), head.values.copy()
 out["runs"].append({"run": "baseline", "seconds": round(time.time() - t0, 1)})
+mem("baseline done")
+del base, cash, head
+gc.collect()
 
 for step in (100, 1000):
     t1 = time.time()
     s = new_sim()
-    s.set_input("charitable_cash_donations", YEAR, cash.values + step * head.values)
+    s.set_input("charitable_cash_donations", YEAR, cash_values + step * head_values)
     r = taxes(s)
-    gift = s.calc("charitable_cash_donations", period=YEAR, map_to="tax_unit") - base.calc(
-        "charitable_cash_donations", period=YEAR, map_to="tax_unit")
+    gift = s.calc("charitable_cash_donations", period=YEAR, map_to="tax_unit") - base_gift
     row = {"run": f"bump_{step}", "seconds": round(time.time() - t1, 1),
            "gift_change_weighted_mean": float(gift.mean()),
            "gift_change_min_max": [float(gift.values.min()), float(gift.values.max())]}
@@ -57,7 +69,9 @@ for step in (100, 1000):
         row[f"{t}_mean_saving_per_dollar"] = round(float(saving.mean()), 4)
         row[f"{t}_share_units_saving"] = round(float((saving > 0.001).mean()), 4)
     out["runs"].append(row)
-    del s
+    mem(f"bump {step} done")
+    del s, r
+    gc.collect()
 
 out["total_seconds"] = round(time.time() - t0, 1)
 json.dump(out, sys.stdout, indent=1)
