@@ -9,7 +9,7 @@
 # Disk lines (Fleet ops, 2026-11-28): a configuration starts only with at least
 # START_AT_GB free (1e9 bytes) and while ~/reviews/fleet-ops/WRITE_STOP is absent
 # (only its existence is read; never touch that name); grid.py stops itself below
-# 64.3 (lines moved from 72 and 70.3 at 18:16Z, Fleet ops). Before each
+# 62.3 (Fleet ops lines from 22:35Z; 72/70.3 before 18:16Z, 66/64.3 to 22:35Z). Before each
 # configuration this waits, checking every 5 minutes, until free disk reaches the
 # line, and gives up at WAIT_UNTIL (epoch seconds; default 48 hours from start).
 # A configuration that ends without its meta.json failed: the batch stops there.
@@ -24,7 +24,7 @@ set_py() {
   C=microcosm/cache/$VER
 }
 set_py ${PY:-.venv/bin/python}
-START_AT_GB=${START_AT_GB:-66.0}
+START_AT_GB=${START_AT_GB:-64.5}
 WAIT_UNTIL=${WAIT_UNTIL:-$(( $(date +%s) + 172800 ))}
 free_gb() { df -k ~ | tail -1 | awk '{printf "%.2f", $4*1024/1e9}'; }
 WS=$HOME/reviews/fleet-ops/WRITE_STOP
