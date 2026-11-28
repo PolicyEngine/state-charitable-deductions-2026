@@ -5,3 +5,6 @@ __pycache__/
 .venv-bundle/
 microcosm/cache/
 microcosm/out/*.err
+microcosm/out/*.log
+microcosm/out/STOP
+microcosm/out/FIRST_SIZE
