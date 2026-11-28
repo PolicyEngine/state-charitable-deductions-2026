@@ -1,7 +1,7 @@
 #!/bin/zsh
 # Start grid configurations as a one-shot launchd job, so the run survives app
 # restarts and idle pauses. The job boots itself out when the batch ends.
-# usage: microcosm/launch_grid.sh <batch-name> <config>...
+# usage: [PY=<python>] microcosm/launch_grid.sh <batch-name> <config>...
 set -u
 REPO="${0:A:h:h}"
 batch=$1; shift
@@ -18,7 +18,7 @@ cat > "$plist" <<PL
 <key>ProgramArguments</key><array><string>/bin/zsh</string><string>$REPO/microcosm/grid_job.sh</string><string>$label</string>$args</array>
 <key>RunAtLoad</key><true/>
 <key>ProcessType</key><string>Interactive</string>
-<key>EnvironmentVariables</key><dict><key>PATH</key><string>$HOME/.local/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin</string><key>HOME</key><string>$HOME</string></dict>
+<key>EnvironmentVariables</key><dict><key>PATH</key><string>$HOME/.local/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin</string><key>HOME</key><string>$HOME</string><key>PY</key><string>${PY:-.venv/bin/python}</string></dict>
 <key>StandardOutPath</key><string>$log</string>
 <key>StandardErrorPath</key><string>$log</string>
 </dict></plist>

@@ -1,7 +1,10 @@
 #!/bin/zsh
 # Run grid configurations one at a time, each under the machine's heavy-run lock,
 # so other sessions' heavy jobs can take the lock between configurations.
-# usage: microcosm/run_grid.sh <config>...   (finished scenarios are skipped)
+# usage: [PY=<python>] microcosm/run_grid.sh <config>...   (finished scenarios are skipped)
+# PY picks the model: .venv/bin/python (policyengine-us 2.154.1, the default) or
+# .venv-bundle/bin/python (the certified bundle, policyengine-us 2.2.2). Results
+# go to microcosm/cache/<policyengine-us version>/<config>.
 #
 # Disk lines (Fleet ops, 2026-11-28): a configuration starts only with at least
 # START_AT_GB free (1e9 bytes) and while ~/reviews/fleet-ops/WRITE_STOP is absent
@@ -14,6 +17,9 @@
 # Fleet ops' size rule (2026-11-28): if two configurations in a row each leave more
 # than 10 MB in the cache, the driver touches STOP itself and says so in its log.
 cd "${0:A:h}/.."
+PY=${PY:-.venv/bin/python}
+VER=$($PY -I -c 'import importlib.metadata as m; print(m.version("policyengine-us"))') || exit 1
+C=microcosm/cache/$VER
 START_AT_GB=${START_AT_GB:-72}
 WAIT_UNTIL=${WAIT_UNTIL:-$(( $(date +%s) + 172800 ))}
 free_gb() { df -k ~ | tail -1 | awk '{printf "%.2f", $4*1024/1e9}'; }
@@ -22,23 +28,23 @@ blocked() { [ -e "$WS" ] || awk -v f="$(free_gb)" -v l="$START_AT_GB" 'BEGIN{exi
 over=0
 for c in "$@"; do
   [ -e microcosm/out/STOP ] && { print -r -- "$(date -u +%FT%TZ) STOP file present; ending before $c"; exit 0; }
-  [ -e "microcosm/cache/$c/meta.json" ] && { print -r -- "$(date -u +%FT%TZ) $c already done"; continue; }
+  [ -e "$C/$c/meta.json" ] && { print -r -- "$(date -u +%FT%TZ) $c already done at $VER"; continue; }
   while blocked; do
     if [ "$(date +%s)" -ge "$WAIT_UNTIL" ]; then print -r -- "$(date -u +%FT%TZ) gave up waiting for $START_AT_GB GB free before $c (free $(free_gb))"; exit 1; fi
     [ -e microcosm/out/STOP ] && { print -r -- "$(date -u +%FT%TZ) STOP file present; ending before $c"; exit 0; }
     print -r -- "$(date -u +%FT%TZ) waiting before $c: free $(free_gb) GB (line $START_AT_GB), WRITE_STOP $([ -e "$WS" ] && echo up || echo absent)"
     sleep 300
   done
-  print -r -- "$(date -u +%FT%TZ) start $c (free $(free_gb) GB)"
-  HEAVY_CAP_MB=24576 ~/reviews/us-hub/scripts/heavy_run.sh "giving-$c" .venv-bundle/bin/python -I microcosm/grid.py "$c" \
+  print -r -- "$(date -u +%FT%TZ) start $c at policyengine-us $VER (free $(free_gb) GB)"
+  HEAVY_CAP_MB=24576 ~/reviews/us-hub/scripts/heavy_run.sh "giving-$VER-$c" $PY -I microcosm/grid.py "$c" \
     2>>microcosm/out/grid.err
   rc=$?
-  if [ ! -e "microcosm/cache/$c/meta.json" ]; then
+  if [ ! -e "$C/$c/meta.json" ]; then
     print -r -- "$(date -u +%FT%TZ) $c FAILED (heavy_run exit $rc; no meta.json); ending the batch"; exit 1
   fi
-  mb=$(du -sk "microcosm/cache/$c" | awk '{printf "%.1f", $1/1024}')
-  print -r -- "$(date -u +%FT%TZ) end $c ($mb MB; free $(free_gb) GB)"
-  [ -e microcosm/out/FIRST_SIZE ] || print -r -- "$c $mb MB $(date -u +%FT%TZ)" > microcosm/out/FIRST_SIZE
+  mb=$(du -sk "$C/$c" | awk '{printf "%.1f", $1/1024}')
+  print -r -- "$(date -u +%FT%TZ) end $c at $VER ($mb MB; free $(free_gb) GB)"
+  [ -e microcosm/out/FIRST_SIZE ] || print -r -- "$VER/$c $mb MB $(date -u +%FT%TZ)" > microcosm/out/FIRST_SIZE
   if awk -v m="$mb" 'BEGIN{exit !(m>10)}'; then over=$((over + 1)); else over=0; fi
   if [ $over -ge 2 ]; then
     touch microcosm/out/STOP

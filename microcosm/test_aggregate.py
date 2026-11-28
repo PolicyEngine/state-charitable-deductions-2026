@@ -1,0 +1,58 @@
+"""Synthetic check of aggregate.py: known flat rates must come back exactly.
+
+Run: .venv/bin/python -I microcosm/test_aggregate.py "$PWD" (from the repository root).
+"""
+import shutil, subprocess, sys
+from pathlib import Path
+import numpy as np, pandas as pd
+repo = Path(sys.argv[1]); ver = "0.0.test"
+root = repo / "microcosm/cache" / ver
+shutil.rmtree(root, ignore_errors=True)
+rng = np.random.default_rng(0); n = 400
+ids = np.arange(n, dtype=np.int32); w = (rng.uniform(1, 3, n) * 1e4).astype(np.float32)
+agi = rng.uniform(-5e3, 4e5, n); gift = np.where(rng.random(n) < .5, rng.uniform(0, 5e3, n), 0.0)
+item = rng.random(n) < .3
+FED, ST, LOC = 0.22, 0.05, 0.01   # flat saving rates for itemizers; non-itemizers save only state
+def scen(cash, describe=True, state=None):
+    fed = 50_000 - FED * cash * item
+    st = 5_000 - ST * cash
+    loc = 1_000 - LOC * cash
+    d = {"tax_unit_id": ids, "weight": w, "income_tax": fed.astype(np.float32), "state_income_tax": st.astype(np.float32),
+         "local_income_tax_before_refundable_credits": loc.astype(np.float32), "local_income_tax": loc.astype(np.float32),
+         "gift_cash": cash.astype(np.float32), "gift_noncash": np.zeros(n, np.float32)}
+    if describe:
+        d.update({"adjusted_gross_income": agi.astype(np.float32), "tax_unit_itemizes": item, "filing_status": pd.Categorical(["SINGLE"] * n),
+                  "tax_unit_state": pd.Categorical([state or "CA"] * n)})
+    return pd.DataFrame(d)
+share = 0.02 * np.maximum(agi, 0)
+def write(config, describe_obs=True, state=None):
+    d = root / config; d.mkdir(parents=True)
+    for name, cash, desc in [("observed", gift, True), ("observed_bump", gift + 100, False), ("zero", 0 * gift, True),
+                             ("zero_bump", 0 * gift + 100, False), ("zero_share", share, False)]:
+        df = scen(cash, desc and describe_obs, state)
+        if config.startswith("state-") and desc:
+            df = df.drop(columns=["adjusted_gross_income", "filing_status"])
+        df.to_pickle(d / f"{name}.pkl.gz", compression="gzip")
+    (d / "meta.json").write_text("{}")
+write("actual-2026-core"); write("state-TX", state="TX")
+r = subprocess.run([str(repo / ".venv/bin/python"), "-I", str(repo / "microcosm/aggregate.py"), ver], capture_output=True, text=True)
+print(r.stdout, r.stderr[-2000:])
+out = repo / "microcosm/results" / ver
+nat = pd.read_csv(out / "national.csv"); st = pd.read_csv(out / "states-population-constant.csv")
+a = nat[(nat.table == "all")].iloc[0]
+wi = (w * item).sum() / w.sum()
+checks = {
+  "first_dollar_state_mean == 0.05": abs(a.first_dollar_state_mean - ST) < 1e-3,
+  "first_dollar_federal_mean == 0.22 x itemizer share": abs(a.first_dollar_federal_mean - FED * wi) < 2e-3,
+  "share_state_gift_weighted == 0.05": abs(a.share_state_gift_weighted - ST) < 1e-3,
+  "share_local_gift_weighted == 0.01": abs(a.share_local_gift_weighted - LOC) < 1e-3,
+  "share_state_local == 0.06": abs(a.share_state_local_gift_weighted - (ST + LOC)) < 1e-3,
+  "average_state == 0.05": abs(a.average_state - ST) < 1e-3,
+  "last_dollar_total_mean": abs(a.last_dollar_total_mean - (ST + LOC + FED * wi)) < 2e-3,
+  "itemizer row federal first dollar == 0.22": abs(nat[(nat.table == "itemizer status") & (nat.group == "itemizes")].first_dollar_federal_mean.iloc[0] - FED) < 1e-3,
+  "share units exclude AGI<=0": a.share_units_m == round(float(w[agi > 0].sum()) / 1e6, 3) and a.share_units_m < round(float(w.sum()) / 1e6, 3),
+  "state table present": len(st) == 3 and st.placed_in.iloc[0] == "TX",
+}
+for k, v in checks.items(): print("PASS" if v else "FAIL", k)
+shutil.rmtree(root); shutil.rmtree(out)
+sys.exit(0 if all(checks.values()) else 1)

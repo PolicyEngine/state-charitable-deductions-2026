@@ -6,7 +6,10 @@ show which federal changes reach each state's income tax in PolicyEngine US:
 
 - no_170p:  the $1,000 ($2,000 joint) deduction for non-itemizers, 26 U.S.C. 170(p)
 - no_floor: the 0.5% floor for itemizers, 26 U.S.C. 170(b)(1)(I)
-- no_68:    the 2/37 limit on itemized deductions, 26 U.S.C. 68
+- no_68:    the 2/37 limit on itemized deductions, 26 U.S.C. 68. It turns the
+            whole limit off from 2026 (limitation.applies), as in 2018-2025.
+            Turning off only limitation.obbb.applies would bring back the
+            pre-2018 limit instead.
 
 Switching a federal parameter off changes federal tax too; this script
 records state, federal and local income tax separately, and the analysis
@@ -59,7 +62,7 @@ def reform_dict(name):
     if name == "no_floor":
         return {f"{P}.charity.floor.applies": {FROM_2026: False}}
     if name == "no_68":
-        return {f"{P}.limitation.obbb.applies": {FROM_2026: False}}
+        return {f"{P}.limitation.applies": {FROM_2026: False}}
     raise ValueError(name)
 
 

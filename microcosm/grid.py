@@ -1,23 +1,36 @@
 """Run one configuration of the Microcosm giving-subsidy grid.
 
-Every run uses the certified bundle (policyengine 6.20.3: PolicyEngine US 2.2.2
-on the Microcosm release populace-us-2024-spm-20260915). A run builds a fresh
-simulation, sets the giving inputs (and, for a state configuration, the state),
-and computes federal, state and local income tax for every tax unit.
+Every run reads the same Microcosm file, the release
+populace-us-2024-spm-20260915 (populace_us_2024.h5, sha256 6496cc43...),
+and computes federal, state and local income tax for every tax unit under
+the policyengine-us version installed in the interpreter that runs it:
+
+  .venv-bundle/bin/python  policyengine 6.20.3, the certified bundle
+                           (policyengine-us 2.2.2), through
+                           pe.us.managed_microsimulation
+  .venv/bin/python         policyengine-us 2.154.1, the release the law
+                           audit compared, through policyengine_us's own
+                           Microsimulation on the same file. policyengine-us
+                           2.154.1 pins this file's hash as its own default
+                           dataset; this script loads it by path and checks
+                           the hash, so nothing is downloaded.
+
+Results go to cache/<policyengine-us version>/<config>/<scenario>.pkl.gz
+(git-ignored: record-level model output stays off the repository), so runs
+under different versions never mix. aggregate.py turns them into the tables
+the repository keeps. A scenario whose file exists is skipped, so a
+configuration can be resumed.
 
 Giving inputs, set explicitly in every run so all runs are treated alike:
-  observed  each person's cash and non-cash gifts as the model carries them to
-            the run's year
+  observed  each person's cash and non-cash gifts as the model carries them
+            to the run's year
   zero      no gifts by anyone
-  +bump     the tax unit's head (or, in a unit with no head, its first member)
-            gives `bump` more dollars in cash
-
-A configuration's scenarios run one after another in this process; each
-simulation is freed before the next starts (one is about 12 GB). Tax-unit
-results go to <cache>/<config>/<scenario>.pkl.gz (git-ignored: record-level
-model output stays off the repository); aggregate.py turns them into the
-tables the repository keeps. A scenario whose file exists is skipped, so a
-configuration can be resumed.
+  +bump     the tax unit's head (or, in a unit with no head, its first
+            member) gives `BUMP` more dollars in cash
+  share     no gifts except a cash gift by the head equal to SHARE of the
+            tax unit's adjusted gross income (none when AGI is not positive).
+            The gift is fixed from the households-in-their-own-states run of
+            the same year, so every state placement prices the same gifts.
 
 Configurations:
   actual-2026-core     households in their own states, 2026 law
@@ -27,10 +40,12 @@ Configurations:
                        county left blank so the model uses the state's first
                        county; 2026 law
 
-Run: heavy_run.sh giving-<config> .venv-bundle/bin/python -I microcosm/grid.py <config>
+Run: heavy_run.sh giving-<config> <python> -I microcosm/grid.py <config>
 """
 
 import gc
+import hashlib
+import importlib.metadata as md
 import json
 import os
 import resource
@@ -41,12 +56,21 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
-import policyengine as pe
 from policyengine_core.reforms import Reform
 
+try:  # the certified bundle, when this interpreter has it
+    import policyengine as pe
+except ImportError:
+    pe = None
+
 HERE = Path(__file__).resolve().parent
-CACHE = HERE / "cache"
+PE_US = md.version("policyengine-us")
+CACHE = HERE / "cache" / PE_US
+DATASET = (HERE.parent / "data/releases/microcosm-us-2024-national/"
+           "populace-us-2024-spm-20260915/populace_us_2024.h5")
+DATASET_SHA256 = "6496cc4393d4d3c6574f76eca231de5898c803b9067645591fd5c4d3e65aee84"
 BUMP = 100.0
+SHARE = 0.02
 START_AT_GB = 72.0  # free disk (1e9 bytes) needed to start a configuration
 STOP_BELOW_GB = 70.3  # free disk below which a running configuration stops
 
@@ -62,40 +86,52 @@ STATE_FIPS = {
 
 FOREVER = "2026-01-01.2100-12-31"
 FILERS = ["JOINT", "SINGLE", "SEPARATE", "HEAD_OF_HOUSEHOLD", "SURVIVING_SPOUSE"]
+ITEM = "gov.irs.deductions.itemized"
 REFORMS = {
-    "no_170p": {f"gov.irs.deductions.itemized.charity.non_itemizers_amount.{f}": {FOREVER: 0}
-                for f in FILERS},
-    "no_floor": {"gov.irs.deductions.itemized.charity.floor.applies": {FOREVER: False}},
-    "no_68": {"gov.irs.deductions.itemized.limitation.obbb.applies": {FOREVER: False}},
+    "no_170p": {f"{ITEM}.charity.non_itemizers_amount.{f}": {FOREVER: 0} for f in FILERS},
+    "no_floor": {f"{ITEM}.charity.floor.applies": {FOREVER: False}},
+    # The whole section 68 limit off from 2026, as in 2018-2025. Turning off only
+    # limitation.obbb.applies would bring back the pre-2018 limit instead.
+    "no_68": {f"{ITEM}.limitation.applies": {FOREVER: False}},
 }
 REFORMS["no_all"] = {**REFORMS["no_170p"], **REFORMS["no_floor"], **REFORMS["no_68"]}
 
-TAXES = ["income_tax", "state_income_tax", "local_income_tax"]
+# Tax-unit taxes saved from every run. state_income_tax is after refundable
+# credits. local_income_tax_before_refundable_credits is the local total that
+# household tax uses in 2.154.1 (NYC, Maryland counties, Indiana counties,
+# Yonkers, Philadelphia and others); in 2.2.2 NYC and Maryland county tax sit
+# inside state_income_tax instead, so only state + local compares across versions.
+TAXES = ["income_tax", "state_income_tax", "local_income_tax_before_refundable_credits",
+         "local_income_tax"]
 DESCRIBE = [  # tax-unit variables saved from every unbumped run
     "adjusted_gross_income", "taxable_income", "tax_unit_itemizes", "filing_status",
     "charitable_deduction", "charitable_deduction_for_non_itemizers",
     "itemized_taxable_income_deductions", "salt_deduction", "tax_unit_state",
 ]
-# A state placement changes no federal AGI or filing status, so a state configuration
-# keeps only what the state can move.
+# A state placement changes no federal AGI or filing status, so a state
+# configuration keeps only what the state can move.
 DESCRIBE_STATE = ["tax_unit_itemizes", "charitable_deduction", "salt_deduction", "tax_unit_state"]
 
 
 def scenarios(config):
     """(name, year, giving, bump, reform) for a configuration."""
-    pair = lambda tag, year, giving, reform=None: [
-        (f"{tag}", year, giving, 0.0, reform),
-        (f"{tag}_bump", year, giving, BUMP, reform),
-    ]
+    def pair(tag, year, giving, reform=None):
+        return [(tag, year, giving, 0.0, reform), (f"{tag}_bump", year, giving, BUMP, reform)]
+
+    def core(year, reform=None, suffix=""):
+        return (pair(f"observed{suffix}", year, "observed", reform)
+                + pair(f"zero{suffix}", year, "zero", reform)
+                + [(f"zero_share{suffix}", year, "share", 0.0, reform)])
+
     if config == "actual-2026-core" or config.startswith("state-"):
-        return pair("observed", 2026, "observed") + pair("zero", 2026, "zero")
+        return core(2026)
     if config == "actual-2026-decomp":
         out = []
         for r in REFORMS:
-            out += pair(f"observed_{r}", 2026, "observed", r)
+            out += core(2026, r, f"_{r}")
         return out
     if config == "actual-2025":
-        return pair("observed", 2025, "observed") + pair("zero", 2025, "zero")
+        return core(2025)
     raise SystemExit(f"unknown configuration {config}")
 
 
@@ -104,19 +140,59 @@ def log(msg):
     print(f"[{time.strftime('%H:%M:%S')}] {msg} (peak RSS {peak:.1f} GB)", file=sys.stderr, flush=True)
 
 
+def check_dataset():
+    """The file this run reads must be the Microcosm release named above."""
+    h = hashlib.sha256()
+    with open(DATASET, "rb") as f:
+        for block in iter(lambda: f.read(1 << 24), b""):
+            h.update(block)
+    assert h.hexdigest() == DATASET_SHA256, f"{DATASET} has sha256 {h.hexdigest()}"
+
+
 def new_sim(reform=None):
-    if reform is None:
-        return pe.us.managed_microsimulation()
-    return pe.us.managed_microsimulation(reform=Reform.from_dict(REFORMS[reform], country_id="us"))
+    kwargs = {} if reform is None else {"reform": Reform.from_dict(REFORMS[reform], country_id="us")}
+    if pe is not None:
+        sim = pe.us.managed_microsimulation(**kwargs)
+        assert sim.policyengine_bundle["model_package"]["version"] == PE_US
+        return sim
+    from policyengine_us import Microsimulation
+    return Microsimulation(dataset=str(DATASET), **kwargs)
+
+
+def provenance():
+    out = {"policyengine-us": PE_US, "policyengine-core": md.version("policyengine-core"),
+           "dataset_file": "populace-us-2024-spm-20260915/populace_us_2024.h5",
+           "dataset_sha256": DATASET_SHA256}
+    if pe is not None:
+        out["policyengine"] = md.version("policyengine")
+        out["route"] = "policyengine.us.managed_microsimulation (certified bundle)"
+    else:
+        out["route"] = "policyengine_us.Microsimulation(dataset=<file>), hash checked"
+    return out
 
 
 def giving_inputs(year):
-    """Observed gifts for the year and the one-member-per-tax-unit bump flag."""
+    """Observed gifts, the bump flag, the share gift and fixed inputs for a year.
+
+    Computed once per version and year from the households-in-their-own-states
+    run and kept in the cache, so every configuration uses the same arrays.
+    """
+    path = CACHE / f"inputs-{year}.npz"
+    if path.exists():
+        z = np.load(path)
+        return {k: z[k] for k in z.files}
     sim = new_sim()
     cash = np.asarray(sim.calc("charitable_cash_donations", period=year).values, dtype=np.float64)
     noncash = np.asarray(sim.calc("charitable_non_cash_donations", period=year).values, dtype=np.float64)
     head = np.asarray(sim.calc("is_tax_unit_head", period=year).values, dtype=bool)
     tuid = np.asarray(sim.calc("person_tax_unit_id", period=year).values)
+    agi_person = np.asarray(sim.calc("adjusted_gross_income", period=year, map_to="person").values,
+                            dtype=np.float64)
+    # Oregon's kicker credit is a share of the prior year's tax. The model uses
+    # this year's tax as a stand-in when the input is missing, so a gift would
+    # cut its own year's kicker; fix it at the observed-giving value.
+    or_prior = np.asarray(sim.calc("or_income_tax_before_credits", period=year).values, dtype=np.float64)
+    agi_unit = np.asarray(sim.calc("adjusted_gross_income", period=year).values, dtype=np.float64)
     del sim
     gc.collect()
     people = pd.DataFrame({"tuid": tuid, "head": head})
@@ -126,11 +202,19 @@ def giving_inputs(year):
     flag = candidate & (rank == 1)
     counts = pd.Series(flag).groupby(tuid).sum()
     assert (counts == 1).all(), f"bump flag not one per tax unit: {counts.value_counts().to_dict()}"
-    return cash, noncash, flag
+    share_gift = np.where(flag, SHARE * np.maximum(agi_person, 0.0), 0.0)
+    # One gift per tax unit, of SHARE of that unit's positive AGI.
+    assert np.isclose(share_gift.sum(), SHARE * np.maximum(agi_unit, 0.0).sum(), rtol=1e-9), \
+        "share gift does not match SHARE x tax-unit AGI"
+    out = {"cash": cash, "noncash": noncash, "flag": flag, "share_gift": share_gift, "or_prior": or_prior}
+    CACHE.mkdir(parents=True, exist_ok=True)
+    tmp = CACHE / f"inputs-{year}.tmp.npz"
+    np.savez_compressed(tmp, **out)
+    tmp.rename(path)
+    return out
 
 
 def run_one(config, name, year, giving, bump, reform, inputs):
-    cash, noncash, flag = inputs
     sim = new_sim(reform)
     if config.startswith("state-"):
         st = config.split("-", 1)[1]
@@ -138,12 +222,15 @@ def run_one(config, name, year, giving, bump, reform, inputs):
         sim.set_input("state_fips", year, np.full(n_hh, STATE_FIPS[st], dtype=np.int64))
         sim.set_input("county_fips", year, np.array([""] * n_hh, dtype=object))
     if giving == "zero":
-        c, nc = np.zeros_like(cash), np.zeros_like(noncash)
+        c, nc = np.zeros_like(inputs["cash"]), np.zeros_like(inputs["noncash"])
+    elif giving == "share":
+        c, nc = inputs["share_gift"].copy(), np.zeros_like(inputs["noncash"])
     else:
-        c, nc = cash.copy(), noncash.copy()
-    c = c + bump * flag
+        c, nc = inputs["cash"].copy(), inputs["noncash"].copy()
+    c = c + bump * inputs["flag"]
     sim.set_input("charitable_cash_donations", year, c.astype(np.float32))
     sim.set_input("charitable_non_cash_donations", year, nc.astype(np.float32))
+    sim.set_input("or_tax_before_credits_in_prior_year", year, inputs["or_prior"].astype(np.float32))
 
     first = sim.calc("income_tax", period=year)
     cols = {"tax_unit_id": sim.calc("tax_unit_id", period=year).values,
@@ -153,11 +240,11 @@ def run_one(config, name, year, giving, bump, reform, inputs):
         cols[t] = sim.calc(t, period=year).values
     cols["gift_cash"] = sim.calc("charitable_cash_donations", period=year, map_to="tax_unit").values
     cols["gift_noncash"] = sim.calc("charitable_non_cash_donations", period=year, map_to="tax_unit").values
-    if bump == 0:
+    if bump == 0 and giving != "share":
         for v in (DESCRIBE_STATE if config.startswith("state-") else DESCRIBE):
             vals = sim.calc(v, period=year).values
             cols[v] = vals.decode_to_str() if hasattr(vals, "decode_to_str") else vals
-    if config.startswith("state-") and bump == 0:
+    if config.startswith("state-") and "tax_unit_state" in cols:
         states = pd.Series(np.asarray(cols["tax_unit_state"]).astype(str)).value_counts().to_dict()
         counties = pd.Series(np.asarray(sim.calc("county_str", period=year).values).astype(str)).value_counts().head(3).to_dict()
         log(f"{config}/{name}: tax_unit_state {states}; top counties {counties}")
@@ -175,9 +262,8 @@ def compact(df):
             df[c] = df[c].astype(np.float32)
         elif df[c].dtype.kind in "iu":
             df[c] = df[c].astype(np.int32)
-        elif df[c].dtype.kind in "Ob":
-            if df[c].dtype.kind == "O":
-                df[c] = df[c].astype(str).astype("category")
+        elif df[c].dtype.kind == "O":
+            df[c] = df[c].astype(str).astype("category")
     return df
 
 
@@ -199,13 +285,15 @@ def main(config):
     if free_gb() < START_AT_GB:
         log(f"{config}: free disk {free_gb():.2f} GB < {START_AT_GB}; not starting")
         sys.exit(2)
+    if os.path.exists(os.path.expanduser("~/reviews/fleet-ops/WRITE_STOP")):
+        log(f"{config}: Fleet ops' WRITE_STOP is up; not starting")
+        sys.exit(2)
     threading.Thread(target=disk_guard, daemon=True).start()
+    check_dataset()
     out_dir = CACHE / config
     out_dir.mkdir(parents=True, exist_ok=True)
     todo = [s for s in scenarios(config) if not (out_dir / f"{s[0]}.pkl.gz").exists()]
-    if not todo:
-        log(f"{config}: all scenarios already done")
-        return
+    log(f"{config}: policyengine-us {PE_US}, {len(todo)} scenarios to run")
     inputs = {}
     for name, year, giving, bump, reform in todo:
         if year not in inputs:
@@ -217,8 +305,8 @@ def main(config):
         tmp.rename(out_dir / f"{name}.pkl.gz")
         size = (out_dir / f"{name}.pkl.gz").stat().st_size / 1e6
         log(f"{config}/{name}: {len(df)} tax units in {time.time() - t:.0f}s, {size:.1f} MB")
-    meta = {"config": config, "bundle": "policyengine 6.20.3 / policyengine-us 2.2.2 / populace-us-2024-spm-20260915",
-            "bump": BUMP, "finished": time.strftime("%Y-%m-%dT%H:%M:%S%z")}
+    meta = {"config": config, **provenance(), "bump": BUMP, "share": SHARE,
+            "finished": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
     (out_dir / "meta.json").write_text(json.dumps(meta, indent=1))
 
 
