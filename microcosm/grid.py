@@ -71,8 +71,8 @@ DATASET = (HERE.parent / "data/releases/microcosm-us-2024-national/"
 DATASET_SHA256 = "6496cc4393d4d3c6574f76eca231de5898c803b9067645591fd5c4d3e65aee84"
 BUMP = 100.0
 SHARE = 0.02
-START_AT_GB = 72.0  # free disk (1e9 bytes) needed to start a configuration
-STOP_BELOW_GB = 70.3  # free disk below which a running configuration stops
+START_AT_GB = 66.0  # free disk (1e9 bytes) needed to start a configuration
+STOP_BELOW_GB = 64.3  # free disk below which a running configuration stops
 
 STATE_FIPS = {
     "AL": 1, "AK": 2, "AZ": 4, "AR": 5, "CA": 6, "CO": 8, "CT": 9, "DE": 10, "DC": 11,
@@ -273,7 +273,7 @@ def free_gb():
 
 
 def disk_guard():
-    """Fleet ops' disk lines (2026-11-28): start only at >= 72 GB free; stop below 70.3."""
+    """Fleet ops' disk lines (2026-11-28, moved at 18:16Z): start only at >= 66 GB free; stop below 64.3."""
     while True:
         if free_gb() < STOP_BELOW_GB:
             log(f"free disk {free_gb():.2f} GB < {STOP_BELOW_GB}: stopping (finished scenarios are kept)")
