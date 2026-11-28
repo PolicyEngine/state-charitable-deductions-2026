@@ -1,7 +1,7 @@
 #!/bin/zsh
 # Run grid configurations one at a time, each under the machine's heavy-run lock,
 # so other sessions' heavy jobs can take the lock between configurations.
-# usage: [PY=<python>] microcosm/run_grid.sh <config>...   (finished scenarios are skipped)
+# usage: [PY=<python>] microcosm/run_grid.sh [--py=<python>] <config>...   (finished scenarios are skipped)
 # PY picks the model: .venv/bin/python (policyengine-us 2.154.1, the default) or
 # .venv-bundle/bin/python (the certified bundle, policyengine-us 2.2.2). Results
 # go to microcosm/cache/<policyengine-us version>/<config>.
@@ -17,9 +17,13 @@
 # Fleet ops' size rule (2026-11-28): if two configurations in a row each leave more
 # than 10 MB in the cache, the driver touches STOP itself and says so in its log.
 cd "${0:A:h}/.."
-PY=${PY:-.venv/bin/python}
-VER=$($PY -I -c 'import importlib.metadata as m; print(m.version("policyengine-us"))') || exit 1
-C=microcosm/cache/$VER
+# A --py=<python> argument switches the interpreter for the configurations after it.
+set_py() {
+  PY=$1
+  VER=$($PY -I -c 'import importlib.metadata as m; print(m.version("policyengine-us"))') || { print -r -- "cannot read policyengine-us from $PY"; exit 1; }
+  C=microcosm/cache/$VER
+}
+set_py ${PY:-.venv/bin/python}
 START_AT_GB=${START_AT_GB:-72}
 WAIT_UNTIL=${WAIT_UNTIL:-$(( $(date +%s) + 172800 ))}
 free_gb() { df -k ~ | tail -1 | awk '{printf "%.2f", $4*1024/1e9}'; }
@@ -27,6 +31,7 @@ WS=$HOME/reviews/fleet-ops/WRITE_STOP
 blocked() { [ -e "$WS" ] || awk -v f="$(free_gb)" -v l="$START_AT_GB" 'BEGIN{exit !(f<l)}'; }
 over=0
 for c in "$@"; do
+  case $c in --py=*) set_py "${c#--py=}"; print -r -- "$(date -u +%FT%TZ) now using $PY (policyengine-us $VER)"; continue ;; esac
   [ -e microcosm/out/STOP ] && { print -r -- "$(date -u +%FT%TZ) STOP file present; ending before $c"; exit 0; }
   [ -e "$C/$c/meta.json" ] && { print -r -- "$(date -u +%FT%TZ) $c already done at $VER"; continue; }
   while blocked; do
