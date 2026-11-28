@@ -4,7 +4,9 @@
 # usage: microcosm/run_grid.sh <config>...   (finished scenarios are skipped)
 #
 # Disk lines (Fleet ops, 2026-11-28): a configuration starts only with at least
-# START_AT_GB free (1e9 bytes); grid.py stops itself below 70.3. Before each
+# START_AT_GB free (1e9 bytes) and while ~/reviews/fleet-ops/WRITE_STOP is absent
+# (only its existence is read; never touch that name); grid.py stops itself below
+# 70.3. Before each
 # configuration this waits, checking every 5 minutes, until free disk reaches the
 # line, and gives up at WAIT_UNTIL (epoch seconds; default 48 hours from start).
 # A configuration that ends without its meta.json failed: the batch stops there.
@@ -13,13 +15,15 @@ cd "${0:A:h}/.."
 START_AT_GB=${START_AT_GB:-72}
 WAIT_UNTIL=${WAIT_UNTIL:-$(( $(date +%s) + 172800 ))}
 free_gb() { df -k ~ | tail -1 | awk '{printf "%.2f", $4*1024/1e9}'; }
+WS=$HOME/reviews/fleet-ops/WRITE_STOP
+blocked() { [ -e "$WS" ] || awk -v f="$(free_gb)" -v l="$START_AT_GB" 'BEGIN{exit !(f<l)}'; }
 for c in "$@"; do
   [ -e microcosm/out/STOP ] && { print -r -- "$(date -u +%FT%TZ) STOP file present; ending before $c"; exit 0; }
   [ -e "microcosm/cache/$c/meta.json" ] && { print -r -- "$(date -u +%FT%TZ) $c already done"; continue; }
-  while awk -v f="$(free_gb)" -v l="$START_AT_GB" 'BEGIN{exit !(f<l)}'; do
+  while blocked; do
     if [ "$(date +%s)" -ge "$WAIT_UNTIL" ]; then print -r -- "$(date -u +%FT%TZ) gave up waiting for $START_AT_GB GB free before $c (free $(free_gb))"; exit 1; fi
     [ -e microcosm/out/STOP ] && { print -r -- "$(date -u +%FT%TZ) STOP file present; ending before $c"; exit 0; }
-    print -r -- "$(date -u +%FT%TZ) waiting: free $(free_gb) GB < $START_AT_GB before $c"
+    print -r -- "$(date -u +%FT%TZ) waiting before $c: free $(free_gb) GB (line $START_AT_GB), WRITE_STOP $([ -e "$WS" ] && echo up || echo absent)"
     sleep 300
   done
   print -r -- "$(date -u +%FT%TZ) start $c (free $(free_gb) GB)"
