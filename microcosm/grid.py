@@ -32,8 +32,10 @@ Run: heavy_run.sh giving-<config> .venv-bundle/bin/python -I microcosm/grid.py <
 
 import gc
 import json
+import os
 import resource
 import sys
+import threading
 import time
 from pathlib import Path
 
@@ -45,6 +47,8 @@ from policyengine_core.reforms import Reform
 HERE = Path(__file__).resolve().parent
 CACHE = HERE / "cache"
 BUMP = 100.0
+START_AT_GB = 72.0  # free disk (1e9 bytes) needed to start a configuration
+STOP_BELOW_GB = 70.3  # free disk below which a running configuration stops
 
 STATE_FIPS = {
     "AL": 1, "AK": 2, "AZ": 4, "AR": 5, "CA": 6, "CO": 8, "CT": 9, "DE": 10, "DC": 11,
@@ -159,7 +163,25 @@ def run_one(config, name, year, giving, bump, reform, inputs):
     return pd.DataFrame(cols)
 
 
+def free_gb():
+    st = os.statvfs(str(Path.home()))
+    return st.f_bavail * st.f_frsize / 1e9
+
+
+def disk_guard():
+    """Fleet ops' disk lines (2026-11-28): start only at >= 72 GB free; stop below 70.3."""
+    while True:
+        if free_gb() < STOP_BELOW_GB:
+            log(f"free disk {free_gb():.2f} GB < {STOP_BELOW_GB}: stopping (finished scenarios are kept)")
+            os._exit(3)
+        time.sleep(30)
+
+
 def main(config):
+    if free_gb() < START_AT_GB:
+        log(f"{config}: free disk {free_gb():.2f} GB < {START_AT_GB}; not starting")
+        sys.exit(2)
+    threading.Thread(target=disk_guard, daemon=True).start()
     out_dir = CACHE / config
     out_dir.mkdir(parents=True, exist_ok=True)
     todo = [s for s in scenarios(config) if not (out_dir / f"{s[0]}.parquet").exists()]
