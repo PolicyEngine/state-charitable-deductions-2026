@@ -14,7 +14,7 @@ Giving inputs, set explicitly in every run so all runs are treated alike:
 
 A configuration's scenarios run one after another in this process; each
 simulation is freed before the next starts (one is about 12 GB). Tax-unit
-results go to <cache>/<config>/<scenario>.parquet (git-ignored: record-level
+results go to <cache>/<config>/<scenario>.pkl.gz (git-ignored: record-level
 model output stays off the repository); aggregate.py turns them into the
 tables the repository keeps. A scenario whose file exists is skipped, so a
 configuration can be resumed.
@@ -76,6 +76,9 @@ DESCRIBE = [  # tax-unit variables saved from every unbumped run
     "charitable_deduction", "charitable_deduction_for_non_itemizers",
     "itemized_taxable_income_deductions", "salt_deduction", "tax_unit_state",
 ]
+# A state placement changes no federal AGI or filing status, so a state configuration
+# keeps only what the state can move.
+DESCRIBE_STATE = ["tax_unit_itemizes", "charitable_deduction", "salt_deduction", "tax_unit_state"]
 
 
 def scenarios(config):
@@ -151,16 +154,31 @@ def run_one(config, name, year, giving, bump, reform, inputs):
     cols["gift_cash"] = sim.calc("charitable_cash_donations", period=year, map_to="tax_unit").values
     cols["gift_noncash"] = sim.calc("charitable_non_cash_donations", period=year, map_to="tax_unit").values
     if bump == 0:
-        for v in DESCRIBE:
+        for v in (DESCRIBE_STATE if config.startswith("state-") else DESCRIBE):
             vals = sim.calc(v, period=year).values
             cols[v] = vals.decode_to_str() if hasattr(vals, "decode_to_str") else vals
     if config.startswith("state-") and bump == 0:
         states = pd.Series(np.asarray(cols["tax_unit_state"]).astype(str)).value_counts().to_dict()
         counties = pd.Series(np.asarray(sim.calc("county_str", period=year).values).astype(str)).value_counts().head(3).to_dict()
         log(f"{config}/{name}: tax_unit_state {states}; top counties {counties}")
+        st = config.split("-", 1)[1]
+        assert set(states) == {st}, f"placement failed: tax units in {sorted(states)} for {config}"
     del sim
     gc.collect()
-    return pd.DataFrame(cols)
+    return compact(pd.DataFrame(cols))
+
+
+def compact(df):
+    """float32 values, int32 ids and categorical strings keep the cache small."""
+    for c in df.columns:
+        if df[c].dtype.kind == "f":
+            df[c] = df[c].astype(np.float32)
+        elif df[c].dtype.kind in "iu":
+            df[c] = df[c].astype(np.int32)
+        elif df[c].dtype.kind in "Ob":
+            if df[c].dtype.kind == "O":
+                df[c] = df[c].astype(str).astype("category")
+    return df
 
 
 def free_gb():
@@ -184,7 +202,7 @@ def main(config):
     threading.Thread(target=disk_guard, daemon=True).start()
     out_dir = CACHE / config
     out_dir.mkdir(parents=True, exist_ok=True)
-    todo = [s for s in scenarios(config) if not (out_dir / f"{s[0]}.parquet").exists()]
+    todo = [s for s in scenarios(config) if not (out_dir / f"{s[0]}.pkl.gz").exists()]
     if not todo:
         log(f"{config}: all scenarios already done")
         return
@@ -194,9 +212,11 @@ def main(config):
             inputs[year] = giving_inputs(year)
         t = time.time()
         df = run_one(config, name, year, giving, bump, reform, inputs[year])
-        df.to_parquet(out_dir / f"{name}.parquet.tmp", index=False)
-        (out_dir / f"{name}.parquet.tmp").rename(out_dir / f"{name}.parquet")
-        log(f"{config}/{name}: {len(df)} tax units in {time.time() - t:.0f}s")
+        tmp = out_dir / f"{name}.pkl.gz.tmp"
+        df.to_pickle(tmp, compression="gzip")
+        tmp.rename(out_dir / f"{name}.pkl.gz")
+        size = (out_dir / f"{name}.pkl.gz").stat().st_size / 1e6
+        log(f"{config}/{name}: {len(df)} tax units in {time.time() - t:.0f}s, {size:.1f} MB")
     meta = {"config": config, "bundle": "policyengine 6.20.3 / policyengine-us 2.2.2 / populace-us-2024-spm-20260915",
             "bump": BUMP, "finished": time.strftime("%Y-%m-%dT%H:%M:%S%z")}
     (out_dir / "meta.json").write_text(json.dumps(meta, indent=1))

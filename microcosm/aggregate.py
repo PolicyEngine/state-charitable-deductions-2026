@@ -35,8 +35,8 @@ AGI_LABELS = ["under $0", "$0-25k", "$25-50k", "$50-75k", "$75-100k", "$100-200k
 
 
 def load(config, name):
-    p = CACHE / config / f"{name}.parquet"
-    return pd.read_parquet(p) if p.exists() else None
+    p = CACHE / config / f"{name}.pkl.gz"
+    return pd.read_pickle(p, compression="gzip") if p.exists() else None
 
 
 def unit_measures(config, prefix=""):
@@ -45,6 +45,13 @@ def unit_measures(config, prefix=""):
     if obs is None:
         return None
     df = obs.copy()
+    if "adjusted_gross_income" not in df and config.startswith("state-"):
+        # A state placement keeps no federal AGI or filing status (they do not move with
+        # the state); take them from the households-in-their-own-states run.
+        own = load("actual-2026-core", "observed")
+        assert (own["tax_unit_id"].values == df["tax_unit_id"].values).all()
+        for c in ["adjusted_gross_income", "filing_status"]:
+            df[c] = own[c].values
     df["gift"] = df["gift_cash"] + df["gift_noncash"]
     for tag, base_name, bump_name in [("last_dollar", "observed", "observed_bump"),
                                       ("first_dollar", "zero", "zero_bump")]:

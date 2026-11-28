@@ -2,10 +2,32 @@
 # Run grid configurations one at a time, each under the machine's heavy-run lock,
 # so other sessions' heavy jobs can take the lock between configurations.
 # usage: microcosm/run_grid.sh <config>...   (finished scenarios are skipped)
+#
+# Disk lines (Fleet ops, 2026-11-28): a configuration starts only with at least
+# START_AT_GB free (1e9 bytes); grid.py stops itself below 70.3. Before each
+# configuration this waits, checking every 5 minutes, until free disk reaches the
+# line, and gives up at WAIT_UNTIL (epoch seconds; default 48 hours from start).
+# A configuration that ends without its meta.json failed: the batch stops there.
+# Touch microcosm/out/STOP to end the batch before its next configuration.
 cd "${0:A:h}/.."
+START_AT_GB=${START_AT_GB:-72}
+WAIT_UNTIL=${WAIT_UNTIL:-$(( $(date +%s) + 172800 ))}
+free_gb() { df -k ~ | tail -1 | awk '{printf "%.2f", $4*1024/1e9}'; }
 for c in "$@"; do
-  print -r -- "$(date -u +%FT%TZ) start $c"
+  [ -e microcosm/out/STOP ] && { print -r -- "$(date -u +%FT%TZ) STOP file present; ending before $c"; exit 0; }
+  [ -e "microcosm/cache/$c/meta.json" ] && { print -r -- "$(date -u +%FT%TZ) $c already done"; continue; }
+  while awk -v f="$(free_gb)" -v l="$START_AT_GB" 'BEGIN{exit !(f<l)}'; do
+    if [ "$(date +%s)" -ge "$WAIT_UNTIL" ]; then print -r -- "$(date -u +%FT%TZ) gave up waiting for $START_AT_GB GB free before $c (free $(free_gb))"; exit 1; fi
+    [ -e microcosm/out/STOP ] && { print -r -- "$(date -u +%FT%TZ) STOP file present; ending before $c"; exit 0; }
+    print -r -- "$(date -u +%FT%TZ) waiting: free $(free_gb) GB < $START_AT_GB before $c"
+    sleep 300
+  done
+  print -r -- "$(date -u +%FT%TZ) start $c (free $(free_gb) GB)"
   HEAVY_CAP_MB=24576 ~/reviews/us-hub/scripts/heavy_run.sh "giving-$c" .venv-bundle/bin/python -I microcosm/grid.py "$c" \
     2>>microcosm/out/grid.err
-  print -r -- "$(date -u +%FT%TZ) end $c exit $?"
+  rc=$?
+  if [ ! -e "microcosm/cache/$c/meta.json" ]; then
+    print -r -- "$(date -u +%FT%TZ) $c FAILED (heavy_run exit $rc; no meta.json); ending the batch"; exit 1
+  fi
+  print -r -- "$(date -u +%FT%TZ) end $c ($(du -sk microcosm/cache/$c | awk '{printf "%.1f MB", $1/1024}'); free $(free_gb) GB)"
 done
