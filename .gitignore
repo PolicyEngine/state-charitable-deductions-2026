@@ -8,3 +8,5 @@ microcosm/out/*.err
 microcosm/out/*.log
 microcosm/out/STOP
 microcosm/out/FIRST_SIZE
+microcosm/out/HOLD-2157
+.venv-2157/
