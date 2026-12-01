@@ -1,0 +1,52 @@
+# Disk and timing gate shared by run_grid.sh and rerun_2157.sh (sourced, not run).
+# Fleet ops' lines (~/reviews/fleet-ops/fleet-margin.md and their notes of 2026-12-01):
+#   - WRITE_STOP: only its existence is read; never touch that name.
+#   - No start inside 00:25-00:35, 04:25-04:35, 08:25-08:35 or 16:25-16:35Z.
+#   - A full write starts only at free >= 63.0 + fleet-margin-gb + its own peak,
+#     plus 0.35 kept for Fiscal Lab's A2. The margin file is read at every check;
+#     a missing, unreadable, non-numeric or over-2-hour-old file holds the start.
+# Overrides for tests only: FREE_GB_OVERRIDE, NOW_HM (HHMM UTC), NOW_S (epoch).
+WS=${WS:-$HOME/reviews/fleet-ops/WRITE_STOP}
+MARGIN_FILE=${MARGIN_FILE:-$HOME/reviews/fleet-ops/fleet-margin-gb}
+free_gb() {
+  if [ -n "${FREE_GB_OVERRIDE:-}" ]; then print -r -- "$FREE_GB_OVERRIDE"
+  else df -k ~ | tail -1 | awk '{printf "%.2f", $4*1024/1e9}'; fi
+}
+now_hm() { print -r -- "${NOW_HM:-$(date -u +%H%M)}"; }
+now_s() { print -r -- "${NOW_S:-$(date +%s)}"; }
+# True inside a no-start window.
+in_window() {
+  local hm=$(now_hm) w
+  for w in 0025:0035 0425:0435 0825:0835 1625:1635; do
+    (( 10#$hm >= 10#${w%:*} && 10#$hm <= 10#${w#*:} )) && return 0
+  done
+  return 1
+}
+# Prints the full-write line in GB, or "hold:<reason>".
+full_write_line() {
+  [ -r "$MARGIN_FILE" ] || { print -r -- "hold:margin file missing or unreadable"; return; }
+  local m=$(head -1 "$MARGIN_FILE" | tr -d '[:space:]')
+  [[ $m == <->(.<->|) ]] || { print -r -- "hold:margin '$m' is not a number"; return; }
+  local age=$(( $(now_s) - $(stat -f %m "$MARGIN_FILE") ))
+  (( age <= 7200 )) || { print -r -- "hold:margin file is ${age}s old"; return; }
+  awk -v m="$m" -v p="${PEAK_GB:-2.5}" -v a="${A2_RESERVE_GB:-0.35}" 'BEGIN{printf "%.2f", 63.0+m+p+a}'
+}
+below() { awk -v f="$1" -v l="$2" 'BEGIN{exit !(f<l)}'; }
+# Why a full write may not start now (empty when it may). HOLD is an optional hold-file path.
+full_write_block_reason() {
+  [ -e "$WS" ] && { print -r -- "WRITE_STOP up"; return; }
+  [ -n "${HOLD:-}" ] && [ -e "$HOLD" ] && { print -r -- "hold file $HOLD present"; return; }
+  in_window && { print -r -- "no-start window ($(now_hm)Z)"; return; }
+  local line=$(full_write_line)
+  [[ $line == hold:* ]] && { print -r -- "${line#hold:}"; return; }
+  below "$(free_gb)" "$line" && { print -r -- "free $(free_gb) GB under line $line"; return; }
+  return 0
+}
+# Why a grid configuration may not start now (empty when it may): run_grid.sh's per-configuration line.
+config_block_reason() {
+  [ -e "$WS" ] && { print -r -- "WRITE_STOP up"; return; }
+  [ -n "${HOLD:-}" ] && [ -e "$HOLD" ] && { print -r -- "hold file $HOLD present"; return; }
+  in_window && { print -r -- "no-start window ($(now_hm)Z)"; return; }
+  below "$(free_gb)" "${START_AT_GB:-64.5}" && { print -r -- "free $(free_gb) GB under line ${START_AT_GB:-64.5}"; return; }
+  return 0
+}

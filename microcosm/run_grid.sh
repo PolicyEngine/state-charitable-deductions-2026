@@ -12,6 +12,9 @@
 # 62.3 (Fleet ops lines from 22:35Z; 72/70.3 before 18:16Z, 66/64.3 to 22:35Z). Before each
 # configuration this waits, checking every 5 minutes, until free disk reaches the
 # line, and gives up at WAIT_UNTIL (epoch seconds; default 48 hours from start).
+# From 2026-12-01 the checks live in microcosm/gate.zsh (config_block_reason): it also
+# refuses a configuration start inside the 00:25-00:35, 04:25-04:35, 08:25-08:35 and
+# 16:25-16:35Z no-start windows, and while the file named by HOLD exists (if HOLD is set).
 # A configuration that ends without its meta.json failed: the batch stops there.
 # Touch microcosm/out/STOP to end the batch before its next configuration.
 # Fleet ops' size rule (2026-11-28): if two configurations in a row each leave more
@@ -26,18 +29,16 @@ set_py() {
 set_py ${PY:-.venv/bin/python}
 START_AT_GB=${START_AT_GB:-64.5}
 WAIT_UNTIL=${WAIT_UNTIL:-$(( $(date +%s) + 172800 ))}
-free_gb() { df -k ~ | tail -1 | awk '{printf "%.2f", $4*1024/1e9}'; }
-WS=$HOME/reviews/fleet-ops/WRITE_STOP
-blocked() { [ -e "$WS" ] || awk -v f="$(free_gb)" -v l="$START_AT_GB" 'BEGIN{exit !(f<l)}'; }
+source microcosm/gate.zsh
 over=0
 for c in "$@"; do
   case $c in --py=*) set_py "${c#--py=}"; print -r -- "$(date -u +%FT%TZ) now using $PY (policyengine-us $VER)"; continue ;; esac
   [ -e microcosm/out/STOP ] && { print -r -- "$(date -u +%FT%TZ) STOP file present; ending before $c"; exit 0; }
   [ -e "$C/$c/meta.json" ] && { print -r -- "$(date -u +%FT%TZ) $c already done at $VER"; continue; }
-  while blocked; do
-    if [ "$(date +%s)" -ge "$WAIT_UNTIL" ]; then print -r -- "$(date -u +%FT%TZ) gave up waiting for $START_AT_GB GB free before $c (free $(free_gb))"; exit 1; fi
+  while reason=$(config_block_reason); [ -n "$reason" ]; do
+    if [ "$(date +%s)" -ge "$WAIT_UNTIL" ]; then print -r -- "$(date -u +%FT%TZ) gave up waiting before $c ($reason)"; exit 1; fi
     [ -e microcosm/out/STOP ] && { print -r -- "$(date -u +%FT%TZ) STOP file present; ending before $c"; exit 0; }
-    print -r -- "$(date -u +%FT%TZ) waiting before $c: free $(free_gb) GB (line $START_AT_GB), WRITE_STOP $([ -e "$WS" ] && echo up || echo absent)"
+    print -r -- "$(date -u +%FT%TZ) waiting before $c: $reason"
     sleep 300
   done
   print -r -- "$(date -u +%FT%TZ) start $c at policyengine-us $VER (free $(free_gb) GB)"
