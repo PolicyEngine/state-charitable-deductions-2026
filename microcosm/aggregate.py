@@ -84,9 +84,9 @@ def unit_measures(config, suffix=""):
             df["tax_unit_itemizes"] = own["tax_unit_itemizes"].values
     df["gift"] = df["gift_cash"].astype(float) + df["gift_noncash"].astype(float)
     t_obs = taxes(obs)
-    for tag, base_name, bump_name in [("last_dollar", "observed", "observed_bump"),
-                                      ("first_dollar", "zero", "zero_bump")]:
-        b, r = load(config, f"{base_name}{suffix}"), load(config, f"{bump_name}{suffix}")
+    # grid.py names bump runs <base><suffix>_bump (zero_bump, zero_no_170p_bump).
+    for tag, base_name in [("last_dollar", "observed"), ("first_dollar", "zero")]:
+        b, r = load(config, f"{base_name}{suffix}"), load(config, f"{base_name}{suffix}_bump")
         if b is None or r is None:
             continue
         same_units(df, b)

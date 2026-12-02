@@ -25,20 +25,27 @@ def scen(cash, describe=True, state=None):
                   "tax_unit_state": pd.Categorical([state or "CA"] * n)})
     return pd.DataFrame(d)
 share = 0.02 * np.maximum(agi, 0)
+# Scenario file names come from grid.scenarios, so a naming change there fails here.
+sys.path.insert(0, str(repo / "microcosm"))
+import grid
+CASH = {"observed": gift, "zero": 0 * gift, "zero_share": share}
 def write(config, describe_obs=True, state=None):
     d = root / config; d.mkdir(parents=True)
-    for name, cash, desc in [("observed", gift, True), ("observed_bump", gift + 100, False), ("zero", 0 * gift, True),
-                             ("zero_bump", 0 * gift + 100, False), ("zero_share", share, False)]:
-        df = scen(cash, desc and describe_obs, state)
+    for name, _year, giving, bump, reform in grid.scenarios(config):
+        base = {"observed": "observed", "zero": "zero", "share": "zero_share"}[giving]
+        desc = base != "zero_share" and bump == 0 and reform is None
+        df = scen(CASH[base] + bump, desc and describe_obs, state)
         if config.startswith("state-") and desc:
             df = df.drop(columns=["adjusted_gross_income", "filing_status"])
         df.to_pickle(d / f"{name}.pkl.gz", compression="gzip")
     (d / "meta.json").write_text("{}")
-write("actual-2026-core"); write("state-TX", state="TX")
-r = subprocess.run([str(repo / ".venv/bin/python"), "-I", str(repo / "microcosm/aggregate.py"), ver], capture_output=True, text=True)
+write("actual-2026-core"); write("state-TX", state="TX"); write("actual-2026-decomp")
+r = subprocess.run([sys.executable, "-I", str(repo / "microcosm/aggregate.py"), ver], capture_output=True, text=True)
 print(r.stdout, r.stderr[-2000:])
 out = repo / "microcosm/results" / ver
 nat = pd.read_csv(out / "national.csv"); st = pd.read_csv(out / "states-population-constant.csv")
+dec = pd.read_csv(out / "decomposition-2026.csv")
+d170 = dec[(dec.reform == "no_170p") & (dec.table == "all")]
 a = nat[(nat.table == "all")].iloc[0]
 wi = (w * item).sum() / w.sum()
 checks = {
@@ -52,6 +59,8 @@ checks = {
   "itemizer row federal first dollar == 0.22": abs(nat[(nat.table == "itemizer status") & (nat.group == "itemizes")].first_dollar_federal_mean.iloc[0] - FED) < 1e-3,
   "share units exclude AGI<=0": a.share_units_m == round(float(w[agi > 0].sum()) / 1e6, 3) and a.share_units_m < round(float(w.sum()) / 1e6, 3),
   "state table present": len(st) == 3 and st.placed_in.iloc[0] == "TX",
+  "decomposition has first-dollar measures": len(d170) == 1 and "first_dollar_state_mean" in dec and abs(d170.first_dollar_state_mean.iloc[0] - ST) < 1e-3,
+  "decomposition has last-dollar measures": len(d170) == 1 and "last_dollar_total_mean" in dec and abs(d170.last_dollar_total_mean.iloc[0] - (ST + LOC + FED * wi)) < 2e-3,
 }
 for k, v in checks.items(): print("PASS" if v else "FAIL", k)
 shutil.rmtree(root); shutil.rmtree(out)
