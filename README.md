@@ -40,7 +40,7 @@ Run the sweep with a Python environment that has the policyengine-us version you
 
 `microcosm/grid.py` computes federal, state and local income tax for each of the 79,729 tax units in the Microcosm release `populace-us-2024-spm-20260915` under a set of giving scenarios: what each unit gives as the data carry it forward, nothing, $100 more, and a gift of 2% of adjusted gross income. From these, `microcosm/aggregate.py` computes the saving per dollar on a unit's next gift, on a first $100, and on a gift of 2% of income, and the share of all gifts that taxes pay for. Configurations cover 2025 and 2026 law, 2026 law with each federal change undone, and every household placed in each state in turn.
 
-Runs are kept per policyengine-us version, in `microcosm/results/<version>/`. The full grid ran at 2.154.1 and again at 2.157.1 (finished December 2, 2026), on the Microcosm file whose hash policyengine-us pins as its default dataset; one configuration repeats under the certified bundle (2.2.2) as a cross-check. At 2.157.1, a first dollar of giving lowers state income tax for 7.6% of tax units in 2026, up from 5.3% at 2.154.1, and the federal figures don't change.
+Runs are kept per policyengine-us version, in `microcosm/results/<version>/`. The full grid ran at 2.154.1 and again at 2.157.1 (finished December 2, 2026), on the Microcosm file whose hash policyengine-us pins as its default dataset; one configuration repeats under the certified bundle (2.2.2) as a cross-check. At 2.157.1, a first $100 gift lowers state income tax for 7.6% of tax units in 2026, up from 5.3% at 2.154.1, and the federal figures don't change.
 
 ```
 microcosm/run_grid.sh [--py=<python>] <configuration>...
