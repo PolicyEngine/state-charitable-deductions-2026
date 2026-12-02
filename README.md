@@ -18,7 +18,7 @@ AI research agents drafted each state's summary from primary sources. A second a
 - `results/law-2026.csv`: one row per page, summarizing the same points.
 - `scripts/`: the household sweep (`sweep.py`, `analyze.py`) and the comparison with the law (`law_vs_model.py`).
 - `results/`: outputs, one file per run.
-  - `sweep-<version>.csv`, `states-<version>.csv`: the household sweep at policyengine-us 2.2.2, 2.49.2 and 2.154.1.
+  - `sweep-<version>.csv`, `states-<version>.csv`: the household sweep at policyengine-us 2.2.2, 2.49.2, 2.154.1 and 2.157.1.
   - `law-cases.csv`: 416 household cases from the law audit, each with the saving the law gives and its arithmetic.
   - `law-vs-model.csv`: each case beside the model's saving at each version.
 - `microcosm/`: the population grid (below).
@@ -34,7 +34,7 @@ python -I scripts/analyze.py results/sweep-<version>.csv results/states-<version
 python -I scripts/law_vs_model.py
 ```
 
-Run the sweep with a Python environment that has the policyengine-us version you want installed; every row records it. The versions here are 2.2.2 (the version in the certified policyengine 6.20.3 bundle), 2.49.2 (the version GiveCalc pins) and 2.154.1 (the latest release on November 26, 2026). Of 383 comparable cases, the model's state income tax saving is within $1 of the law's in 342 at 2.2.2, 343 at 2.49.2 and 353 at 2.154.1. In 2.2.2, New York City and Maryland county income tax count as state income tax, so its New York and Maryland rows compare a different quantity.
+Run the sweep with a Python environment that has the policyengine-us version you want installed; every row records it. The versions here are 2.2.2 (the version in the certified policyengine 6.20.3 bundle), 2.49.2 (the version GiveCalc pins) 2.154.1 (the latest release on November 26, 2026) and 2.157.1 (the release the grid reruns at from December 1, 2026, after 2.154.5 stopped applying the federal 0.5% floor in Massachusetts, Wisconsin and Arkansas). Of 383 comparable cases, the model's state income tax saving is within $1 of the law's in 342 at 2.2.2, 343 at 2.49.2, 353 at 2.154.1 and 365 at 2.157.1. In 2.2.2, New York City and Maryland county income tax count as state income tax, so its New York and Maryland rows compare a different quantity.
 
 ## Population (Microcosm)
 

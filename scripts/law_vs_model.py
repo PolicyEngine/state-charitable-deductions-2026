@@ -25,7 +25,7 @@ import csv
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-VERSIONS = ["2.2.2", "2.49.2", "2.154.1"]
+VERSIONS = ["2.2.2", "2.49.2", "2.154.1", "2.157.1"]
 TOLERANCE = 1.0
 
 
