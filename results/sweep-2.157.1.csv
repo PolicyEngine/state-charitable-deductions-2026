@@ -374,11 +374,11 @@ policyengine_us,year,reform,state,archetype,gift,state_income_tax,income_tax,loc
 2.157.1,2025,baseline,OR,std_joint_150k,0,9642.05,15898.0,0.0
 2.157.1,2025,baseline,OR,std_joint_150k,2000,9642.05,15898.0,0.0
 2.157.1,2025,baseline,OR,item_single_200k,0,13773.38,29861.76,0.0
-2.157.1,2025,baseline,OR,item_single_200k,1000,13684.15,29621.76,0.0
-2.157.1,2025,baseline,OR,item_single_200k,10000,12881.03,27461.76,0.0
+2.157.1,2025,baseline,OR,item_single_200k,1000,13674.38,29621.76,0.0
+2.157.1,2025,baseline,OR,item_single_200k,10000,12783.38,27461.76,0.0
 2.157.1,2025,baseline,OR,top_single_1m,0,87407.5,321192.75,0.0
-2.157.1,2025,baseline,OR,top_single_1m,100000,78736.92,286320.25,0.0
-2.157.1,2025,baseline,OR,top_single_1m,110000,77844.56,282620.25,0.0
+2.157.1,2025,baseline,OR,top_single_1m,100000,77788.16,286320.25,0.0
+2.157.1,2025,baseline,OR,top_single_1m,110000,76798.16,282620.25,0.0
 2.157.1,2025,baseline,PA,std_single_75k,0,2302.5,7949.0,0.0
 2.157.1,2025,baseline,PA,std_single_75k,1000,2302.5,7949.0,0.0
 2.157.1,2025,baseline,PA,std_joint_150k,0,4605.0,15898.0,0.0

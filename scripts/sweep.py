@@ -66,7 +66,7 @@ def reform_dict(name):
     raise ValueError(name)
 
 
-def build(year):
+def build(year, states=STATES, zero_only=False, or_prior=None):
     y = str(year)
     sit = {
         "people": {},
@@ -77,9 +77,9 @@ def build(year):
         "households": {},
     }
     keys = []
-    for state in STATES:
+    for state in states:
         for arch, (married, wages, mortgage, prop_tax, gifts) in ARCHETYPES.items():
-            for gift in gifts:
+            for gift in ([0] if zero_only else gifts):
                 k = f"{state}|{arch}|{gift}"
                 head = {
                     "age": {y: 40},
@@ -98,6 +98,8 @@ def build(year):
                     sit["marital_units"][k] = {"members": list(members)}
                 sit["families"][k] = {"members": list(members)}
                 sit["tax_units"][k] = {"members": list(members)}
+                if or_prior is not None and state == "OR":
+                    sit["tax_units"][k]["or_tax_before_credits_in_prior_year"] = {y: or_prior[arch]}
                 sit["spm_units"][k] = {"members": list(members)}
                 sit["households"][k] = {
                     "members": list(members),
@@ -107,8 +109,28 @@ def build(year):
     return sit, keys
 
 
-def run(year, reform_name, version):
-    sit, keys = build(year)
+def oregon_prior(year):
+    """Each Oregon household's no-gift Oregon tax before credits, under current law.
+
+    Oregon's kicker credit is a share of the prior year's tax. When that input is
+    missing, PolicyEngine US uses the current year's tax instead, so a gift would
+    shrink its own kicker (policyengine-us#11660). Fixing the input at the
+    no-gift amount in every run keeps the kicker out of the saving, as
+    microcosm/grid.py does for the population. Returns None where the model has
+    no such input (older versions), and those runs keep the model's default.
+    """
+    sit, keys = build(year, states=["OR"], zero_only=True)
+    sim = Simulation(situation=sit)
+    if "or_tax_before_credits_in_prior_year" not in sim.tax_benefit_system.variables:
+        return None
+    vals = sim.calculate("or_income_tax_before_credits", year)
+    ids = list(sim.populations["tax_unit"].ids)
+    by_key = dict(zip(ids, vals))
+    return {k.split("|")[1]: float(by_key[k]) for k in keys}
+
+
+def run(year, reform_name, version, or_prior=None):
+    sit, keys = build(year, or_prior=or_prior)
     rd = reform_dict(reform_name)
     kwargs = {"situation": sit}
     if rd is not None:
@@ -149,9 +171,13 @@ def main(path):
         (2026, r) for r in ["baseline", "no_170p", "no_floor", "no_68"]
     ]
     rows = []
+    priors = {}
     for year, reform_name in plan:
+        if year not in priors:
+            priors[year] = oregon_prior(year)
+            print(f"{version} {year} Oregon prior-year tax: {priors[year]}", file=sys.stderr, flush=True)
         print(f"{version} {year} {reform_name}", file=sys.stderr, flush=True)
-        rows += run(year, reform_name, version)
+        rows += run(year, reform_name, version, priors[year])
     with open(path, "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=list(rows[0]))
         w.writeheader()

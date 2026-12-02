@@ -18,7 +18,7 @@ AI research agents drafted each state's summary from primary sources. A second a
 - `results/law-2026.csv`: one row per page, summarizing the same points.
 - `scripts/`: the household sweep (`sweep.py`, `analyze.py`) and the comparison with the law (`law_vs_model.py`).
 - `results/`: outputs, one file per run.
-  - `sweep-<version>.csv`, `states-<version>.csv`: the household sweep at policyengine-us 2.2.2, 2.49.2, 2.154.1 and 2.157.1.
+  - `sweep-<version>.csv`, `states-<version>.csv`: the household sweep at policyengine-us 2.2.2, 2.49.2, 2.154.1 and 2.157.1 (the last two rerun on December 2, 2026 with Oregon's prior-year tax fixed).
   - `law-cases.csv`: 416 household cases from the law audit, each with the saving the law gives and its arithmetic.
   - `law-vs-model.csv`: each case beside the model's saving at each version.
 - `microcosm/`: the population grid (below).
@@ -34,13 +34,19 @@ python -I scripts/analyze.py results/sweep-<version>.csv results/states-<version
 python -I scripts/law_vs_model.py
 ```
 
-Run the sweep with a Python environment that has the policyengine-us version you want installed; every row records it. The versions here are 2.2.2 (the version in the certified policyengine 6.20.3 bundle), 2.49.2 (the version GiveCalc pins) 2.154.1 (the latest release on November 26, 2026) and 2.157.1 (the release the grid reruns at from December 1, 2026, after 2.154.5 stopped applying the federal 0.5% floor in Massachusetts, Wisconsin and Arkansas). Of 383 comparable cases, the model's state income tax saving is within $1 of the law's in 342 at 2.2.2, 343 at 2.49.2, 353 at 2.154.1 and 365 at 2.157.1. In 2.2.2, New York City and Maryland county income tax count as state income tax, so its New York and Maryland rows compare a different quantity.
+Run the sweep with a Python environment that has the policyengine-us version you want installed; every row records it. The versions here are 2.2.2 (the version in the certified policyengine 6.20.3 bundle), 2.49.2 (the version GiveCalc pinned until November 29, 2026), 2.154.1 (the latest release on November 26, 2026) and 2.157.1 (the release the grid reruns at from December 1, 2026). Of 383 comparable cases, the model's state income tax saving is within $1 of the law's in 342 at 2.2.2, 343 at 2.49.2, 356 at 2.154.1 and 368 at 2.157.1. Of the 12 cases that moved within $1 between 2.154.1 and 2.157.1, nine are in Massachusetts, Wisconsin and Arkansas, where 2.154.5 stopped applying the federal 0.5% floor, and three are top-bracket cases in Kentucky, Mississippi and Oregon, where the model began applying the federal 2/37 limit. None moved the other way.
+
+Oregon sets its kicker credit as a share of the prior year's tax. When that input is missing, the model uses the current year's tax instead, so a gift would shrink its own kicker ([policyengine-us#11660](https://github.com/PolicyEngine/policyengine-us/issues/11660)). From December 2, 2026 the sweep fixes each Oregon household's prior-year tax at its no-gift amount in every run, as the population grid does; the 2.154.1 and 2.157.1 runs use it. The 2.49.2 run predates it, so its three 2025 Oregon itemizer cases read about 10% low (it would match the law in 346 cases with them); the 2.2.2 run already matched the law there.
+
+The households live in a state with no county or city set, so the sweep has no local income tax (Maryland's county taxes, New York City's and others). In 2.2.2, New York City and Maryland county income tax count as state income tax, so its New York and Maryland rows compare a different quantity.
+
+The agents who worked out the law's saving for each case saw the model's figure (`law-cases.csv` keeps it in its `audit_model_*` columns), so agreement checks both sides and doesn't validate the model independently.
 
 ## Population (Microcosm)
 
 `microcosm/grid.py` computes federal, state and local income tax for each of the 79,729 tax units in the Microcosm release `populace-us-2024-spm-20260915` under a set of giving scenarios: what each unit gives as the data carry it forward, nothing, $100 more, and a gift of 2% of adjusted gross income. From these, `microcosm/aggregate.py` computes the saving per dollar on a unit's next gift, on a first $100, and on a gift of 2% of income, and the share of all gifts that taxes pay for. Configurations cover 2025 and 2026 law, 2026 law with each federal change undone, and every household placed in each state in turn.
 
-Runs are kept per policyengine-us version, in `microcosm/results/<version>/`. The full grid ran at 2.154.1 and again at 2.157.1 (finished December 2, 2026), on the Microcosm file whose hash policyengine-us pins as its default dataset; one configuration repeats under the certified bundle (2.2.2) as a cross-check. At 2.157.1, a first $100 gift lowers state income tax for 7.6% of tax units in 2026, up from 5.3% at 2.154.1, and the federal figures don't change.
+Runs are kept per policyengine-us version, in `microcosm/results/<version>/`. The full grid ran at 2.154.1 and again at 2.157.1 (finished December 2, 2026), on the Microcosm file whose hash policyengine-us pins as its default dataset; one configuration repeats under the certified bundle (2.2.2) as a cross-check. At 2.157.1, a first $100 gift saves more than 50 cents in state income tax for 7.6% of tax units in 2026, up from 5.3% at 2.154.1, and the federal figures don't change.
 
 ```
 microcosm/run_grid.sh [--py=<python>] <configuration>...
