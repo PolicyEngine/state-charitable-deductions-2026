@@ -23,8 +23,10 @@ CA,CA,"std_single_75k, $1,000 gift",2025,0.0,1000.0,0.0,0.00,true,0.00,true,0.00
 CA,CA,"std_single_75k, $1,000 gift",2026,0.0,1000.0,0.0,0.00,true,0.00,true,0.00,true,0.00,true,0.00,true,
 CA,CA,"std_joint_150k, $2,000 gift",2025,0.0,2000.0,0.0,0.00,true,0.00,true,0.00,true,0.00,true,0.00,true,
 CA,CA,"std_joint_150k, $2,000 gift",2026,0.0,2000.0,0.0,0.00,true,0.00,true,0.00,true,0.00,true,0.00,true,
-CA,CA,"item_single_200k, $1,000 and $10,000 gifts",2025,,,,,,,,,,,,,,
-CA,CA,"item_single_200k, $1,000 and $10,000 gifts",2026,,,,,,,,,,,,,,
+CA,CA,"item_single_200k, $1,000 and $10,000 gifts",2025,0.0,1000.0,93.0,93.00,true,93.00,true,93.00,true,93.00,true,93.00,true,
+CA,CA,"item_single_200k, $1,000 and $10,000 gifts",2025,0.0,10000.0,930.0,930.00,true,930.00,true,930.00,true,930.00,true,930.00,true,
+CA,CA,"item_single_200k, $1,000 and $10,000 gifts",2026,0.0,1000.0,93.0,0.00,false,93.00,true,93.00,true,93.00,true,93.00,true,
+CA,CA,"item_single_200k, $1,000 and $10,000 gifts",2026,0.0,10000.0,930.0,837.00,false,930.00,true,930.00,true,930.00,true,930.00,true,
 CA,CA,"top_single_1m, gift $100,000 -> $110,000",2025,100000.0,110000.0,1230.0,1230.00,true,1230.00,true,1230.00,true,1230.00,true,1230.00,true,
 CA,CA,"top_single_1m, gift $100,000 -> $110,000",2026,100000.0,110000.0,1230.0,1230.00,true,1230.00,true,1230.00,true,1230.00,true,1230.00,true,
 CT,CT,"std_single_75k, $1,000 gift",2025,0.0,1000.0,0.0,0.00,true,0.00,true,0.00,true,0.00,true,0.00,true,
@@ -101,8 +103,10 @@ IN,IN,"std_single_75k, $1,000 gift",2025,0.0,1000.0,0.0,0.00,true,0.00,true,0.00
 IN,IN,"std_single_75k, $1,000 gift",2026,0.0,1000.0,0.0,0.00,true,0.00,true,0.00,true,0.00,true,0.00,true,
 IN,IN,"std_joint_150k, $2,000 gift",2025,0.0,2000.0,0.0,0.00,true,0.00,true,0.00,true,0.00,true,0.00,true,
 IN,IN,"std_joint_150k, $2,000 gift",2026,0.0,2000.0,0.0,0.00,true,0.00,true,0.00,true,0.00,true,0.00,true,
-IN,IN,"item_single_200k, $1,000 and $10,000 gifts",2025,,,,,,,,,,,,,,
-IN,IN,"item_single_200k, $1,000 and $10,000 gifts",2026,,,,,,,,,,,,,,
+IN,IN,"item_single_200k, $1,000 and $10,000 gifts",2025,0.0,1000.0,0.0,0.00,true,0.00,true,0.00,true,0.00,true,0.00,true,
+IN,IN,"item_single_200k, $1,000 and $10,000 gifts",2025,0.0,10000.0,0.0,0.00,true,0.00,true,0.00,true,0.00,true,0.00,true,
+IN,IN,"item_single_200k, $1,000 and $10,000 gifts",2026,0.0,1000.0,0.0,0.00,true,0.00,true,0.00,true,0.00,true,0.00,true,
+IN,IN,"item_single_200k, $1,000 and $10,000 gifts",2026,0.0,10000.0,0.0,0.00,true,0.00,true,0.00,true,0.00,true,0.00,true,
 IN,IN,"top_single_1m, gift from $100,000 to $110,000",2025,100000.0,110000.0,0.0,0.00,true,0.00,true,0.00,true,0.00,true,0.00,true,
 IN,IN,"top_single_1m, gift from $100,000 to $110,000",2026,100000.0,110000.0,0.0,0.00,true,0.00,true,0.00,true,0.00,true,0.00,true,
 IA,IA,"std_single_75k, $1,000 gift",2025,0.0,1000.0,0.0,0.00,true,0.00,true,0.00,true,0.00,true,0.00,true,
@@ -149,8 +153,10 @@ ME,ME,"std_single_75k ($75,000 wages, $1,000 gift)",2025,0.0,1000.0,0.0,0.00,tru
 ME,ME,"std_single_75k ($75,000 wages, $1,000 gift)",2026,0.0,1000.0,0.0,0.00,true,0.00,true,0.00,true,0.00,true,0.00,true,
 ME,ME,"std_joint_150k ($150,000 one earner, $2,000 gift)",2025,0.0,2000.0,0.0,0.00,true,0.00,true,0.00,true,0.00,true,0.00,true,
 ME,ME,"std_joint_150k ($150,000 one earner, $2,000 gift)",2026,0.0,2000.0,0.0,0.00,true,0.00,true,0.00,true,0.00,true,0.00,true,
-ME,ME,"item_single_200k ($200,000 wages, $20k mortgage, $8k property tax; $1,000 and $10,000 gifts)",2025,,,,,,,,,,,,,,
-ME,ME,"item_single_200k ($200,000 wages, $20k mortgage, $8k property tax; $1,000 and $10,000 gifts)",2026,,,,,,,,,,,,,,
+ME,ME,"item_single_200k ($200,000 wages, $20k mortgage, $8k property tax; $1,000 and $10,000 gifts)",2025,0.0,1000.0,0.0,0.00,true,0.00,true,0.00,true,0.00,true,0.00,true,
+ME,ME,"item_single_200k ($200,000 wages, $20k mortgage, $8k property tax; $1,000 and $10,000 gifts)",2025,0.0,10000.0,0.0,0.00,true,0.00,true,0.00,true,0.00,true,0.00,true,
+ME,ME,"item_single_200k ($200,000 wages, $20k mortgage, $8k property tax; $1,000 and $10,000 gifts)",2026,0.0,1000.0,0.0,0.00,true,0.00,true,0.00,true,0.00,true,0.00,true,
+ME,ME,"item_single_200k ($200,000 wages, $20k mortgage, $8k property tax; $1,000 and $10,000 gifts)",2026,0.0,10000.0,0.0,0.00,true,0.00,true,0.00,true,0.00,true,0.00,true,
 ME,ME,"top_single_1m ($1,000,000 wages, gift $100,000 to $110,000)",2025,100000.0,110000.0,0.0,0.00,true,0.00,true,0.00,true,0.00,true,0.00,true,
 ME,ME,"top_single_1m ($1,000,000 wages, gift $100,000 to $110,000)",2026,100000.0,110000.0,0.0,0.00,true,0.00,true,0.00,true,0.00,true,0.00,true,
 MD,MD,"std_single_75k, $1,000 gift",2025,0.0,1000.0,0.0,0.00,true,0.00,true,0.00,true,0.00,true,0.00,true,2.2.2 counts NYC or Maryland county tax as state tax
@@ -194,7 +200,7 @@ MS,MS,"item_single_200k, $10,000 gift",2026,0.0,10000.0,360.0,360.00,true,360.00
 MS,MS,"top_single_1m, gift $100,000 -> $110,000",2025,100000.0,110000.0,440.0,440.00,true,440.00,true,440.00,true,440.00,true,440.00,true,
 MS,MS,"top_single_1m, gift $100,000 -> $110,000",2026,100000.0,110000.0,378.38,400.00,false,400.00,false,400.00,false,378.38,true,378.38,true,
 MO,MO,"std_single_75k, $1,000 gift",2025,0.0,1000.0,0.0,0.00,true,0.00,true,0.00,true,0.00,true,0.00,true,
-MO,MO,"std_single_75k, $1,000 gift",2026,0.0,1000.0,,-1.55,,-1.56,,-1.56,,-1.56,,-1.56,,
+MO,MO,"std_single_75k, $1,000 gift",2026,0.0,1000.0,-1.55,-1.55,true,-1.56,true,-1.56,true,-1.56,true,-1.56,true,
 MO,MO,"std_joint_150k, $2,000 gift",2025,0.0,2000.0,0.0,0.00,true,0.00,true,0.00,true,0.00,true,0.00,true,
 MO,MO,"std_joint_150k, $2,000 gift",2026,0.0,2000.0,0.0,0.00,true,0.00,true,0.00,true,0.00,true,0.00,true,
 MO,MO,"item_single_200k, $1,000 gift",2025,0.0,1000.0,47.0,47.00,true,47.00,true,47.00,true,47.00,true,47.00,true,
@@ -227,8 +233,10 @@ NJ,NJ,"std_single_75k ($1,000 gift)",2025,0.0,1000.0,0.0,0.00,true,0.00,true,0.0
 NJ,NJ,"std_single_75k ($1,000 gift)",2026,0.0,1000.0,0.0,0.00,true,0.00,true,0.00,true,0.00,true,0.00,true,
 NJ,NJ,"std_joint_150k ($2,000 gift)",2025,0.0,2000.0,0.0,0.00,true,0.00,true,0.00,true,0.00,true,0.00,true,
 NJ,NJ,"std_joint_150k ($2,000 gift)",2026,0.0,2000.0,0.0,0.00,true,0.00,true,0.00,true,0.00,true,0.00,true,
-NJ,NJ,"item_single_200k ($1,000 and $10,000 gifts)",2025,,,,,,,,,,,,,,
-NJ,NJ,"item_single_200k ($1,000 and $10,000 gifts)",2026,,,,,,,,,,,,,,
+NJ,NJ,"item_single_200k ($1,000 and $10,000 gifts)",2025,0.0,1000.0,0.0,0.00,true,0.00,true,0.00,true,0.00,true,0.00,true,
+NJ,NJ,"item_single_200k ($1,000 and $10,000 gifts)",2025,0.0,10000.0,0.0,0.00,true,0.00,true,0.00,true,0.00,true,0.00,true,
+NJ,NJ,"item_single_200k ($1,000 and $10,000 gifts)",2026,0.0,1000.0,0.0,0.00,true,0.00,true,0.00,true,0.00,true,0.00,true,
+NJ,NJ,"item_single_200k ($1,000 and $10,000 gifts)",2026,0.0,10000.0,0.0,0.00,true,0.00,true,0.00,true,0.00,true,0.00,true,
 NJ,NJ,"top_single_1m ($100,000 -> $110,000 gift)",2025,100000.0,110000.0,0.0,0.00,true,0.00,true,0.00,true,0.00,true,0.00,true,
 NJ,NJ,"top_single_1m ($100,000 -> $110,000 gift)",2026,100000.0,110000.0,0.0,0.00,true,0.00,true,0.00,true,0.00,true,0.00,true,
 NM,NM,"std_single_75k, $1,000 gift",2025,0.0,1000.0,0.0,0.00,true,0.00,true,0.00,true,0.00,true,0.00,true,
@@ -265,8 +273,10 @@ OH,OH,"std_single_75k, $1,000 gift",2025,0.0,1000.0,0.0,0.00,true,0.00,true,0.00
 OH,OH,"std_single_75k, $1,000 gift",2026,0.0,1000.0,0.0,0.00,true,0.00,true,0.00,true,0.00,true,0.00,true,
 OH,OH,"std_joint_150k, $2,000 gift",2025,0.0,2000.0,0.0,0.00,true,0.00,true,0.00,true,0.00,true,0.00,true,
 OH,OH,"std_joint_150k, $2,000 gift",2026,0.0,2000.0,0.0,0.00,true,0.00,true,0.00,true,0.00,true,0.00,true,
-OH,OH,"item_single_200k, $1,000 and $10,000 gifts",2025,,,,,,,,,,,,,,
-OH,OH,"item_single_200k, $1,000 and $10,000 gifts",2026,,,,,,,,,,,,,,
+OH,OH,"item_single_200k, $1,000 and $10,000 gifts",2025,0.0,1000.0,0.0,0.00,true,0.00,true,0.00,true,0.00,true,0.00,true,
+OH,OH,"item_single_200k, $1,000 and $10,000 gifts",2025,0.0,10000.0,0.0,0.00,true,0.00,true,0.00,true,0.00,true,0.00,true,
+OH,OH,"item_single_200k, $1,000 and $10,000 gifts",2026,0.0,1000.0,0.0,0.00,true,0.00,true,0.00,true,0.00,true,0.00,true,
+OH,OH,"item_single_200k, $1,000 and $10,000 gifts",2026,0.0,10000.0,0.0,0.00,true,0.00,true,0.00,true,0.00,true,0.00,true,
 OH,OH,"top_single_1m, gift from $100,000 to $110,000",2025,100000.0,110000.0,0.0,0.00,true,0.00,true,0.00,true,0.00,true,0.00,true,
 OH,OH,"top_single_1m, gift from $100,000 to $110,000",2026,100000.0,110000.0,0.0,0.00,true,0.00,true,0.00,true,0.00,true,0.00,true,
 OK,OK,"std_single_75k ($1,000 gift)",2025,0.0,1000.0,0.0,0.00,true,0.00,true,0.00,true,0.00,true,0.00,true,
@@ -325,8 +335,8 @@ VT,VT,"std_joint_150k, $2,000 gift",2025,0.0,2000.0,100.0,100.00,true,100.00,tru
 VT,VT,"std_joint_150k, $2,000 gift",2026,0.0,2000.0,100.0,100.00,true,100.00,true,100.00,true,100.00,true,100.00,true,
 VT,VT,"item_single_200k, $1,000 gift",2025,0.0,1000.0,50.0,50.00,true,50.00,true,50.00,true,50.00,true,50.00,true,
 VT,VT,"item_single_200k, $10,000 gift",2025,0.0,10000.0,500.0,500.00,true,500.00,true,500.00,true,500.00,true,500.00,true,
-VT,VT,"item_single_200k, $1,000 gift",2026,0.0,1000.0,,50.00,,50.00,,50.00,,50.00,,50.00,,
-VT,VT,"item_single_200k, $10,000 gift",2026,0.0,10000.0,,500.00,,500.00,,500.00,,500.00,,500.00,,
+VT,VT,"item_single_200k, $1,000 gift",2026,0.0,1000.0,50.0,50.00,true,50.00,true,50.00,true,50.00,true,50.00,true,law value is the primary reading; the law is unsettled (law_saving_text)
+VT,VT,"item_single_200k, $10,000 gift",2026,0.0,10000.0,500.0,500.00,true,500.00,true,500.00,true,500.00,true,500.00,true,law value is the primary reading; the law is unsettled (law_saving_text)
 VT,VT,"top_single_1m, gift $100,000 -> $110,000",2025,100000.0,110000.0,0.0,0.00,true,0.00,true,0.00,true,0.00,true,0.00,true,
 VT,VT,"top_single_1m, gift $100,000 -> $110,000",2026,100000.0,110000.0,0.0,0.00,true,0.00,true,0.00,true,0.00,true,0.00,true,
 VA,VA,"std_single_75k, $1,000 gift",2025,0.0,1000.0,0.0,0.00,true,0.00,true,0.00,true,0.00,true,0.00,true,
@@ -339,14 +349,16 @@ VA,VA,"item_single_200k, $1,000 gift",2026,0.0,1000.0,0.0,0.00,true,0.00,true,0.
 VA,VA,"item_single_200k, $10,000 gift",2026,0.0,10000.0,517.5,517.50,true,517.50,true,517.50,true,517.50,true,517.50,true,
 VA,VA,"top_single_1m, gift $100,000 -> $110,000",2025,100000.0,110000.0,566.38,553.07,false,553.07,false,553.07,false,553.07,false,553.07,false,
 VA,VA,"top_single_1m, gift $100,000 -> $110,000",2026,100000.0,110000.0,565.8,551.64,false,551.64,false,551.67,false,551.67,false,551.67,false,
-WV,WV,"std_single_75k ($75k wages, $1,000 gift)",2025,,,0.0,,,,,,,,,,,
-WV,WV,"std_single_75k ($75k wages, $1,000 gift)",2026,,,0.0,,,,,,,,,,,
-WV,WV,"std_joint_150k (married, one earner, $150k, $2,000 gift)",2025,,,0.0,,,,,,,,,,,
-WV,WV,"std_joint_150k (married, one earner, $150k, $2,000 gift)",2026,,,0.0,,,,,,,,,,,
-WV,WV,"item_single_200k ($200k wages, $20k mortgage interest, $8k property tax; gifts $1,000 and $10,000)",2025,,,,,,,,,,,,,,
-WV,WV,"item_single_200k ($200k wages, $20k mortgage interest, $8k property tax; gifts $1,000 and $10,000)",2026,,,,,,,,,,,,,,
-WV,WV,"top_single_1m ($1m wages, gift $100k -> $110k)",2025,,,0.0,,,,,,,,,,,
-WV,WV,"top_single_1m ($1m wages, gift $100k -> $110k)",2026,,,0.0,,,,,,,,,,,
+WV,WV,"std_single_75k ($75k wages, $1,000 gift)",2025,0.0,1000.0,0.0,0.00,true,0.00,true,0.00,true,0.00,true,0.00,true,
+WV,WV,"std_single_75k ($75k wages, $1,000 gift)",2026,0.0,1000.0,0.0,0.00,true,0.00,true,0.00,true,0.00,true,0.00,true,
+WV,WV,"std_joint_150k (married, one earner, $150k, $2,000 gift)",2025,0.0,2000.0,0.0,0.00,true,0.00,true,0.00,true,0.00,true,0.00,true,
+WV,WV,"std_joint_150k (married, one earner, $150k, $2,000 gift)",2026,0.0,2000.0,0.0,0.00,true,0.00,true,0.00,true,0.00,true,0.00,true,
+WV,WV,"item_single_200k ($200k wages, $20k mortgage interest, $8k property tax; gifts $1,000 and $10,000)",2025,0.0,1000.0,0.0,0.00,true,0.00,true,0.00,true,0.00,true,0.00,true,
+WV,WV,"item_single_200k ($200k wages, $20k mortgage interest, $8k property tax; gifts $1,000 and $10,000)",2025,0.0,10000.0,0.0,0.00,true,0.00,true,0.00,true,0.00,true,0.00,true,
+WV,WV,"item_single_200k ($200k wages, $20k mortgage interest, $8k property tax; gifts $1,000 and $10,000)",2026,0.0,1000.0,0.0,0.00,true,0.00,true,0.00,true,0.00,true,0.00,true,
+WV,WV,"item_single_200k ($200k wages, $20k mortgage interest, $8k property tax; gifts $1,000 and $10,000)",2026,0.0,10000.0,0.0,0.00,true,0.00,true,0.00,true,0.00,true,0.00,true,
+WV,WV,"top_single_1m ($1m wages, gift $100k -> $110k)",2025,100000.0,110000.0,0.0,0.00,true,0.00,true,0.00,true,0.00,true,0.00,true,
+WV,WV,"top_single_1m ($1m wages, gift $100k -> $110k)",2026,100000.0,110000.0,0.0,0.00,true,0.00,true,0.00,true,0.00,true,0.00,true,
 WI,WI,"std_single_75k, $1,000 gift",2025,0.0,1000.0,0.0,0.00,true,0.00,true,0.00,true,0.00,true,0.00,true,
 WI,WI,"std_single_75k, $1,000 gift",2026,0.0,1000.0,0.0,0.00,true,0.00,true,0.00,true,0.00,true,0.00,true,
 WI,WI,"std_joint_150k, $2,000 gift",2025,0.0,2000.0,51.35,48.88,false,48.88,false,48.88,false,48.88,false,48.88,false,
@@ -357,16 +369,16 @@ WI,WI,"item_single_200k, $10,000 gift",2025,0.0,10000.0,500.0,500.00,true,500.00
 WI,WI,"item_single_200k, $10,000 gift",2026,0.0,10000.0,500.0,450.00,false,450.00,false,450.00,false,500.00,true,500.00,true,
 WI,WI,"top_single_1m, gift $100,000 -> $110,000",2025,100000.0,110000.0,500.0,500.00,true,500.00,true,500.00,true,500.00,true,500.00,true,
 WI,WI,"top_single_1m, gift $100,000 -> $110,000",2026,100000.0,110000.0,500.0,500.00,true,500.00,true,500.00,true,500.00,true,500.00,true,
-NOTAX,,"std_single_75k, $1,000 gift (all nine states)",2025,0.0,1000.0,0.0,,,,,,,,,,,
-NOTAX,,"std_single_75k, $1,000 gift (all nine states)",2026,0.0,1000.0,0.0,,,,,,,,,,,
-NOTAX,,"std_joint_150k, $2,000 gift (all nine states)",2025,0.0,2000.0,0.0,,,,,,,,,,,
-NOTAX,,"std_joint_150k, $2,000 gift (all nine states)",2026,0.0,2000.0,0.0,,,,,,,,,,,
-NOTAX,,"item_single_200k, $1,000 gift (all nine states)",2025,0.0,1000.0,0.0,,,,,,,,,,,
-NOTAX,,"item_single_200k, $1,000 gift (all nine states)",2026,0.0,1000.0,0.0,,,,,,,,,,,
-NOTAX,,"item_single_200k, $10,000 gift (all nine states)",2025,0.0,10000.0,0.0,,,,,,,,,,,
-NOTAX,,"item_single_200k, $10,000 gift (all nine states)",2026,0.0,10000.0,0.0,,,,,,,,,,,
-NOTAX,,"top_single_1m, gift $100,000 -> $110,000 (all nine states)",2025,100000.0,110000.0,0.0,,,,,,,,,,,
-NOTAX,,"top_single_1m, gift $100,000 -> $110,000 (all nine states)",2026,100000.0,110000.0,0.0,,,,,,,,,,,
+NOTAX,,"std_single_75k, $1,000 gift (all nine states)",2025,0.0,1000.0,0.0,0.00,true,0.00,true,0.00,true,0.00,true,0.00,true,model value is the saving farthest from zero across the nine states
+NOTAX,,"std_single_75k, $1,000 gift (all nine states)",2026,0.0,1000.0,0.0,0.00,true,0.00,true,0.00,true,0.00,true,0.00,true,model value is the saving farthest from zero across the nine states
+NOTAX,,"std_joint_150k, $2,000 gift (all nine states)",2025,0.0,2000.0,0.0,0.00,true,0.00,true,0.00,true,0.00,true,0.00,true,model value is the saving farthest from zero across the nine states
+NOTAX,,"std_joint_150k, $2,000 gift (all nine states)",2026,0.0,2000.0,0.0,0.00,true,0.00,true,0.00,true,0.00,true,0.00,true,model value is the saving farthest from zero across the nine states
+NOTAX,,"item_single_200k, $1,000 gift (all nine states)",2025,0.0,1000.0,0.0,0.00,true,0.00,true,0.00,true,0.00,true,0.00,true,model value is the saving farthest from zero across the nine states
+NOTAX,,"item_single_200k, $1,000 gift (all nine states)",2026,0.0,1000.0,0.0,0.00,true,0.00,true,0.00,true,0.00,true,0.00,true,model value is the saving farthest from zero across the nine states
+NOTAX,,"item_single_200k, $10,000 gift (all nine states)",2025,0.0,10000.0,0.0,0.00,true,0.00,true,0.00,true,0.00,true,0.00,true,model value is the saving farthest from zero across the nine states
+NOTAX,,"item_single_200k, $10,000 gift (all nine states)",2026,0.0,10000.0,0.0,0.00,true,0.00,true,0.00,true,0.00,true,0.00,true,model value is the saving farthest from zero across the nine states
+NOTAX,,"top_single_1m, gift $100,000 -> $110,000 (all nine states)",2025,100000.0,110000.0,0.0,0.00,true,0.00,true,0.00,true,0.00,true,0.00,true,model value is the saving farthest from zero across the nine states
+NOTAX,,"top_single_1m, gift $100,000 -> $110,000 (all nine states)",2026,100000.0,110000.0,0.0,0.00,true,0.00,true,0.00,true,0.00,true,0.00,true,model value is the saving farthest from zero across the nine states
 CO,CO,"std_single_75k, $1,000 gift",2025,0.0,1000.0,22.0,22.00,true,22.00,true,22.00,true,22.00,true,22.00,true,
 CO,CO,"std_single_75k, $1,000 gift",2026,0.0,1000.0,49.5,66.00,false,66.00,false,66.00,false,66.00,false,66.00,false,
 CO,CO,"std_joint_150k, $2,000 gift",2025,0.0,2000.0,66.0,66.00,true,66.00,true,66.00,true,66.00,true,66.00,true,
@@ -401,8 +413,10 @@ NY,NY,"std_single_75k ($1,000 gift)",2025,0.0,1000.0,0.0,0.00,true,0.00,true,0.0
 NY,NY,"std_single_75k ($1,000 gift)",2026,0.0,1000.0,0.0,0.00,true,0.00,true,0.00,true,0.00,true,0.00,true,2.2.2 counts NYC or Maryland county tax as state tax
 NY,NY,"std_joint_150k ($2,000 gift)",2025,0.0,2000.0,0.0,0.00,true,0.00,true,0.00,true,0.00,true,0.00,true,2.2.2 counts NYC or Maryland county tax as state tax
 NY,NY,"std_joint_150k ($2,000 gift)",2026,0.0,2000.0,0.0,0.00,true,0.00,true,0.00,true,0.00,true,0.00,true,2.2.2 counts NYC or Maryland county tax as state tax
-NY,NY,"item_single_200k ($1,000 and $10,000 gifts)",2025,,,,,,,,,,,,,,2.2.2 counts NYC or Maryland county tax as state tax
-NY,NY,"item_single_200k ($1,000 and $10,000 gifts)",2026,,,,,,,,,,,,,,2.2.2 counts NYC or Maryland county tax as state tax
+NY,NY,"item_single_200k ($1,000 and $10,000 gifts)",2025,0.0,1000.0,45.0,45.00,true,45.00,true,45.00,true,45.00,true,45.00,true,2.2.2 counts NYC or Maryland county tax as state tax
+NY,NY,"item_single_200k ($1,000 and $10,000 gifts)",2025,0.0,10000.0,450.0,450.00,true,450.00,true,450.00,true,450.00,true,450.00,true,2.2.2 counts NYC or Maryland county tax as state tax
+NY,NY,"item_single_200k ($1,000 and $10,000 gifts)",2026,0.0,1000.0,0.0,0.00,true,0.00,true,0.00,true,0.00,true,0.00,true,2.2.2 counts NYC or Maryland county tax as state tax
+NY,NY,"item_single_200k ($1,000 and $10,000 gifts)",2026,0.0,10000.0,398.25,398.25,true,398.25,true,398.25,true,398.25,true,398.25,true,2.2.2 counts NYC or Maryland county tax as state tax
 NY,NY,"top_single_1m ($100,000 -> $110,000)",2025,100000.0,110000.0,342.5,342.50,true,342.50,true,342.50,true,342.50,true,342.50,true,2.2.2 counts NYC or Maryland county tax as state tax
 NY,NY,"top_single_1m ($100,000 -> $110,000)",2026,100000.0,110000.0,342.5,342.50,true,342.50,true,342.50,true,342.50,true,342.50,true,2.2.2 counts NYC or Maryland county tax as state tax
 AL,AL,"std_single_75k, $1,000 gift",2025,0.0,1000.0,50.0,50.00,true,50.00,true,50.00,true,50.00,true,50.00,true,
