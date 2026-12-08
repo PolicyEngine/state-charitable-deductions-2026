@@ -11,7 +11,8 @@ Output:
                            of the law
 
 The model's saving is state income tax at `gift_from` minus state income tax at
-`gift_to`, from the sweep's baseline rows. Cases the sweep does not cover (a
+`gift_to`, from the sweep's baseline rows. For the nine states with no wage
+income tax (unit NOTAX), it is the saving farthest from zero among them. Cases the sweep does not cover (a
 household or gift the sweep has no row for) keep the law side only.
 
 policyengine-us 2.2.2 counts New York City and Maryland county tax inside
@@ -27,6 +28,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 VERSIONS = ["2.2.2", "2.49.2", "2.154.1", "2.157.1", "2.171.3"]
 TOLERANCE = 1.0
+NO_TAX = ["AK", "FL", "NV", "NH", "SD", "TN", "TX", "WA", "WY"]
 
 
 def fmt(x):
@@ -50,15 +52,27 @@ def main():
         law = float(c["law_saving"]) if c["law_saving"] else None
         for v, t in sweeps.items():
             model = None
-            if c["gift_to"] and c["archetype"] and c["state"]:
-                k0 = (int(c["year"]), c["state"], c["archetype"], float(c["gift_from"]))
-                k1 = (int(c["year"]), c["state"], c["archetype"], float(c["gift_to"]))
-                if k0 in t and k1 in t:
-                    model = t[k0] - t[k1]
+            states = NO_TAX if c["unit"] == "NOTAX" else [c["state"]] if c["state"] else []
+            if c["gift_to"] and c["archetype"] and states:
+                savings = []
+                for st in states:
+                    k0 = (int(c["year"]), st, c["archetype"], float(c["gift_from"]))
+                    k1 = (int(c["year"]), st, c["archetype"], float(c["gift_to"]))
+                    if k0 in t and k1 in t:
+                        savings.append(t[k0] - t[k1])
+                if len(savings) == len(states):
+                    # For the no-tax group, report the saving farthest from zero.
+                    model = max(savings, key=abs)
             row[f"model_{v}"] = fmt(model)
             row[f"match_{v}"] = "" if model is None or law is None else str(abs(model - law) <= TOLERANCE).lower()
-        row["note"] = ("2.2.2 counts NYC or Maryland county tax as state tax"
-                       if c["state"] in ("NY", "MD") else "")
+        notes = []
+        if c["state"] in ("NY", "MD"):
+            notes.append("2.2.2 counts NYC or Maryland county tax as state tax")
+        if "Unsettled" in c["law_saving_text"]:
+            notes.append("law value is the primary reading; the law is unsettled (law_saving_text)")
+        if c["unit"] == "NOTAX":
+            notes.append("model value is the saving farthest from zero across the nine states")
+        row["note"] = "; ".join(notes)
         out.append(row)
     with open(ROOT / "results/law-vs-model.csv", "w", newline="") as f:
         w = csv.DictWriter(f, list(out[0]))
