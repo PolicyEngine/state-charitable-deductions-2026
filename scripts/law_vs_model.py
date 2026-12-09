@@ -5,6 +5,7 @@ Inputs:
                            (with its arithmetic) for a gift moving from
                            `gift_from` to `gift_to`
   results/sweep-<v>.csv    the household sweep at each policyengine-us version
+                           (main-0b3df34a: an unreleased build, baseline rows only)
 Output:
   results/law-vs-model.csv one row per case with the model's state income tax
                            saving at each version and whether it is within $1
@@ -26,7 +27,7 @@ import csv
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-VERSIONS = ["2.2.2", "2.49.2", "2.154.1", "2.157.1", "2.171.3"]
+VERSIONS = ["2.2.2", "2.49.2", "2.154.1", "2.157.1", "2.171.3", "main-0b3df34a"]
 TOLERANCE = 1.0
 NO_TAX = ["AK", "FL", "NV", "NH", "SD", "TN", "TX", "WA", "WY"]
 

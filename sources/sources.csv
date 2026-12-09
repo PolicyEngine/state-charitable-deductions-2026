@@ -450,6 +450,7 @@ MI,https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-281-1967-1-5,"Income T
 MI,https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-Article-IX-7,"Michigan Constitution of 1963, art. IX, sec. 7 (income tax)",true,2026-11-27 to 2026-11-28
 MI,https://www.legislature.mi.gov/documents/2025-2026/billanalysis/Senate/pdf/2025-SFA-0132-U.pdf,Senate Fiscal Agency analysis of SB 132 as passed by the Senate (7-1-25),true,2026-11-27 to 2026-11-28
 MN,https://www.house.mn.gov/hrd/as/94/as128.pdf,"Minnesota House Research Act Summary, Laws 2026 ch. 128",false,2026-11-27 to 2026-11-28
+MN,https://www.revenue.state.mn.us/minnesota-standard-deduction,"Minnesota DOR, Minnesota Standard Deduction",true,2026-12-09 to 2026-12-09
 MN,https://www.revenue.state.mn.us/sites/default/files/2025-12/federal-update-pl-119-21-5.pdf,DOR Federal Update: Public Law 119-21,true,2026-11-27 to 2026-11-28
 MN,https://www.revenue.state.mn.us/sites/default/files/2026-02/2025-nonconformity-chart.pdf,Minnesota Tax Impacts Resulting from the 2025 Federal Tax Budget and Reconciliation Bill (H.R. 1),true,2026-11-27 to 2026-11-28
 MN,https://www.revenue.state.mn.us/sites/default/files/2026-08/hf2438sf2082-enacted-otb-3.pdf,"DOR revenue analysis, H.F. 2438 / S.F. 2082 as enacted",true,2026-11-27 to 2026-11-28
@@ -698,10 +699,12 @@ NOTAX,https://www.leg.state.nv.us/NRS/NRS-363B.html,"NRS Chapter 363B, Modified 
 NOTAX,https://www.mtas.tennessee.edu/reference/state-shared-income-tax-hall-income-tax,"UT Municipal Technical Advisory Service, State-Shared Income Tax (Hall Income Tax)",false,2026-11-27 to 2026-11-28
 NOTAX,https://www.tlc.texas.gov/docs/amendments/Constamend1876.pdf,"Texas Legislative Council, Amendments to the Texas Constitution Since 1876 (through Nov 4, 2025)",true,2026-11-27 to 2026-11-28
 NOTAX,https://wyomingbusiness.org/why-wyoming/business-resources/,"Wyoming Business Council, Business Resources",true,2026-11-27 to 2026-11-28
+NY,https://dta.ny.gov/pdf/archive/decisions/813571.DEC.pdf,"Matter of Shorter, DTA No. 813571 (Tax Appeals Tribunal, July 31, 1997)",true,2026-12-09 to 2026-12-09
 NY,https://legislation.nysenate.gov/pdf/bills/2025/S49,S.49 (2025-26) text quoting Part LL of Ch. 59 of 2018 sec. 3(1)(e),true,2026-11-27 to 2026-11-27
 NY,https://legislation.nysenate.gov/pdf/bills/2025/S9009C,"S.9009-C / A.10009-C enacted text, Part C (615(g))",true,2026-11-27 to 2026-11-27
 NY,https://tax.ny.gov/pit/credits/contributions-to-certain-funds-credit.htm,DTF Contributions to certain funds credit,true,2026-11-27 to 2026-11-27
 NY,https://www.grantthornton.com/insights/alerts/tax/2026/salt/k-o/ny-state-and-city-decouple-from-some-obbba-provisions-07-17,Grant Thornton: NY state and city decouple from some OBBBA provisions (lead only),false,2026-11-27 to 2026-11-27
+NY,https://www.law.cornell.edu/regulations/new-york/20-NYCRR-115.2,"20 NYCRR 115.2, New York itemized deduction",true,2026-12-09 to 2026-12-09
 NY,https://www.nysenate.gov/legislation/bills/2025/A797,NY Assembly Bill A797 (2025-2026),true,2026-11-27 to 2026-11-27
 NY,https://www.nysenate.gov/legislation/bills/2025/S3386,NY Senate Bill S3386 (2025-2026),true,2026-11-27 to 2026-11-27
 NY,https://www.nysenate.gov/legislation/bills/2025/S49,NY Senate Bill S49 (2025-2026) status,true,2026-11-27 to 2026-11-27
@@ -890,7 +893,10 @@ WI,https://docs.legis.wisconsin.gov/statutes/statutes/71.pdf#71.07(5),Wis. Stat.
 WI,https://docs.legis.wisconsin.gov/statutes/statutes/71.pdf#71.98,Wis. Stat. 71.98(8) Internal Revenue Code update (charitable IRA distributions),true,2026-11-27 to 2026-11-28
 WI,https://docs.legis.wisconsin.gov/statutes/statutes/71/i/01,Wis. Stat. 71.01(6)(n) (IRC definition),true,2026-11-27 to 2026-11-28
 WI,https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm,"Public Law 119-21 (text, section headings)",true,2026-11-27 to 2026-11-28
+WI,https://www.irs.gov/pub/irs-prior/i1040sca--2017.pdf,"IRS, 2017 Instructions for Schedule A (Itemized Deductions Worksheet)",true,2026-12-09 to 2026-12-09
+WI,https://www.law.cornell.edu/uscode/text/26/164,"26 U.S.C. 164, taxes (SALT cap and phase-down, (b)(6)-(7))",true,2026-12-09 to 2026-12-09
 WI,https://www.revenue.wi.gov/Pages/Form/2026Individual.aspx,Wisconsin DOR 2026 Individual Income Tax Forms page,true,2026-11-27 to 2026-11-28
+WI,https://www.revenue.wi.gov/TaxForms2017through2019/2017-Form1-Inst.pdf,"Wisconsin DOR, 2017 Form 1 instructions (Worksheet for Limited Itemized Deductions)",true,2026-12-09 to 2026-12-09
 WI,https://www.revenue.wi.gov/TaxForms2025/2025-Form1-Inst.pdf,"2025 Wisconsin Form 1 Instructions, line 2",true,2026-11-27 to 2026-11-28
 WI,https://www.revenue.wi.gov/TaxForms2025/2025-ScheduleI-Inst.pdf,2025 Wisconsin Schedule I Instructions,true,2026-11-27 to 2026-11-28
 WI,https://www.revenue.wi.gov/TaxForms2026/2026-Form1-Inst.pdf,"2026 Wisconsin Form 1 Instructions (I-111), line 13",true,2026-11-27 to 2026-11-28

@@ -85,16 +85,16 @@ On the federal return, the 0.5 percent floor removes the first $1,000 of this fi
 
 ### Single filer, $1,000,000 AGI, gifts are the only itemized deduction, gift rises from $100,000 to $110,000
 
-1. The standard deduction is $0. The example assumes no state and local taxes or other itemized deductions (see "Not confirmed"). The 50 percent limit, $500,000, does not bind.
-2. The pre-2018 section 68 limit applies. The reduction is the lesser of 3 percent of AGI above the threshold or 80 percent of the deductions. DOR has not published the 2026 threshold. The 2022 Code sets it at $250,000 before indexing for inflation, so the 3 percent amount is at most $22,500.
-3. That amount is below 80 percent of the deductions, $80,000 before the added gift and $88,000 after. Even with no threshold, 3 percent of $1,000,000 is $30,000, still below $80,000. The reduction is therefore the same 3 percent amount at both gift levels, whatever the threshold.
-4. Qualifying deductions after the reduction rise by the full $10,000, and the credit rises by 5 percent of $10,000. The saving is $500.
+1. The standard deduction is $0. Besides gifts, the filer's only federal itemized deduction is the Wisconsin income tax paid during the year, which the credit leaves out but the section 68 limit counts. The example uses PolicyEngine US's figure for it, $67,009.60 of withholding. The 50 percent limit, $500,000, does not bind.
+2. The pre-2018 section 68 limit applies. The reduction is the lesser of 3 percent of AGI above the threshold or 80 percent of the deductions. DOR has not published the 2026 threshold; at $339,850, the figure in PolicyEngine US, the 3 percent amount is $19,804.50, below 80 percent of the deductions at both gift levels.
+3. DOR's last published method, the Worksheet for Limited Itemized Deductions in the 2016 and 2017 Form 1 instructions, spreads the reduction over every deduction it limits, taxes included. The credit keeps a share of the gifts equal to 1 minus the reduction divided by those deductions, to four decimal places: 0.8814 of $100,000 (deductions of $167,009.60) and 0.8881 of $110,000 (deductions of $177,009.60).
+4. The credit rises from $4,407.00 to $4,884.55. The saving is $477.55.
 
-The limit lowers the level of the credit by 5 percent of the reduction, at most $1,125 at this income. It does not change the saving from the added gift. Without the limit, as in 2025, the credit would be $5,000 at a $100,000 gift.
+The saving barely depends on the tax figure: any amount from $63,000 to $70,000 gives $477 to $478. Indexing the threshold under section 68(b)(2), about $340,750, gives $477.65. If DOR counted taxes at the federal cap, which 26 U.S.C. 164(b)(7) phases down to $10,000 at this income in 2026, the saving would be $492.50 (see "Not confirmed"). Without the limit, as in 2025, the credit rises from $5,000 to $5,500, a saving of $500.
 
 ## Not confirmed
 
-1. **The 2026 thresholds and method for the pre-2018 section 68 limit.** TB 234 points filers with federal AGI above $200,000 to the 2026 Schedule I instructions. DOR's site returned a not-found error for that document on November 27 and 28, 2026. The 2026 Wisconsin threshold amounts are therefore not confirmed. Also not confirmed is how Wisconsin spreads the reduction when a filer has itemized deductions the credit leaves out, such as state and local taxes, alongside gifts.
+1. **The 2026 thresholds and method for the pre-2018 section 68 limit.** TB 234 points filers with federal AGI above $200,000 to the 2026 Schedule I instructions. DOR's site returned a not-found error for that document on November 27 and 28 and December 9, 2026. The 2026 Wisconsin threshold amounts are therefore not confirmed. Also not confirmed is whether the 2026 method follows the 2016 and 2017 worksheet, which spreads the reduction over taxes as well as gifts, and whether it counts taxes at Wisconsin's uncapped amount or at the federal cap. The $1,000,000 example follows the 2017 worksheet with uncapped taxes.
 2. **Heads of household.** Section 71.07(5) names single filers, married couples filing jointly and married people filing separately, and does not name heads of household. DOR's 2026 Form 1 instructions for the credit set no filing-status limit. Whether a head of household may claim the credit under the statute is not confirmed.
 3. **The basis for the S corporation election.** DOR's 2026 Schedule SB instructions describe the election to subtract S corporation charitable contributions. A search of chapter 71 found no statute that provides for it. Its statutory basis is not confirmed.
 4. **The federal scholarship credit.** No Wisconsin statute opts the state into the federal credit for contributions to scholarship-granting organizations (26 U.S.C. 25F). 2025 Assembly Bill 602 would have done so. The governor vetoed it on March 30, 2026, and the veto override failed on May 13, 2026; companion Senate Bill 600 failed on March 23, 2026. Whether Wisconsin took part by other means was not checked. The credit is federal, not a Wisconsin income tax provision.
@@ -104,6 +104,9 @@ The limit lowers the level of the credit by 5 percent of the reduction, at most 
 - Wis. Stat. 71.01: https://docs.legis.wisconsin.gov/statutes/statutes/71/i/01 ("as amended to December 31, 2022")
 - Wis. Stat. chapter 71, full text as published November 4, 2026 (ss. 71.01, 71.05, 71.06, 71.07, 71.10, 71.28, 71.98): https://docs.legis.wisconsin.gov/statutes/statutes/71.pdf ("the amounts allowed as itemized deductions under the internal revenue code")
 - Wisconsin DOR, Wisconsin Tax Bulletin 234 (July 2026), "Wisconsin Internal Revenue Code (IRC) Conformity for 2026": https://www.revenue.wi.gov/WisconsinTaxBulletin/234-07-31-WTB.pdf ("as existed prior to the 2017 Tax Cuts and Jobs Act")
+- Wisconsin DOR, 2017 Form 1 instructions, Worksheet for Limited Itemized Deductions, p. 31: https://www.revenue.wi.gov/TaxForms2017through2019/2017-Form1-Inst.pdf#page=31
+- IRS, 2017 Instructions for Schedule A, Itemized Deductions Worksheet: https://www.irs.gov/pub/irs-prior/i1040sca--2017.pdf
+- 26 U.S.C. 164, taxes, (b)(6)-(7): https://www.law.cornell.edu/uscode/text/26/164 ("shall not result in the applicable limitation amount being less than $10,000")
 - Wisconsin DOR, Wisconsin Tax Bulletin 233 (April 2026), new tax laws: https://www.revenue.wi.gov/WisconsinTaxBulletin/233-04-30-WTB.pdf
 - Wisconsin DOR, 2026 Form 1 instructions: https://www.revenue.wi.gov/TaxForms2026/2026-Form1-Inst.pdf ("use the amounts which would be deductible if you had itemized deductions")
 - Wisconsin DOR, 2026 Form 1: https://www.revenue.wi.gov/TaxForms2026/2026-Form1f.pdf ("Gifts to charity")
@@ -124,4 +127,4 @@ The limit lowers the level of the credit by 5 percent of the reduction, at most 
 - P.L. 119-21: https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm ("0.5 percent floor on deduction of contributions made by individuals")
 - 26 U.S.C. 68, United States Code, 2022 edition: https://www.govinfo.gov/content/pkg/USCODE-2022-title26/html/USCODE-2022-title26-subtitleA-chap1-subchapB-partI-sec68.htm ("80 percent of the amount of the itemized deductions otherwise allowable")
 
-Sources read between November 27 and November 28, 2026.
+Sources read between November 27 and November 28, 2026; the 2017 worksheets and 26 U.S.C. 164 on December 9, 2026.

@@ -24,7 +24,7 @@ A cash gift lowers New York income tax in 2026 mainly through the New York itemi
 
 **Limits, in the order Form IT-196 applies them (2025 form):**
 
-1. **Pre-2018 overall limit (line 40).** Total itemized deductions, gifts included, fall by the lesser of 3% of federal AGI over a threshold or 80% of the deductions subject to the limit. The 2025 thresholds are $340,700 single, $408,850 married filing jointly, $374,800 head of household and $204,400 married filing separately.
+1. **Pre-2018 overall limit (line 40).** Total itemized deductions, gifts included, fall by the lesser of 3% of federal AGI over a threshold or 80% of the deductions subject to the limit. The 2025 thresholds are $340,700 single, $408,850 married filing jointly, $374,800 head of household and $204,400 married filing separately. The deductions subject to the limit include state and local income taxes, which New York then removes on line 41. Above the threshold, Worksheet 2 shrinks that line 41 subtraction by the share of the deductions the limit took, so each deduction, gifts included, bears its share of the cut. 20 NYCRR 115.2(b)(2) requires this pro rata split, after the Tax Appeals Tribunal in Matter of Shorter (1997) rejected an earlier rule that put the cut on the other deductions first. For a single filer with exactly $1,000,000 of AGI and about $65,000 of New York income tax, a gift rising from $100,000 to $110,000 raises line 47 by $4,777.12 in 2025, not $5,000, and saves $327.23 at 6.85 percent; the 2026 saving, with the 0.5% floor, is about $326.39.
 2. **New York's own cut, Tax Law 615(f) (lines 46 and 47).** For New York AGI over $100,000 (single and married filing separately), $200,000 (married filing jointly and surviving spouses) or $150,000 (head of household), the deduction on line 45 falls by up to 25%, phased in over the next $50,000. A second cut of up to 25% applies to New York AGI over $475,000, phased in over the next $50,000. The total cut reaches 50% for New York AGI over $525,000 and up to $1,000,000.
 3. **High-income rule, Tax Law 615(g)(1)-(2) (line 47).** For New York AGI over $1 million, the New York itemized deduction equals 50% of the federal charitable deduction. For New York AGI over $10 million, it equals 25%, for taxable years ending before 2030. No other itemized deduction counts, except that the college tuition deduction is added on top (line 49 equals line 47 plus line 48). The overall limit and the 615(f) cut do not apply to this amount.
 
@@ -106,5 +106,7 @@ Each example is a single filer whose only income is wages, so New York AGI equal
 - DTF, tax expenditure report for fiscal year 2027, personal income tax (updated February 18, 2026): https://www.tax.ny.gov/data/stats/ter/fiscal-year27/personal-income-tax.htm ("further reduces the value of the deductions")
 - 26 U.S.C. 170, charitable contributions, including 170(b)(1)(I) and 170(p): https://www.law.cornell.edu/uscode/text/26/170 ("0.5-percent floor")
 - 26 U.S.C. 275, certain taxes not deductible: https://www.law.cornell.edu/uscode/text/26/275
+- 20 NYCRR 115.2, New York itemized deduction, (b)(2): https://www.law.cornell.edu/regulations/new-york/20-NYCRR-115.2 ("reduced on a pro rata basis")
+- Matter of Shorter, DTA No. 813571 (Tax Appeals Tribunal, July 31, 1997): https://dta.ny.gov/pdf/archive/decisions/813571.DEC.pdf
 
-Sources read between November 27 and November 28, 2026.
+Sources read between November 27 and November 28, 2026; 20 NYCRR 115.2 and Matter of Shorter on December 9, 2026.
