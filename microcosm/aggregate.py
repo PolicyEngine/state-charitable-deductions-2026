@@ -99,6 +99,8 @@ def unit_measures(config, suffix=""):
     z = load(config, f"zero{suffix}")
     if z is not None:
         same_units(df, z)
+        if "tax_unit_itemizes" in z:
+            df["itemizes_at_zero"] = z["tax_unit_itemizes"].to_numpy().astype(bool)
         tz = taxes(z)
         for k in TAXES:
             df[f"saved_{k}"] = tz[k] - t_obs[k]
@@ -126,6 +128,9 @@ def summarize(df, group_cols, label):
         w = g["weight"].to_numpy(dtype=float)
         row = {"table": label, "group": key if isinstance(key, str) else " / ".join(map(str, np.atleast_1d(key))),
                "records": len(g), "tax_units_m": round(float(w.sum()) / 1e6, 3)}
+        if "itemizes_at_zero" in g:
+            # Share of tax units that itemize on the federal return when nobody gives.
+            row["itemizes_at_zero_share"] = round(float(w[g["itemizes_at_zero"].to_numpy()].sum() / w.sum()), 6)
         for tag in ["first_dollar", "last_dollar"]:
             for k in TAXES:
                 c = f"{tag}_{k}"

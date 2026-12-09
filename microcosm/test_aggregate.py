@@ -59,6 +59,7 @@ checks = {
   "itemizer row federal first dollar == 0.22": abs(nat[(nat.table == "itemizer status") & (nat.group == "itemizes")].first_dollar_federal_mean.iloc[0] - FED) < 1e-3,
   "share units exclude AGI<=0": a.share_units_m == round(float(w[agi > 0].sum()) / 1e6, 3) and a.share_units_m < round(float(w.sum()) / 1e6, 3),
   "state table present": len(st) == 3 and st.placed_in.iloc[0] == "TX",
+  "state itemizer share at zero giving": abs(st[st.table == "all"].itemizes_at_zero_share.iloc[0] - wi) < 2e-6,
   "decomposition has first-dollar measures": len(d170) == 1 and "first_dollar_state_mean" in dec and abs(d170.first_dollar_state_mean.iloc[0] - ST) < 1e-3,
   "decomposition has last-dollar measures": len(d170) == 1 and "last_dollar_total_mean" in dec and abs(d170.last_dollar_total_mean.iloc[0] - (ST + LOC + FED * wi)) < 2e-3,
 }
