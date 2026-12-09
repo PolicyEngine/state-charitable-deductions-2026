@@ -4,7 +4,7 @@
 # fleet-ops files. usage: zsh microcosm/test_gate.zsh
 cd "${0:A:h}/.."
 T=$(mktemp -d "${TMPDIR:-/tmp}/gate-test.XXXXXX")
-export WS=$T/WRITE_STOP MARGIN_FILE=$T/fleet-margin-gb HOLD=$T/HOLD
+export WS=$T/WRITE_STOP MARGIN_FILE=$T/fleet-margin-gb HOLD=$T/HOLD LOAD1_OVERRIDE=10.00
 source microcosm/gate.zsh
 fail=0
 check() {  # check <name> <expected: block|clear|hold-text> <actual reason>
@@ -40,5 +40,9 @@ touch $HOLD; check "hold file" "hold file" "$(FREE_GB_OVERRIDE=80 full_write_blo
 check "config hold file" "hold file" "$(FREE_GB_OVERRIDE=80 config_block_reason)"; rm $HOLD
 check "config under 64.5" block "$(FREE_GB_OVERRIDE=64.49 config_block_reason)"
 check "config at 64.5" clear "$(FREE_GB_OVERRIDE=64.5 config_block_reason)"
+check "config load just under 110" clear "$(LOAD1_OVERRIDE=109.99 FREE_GB_OVERRIDE=80 config_block_reason)"
+check "config load at 110" "load1 110" "$(LOAD1_OVERRIDE=110 FREE_GB_OVERRIDE=80 config_block_reason)"
+check "config load over 110" "not under" "$(LOAD1_OVERRIDE=152.3 FREE_GB_OVERRIDE=80 config_block_reason)"
+check "real load reads as a number" clear "$(unset LOAD1_OVERRIDE; LOAD_MAX=100000 FREE_GB_OVERRIDE=80 config_block_reason)"
 rm -r $T
 (( fail )) && { print "FAILED"; exit 1; } || print "all passed"

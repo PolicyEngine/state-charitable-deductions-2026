@@ -2,15 +2,21 @@
 # Fleet ops' lines (~/reviews/fleet-ops/fleet-margin.md and their notes of 2026-12-01):
 #   - WRITE_STOP: only its existence is read; never touch that name.
 #   - No start inside 00:25-00:35, 04:25-04:35, 08:25-08:35 or 16:25-16:35Z.
+#   - A grid configuration starts only while the one-minute load average is under
+#     LOAD_MAX (110), the line local_start uses (Fleet ops, 2026-12-09).
 #   - A full write starts only at free >= 63.0 + fleet-margin-gb + its own peak,
 #     plus 0.35 kept for Fiscal Lab's A2. The margin file is read at every check;
 #     a missing, unreadable, non-numeric or over-2-hour-old file holds the start.
-# Overrides for tests only: FREE_GB_OVERRIDE, NOW_HM (HHMM UTC), NOW_S (epoch).
+# Overrides for tests only: FREE_GB_OVERRIDE, LOAD1_OVERRIDE, NOW_HM (HHMM UTC), NOW_S (epoch).
 WS=${WS:-$HOME/reviews/fleet-ops/WRITE_STOP}
 MARGIN_FILE=${MARGIN_FILE:-$HOME/reviews/fleet-ops/fleet-margin-gb}
 free_gb() {
   if [ -n "${FREE_GB_OVERRIDE:-}" ]; then print -r -- "$FREE_GB_OVERRIDE"
   else df -k ~ | tail -1 | awk '{printf "%.2f", $4*1024/1e9}'; fi
+}
+load1() {
+  if [ -n "${LOAD1_OVERRIDE:-}" ]; then print -r -- "$LOAD1_OVERRIDE"
+  else sysctl -n vm.loadavg | awk '{print $2}'; fi
 }
 now_hm() { print -r -- "${NOW_HM:-$(date -u +%H%M)}"; }
 now_s() { print -r -- "${NOW_S:-$(date +%s)}"; }
@@ -48,5 +54,6 @@ config_block_reason() {
   [ -n "${HOLD:-}" ] && [ -e "$HOLD" ] && { print -r -- "hold file $HOLD present"; return; }
   in_window && { print -r -- "no-start window ($(now_hm)Z)"; return; }
   below "$(free_gb)" "${START_AT_GB:-64.5}" && { print -r -- "free $(free_gb) GB under line ${START_AT_GB:-64.5}"; return; }
+  below "$(load1)" "${LOAD_MAX:-110}" || { print -r -- "load1 $(load1) not under ${LOAD_MAX:-110}"; return; }
   return 0
 }
