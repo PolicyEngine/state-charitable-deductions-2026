@@ -27,6 +27,7 @@ Minnesota starts from federal adjusted gross income (AGI) and builds its own ite
   - The limitation does not reduce medical expenses, investment interest or casualty and theft losses. The statute also leaves out wagering losses, but the draft form does not (see "Not confirmed").
 - The limitation changes what a gift is worth. When the 3 percent and 10 percent amount sets the reduction, the reduction does not depend on the gift, so an added gift above the floor is deducted in full. When the 80 percent cap sets it, including for every filer above $1,107,750, each added dollar of gifts raises the deduction by 20 cents. DOR's 2026 Form M1 instructions say a filer above $1,107,750 is "limited to 20% of your itemized deductions."
 - Minn. Stat. 290.0123, subd. 5, cuts the standard deduction by the same formula. At high incomes both deductions shrink, so a filer compares the reduced amounts when choosing between them.
+- That comparison includes the subtraction for gifts under 290.0132, subd. 7, which goes to filers who don't file Schedule M1SA. The subd. 2 limitation doesn't reduce it, though from 2026 the 1 percent floor does; when DOR's Tax Law Changes page says "This limitation also applies to the subtraction," it means that floor. At high incomes, the standard deduction plus that subtraction can beat the limited itemized deductions, and a filer who itemizes federally may still choose it: DOR says "You may claim the Minnesota standard deduction even if you itemized deductions on your federal income tax return."
 
 ## The three federal changes for 2026
 
@@ -82,11 +83,11 @@ In 2025, with no floor, the same gifts saved $785 and $78.50.
 ### Single filer, $1,000,000 AGI, gifts are the only itemized deduction, gift rises from $100,000 to $110,000
 
 1. The 1 percent floor is $10,000. Itemized deductions before the limitation rise from $90,000 to $100,000.
-2. AGI is below $1,107,750, so the lower tier of the limitation applies. The reduction is the lesser of 3 percent of ($337,800 minus $244,400) plus 10 percent of ($1,000,000 minus $337,800), which is $2,802 plus $66,220, or $69,022, and 80 percent of itemized deductions, which is $72,000 before the added gift and $80,000 after. The reduction is $69,022 in both cases.
-3. Itemized deductions after the limitation rise from $20,978 to $30,978. The standard deduction, cut by the same formula to 20 percent of $15,300, is $3,060, so the filer itemizes in both cases.
-4. Taxable income falls by $10,000 in the 9.85 percent bracket. The saving is $985.
+2. AGI is below $1,107,750, so the lower tier of the limitation applies. The reduction is the lesser of 3 percent of ($337,800 minus $244,400) plus 10 percent of ($1,000,000 minus $337,800), which is $2,802 plus $66,220, or $69,022, and 80 percent of itemized deductions, which is $72,000 before the added gift and $80,000 after. The reduction is $69,022 in both cases, so itemized deductions after the limitation rise from $20,978 to $30,978.
+3. Without Schedule M1SA, the filer takes the standard deduction, cut by the same formula to 20 percent of $15,300, or $3,060, plus the subtraction: 50 percent of the gifts above the $10,000 floor and $500, which is $44,750 before the added gift and $49,750 after. The totals, $47,810 and $52,810, beat itemizing, so the filer doesn't file Schedule M1SA, although they itemize on the federal return.
+4. The added gift raises the subtraction by $5,000 in the 9.85 percent bracket. The saving is $492.50.
 
-By the same formula, a filer with AGI above $1,107,750 keeps only 20 percent of itemized deductions, so the added $10,000 gift would raise the deduction by $2,000.
+In 2025, with no floor, the standard deduction of $2,990 plus a subtraction of $49,750 or $54,750 also beats itemized deductions of $30,289.50 or $40,289.50, so the saving is again $492.50.
 
 ## Not confirmed
 
@@ -113,6 +114,7 @@ By the same formula, a filer with AGI above $1,107,750 keeps only 20 percent of 
 - Laws 2026, chapter 128 (H.F. 2438): https://www.revisor.mn.gov/laws/2026/0/Session+Law/Chapter/128/ ("providing for federal income tax conformity")
 - Laws 2025, 1st Special Session, chapter 13 (H.F. 9): https://www.revisor.mn.gov/laws/2025/1/Session+Law/Chapter/13/
 - Minnesota DOR, Tax Law Changes: https://www.revenue.state.mn.us/tax-law-changes ("This limitation also applies to the subtraction for charitable contributions")
+- Minnesota DOR, Minnesota Standard Deduction: https://www.revenue.state.mn.us/minnesota-standard-deduction ("You may claim the Minnesota standard deduction even if you itemized deductions on your federal income tax return")
 - Minnesota DOR, 2026 Conformity Bill Legislative Bulletin (September 10, 2026): https://www.revenue.state.mn.us/sites/default/files/2026-09/2026-conformity-bill-legislative-bulletin.pdf ("effective May 28, 2026")
 - Minnesota DOR, Revised Analysis of Session Laws 2026, Chapter 128 (August 27, 2026): https://www.revenue.state.mn.us/sites/default/files/2026-08/hf2438sf2082-enacted-otb-3.pdf ("The bill increases the floor to 1% of the contribution base")
 - Minnesota DOR, Federal Update: Public Law 119-21 (December 2025): https://www.revenue.state.mn.us/sites/default/files/2025-12/federal-update-pl-119-21-5.pdf
@@ -124,4 +126,4 @@ By the same formula, a filer with AGI above $1,107,750 keeps only 20 percent of 
 - Minnesota DOR, 2026 Schedule NIIT (final draft): https://www.revenue.state.mn.us/sites/default/files/2026-10/niit-26.pdf
 - Minnesota DOR, 2026 Summary of Annual Forms Changes: https://www.revenue.state.mn.us/sites/default/files/2026-11/2026-tax-form-changes-summary-11-20-26.pdf
 
-Sources read between November 27 and November 28, 2026.
+Sources read between November 27 and November 28, 2026; the standard deduction page on December 9, 2026.
