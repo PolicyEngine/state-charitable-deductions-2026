@@ -7,16 +7,20 @@
 #   - A full write starts only at free >= 63.0 + fleet-margin-gb + its own peak,
 #     plus 0.35 kept for Fiscal Lab's A2. The margin file is read at every check;
 #     a missing, unreadable, non-numeric or over-2-hour-old file holds the start.
-# Overrides for tests only: FREE_GB_OVERRIDE, LOAD1_OVERRIDE, NOW_HM (HHMM UTC), NOW_S (epoch).
+# Overrides for tests only: FREE_GB_OVERRIDE, LOAD1_OVERRIDE, LOADAVG_RAW (what sysctl -n vm.loadavg
+# prints, e.g. "{ 1.50 2.50 3.50 }"), NOW_HM (HHMM UTC), NOW_S (epoch).
 WS=${WS:-$HOME/reviews/fleet-ops/WRITE_STOP}
 MARGIN_FILE=${MARGIN_FILE:-$HOME/reviews/fleet-ops/fleet-margin-gb}
 free_gb() {
   if [ -n "${FREE_GB_OVERRIDE:-}" ]; then print -r -- "$FREE_GB_OVERRIDE"
   else df -k ~ | tail -1 | awk '{printf "%.2f", $4*1024/1e9}'; fi
 }
+# The one-minute load average: the second field of "{ 1m 5m 15m }". Empty if unreadable.
 load1() {
-  if [ -n "${LOAD1_OVERRIDE:-}" ]; then print -r -- "$LOAD1_OVERRIDE"
-  else sysctl -n vm.loadavg | awk '{print $2}'; fi
+  if [ -n "${LOAD1_OVERRIDE:-}" ]; then print -r -- "$LOAD1_OVERRIDE"; return; fi
+  local raw
+  if (( ${+LOADAVG_RAW} )); then raw=$LOADAVG_RAW; else raw=$(sysctl -n vm.loadavg 2>/dev/null); fi
+  print -r -- "$raw" | awk '$1 == "{" {print $2}'
 }
 now_hm() { print -r -- "${NOW_HM:-$(date -u +%H%M)}"; }
 now_s() { print -r -- "${NOW_S:-$(date +%s)}"; }
@@ -54,6 +58,8 @@ config_block_reason() {
   [ -n "${HOLD:-}" ] && [ -e "$HOLD" ] && { print -r -- "hold file $HOLD present"; return; }
   in_window && { print -r -- "no-start window ($(now_hm)Z)"; return; }
   below "$(free_gb)" "${START_AT_GB:-64.5}" && { print -r -- "free $(free_gb) GB under line ${START_AT_GB:-64.5}"; return; }
-  below "$(load1)" "${LOAD_MAX:-110}" || { print -r -- "load1 $(load1) not under ${LOAD_MAX:-110}"; return; }
+  local l=$(load1)
+  [[ $l == <->(.<->|) ]] || { print -r -- "load1 '$l' unreadable"; return; }
+  below "$l" "${LOAD_MAX:-110}" || { print -r -- "load1 $l not under ${LOAD_MAX:-110}"; return; }
   return 0
 }

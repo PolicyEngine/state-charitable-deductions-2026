@@ -1,6 +1,6 @@
 #!/bin/zsh
 # Tests for microcosm/gate.zsh, fed data only: fixture files in a temp folder, and the
-# FREE_GB_OVERRIDE / NOW_HM / NOW_S overrides. Never reads or touches the real
+# FREE_GB_OVERRIDE / LOAD1_OVERRIDE / LOADAVG_RAW / NOW_HM / NOW_S overrides. Never reads or touches the real
 # fleet-ops files. usage: zsh microcosm/test_gate.zsh
 cd "${0:A:h}/.."
 T=$(mktemp -d "${TMPDIR:-/tmp}/gate-test.XXXXXX")
@@ -43,6 +43,22 @@ check "config at 64.5" clear "$(FREE_GB_OVERRIDE=64.5 config_block_reason)"
 check "config load just under 110" clear "$(LOAD1_OVERRIDE=109.99 FREE_GB_OVERRIDE=80 config_block_reason)"
 check "config load at 110" "load1 110" "$(LOAD1_OVERRIDE=110 FREE_GB_OVERRIDE=80 config_block_reason)"
 check "config load over 110" "not under" "$(LOAD1_OVERRIDE=152.3 FREE_GB_OVERRIDE=80 config_block_reason)"
-check "real load reads as a number" clear "$(unset LOAD1_OVERRIDE; LOAD_MAX=100000 FREE_GB_OVERRIDE=80 config_block_reason)"
+check "load1 takes the one-minute field" "1.50" "$(unset LOAD1_OVERRIDE; LOADAVG_RAW='{ 1.50 2.50 3.50 }' load1)"
+check "load just under 110 from sysctl text" clear "$(unset LOAD1_OVERRIDE; LOADAVG_RAW='{ 109.99 150.00 150.00 }' FREE_GB_OVERRIDE=80 config_block_reason)"
+check "5- and 15-minute loads don't count" clear "$(unset LOAD1_OVERRIDE; LOADAVG_RAW='{ 20.00 200.00 300.00 }' FREE_GB_OVERRIDE=80 config_block_reason)"
+check "one-minute load over 110 from sysctl text" "load1 120.00 not under" "$(unset LOAD1_OVERRIDE; LOADAVG_RAW='{ 120.00 20.00 20.00 }' FREE_GB_OVERRIDE=80 config_block_reason)"
+check "failed load read blocks" "unreadable" "$(unset LOAD1_OVERRIDE; LOADAVG_RAW='' FREE_GB_OVERRIDE=80 config_block_reason)"
+check "malformed load read blocks" "unreadable" "$(unset LOAD1_OVERRIDE; LOADAVG_RAW='load: high' FREE_GB_OVERRIDE=80 config_block_reason)"
+check "invalid load override blocks" "unreadable" "$(LOAD1_OVERRIDE=0invalid FREE_GB_OVERRIDE=80 config_block_reason)"
+check "real load reads as a number" clear "$(unset LOAD1_OVERRIDE LOADAVG_RAW; LOAD_MAX=100000 FREE_GB_OVERRIDE=80 config_block_reason)"
+# gate_then.zsh: runs the command when the gate is clear; exits 79 without running it when closed.
+got=$(FREE_GB_OVERRIDE=80 zsh -f microcosm/gate_then.zsh print ran 2>/dev/null); rc=$?
+check "gate_then runs the command when clear" "ran" "$got rc=$rc"; [ $rc = 0 ] || { print -r -- "FAIL gate_then clear rc $rc"; fail=1; }
+got=$(LOAD1_OVERRIDE=200 FREE_GB_OVERRIDE=80 zsh -f microcosm/gate_then.zsh print ran 2>/dev/null); rc=$?
+[[ $rc == 79 && $got != *ran* ]] && print -r -- "ok   gate_then closed by load (rc $rc)" || { print -r -- "FAIL gate_then closed by load: rc $rc, output '$got'"; fail=1; }
+touch $HOLD; got=$(FREE_GB_OVERRIDE=80 zsh -f microcosm/gate_then.zsh print ran 2>/dev/null); rc=$?; rm $HOLD
+[[ $rc == 79 && $got != *ran* ]] && print -r -- "ok   gate_then closed by hold file (rc $rc)" || { print -r -- "FAIL gate_then closed by hold file: rc $rc, output '$got'"; fail=1; }
+got=$(NOW_HM=1630 FREE_GB_OVERRIDE=80 zsh -f microcosm/gate_then.zsh print ran 2>/dev/null); rc=$?
+[[ $rc == 79 && $got != *ran* ]] && print -r -- "ok   gate_then closed by no-start window (rc $rc)" || { print -r -- "FAIL gate_then closed by window: rc $rc, output '$got'"; fail=1; }
 rm -r $T
 (( fail )) && { print "FAILED"; exit 1; } || print "all passed"

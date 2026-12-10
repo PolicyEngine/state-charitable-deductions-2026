@@ -12,8 +12,10 @@ rng = np.random.default_rng(0); n = 400
 ids = np.arange(n, dtype=np.int32); w = (rng.uniform(1, 3, n) * 1e4).astype(np.float32)
 agi = rng.uniform(-5e3, 4e5, n); gift = np.where(rng.random(n) < .5, rng.uniform(0, 5e3, n), 0.0)
 item = rng.random(n) < .3
+# A different itemizer flag in the zero-giving scenario, so a mix-up between scenarios shows.
+item0 = rng.random(n) < .15
 FED, ST, LOC = 0.22, 0.05, 0.01   # flat saving rates for itemizers; non-itemizers save only state
-def scen(cash, describe=True, state=None):
+def scen(cash, describe=True, state=None, itemizes=None):
     fed = 50_000 - FED * cash * item
     st = 5_000 - ST * cash
     loc = 1_000 - LOC * cash
@@ -21,7 +23,7 @@ def scen(cash, describe=True, state=None):
          "local_income_tax_before_refundable_credits": loc.astype(np.float32), "local_income_tax": loc.astype(np.float32),
          "gift_cash": cash.astype(np.float32), "gift_noncash": np.zeros(n, np.float32)}
     if describe:
-        d.update({"adjusted_gross_income": agi.astype(np.float32), "tax_unit_itemizes": item, "filing_status": pd.Categorical(["SINGLE"] * n),
+        d.update({"adjusted_gross_income": agi.astype(np.float32), "tax_unit_itemizes": item if itemizes is None else itemizes, "filing_status": pd.Categorical(["SINGLE"] * n),
                   "tax_unit_state": pd.Categorical([state or "CA"] * n)})
     return pd.DataFrame(d)
 share = 0.02 * np.maximum(agi, 0)
@@ -34,7 +36,7 @@ def write(config, describe_obs=True, state=None):
     for name, _year, giving, bump, reform in grid.scenarios(config):
         base = {"observed": "observed", "zero": "zero", "share": "zero_share"}[giving]
         desc = base != "zero_share" and bump == 0 and reform is None
-        df = scen(CASH[base] + bump, desc and describe_obs, state)
+        df = scen(CASH[base] + bump, desc and describe_obs, state, item0 if base == "zero" else None)
         if config.startswith("state-") and desc:
             df = df.drop(columns=["adjusted_gross_income", "filing_status"])
         df.to_pickle(d / f"{name}.pkl.gz", compression="gzip")
@@ -47,7 +49,7 @@ nat = pd.read_csv(out / "national.csv"); st = pd.read_csv(out / "states-populati
 dec = pd.read_csv(out / "decomposition-2026.csv")
 d170 = dec[(dec.reform == "no_170p") & (dec.table == "all")]
 a = nat[(nat.table == "all")].iloc[0]
-wi = (w * item).sum() / w.sum()
+wi = (w * item).sum() / w.sum(); wi0 = (w * item0).sum() / w.sum()
 checks = {
   "first_dollar_state_mean == 0.05": abs(a.first_dollar_state_mean - ST) < 1e-3,
   "first_dollar_federal_mean == 0.22 x itemizer share": abs(a.first_dollar_federal_mean - FED * wi) < 2e-3,
@@ -59,7 +61,9 @@ checks = {
   "itemizer row federal first dollar == 0.22": abs(nat[(nat.table == "itemizer status") & (nat.group == "itemizes")].first_dollar_federal_mean.iloc[0] - FED) < 1e-3,
   "share units exclude AGI<=0": a.share_units_m == round(float(w[agi > 0].sum()) / 1e6, 3) and a.share_units_m < round(float(w.sum()) / 1e6, 3),
   "state table present": len(st) == 3 and st.placed_in.iloc[0] == "TX",
-  "state itemizer share at zero giving": abs(st[st.table == "all"].itemizes_at_zero_share.iloc[0] - wi) < 2e-6,
+  "state itemizer share at zero giving": abs(st[st.table == "all"].itemizes_at_zero_share.iloc[0] - wi0) < 2e-6 and abs(wi0 - wi) > 0.05,
+  "national itemizer share at zero giving": abs(a.itemizes_at_zero_share - wi0) < 2e-6,
+  "itemizer share blank without a described zero scenario": len(d170) == 1 and ("itemizes_at_zero_share" not in dec or pd.isna(d170.itemizes_at_zero_share.iloc[0])),
   "decomposition has first-dollar measures": len(d170) == 1 and "first_dollar_state_mean" in dec and abs(d170.first_dollar_state_mean.iloc[0] - ST) < 1e-3,
   "decomposition has last-dollar measures": len(d170) == 1 and "last_dollar_total_mean" in dec and abs(d170.last_dollar_total_mean.iloc[0] - (ST + LOC + FED * wi)) < 2e-3,
 }

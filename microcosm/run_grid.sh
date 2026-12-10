@@ -14,7 +14,9 @@
 # line, and gives up at WAIT_UNTIL (epoch seconds; default 48 hours from start).
 # From 2026-12-01 the checks live in microcosm/gate.zsh (config_block_reason): it also
 # refuses a configuration start inside the 00:25-00:35, 04:25-04:35, 08:25-08:35 and
-# 16:25-16:35Z no-start windows, and while the file named by HOLD exists (if HOLD is set).
+# 16:25-16:35Z no-start windows, while the file named by HOLD exists (if HOLD is set), and
+# while the one-minute load average is 110 or more (or unreadable). heavy_run.sh can queue
+# for a slot, so microcosm/gate_then.zsh checks the gate again once the slot is ours.
 # A configuration that ends without its meta.json failed: the batch stops there.
 # Touch microcosm/out/STOP to end the batch before its next configuration.
 # Fleet ops' size rule (2026-11-28): if two configurations in a row each leave more
@@ -27,7 +29,7 @@ set_py() {
   C=microcosm/cache/$VER
 }
 set_py ${PY:-.venv/bin/python}
-START_AT_GB=${START_AT_GB:-64.5}
+export START_AT_GB=${START_AT_GB:-64.5}
 WAIT_UNTIL=${WAIT_UNTIL:-$(( $(date +%s) + 172800 ))}
 source microcosm/gate.zsh
 over=0
@@ -35,16 +37,23 @@ for c in "$@"; do
   case $c in --py=*) set_py "${c#--py=}"; print -r -- "$(date -u +%FT%TZ) now using $PY (policyengine-us $VER)"; continue ;; esac
   [ -e microcosm/out/STOP ] && { print -r -- "$(date -u +%FT%TZ) STOP file present; ending before $c"; exit 0; }
   [ -e "$C/$c/meta.json" ] && { print -r -- "$(date -u +%FT%TZ) $c already done at $VER"; continue; }
-  while reason=$(config_block_reason); [ -n "$reason" ]; do
-    if [ "$(date +%s)" -ge "$WAIT_UNTIL" ]; then print -r -- "$(date -u +%FT%TZ) gave up waiting before $c ($reason)"; exit 1; fi
-    [ -e microcosm/out/STOP ] && { print -r -- "$(date -u +%FT%TZ) STOP file present; ending before $c"; exit 0; }
-    print -r -- "$(date -u +%FT%TZ) waiting before $c: $reason"
-    sleep 300
+  while :; do
+    while reason=$(config_block_reason); [ -n "$reason" ]; do
+      if [ "$(date +%s)" -ge "$WAIT_UNTIL" ]; then print -r -- "$(date -u +%FT%TZ) gave up waiting before $c ($reason)"; exit 1; fi
+      [ -e microcosm/out/STOP ] && { print -r -- "$(date -u +%FT%TZ) STOP file present; ending before $c"; exit 0; }
+      print -r -- "$(date -u +%FT%TZ) waiting before $c: $reason"
+      sleep 300
+    done
+    print -r -- "$(date -u +%FT%TZ) start $c at policyengine-us $VER (free $(free_gb) GB)"
+    # gate_then.zsh checks the gate again once heavy_run.sh hands over a slot (exit 79: closed).
+    HEAVY_CAP_MB=24576 ~/reviews/us-hub/scripts/heavy_run.sh "giving-$VER-$c" zsh -f microcosm/gate_then.zsh $PY -I microcosm/grid.py "$c" \
+      2>>microcosm/out/grid.err
+    rc=$?
+    if [ $rc = 79 ] && [ ! -e "$C/$c/meta.json" ]; then
+      print -r -- "$(date -u +%FT%TZ) gate closed when the heavy slot came free; $c waits again"; continue
+    fi
+    break
   done
-  print -r -- "$(date -u +%FT%TZ) start $c at policyengine-us $VER (free $(free_gb) GB)"
-  HEAVY_CAP_MB=24576 ~/reviews/us-hub/scripts/heavy_run.sh "giving-$VER-$c" $PY -I microcosm/grid.py "$c" \
-    2>>microcosm/out/grid.err
-  rc=$?
   if [ ! -e "$C/$c/meta.json" ]; then
     print -r -- "$(date -u +%FT%TZ) $c FAILED (heavy_run exit $rc; no meta.json); ending the batch"; exit 1
   fi
