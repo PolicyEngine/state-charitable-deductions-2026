@@ -217,22 +217,22 @@
     },
     {
       "below": 2,
-      "label": "Under 2¢"
+      "label": "0.1¢ to 1.9¢"
     },
     {
       "below": 3,
-      "label": "2¢ to 3¢"
+      "label": "2.0¢ to 2.9¢"
     },
     {
       "below": 4,
-      "label": "3¢ to 4¢"
+      "label": "3.0¢ to 3.9¢"
     },
     {
       "below": 5,
-      "label": "4¢ to 5¢"
+      "label": "4.0¢ to 4.9¢"
     },
     {
-      "label": "5¢ and up"
+      "label": "5.0¢ and up"
     }
   ],
   "summary": {

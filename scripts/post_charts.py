@@ -50,6 +50,15 @@ def cents(x):
     return round(100 * float(x), 1) + 0.0  # + 0.0 turns -0.0 into 0.0
 
 
+def precise(x):
+    """Cents to three decimals, so stacked totals round once at display."""
+    return round(100 * float(x), 3) + 0.0
+
+
+def label(group):
+    return "Below $0" if group == "under $0" else group
+
+
 def bands(df, negative=False):
     """Income bands with enough giving records, lowest first; negative income only if asked."""
     keep = (df.table == "fine agi band") & (df.giver_records >= MIN_GIVER_RECORDS)
@@ -83,9 +92,9 @@ def state_map(t, national):
         "subtitle": "Each state's 2026 rules applied to every US household",
         "stateKey": "state", "valueKey": "cents",
         "data": [{"state": r.state, "cents": r.state_cents} for r in t.itertuples()],
-        "bins": [{"below": 0.05, "label": "0¢"}, {"below": 2, "label": "Under 2¢"},
-                 {"below": 3, "label": "2¢ to 3¢"}, {"below": 4, "label": "3¢ to 4¢"},
-                 {"below": 5, "label": "4¢ to 5¢"}, {"label": "5¢ and up"}],
+        "bins": [{"below": 0.05, "label": "0¢"}, {"below": 2, "label": "0.1¢ to 1.9¢"},
+                 {"below": 3, "label": "2.0¢ to 2.9¢"}, {"below": 4, "label": "3.0¢ to 3.9¢"},
+                 {"below": 5, "label": "4.0¢ to 4.9¢"}, {"label": "5.0¢ and up"}],
         "summary": {"label": "Households in their own states", "value": national},
         "format": {"decimals": 1, "suffix": "¢"},
         "source": SOURCE,
@@ -93,7 +102,7 @@ def state_map(t, national):
 
 
 def by_income(n):
-    d = bands(n[n.config == CORE])
+    d = bands(n[n.config == CORE], negative=True)
     return {
         "type": "bar", "orientation": "horizontal", "stacked": True,
         "title": "Income tax saved per $1 given to charity, by income, 2026",
@@ -101,15 +110,15 @@ def by_income(n):
         "xKey": "income",
         "series": [{"key": "federal", "name": "Federal income tax", "color": "primary"},
                    {"key": "state", "name": "State income tax", "color": "tertiary"}],
-        "data": [{"income": r.group, "federal": cents(r.average_federal), "state": cents(r.average_state)}
-                 for r in d.itertuples()],
+        "data": [{"income": label(r.group), "federal": precise(r.average_federal),
+                  "state": precise(r.average_state)} for r in d.itertuples()],
                 "format": {"decimals": 1, "suffix": "¢"},
         "source": SOURCE,
     }
 
 
 def federal_change(n):
-    now = bands(n[n.config == CORE]).set_index("group")
+    now = bands(n[n.config == CORE], negative=True).set_index("group")
     before = n[(n.config == PRIOR) & (n.table == "fine agi band")].set_index("group")
     return {
         "type": "bar", "orientation": "horizontal", "valueLabels": False,
@@ -118,7 +127,7 @@ def federal_change(n):
         "xKey": "income",
         "series": [{"key": "y2025", "name": "2025", "color": "quinary"},
                    {"key": "y2026", "name": "2026", "color": "primary"}],
-        "data": [{"income": g, "y2025": cents(before.loc[g, "average_federal"]),
+        "data": [{"income": label(g), "y2025": cents(before.loc[g, "average_federal"]),
                   "y2026": cents(now.loc[g, "average_federal"])} for g in now.index],
                 "format": {"decimals": 1, "suffix": "¢"},
         "source": SOURCE,
@@ -127,19 +136,19 @@ def federal_change(n):
 
 def state_by_income(default="OR"):
     s = pd.read_csv(RES / "states-population-constant.csv")
-    f = bands(s)
+    f = bands(s, negative=True)
     order = sorted(NAMES, key=lambda c: NAMES[c])
     groups = list(dict.fromkeys(f[f.placed_in == default].group))
     rows = []
     for g in groups:
-        row = {"income": g}
+        row = {"income": label(g)}
         for st in order:
             row[st] = cents(f[(f.placed_in == st) & (f.group == g)].average_state.iloc[0])
         rows.append(row)
     return {
         "type": "bar", "orientation": "horizontal", "legend": False,
         "title": "State income tax saved per $1 given to charity, by income, 2026",
-        "subtitle": "One state's 2026 rules applied to every US household",
+        "subtitle": "US tax units under the selected state's 2026 rules, by adjusted gross income",
         "xKey": "income",
         "series": [{"key": st, "name": NAMES[st], "color": "tertiary"} for st in order],
         "select": {"label": "State", "default": default},
@@ -158,8 +167,7 @@ def gifts_by_income(n):
         "subtitle": "All US tax units, by adjusted gross income",
         "xKey": "income",
         "series": [{"key": "gifts", "name": "Gifts", "color": "primary"}],
-        "data": [{"income": "Below $0" if r.group == "under $0" else r.group, "gifts": round(float(r.gifts_b), 1)}
-                 for r in d.itertuples()],
+        "data": [{"income": label(r.group), "gifts": round(float(r.gifts_b), 1)} for r in d.itertuples()],
         "yLabel": "Gifts ($ billions)",
         "format": {"decimals": 1, "prefix": "$", "suffix": "B"},
         "source": SOURCE,

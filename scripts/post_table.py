@@ -21,7 +21,7 @@ ITEM = {"Deduction, 0.5% floor": "Deduction, 0.5% floor", "Deduction, 0.5% floor
 
 
 # Limits at high incomes that cut a state's figure well below its rate (law/ pages).
-HIGH_INCOME = {"CO": "; none at income of $300,000+", "ME": "; capped, phased out by income",
+HIGH_INCOME = {"CO": "; capped at income of $300,000+", "ME": "; capped, phased out by income",
                "NY": "; half or a quarter above $1 million", "UT": "; phased out by income"}
 
 
