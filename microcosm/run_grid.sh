@@ -40,13 +40,18 @@ for c in "$@"; do
   case $c in --py=*) set_py "${c#--py=}"; print -r -- "$(date -u +%FT%TZ) now using $PY (policyengine-us $VER)"; continue ;; esac
   [ -e microcosm/out/STOP ] && { print -r -- "$(date -u +%FT%TZ) STOP file present; ending before $c"; exit 0; }
   [ -e "$C/$c/meta.json" ] && { print -r -- "$(date -u +%FT%TZ) $c already done at $VER"; continue; }
+  waited=0
   while :; do
     while reason=$(config_block_reason); [ -n "$reason" ]; do
       if [ "$(date +%s)" -ge "$WAIT_UNTIL" ]; then print -r -- "$(date -u +%FT%TZ) gave up waiting before $c ($reason)"; exit 1; fi
       [ -e microcosm/out/STOP ] && { print -r -- "$(date -u +%FT%TZ) STOP file present; ending before $c"; exit 0; }
       print -r -- "$(date -u +%FT%TZ) waiting before $c: $reason"
-      sleep $GRID_SLEEP_S
+      sleep $GRID_SLEEP_S; waited=1
     done
+    # Just before asking for a slot: STOP every time, and WAIT_UNTIL after any wait, since
+    # either can change during a sleep that ends with the gate clear.
+    [ -e microcosm/out/STOP ] && { print -r -- "$(date -u +%FT%TZ) STOP file present; ending before $c"; exit 0; }
+    if [ $waited = 1 ] && [ "$(date +%s)" -ge "$WAIT_UNTIL" ]; then print -r -- "$(date -u +%FT%TZ) gave up waiting before $c (deadline passed while waiting)"; exit 1; fi
     print -r -- "$(date -u +%FT%TZ) start $c at policyengine-us $VER (free $(free_gb) GB)"
     # gate_then.zsh checks the gate again once heavy_run.sh hands over a slot; if it has
     # closed, it leaves GATE_REFUSED_FILE and runs nothing.
@@ -56,7 +61,7 @@ for c in "$@"; do
     rc=$?
     if [ -e "$GATE_REFUSED_FILE" ] && [ ! -e "$C/$c/meta.json" ]; then
       rm -f "$GATE_REFUSED_FILE"
-      print -r -- "$(date -u +%FT%TZ) gate closed when the heavy slot came free; $c waits again"
+      print -r -- "$(date -u +%FT%TZ) gate closed when the heavy slot came free; $c waits again"; waited=1
       [ -e microcosm/out/STOP ] && { print -r -- "$(date -u +%FT%TZ) STOP file present; ending before $c"; exit 0; }
       if [ "$(date +%s)" -ge "$WAIT_UNTIL" ]; then print -r -- "$(date -u +%FT%TZ) gave up waiting before $c (gate closed at the slot)"; exit 1; fi
       sleep $GRID_SLEEP_S; continue
