@@ -264,7 +264,8 @@
   ],
   "select": {
     "label": "State",
-    "default": "OR"
+    "default": "OR",
+    "sharedAxis": true
   },
   "data": [
     {
