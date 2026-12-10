@@ -1,0 +1,102 @@
+{
+  "type": "bar",
+  "orientation": "horizontal",
+  "valueLabels": false,
+  "title": "Federal income tax saved per $1 given to charity, 2025 and 2026",
+  "subtitle": "Cents per $1 given, for all US tax units, by adjusted gross income",
+  "xKey": "income",
+  "series": [
+    {
+      "key": "y2025",
+      "name": "2025",
+      "color": "quinary"
+    },
+    {
+      "key": "y2026",
+      "name": "2026",
+      "color": "primary"
+    }
+  ],
+  "data": [
+    {
+      "income": "Below $0",
+      "y2025": 0.0,
+      "y2026": 0.0
+    },
+    {
+      "income": "$0-10k",
+      "y2025": 0.0,
+      "y2026": 0.0
+    },
+    {
+      "income": "$10-20k",
+      "y2025": 0.0,
+      "y2026": 0.1
+    },
+    {
+      "income": "$20-30k",
+      "y2025": 0.0,
+      "y2026": 0.7
+    },
+    {
+      "income": "$30-40k",
+      "y2025": 0.4,
+      "y2026": 3.2
+    },
+    {
+      "income": "$40-50k",
+      "y2025": 0.6,
+      "y2026": 2.2
+    },
+    {
+      "income": "$50-75k",
+      "y2025": 1.8,
+      "y2026": 3.5
+    },
+    {
+      "income": "$75-100k",
+      "y2025": 2.3,
+      "y2026": 5.2
+    },
+    {
+      "income": "$100-150k",
+      "y2025": 6.2,
+      "y2026": 7.4
+    },
+    {
+      "income": "$150-200k",
+      "y2025": 10.0,
+      "y2026": 11.6
+    },
+    {
+      "income": "$200-300k",
+      "y2025": 13.0,
+      "y2026": 11.9
+    },
+    {
+      "income": "$300-500k",
+      "y2025": 18.0,
+      "y2026": 16.1
+    },
+    {
+      "income": "$500k-1M",
+      "y2025": 23.2,
+      "y2026": 21.1
+    },
+    {
+      "income": "$1-2M",
+      "y2025": 30.2,
+      "y2026": 26.8
+    },
+    {
+      "income": "$2M+",
+      "y2025": 35.7,
+      "y2026": 31.3
+    }
+  ],
+  "format": {
+    "decimals": 1,
+    "suffix": "¢"
+  },
+  "source": "PolicyEngine US 2.191.0 on Microcosm microdata"
+}

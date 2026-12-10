@@ -1,0 +1,84 @@
+{
+  "type": "bar",
+  "orientation": "horizontal",
+  "legend": false,
+  "title": "Gifts to charity by income, 2026",
+  "subtitle": "All US tax units, by adjusted gross income",
+  "xKey": "income",
+  "series": [
+    {
+      "key": "gifts",
+      "name": "Gifts",
+      "color": "primary"
+    }
+  ],
+  "data": [
+    {
+      "income": "Below $0",
+      "gifts": 1.6
+    },
+    {
+      "income": "$0-10k",
+      "gifts": 2.2
+    },
+    {
+      "income": "$10-20k",
+      "gifts": 0.8
+    },
+    {
+      "income": "$20-30k",
+      "gifts": 2.4
+    },
+    {
+      "income": "$30-40k",
+      "gifts": 1.4
+    },
+    {
+      "income": "$40-50k",
+      "gifts": 2.8
+    },
+    {
+      "income": "$50-75k",
+      "gifts": 9.0
+    },
+    {
+      "income": "$75-100k",
+      "gifts": 12.1
+    },
+    {
+      "income": "$100-150k",
+      "gifts": 28.3
+    },
+    {
+      "income": "$150-200k",
+      "gifts": 35.8
+    },
+    {
+      "income": "$200-300k",
+      "gifts": 52.0
+    },
+    {
+      "income": "$300-500k",
+      "gifts": 82.1
+    },
+    {
+      "income": "$500k-1M",
+      "gifts": 73.5
+    },
+    {
+      "income": "$1-2M",
+      "gifts": 60.7
+    },
+    {
+      "income": "$2M+",
+      "gifts": 40.9
+    }
+  ],
+  "yLabel": "Gifts ($ billions)",
+  "format": {
+    "decimals": 1,
+    "prefix": "$",
+    "suffix": "B"
+  },
+  "source": "PolicyEngine US 2.191.0 on Microcosm microdata"
+}

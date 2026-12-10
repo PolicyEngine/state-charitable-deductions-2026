@@ -21,6 +21,11 @@ Measures, per tax unit, for each tax:
                 the share of what units give that taxes pay for, over units
                 that give
 
+last_dollar gift-weighted rates weight each tax unit by weight x what it gives,
+so they answer "per extra dollar Americans give, how much tax falls?" at the
+gifts Microcosm imputes. The post headlines average_state from the state
+placements; the README explains why it prefers the average.
+
 All statistics use tax-unit weights through microdf's MicroSeries. Rates
 called "gift-weighted" divide total saving by total gifts. Counts of sample
 records accompany every row.
@@ -46,6 +51,12 @@ TAXES = ["federal", "state", "local", "state_local", "total"]
 AGI_BANDS = [-np.inf, 0, 25e3, 50e3, 75e3, 100e3, 200e3, 500e3, 1e6, np.inf]
 AGI_LABELS = ["under $0", "$0-25k", "$25-50k", "$50-75k", "$75-100k", "$100-200k",
               "$200-500k", "$500k-1M", "$1M+"]
+# Finer bands for the income charts: every row reports its sample and giver record counts.
+FINE_BANDS = [-np.inf, 0, 10e3, 20e3, 30e3, 40e3, 50e3, 75e3, 100e3, 150e3, 200e3, 300e3, 500e3,
+              1e6, 2e6, np.inf]
+FINE_LABELS = ["under $0", "$0-10k", "$10-20k", "$20-30k", "$30-40k", "$40-50k", "$50-75k",
+               "$75-100k", "$100-150k", "$150-200k", "$200-300k", "$300-500k", "$500k-1M",
+               "$1-2M", "$2M+"]
 BUMP = 100.0
 
 
@@ -113,6 +124,7 @@ def unit_measures(config, suffix=""):
             for k in TAXES:
                 df[f"share_saved_{k}"] = tz[k] - ts[k]
     df["agi_band"] = pd.cut(df["adjusted_gross_income"], AGI_BANDS, labels=AGI_LABELS, right=False)
+    df["agi_band_fine"] = pd.cut(df["adjusted_gross_income"], FINE_BANDS, labels=FINE_LABELS, right=False)
     df["itemizes"] = np.where(df["tax_unit_itemizes"].astype(bool), "itemizes", "standard deduction")
     return df
 
@@ -159,9 +171,13 @@ def summarize(df, group_cols, label):
                 saved = float(ms(g[f"saved_{k}"].values, w).sum())
                 row[f"saved_{k}_b"] = round(saved / 1e9, 3)
                 row[f"average_{k}"] = round(saved / max(gift_total, 1.0), 4)
-            if "last_dollar_total" in g and gives.any():
+            row["giver_records"] = int(gives.sum())
+            if gives.any():
                 gwt = w * g["gift"].to_numpy(dtype=float)  # each unit counts by what it gives
-                row["last_dollar_total_gift_weighted"] = round(float(ms(g["last_dollar_total"].values, gwt).mean()), 4)
+                for k in TAXES:
+                    if f"last_dollar_{k}" in g:
+                        row[f"last_dollar_{k}_gift_weighted"] = round(
+                            float(ms(g[f"last_dollar_{k}"].values, gwt).mean()), 4)
         rows.append(row)
     return rows
 
@@ -176,7 +192,8 @@ def main():
             continue
         for cols, name in [([], "all"), (["agi_band"], "agi band"), (["itemizes"], "itemizer status"),
                            (["filing_status"], "filing status"), (["tax_unit_state"], "state (actual)"),
-                           (["itemizes", "agi_band"], "itemizer status / agi band")]:
+                           (["itemizes", "agi_band"], "itemizer status / agi band"),
+                           (["agi_band_fine"], "fine agi band")]:
             for r in summarize(df, cols, name):
                 out.append({"config": config, "year": year, **r})
     if out:
@@ -206,7 +223,8 @@ def main():
         df = unit_measures(p.name)
         if df is None or "first_dollar_total" not in df:
             continue
-        for cols, name in [([], "all"), (["itemizes"], "itemizer status")]:
+        for cols, name in [([], "all"), (["itemizes"], "itemizer status"),
+                           (["agi_band_fine"], "fine agi band")]:
             for r in summarize(df, cols, name):
                 states.append({"placed_in": p.name.split("-", 1)[1], **r})
     if states:
