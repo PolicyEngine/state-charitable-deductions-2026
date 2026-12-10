@@ -1,10 +1,10 @@
 #!/bin/zsh
 # Tests for microcosm/gate.zsh, fed data only: fixture files in a temp folder, and the
-# FREE_GB_OVERRIDE / NOW_HM / NOW_S overrides. Never reads or touches the real
+# FREE_GB_OVERRIDE / LOAD1_OVERRIDE / LOADAVG_RAW / NOW_HM / NOW_S overrides. Never reads or touches the real
 # fleet-ops files. usage: zsh microcosm/test_gate.zsh
 cd "${0:A:h}/.."
-T=$(mktemp -d "${TMPDIR:-/tmp}/gate-test.XXXXXX")
-export WS=$T/WRITE_STOP MARGIN_FILE=$T/fleet-margin-gb HOLD=$T/HOLD
+T=$(mktemp -d "${TMPDIR:-/tmp}/gate-test.XXXXXX") && [ -d "$T" ] && [ "$T" != / ] || { print -r -- "setup failed: no temp folder"; exit 2; }
+export WS=$T/WRITE_STOP MARGIN_FILE=$T/fleet-margin-gb HOLD=$T/HOLD LOAD1_OVERRIDE=10.00
 source microcosm/gate.zsh
 fail=0
 check() {  # check <name> <expected: block|clear|hold-text> <actual reason>
@@ -40,5 +40,52 @@ touch $HOLD; check "hold file" "hold file" "$(FREE_GB_OVERRIDE=80 full_write_blo
 check "config hold file" "hold file" "$(FREE_GB_OVERRIDE=80 config_block_reason)"; rm $HOLD
 check "config under 64.5" block "$(FREE_GB_OVERRIDE=64.49 config_block_reason)"
 check "config at 64.5" clear "$(FREE_GB_OVERRIDE=64.5 config_block_reason)"
+check "config load just under 110" clear "$(LOAD1_OVERRIDE=109.99 FREE_GB_OVERRIDE=80 config_block_reason)"
+check "config load at 110" "load1 110" "$(LOAD1_OVERRIDE=110 FREE_GB_OVERRIDE=80 config_block_reason)"
+check "config load over 110" "not under" "$(LOAD1_OVERRIDE=152.3 FREE_GB_OVERRIDE=80 config_block_reason)"
+check "load1 takes the one-minute field" "1.50" "$(unset LOAD1_OVERRIDE; LOADAVG_RAW='{ 1.50 2.50 3.50 }' load1)"
+check "load just under 110 from sysctl text" clear "$(unset LOAD1_OVERRIDE; LOADAVG_RAW='{ 109.99 150.00 150.00 }' FREE_GB_OVERRIDE=80 config_block_reason)"
+check "5- and 15-minute loads don't count" clear "$(unset LOAD1_OVERRIDE; LOADAVG_RAW='{ 20.00 200.00 300.00 }' FREE_GB_OVERRIDE=80 config_block_reason)"
+check "one-minute load over 110 from sysctl text" "load1 120.00 not under" "$(unset LOAD1_OVERRIDE; LOADAVG_RAW='{ 120.00 20.00 20.00 }' FREE_GB_OVERRIDE=80 config_block_reason)"
+check "failed load read blocks" "unreadable" "$(unset LOAD1_OVERRIDE; LOADAVG_RAW='' FREE_GB_OVERRIDE=80 config_block_reason)"
+check "malformed load read blocks" "unreadable" "$(unset LOAD1_OVERRIDE; LOADAVG_RAW='load: high' FREE_GB_OVERRIDE=80 config_block_reason)"
+check "truncated load read blocks" "unreadable" "$(unset LOAD1_OVERRIDE; LOADAVG_RAW='{ 0.00' FREE_GB_OVERRIDE=80 config_block_reason)"
+check "failed sysctl blocks despite good-looking output" "unreadable" "$(unset LOAD1_OVERRIDE; LOADAVG_RAW='{ 1.00 1.00 1.00 }' LOADAVG_RC=1 FREE_GB_OVERRIDE=80 config_block_reason)"
+# A stub sysctl on PATH exercises the real read: valid output with exit 1 must hold the start.
+mkdir -p $T/bin; print -r -- '#!/bin/zsh -f
+print -r -- "{ 1.00 1.00 1.00 }"; exit ${SYSCTL_RC:-0}' > $T/bin/sysctl && chmod +x $T/bin/sysctl || { print -r -- "setup failed: stub sysctl"; exit 2; }
+check "stub sysctl exit 0 reads clear" clear "$(unset LOAD1_OVERRIDE LOADAVG_RAW; export PATH=$T/bin:$PATH SYSCTL_RC=0; FREE_GB_OVERRIDE=80 config_block_reason)"
+check "stub sysctl exit 1 holds the start" "unreadable" "$(unset LOAD1_OVERRIDE LOADAVG_RAW; export PATH=$T/bin:$PATH SYSCTL_RC=1; FREE_GB_OVERRIDE=80 config_block_reason)"
+# A stub df on PATH exercises the real disk read: 62986328 KiB is 64.497999872 GB, which must
+# hold a 64.5 line (rounding it to 64.50 would pass it), and 62988282 KiB (64.500000768) clears.
+print -r -- '#!/bin/zsh -f
+print "Filesystem 1024-blocks Used Available Capacity Mounted"; print "/dev/stub 1 1 ${DF_AVAIL_KIB:-0} 1% /"' > $T/bin/df && chmod +x $T/bin/df || { print -r -- "setup failed: stub df"; exit 2; }
+check "stub df 64.498 GB holds a 64.5 line" "under line" "$(unset FREE_GB_OVERRIDE; export PATH=$T/bin:$PATH DF_AVAIL_KIB=62986328; START_AT_GB=64.5 config_block_reason)"
+check "stub df one KiB under the line (64.499999744 GB) holds it" "under line" "$(unset FREE_GB_OVERRIDE; export PATH=$T/bin:$PATH DF_AVAIL_KIB=62988281; START_AT_GB=64.5 config_block_reason)"
+check "stub df 64.500001 GB clears a 64.5 line" clear "$(unset FREE_GB_OVERRIDE; export PATH=$T/bin:$PATH DF_AVAIL_KIB=62988282; START_AT_GB=64.5 config_block_reason)"
+check "invalid load override blocks" "unreadable" "$(LOAD1_OVERRIDE=0invalid FREE_GB_OVERRIDE=80 config_block_reason)"
+check "real load reads as a number" clear "$(unset LOAD1_OVERRIDE LOADAVG_RAW; LOAD_MAX=100000 FREE_GB_OVERRIDE=80 config_block_reason)"
+# gate_then.zsh, from a copy in the temp folder (so it reads the copy's out/STOP, never the
+# checkout's): runs the command when everything is clear; otherwise exits 79 without running
+# it and, when GATE_REFUSED_FILE is set, leaves that file.
+unset GATE_REFUSED_FILE GATE_DEADLINE
+mkdir -p $T/gt/out && cp microcosm/gate.zsh microcosm/gate_then.zsh $T/gt/ || { print -r -- "setup failed: gate_then copy"; exit 2; }
+gt() { FREE_GB_OVERRIDE=80 zsh -f $T/gt/gate_then.zsh print ran 2>/dev/null; }
+closed() {  # closed <name>: after a gt call, expects exit 79 and no command output
+  [[ $rc == 79 && $got != *ran* ]] && print -r -- "ok   gate_then closed by $1 (rc $rc)" || { print -r -- "FAIL gate_then closed by $1: rc $rc, output '$got'"; fail=1; }
+}
+got=$(gt); rc=$?
+check "gate_then runs the command when clear" "ran" "$got rc=$rc"; [ $rc = 0 ] || { print -r -- "FAIL gate_then clear rc $rc"; fail=1; }
+got=$(LOAD1_OVERRIDE=200 gt); rc=$?; closed "load"
+touch $HOLD; got=$(gt); rc=$?; rm $HOLD; closed "hold file"
+got=$(NOW_HM=1630 gt); rc=$?; closed "no-start window"
+touch $T/gt/out/STOP; got=$(gt); rc=$?; rm $T/gt/out/STOP; closed "STOP file"
+got=$(GATE_DEADLINE=1 gt); rc=$?; closed "a passed deadline"
+got=$(GATE_DEADLINE=$(( $(date +%s) + 3600 )) gt); rc=$?
+check "gate_then runs the command before its deadline" "ran" "$got rc=$rc"
+got=$(GATE_REFUSED_FILE=$T/refused LOAD1_OVERRIDE=200 gt); rc=$?
+[[ $rc == 79 && -e $T/refused ]] && print -r -- "ok   gate_then leaves the refusal file when closed" || { print -r -- "FAIL gate_then refusal file: rc $rc"; fail=1; }
+rm -f $T/refused; got=$(GATE_REFUSED_FILE=$T/refused gt); rc=$?
+[[ $rc == 0 && ! -e $T/refused ]] && print -r -- "ok   gate_then leaves no refusal file when clear" || { print -r -- "FAIL gate_then refusal file when clear: rc $rc"; fail=1; }
 rm -r $T
 (( fail )) && { print "FAILED"; exit 1; } || print "all passed"

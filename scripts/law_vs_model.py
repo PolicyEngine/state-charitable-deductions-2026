@@ -27,7 +27,7 @@ import csv
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-VERSIONS = ["2.2.2", "2.49.2", "2.154.1", "2.157.1", "2.171.3", "main-0b3df34a"]
+VERSIONS = ["2.2.2", "2.49.2", "2.154.1", "2.157.1", "2.171.3", "main-0b3df34a", "2.191.0"]
 TOLERANCE = 1.0
 NO_TAX = ["AK", "FL", "NV", "NH", "SD", "TN", "TX", "WA", "WY"]
 
