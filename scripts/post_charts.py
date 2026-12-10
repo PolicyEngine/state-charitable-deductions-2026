@@ -151,7 +151,7 @@ def state_by_income(default="OR"):
         "subtitle": "US tax units under the selected state's 2026 rules, by adjusted gross income",
         "xKey": "income",
         "series": [{"key": st, "name": NAMES[st], "color": "tertiary"} for st in order],
-        "select": {"label": "State", "default": default},
+        "select": {"label": "State", "default": default, "sharedAxis": True},
         "data": rows,
         "yLabel": "Cents saved per $1 given",
         "format": {"decimals": 1, "suffix": "¢"},
