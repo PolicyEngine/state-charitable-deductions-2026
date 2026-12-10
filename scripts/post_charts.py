@@ -28,7 +28,7 @@ VERSION = sys.argv[1] if len(sys.argv) > 1 else "2.191.0"
 RES = ROOT / "microcosm" / "results" / VERSION
 OUT = ROOT / "results" / "post-charts"
 MIN_GIVER_RECORDS = 30  # income bands with fewer giving records are left off the charts
-SOURCE = f"PolicyEngine US {VERSION} on Microcosm microdata"
+SOURCE = f"policyengine-us {VERSION} on Microcosm microdata"
 CORE, PRIOR = "actual-2026-core", "actual-2025"
 
 NAMES = {
@@ -89,7 +89,7 @@ def state_map(t, national):
     return {
         "type": "stateMap",
         "title": "State income tax saved per $1 given to charity, 2026",
-        "subtitle": "Each state's 2026 rules applied to every US household",
+        "subtitle": "We apply each state's 2026 rules to every US household",
         "stateKey": "state", "valueKey": "cents",
         "data": [{"state": r.state, "cents": r.state_cents} for r in t.itertuples()],
         "bins": [{"below": 0.05, "label": "0¢"}, {"below": 2, "label": "0.1¢ to 1.9¢"},
