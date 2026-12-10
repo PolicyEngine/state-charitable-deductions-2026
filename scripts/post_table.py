@@ -43,7 +43,7 @@ for st, r in sub.items():
         none_tax.append(st)
     else:
         rows.append(r)
-print("| State | State tax saved per $1 given | Federal and state | Federal standard deduction | Federal itemizers |")
+print("| State | State tax saved per $1 given | Federal and state tax saved | Federal standard-deduction filers | Federal itemizers |")
 print("| --- | --- | --- | --- | --- |")
 for r in rows:  # already ranked
     l = law[r["state"]]

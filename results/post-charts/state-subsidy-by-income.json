@@ -1083,5 +1083,5 @@
     "decimals": 1,
     "suffix": "¢"
   },
-  "source": "PolicyEngine US 2.191.0 on Microcosm microdata"
+  "source": "policyengine-us 2.191.0 on Microcosm microdata"
 }

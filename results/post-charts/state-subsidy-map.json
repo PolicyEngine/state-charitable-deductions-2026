@@ -1,7 +1,7 @@
 {
   "type": "stateMap",
   "title": "State income tax saved per $1 given to charity, 2026",
-  "subtitle": "Each state's 2026 rules applied to every US household",
+  "subtitle": "We apply each state's 2026 rules to every US household",
   "stateKey": "state",
   "valueKey": "cents",
   "data": [
@@ -243,5 +243,5 @@
     "decimals": 1,
     "suffix": "¢"
   },
-  "source": "PolicyEngine US 2.191.0 on Microcosm microdata"
+  "source": "policyengine-us 2.191.0 on Microcosm microdata"
 }
