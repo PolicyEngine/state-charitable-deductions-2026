@@ -21,7 +21,9 @@
 # slot, gives up once it passes, including while queued; one that found the gate clear starts
 # however late it is. GRID_SLEEP_S (default 300) is the wait between checks, at least 1.
 # A configuration that ends without its meta.json failed: the batch stops there.
-# Touch microcosm/out/STOP to end the batch before its next configuration.
+# Touch microcosm/out/STOP to end the batch before its next configuration. The runner checks
+# STOP before each slot request and gate_then.zsh checks it once the slot is granted; a STOP
+# touched after that lets the running configuration finish and ends the batch before the next.
 # Fleet ops' size rule (2026-11-28): if two configurations in a row each leave more
 # than 10 MB in the cache, the driver touches STOP itself and says so in its log.
 cd "${0:A:h}/.."
@@ -56,13 +58,13 @@ for c in "$@"; do
     # gate_then.zsh checks the gate again once heavy_run.sh hands over a slot; if it has
     # closed, it leaves GATE_REFUSED_FILE and runs nothing.
     rm -f "$GATE_REFUSED_FILE"
+    # For an attempt that waited, gate_then.zsh also refuses if the deadline passes while it
+    # queues for the slot. A start that never waited ignores the deadline throughout.
+    if [ $waited = 1 ]; then export GATE_DEADLINE=$WAIT_UNTIL; else unset GATE_DEADLINE; fi
     # Last, just before asking for a slot: WAIT_UNTIL after any wait, then STOP, since either
     # can change during a sleep that ends with the gate clear.
     if [ $waited = 1 ] && [ "$(date +%s)" -ge "$WAIT_UNTIL" ]; then print -r -- "$(date -u +%FT%TZ) gave up waiting before $c (deadline passed while waiting)"; exit 1; fi
     [ -e microcosm/out/STOP ] && { print -r -- "$(date -u +%FT%TZ) STOP file present; ending before $c"; exit 0; }
-    # For an attempt that waited, gate_then.zsh also refuses if the deadline passes while it
-    # queues for the slot. A start that never waited ignores the deadline throughout.
-    if [ $waited = 1 ]; then export GATE_DEADLINE=$WAIT_UNTIL; else unset GATE_DEADLINE; fi
     HEAVY_CAP_MB=24576 "$HEAVY_RUN" "giving-$VER-$c" zsh -f microcosm/gate_then.zsh $PY -I microcosm/grid.py "$c" \
       2>>microcosm/out/grid.err
     rc=$?
