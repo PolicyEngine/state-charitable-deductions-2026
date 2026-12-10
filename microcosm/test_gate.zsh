@@ -58,14 +58,27 @@ check "stub sysctl exit 0 reads clear" clear "$(unset LOAD1_OVERRIDE LOADAVG_RAW
 check "stub sysctl exit 1 holds the start" "unreadable" "$(unset LOAD1_OVERRIDE LOADAVG_RAW; export PATH=$T/bin:$PATH SYSCTL_RC=1; FREE_GB_OVERRIDE=80 config_block_reason)"
 check "invalid load override blocks" "unreadable" "$(LOAD1_OVERRIDE=0invalid FREE_GB_OVERRIDE=80 config_block_reason)"
 check "real load reads as a number" clear "$(unset LOAD1_OVERRIDE LOADAVG_RAW; LOAD_MAX=100000 FREE_GB_OVERRIDE=80 config_block_reason)"
-# gate_then.zsh: runs the command when the gate is clear; exits 79 without running it when closed.
-got=$(FREE_GB_OVERRIDE=80 zsh -f microcosm/gate_then.zsh print ran 2>/dev/null); rc=$?
+# gate_then.zsh, from a copy in the temp folder (so it reads the copy's out/STOP, never the
+# checkout's): runs the command when everything is clear; otherwise exits 79 without running
+# it and, when GATE_REFUSED_FILE is set, leaves that file.
+unset GATE_REFUSED_FILE GATE_DEADLINE
+mkdir -p $T/gt/out && cp microcosm/gate.zsh microcosm/gate_then.zsh $T/gt/ || { print -r -- "setup failed: gate_then copy"; exit 2; }
+gt() { FREE_GB_OVERRIDE=80 zsh -f $T/gt/gate_then.zsh print ran 2>/dev/null; }
+closed() {  # closed <name>: after a gt call, expects exit 79 and no command output
+  [[ $rc == 79 && $got != *ran* ]] && print -r -- "ok   gate_then closed by $1 (rc $rc)" || { print -r -- "FAIL gate_then closed by $1: rc $rc, output '$got'"; fail=1; }
+}
+got=$(gt); rc=$?
 check "gate_then runs the command when clear" "ran" "$got rc=$rc"; [ $rc = 0 ] || { print -r -- "FAIL gate_then clear rc $rc"; fail=1; }
-got=$(LOAD1_OVERRIDE=200 FREE_GB_OVERRIDE=80 zsh -f microcosm/gate_then.zsh print ran 2>/dev/null); rc=$?
-[[ $rc == 79 && $got != *ran* ]] && print -r -- "ok   gate_then closed by load (rc $rc)" || { print -r -- "FAIL gate_then closed by load: rc $rc, output '$got'"; fail=1; }
-touch $HOLD; got=$(FREE_GB_OVERRIDE=80 zsh -f microcosm/gate_then.zsh print ran 2>/dev/null); rc=$?; rm $HOLD
-[[ $rc == 79 && $got != *ran* ]] && print -r -- "ok   gate_then closed by hold file (rc $rc)" || { print -r -- "FAIL gate_then closed by hold file: rc $rc, output '$got'"; fail=1; }
-got=$(NOW_HM=1630 FREE_GB_OVERRIDE=80 zsh -f microcosm/gate_then.zsh print ran 2>/dev/null); rc=$?
-[[ $rc == 79 && $got != *ran* ]] && print -r -- "ok   gate_then closed by no-start window (rc $rc)" || { print -r -- "FAIL gate_then closed by window: rc $rc, output '$got'"; fail=1; }
+got=$(LOAD1_OVERRIDE=200 gt); rc=$?; closed "load"
+touch $HOLD; got=$(gt); rc=$?; rm $HOLD; closed "hold file"
+got=$(NOW_HM=1630 gt); rc=$?; closed "no-start window"
+touch $T/gt/out/STOP; got=$(gt); rc=$?; rm $T/gt/out/STOP; closed "STOP file"
+got=$(GATE_DEADLINE=1 gt); rc=$?; closed "a passed deadline"
+got=$(GATE_DEADLINE=$(( $(date +%s) + 3600 )) gt); rc=$?
+check "gate_then runs the command before its deadline" "ran" "$got rc=$rc"
+got=$(GATE_REFUSED_FILE=$T/refused LOAD1_OVERRIDE=200 gt); rc=$?
+[[ $rc == 79 && -e $T/refused ]] && print -r -- "ok   gate_then leaves the refusal file when closed" || { print -r -- "FAIL gate_then refusal file: rc $rc"; fail=1; }
+rm -f $T/refused; got=$(GATE_REFUSED_FILE=$T/refused gt); rc=$?
+[[ $rc == 0 && ! -e $T/refused ]] && print -r -- "ok   gate_then leaves no refusal file when clear" || { print -r -- "FAIL gate_then refusal file when clear: rc $rc"; fail=1; }
 rm -r $T
 (( fail )) && { print "FAILED"; exit 1; } || print "all passed"
