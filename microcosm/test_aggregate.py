@@ -64,7 +64,19 @@ checks = {
   "last_dollar_total_mean": abs(a.last_dollar_total_mean - (ST + LOC + FED * wi)) < 2e-3,
   "itemizer row federal first dollar == 0.22": abs(nat[(nat.table == "itemizer status") & (nat.group == "itemizes")].first_dollar_federal_mean.iloc[0] - FED) < 1e-3,
   "share units exclude AGI<=0": a.share_units_m == round(float(w[agi > 0].sum()) / 1e6, 3) and a.share_units_m < round(float(w.sum()) / 1e6, 3),
-  "state table present": len(st) == 3 and st.placed_in.iloc[0] == "TX",
+  "state table present": len(st[st.table.isin(["all", "itemizer status"])]) == 3 and st.placed_in.iloc[0] == "TX",
+  "last_dollar_state_gift_weighted == 0.05": abs(a.last_dollar_state_gift_weighted - ST) < 1e-3,
+  "last_dollar_local_gift_weighted == 0.01": abs(a.last_dollar_local_gift_weighted - LOC) < 1e-3,
+  "last_dollar_federal_gift_weighted == 0.22 x itemizers' gift share": abs(
+      a.last_dollar_federal_gift_weighted - FED * (w * gift * item).sum() / (w * gift).sum()) < 1e-3,
+  "last_dollar_total_gift_weighted sums its parts": abs(
+      a.last_dollar_total_gift_weighted - a.last_dollar_federal_gift_weighted - a.last_dollar_state_local_gift_weighted) < 2e-4,
+  "giver records count givers": a.giver_records == int((gift > 0).sum()),
+  "fine agi bands cover every unit": (
+      nat[(nat.config == "actual-2026-core") & (nat.table == "fine agi band")].records.sum() == n
+      and st[st.table == "fine agi band"].records.sum() == n),
+  "state fine-band state rate == 0.05 where units give": (
+      (st[(st.table == "fine agi band") & (st.giver_records > 0)].last_dollar_state_gift_weighted - ST).abs().max() < 1e-3),
   "state itemizer share at zero giving": abs(st[st.table == "all"].itemizes_at_zero_share.iloc[0] - wi0) < 2e-6 and abs(wi0 - wi) > 0.05,
   "national itemizer share at zero giving": abs(a.itemizes_at_zero_share - wi0) < 2e-6,
   "itemizer share blank without zero-giving runs": len(obs_only) == 1 and pd.isna(obs_only.itemizes_at_zero_share.iloc[0]),

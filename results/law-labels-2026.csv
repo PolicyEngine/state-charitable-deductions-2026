@@ -1,0 +1,52 @@
+state,starts_from,standard_filers,itemizers,top_income_limit,federal_tax_deduction,unsettled
+AL,Own base,Can itemize on state return,"Deduction, 0.5% floor",None,Yes,
+AK,No wage income tax,No wage income tax,No wage income tax,No wage income tax,,
+AZ,Federal AGI,Own deduction + Can itemize on state return,"Deduction, 0.5% floor",Federal 2/37 limit,,Federal versus Arizona figures for the section 68 calculation
+AR,Own base,Can itemize on state return,"Deduction, no floor",None,,
+CA,Federal AGI,Can itemize on state return,"Deduction, no floor",Own limit,,
+CO,Federal taxable income,"Federal $1,000/$2,000 deduction + Own deduction","Deduction, 0.5% floor",Add-back above $300k AGI,,Application of the high-income add-back to the non-itemizer deduction
+CT,Federal AGI,Nothing,No deduction,None,,Non-itemizer deduction's effect on Connecticut minimum tax
+DE,Federal AGI,Can itemize on state return,"Deduction, 0.5% floor",Federal 2/37 limit,,Section 68 interaction with Delaware income tax subtraction
+DC,Federal AGI,Nothing,"Deduction, 0.5% floor",Federal 2/37 limit + own limit,,Interaction of federal section 68 and DC's own reduction
+FL,No wage income tax,No wage income tax,No wage income tax,No wage income tax,,
+GA,Federal AGI,Nothing,"Deduction, 0.5% floor",Federal 2/37 limit,,
+HI,Federal AGI,"Federal $1,000/$2,000 deduction + Can itemize on state return","Deduction, 0.5% floor",Own limit,,Whether Hawaii AGI is the floor's contribution base
+ID,Federal taxable income,"Federal $1,000/$2,000 deduction","Deduction, 0.5% floor",Federal 2/37 limit,,Whether federal standard filers may itemize in Idaho
+IL,Federal AGI,Nothing,No deduction,None,,
+IN,Federal AGI,Nothing,No deduction,None,,
+IA,Federal taxable income,"Federal $1,000/$2,000 deduction","Deduction, 0.5% floor",Federal 2/37 limit,,Treatment of the non-itemizer deduction in low-income tests
+KS,Federal AGI,Can itemize on state return,"Deduction, 0.5% floor",None,,Possible cap for federal standard filers who itemize in Kansas
+KY,Federal AGI,Can itemize on state return,"Deduction, 0.5% floor",Federal 2/37 limit,,Treatment of federal standard filers who itemize in Kentucky
+LA,Federal AGI,Nothing,No deduction,None,,
+ME,Federal AGI,Nothing,"Deduction, 0.5% floor",Federal 2/37 limit + own limit,,Indexed 2026 phase-out thresholds for itemized deductions
+MD,Federal AGI,Nothing,"Deduction, 0.5% floor",Federal 2/37 limit + own limit,,
+MA,Own base,Own deduction,"Deduction, no floor",None,,
+MI,Federal AGI,Nothing,No deduction,None,,
+MN,Federal AGI,Own deduction + Can itemize on state return,"Deduction, own floor",Own limit,,Charitable amount used in Minnesota alternative minimum tax
+MS,Own base,Can itemize on state return,"Deduction, 0.5% floor (likely)",Federal 2/37 limit (likely),,Whether the federal floor and section 68 limit apply
+MO,Federal AGI,Nothing,"Deduction, 0.5% floor",Federal 2/37 limit,Yes,Section 68 interaction with state income tax subtraction
+MT,Federal taxable income,"Federal $1,000/$2,000 deduction","Deduction, 0.5% floor",Federal 2/37 limit,,Section 68 interaction with state income tax add-back
+NE,Federal AGI,Nothing,"Deduction, 0.5% floor",Federal 2/37 limit,,Whether Nebraska's separate AGI-based added tax applies
+NV,No wage income tax,No wage income tax,No wage income tax,No wage income tax,,
+NH,No wage income tax,No wage income tax,No wage income tax,No wage income tax,,
+NJ,Own base,Nothing,No deduction,None,,
+NM,Federal AGI,Nothing,"Deduction, 0.5% floor",Federal 2/37 limit,,
+NY,Federal AGI,Can itemize on state return,"Deduction, 0.5% floor",Own limit,,Possible cap for federal standard filers who itemize in New York
+NC,Federal AGI,Can itemize on state return,"Deduction, 0.5% floor",None,,Charitable amount for federal standard filers who itemize in North Carolina
+ND,Federal taxable income,"Federal $1,000/$2,000 deduction","Deduction, 0.5% floor",Federal 2/37 limit,,
+OH,Federal AGI,Nothing,No deduction,None,,
+OK,Federal AGI,Nothing,"Deduction, 0.5% floor",Federal 2/37 limit,,
+OR,Federal taxable income,"Federal $1,000/$2,000 deduction + Can itemize on state return","Deduction, 0.5% floor",Federal 2/37 limit,Yes,Whether Oregon itemizers can also keep the federal non-itemizer deduction
+PA,Own base,Nothing,No deduction,None,,
+RI,Federal AGI,Nothing,No deduction,None,,Possible effect through Rhode Island alternative minimum tax
+SC,Federal AGI,Nothing,No deduction,None,,
+SD,No wage income tax,No wage income tax,No wage income tax,No wage income tax,,
+TN,No wage income tax,No wage income tax,No wage income tax,No wage income tax,,
+TX,No wage income tax,No wage income tax,No wage income tax,No wage income tax,,
+UT,Federal AGI,Nothing,"Credit, 0.5% floor",Federal 2/37 limit,,
+VT,Federal AGI,Own credit,Credit,None,,Whether the 0.5% floor reduces the charitable credit
+VA,Federal AGI,Nothing,"Deduction, 0.5% floor",Own limit,,
+WA,No wage income tax,No wage income tax,No wage income tax,No wage income tax,,
+WV,Federal AGI,Nothing,No deduction,None,,
+WI,Federal AGI,Own credit,Credit,Own limit,,
+WY,No wage income tax,No wage income tax,No wage income tax,No wage income tax,,

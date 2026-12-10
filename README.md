@@ -62,3 +62,17 @@ PY=.venv-2191/bin/python microcosm/run_grid.sh <configuration>...
 ```
 
 Record-level model output stays out of the repository (`microcosm/cache/` is git-ignored); only aggregate tables are committed. Charitable giving in Microcosm is imputed, so measures that depend on what a unit already gives (the saving on its next gift, and the share of gifts taxes pay for) carry that imputation. The first-$100 and 2%-of-income measures do not.
+
+## Giving subsidy by state (post figures)
+
+The post's headline measure is the income tax a tax unit saves on what it gives, summed over all tax units and divided by all their gifts: cents of tax saved per dollar given, at the gifts Microcosm imputes (`average_<tax>` in the aggregate tables). For the map and state table, every tax unit sits in each state in turn (`states-population-constant.csv`), so states differ only by their rules. At policyengine-us 2.191.0, under 2026 law, state income tax falls by 7.3 cents per dollar given under Oregon's rules, 7.0 under California's and 5.6 under Hawaii's; across households in their own states, state income tax falls by 2.66 cents and federal income tax by 17.57 cents per dollar given (2.83 and 18.73 in 2025). Microcosm's tax units give $405.6 billion in 2026.
+
+`aggregate.py` also reports the gift-weighted saving on a unit's next $100 (`last_dollar_<tax>_gift_weighted`). It ranks states almost the same way (Spearman 0.96), but a $100 step that tips a unit into or out of itemizing moves its federal and state taxes in opposite directions by far more than $100, so a handful of records swing the state-only figure: under Colorado's rules, 24 of 16,669 giving records move it from 1.6 cents to -0.4 cents, while their federal and state saving together stays positive. The post uses the average measure, which spreads such a step over the whole gift.
+
+Income bands with fewer than 30 giving records stay off the charts (`MIN_GIVER_RECORDS`); every row of the tables reports its sample and giving record counts. `results/law-labels-2026.csv` compresses each `law/` page into the short labels the post's table uses.
+
+```
+.venv-2191/bin/python -I microcosm/aggregate.py 2.191.0
+.venv-2191/bin/python -I scripts/post_figures.py 2.191.0
+python3 scripts/post_table.py
+```

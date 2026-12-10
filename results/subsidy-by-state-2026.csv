@@ -1,0 +1,52 @@
+state,name,state_cents,federal_cents,federal_state_cents,state_marginal_cents,itemizes_share
+OR,Oregon,7.3,19.1,26.5,7.7,0.141
+CA,California,7.0,18.5,25.5,7.3,0.108
+HI,Hawaii,5.6,18.6,24.2,6.3,0.111
+MA,Massachusetts,5.4,17.9,23.3,4.9,0.088
+DE,Delaware,4.9,18.3,23.2,5.2,0.099
+KS,Kansas,4.3,18.1,22.4,4.6,0.095
+DC,District of Columbia,4.0,18.5,22.5,5.6,0.109
+WI,Wisconsin,3.7,17.7,21.4,3.7,0.083
+MN,Minnesota,3.6,18.4,22.0,4.3,0.105
+GA,Georgia,3.5,18.0,21.5,4.5,0.09
+VA,Virginia,3.5,18.1,21.5,3.8,0.092
+AR,Arkansas,3.4,17.4,20.7,3.1,0.076
+AL,Alabama,3.0,17.9,20.9,3.0,0.089
+MD,Maryland,2.9,18.9,21.9,4.0,0.13
+NY,New York,2.9,18.1,21.0,3.3,0.093
+OK,Oklahoma,2.9,17.6,20.5,3.8,0.081
+MS,Mississippi,2.9,17.4,20.3,3.0,0.075
+MT,Montana,2.8,17.8,20.7,3.2,0.084
+NE,Nebraska,2.8,17.6,20.4,3.1,0.079
+MO,Missouri,2.7,17.6,20.3,3.1,0.079
+VT,Vermont,2.5,18.2,20.7,1.6,0.095
+ID,Idaho,2.5,17.8,20.3,2.9,0.084
+KY,Kentucky,2.5,17.3,19.8,2.8,0.074
+NM,New Mexico,2.2,17.6,19.8,2.8,0.079
+IA,Iowa,2.2,17.2,19.4,2.5,0.073
+NC,North Carolina,2.1,17.4,19.4,2.6,0.075
+AZ,Arizona,1.6,16.7,18.3,1.7,0.061
+CO,Colorado,1.3,17.4,18.7,-0.4,0.078
+ND,North Dakota,1.2,16.3,17.5,1.3,0.051
+UT,Utah,0.9,17.5,18.4,1.4,0.078
+ME,Maine,0.2,18.4,18.6,0.3,0.102
+WA,Washington,0.1,16.1,16.2,0.1,0.051
+IL,Illinois,0.0,17.9,17.9,0.0,0.089
+NJ,New Jersey,-0.0,17.9,17.9,-0.0,0.087
+CT,Connecticut,0.0,17.8,17.8,0.0,0.085
+IN,Indiana,0.0,17.7,17.7,0.0,0.084
+MI,Michigan,0.0,17.6,17.6,0.0,0.082
+RI,Rhode Island,-0.0,17.6,17.6,-0.0,0.079
+SC,South Carolina,0.0,17.5,17.5,0.0,0.078
+WV,West Virginia,-0.0,17.5,17.5,-0.0,0.078
+PA,Pennsylvania,0.0,17.1,17.1,0.0,0.07
+LA,Louisiana,-0.0,16.9,16.9,-0.0,0.065
+OH,Ohio,0.0,16.8,16.8,0.0,0.063
+TN,Tennessee,0.0,16.2,16.2,0.0,0.052
+NV,Nevada,0.0,16.0,16.0,0.0,0.048
+SD,South Dakota,0.0,16.0,16.0,0.0,0.049
+FL,Florida,0.0,15.9,15.9,0.0,0.047
+TX,Texas,0.0,15.9,15.9,0.0,0.047
+WY,Wyoming,0.0,15.9,15.9,0.0,0.047
+AK,Alaska,0.0,15.7,15.7,0.0,0.041
+NH,New Hampshire,0.0,15.7,15.7,0.0,0.042
