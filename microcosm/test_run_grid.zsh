@@ -15,11 +15,13 @@ setup() {  # a fresh copy of the runner in $T; stops the whole test if any setup
   cat > $T/py <<'EOF' || exit 2
 #!/bin/zsh -f
 # Stub interpreter: "-I -c ..." prints a version; "-I microcosm/grid.py <config>" ($3) acts per
-# GRID_MODE. LATE_AFTER_RUN=1 moves the stub clock past any deadline once a configuration finishes.
+# GRID_MODE. LATE_AFTER_RUN=1 moves the stub clock past any deadline once a configuration finishes;
+# STOP_DURING_RUN=1 touches STOP while a configuration runs.
 [[ $2 == -c ]] && { print 9.9.test; exit 0; }
 case ${GRID_MODE:-ok} in
   ok) mkdir -p microcosm/cache/9.9.test/$3 && print "{}" > microcosm/cache/9.9.test/$3/meta.json || exit 1
-      [[ ${LATE_AFTER_RUN:-0} = 1 ]] && touch $STUB_DIR/late ;;
+      [[ ${LATE_AFTER_RUN:-0} = 1 ]] && touch $STUB_DIR/late
+      [[ ${STOP_DURING_RUN:-0} = 1 ]] && touch microcosm/out/STOP ;;
   exit79) exit 79 ;;
 esac
 exit 0
@@ -36,7 +38,7 @@ n=$(grep -c slot $STUB_DIR/events)
 (( n > 5 )) && { print -r -- "stub heavy_run: over 5 calls" >&2; exit 1; }
 shift
 if [[ $n = 1 ]]; then
-  [[ ${HANG_AT_SLOT:-0} = 1 ]] && { /bin/sleep 300 & /bin/sleep 300; }
+  [[ ${HANG_AT_SLOT:-0} = 1 ]] && { /bin/sleep 300 & print $! > $STUB_DIR/child.pid; /bin/sleep 300; }
   [[ ${STOP_CLEAR_GATE:-0} = 1 ]] && touch microcosm/out/STOP
   [[ ${SLOT_MAKES_LATE:-0} = 1 ]] && touch $STUB_DIR/late
   if [[ ${REFUSE_FIRST:-0} = 1 ]]; then
@@ -139,6 +141,9 @@ cfgs=(cfg cfg2)
 setup; touch $T/HOLD; run HOLD=$T/HOLD SLEEP_CLEARS_HOLD=1 LATE_AFTER_RUN=1 WAIT_UNTIL=$(soon)
 [[ $rc = 0 && $ev == "sleep slot slot" && -e $T/microcosm/cache/9.9.test/cfg2/meta.json ]] && meta
 expect "the wait flag resets per configuration: a clear second start past the deadline runs" $?
+setup; run STOP_DURING_RUN=1
+[[ $rc = 0 && $ev == "slot" && $out == *"end cfg"* && $out == *"STOP file present; ending before cfg2"* && ! -e $T/microcosm/cache/9.9.test/cfg2 ]] && meta
+expect "STOP during a running configuration lets it finish and starts no other" $?
 cfgs=(cfg)
 setup; run GRID_SLEEP_S=0
 [[ $rc = 2 && $ev == "" && $out == *"GRID_SLEEP_S must be"* ]]; expect "a zero wait between checks is refused before anything runs" $?
@@ -150,6 +155,7 @@ setup; run REFUSE_FIRST=1 SLEEP_FAILS=1
 [[ $rc = 1 && $ev == "slot sleep" && $out == *"sleep failed"* ]]; expect "a failed retry sleep ends the batch, no second slot" $?
 limit=3
 setup; run HANG_AT_SLOT=1
-[[ $rc = 137 && $secs -lt 15 && $out == *"test timeout"* ]]; expect "the time limit ends a hung runner and its background child" $?
+[[ $rc = 137 && $secs -lt 15 && $out == *"test timeout"* && -s $T/child.pid ]] && ! kill -0 $(<$T/child.pid) 2>/dev/null
+expect "the time limit ends a hung runner and its background child" $?
 limit=60
 (( fail )) && { print "FAILED"; exit 1; } || print "all passed"

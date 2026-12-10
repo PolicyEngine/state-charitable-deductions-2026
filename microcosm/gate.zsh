@@ -12,9 +12,12 @@
 # NOW_HM (HHMM UTC), NOW_S (epoch).
 WS=${WS:-$HOME/reviews/fleet-ops/WRITE_STOP}
 MARGIN_FILE=${MARGIN_FILE:-$HOME/reviews/fleet-ops/fleet-margin-gb}
+# Free disk in GB (1e9 bytes), exact to the byte (nine decimals). df counts whole KiB, so this
+# never reads above grid.py's own figure, and the gate never passes a configuration that grid.py
+# would refuse at the same moment.
 free_gb() {
   if [ -n "${FREE_GB_OVERRIDE:-}" ]; then print -r -- "$FREE_GB_OVERRIDE"
-  else df -k ~ | tail -1 | awk '{printf "%.2f", $4*1024/1e9}'; fi
+  else df -k ~ | tail -1 | awk '{printf "%.9f", $4*1024/1e9}'; fi
 }
 # The one-minute load average from sysctl's "{ 1m 5m 15m }". Empty when sysctl fails or
 # prints anything else, which config_block_reason treats as a hold.

@@ -56,6 +56,13 @@ mkdir -p $T/bin; print -r -- '#!/bin/zsh -f
 print -r -- "{ 1.00 1.00 1.00 }"; exit ${SYSCTL_RC:-0}' > $T/bin/sysctl && chmod +x $T/bin/sysctl || { print -r -- "setup failed: stub sysctl"; exit 2; }
 check "stub sysctl exit 0 reads clear" clear "$(unset LOAD1_OVERRIDE LOADAVG_RAW; export PATH=$T/bin:$PATH SYSCTL_RC=0; FREE_GB_OVERRIDE=80 config_block_reason)"
 check "stub sysctl exit 1 holds the start" "unreadable" "$(unset LOAD1_OVERRIDE LOADAVG_RAW; export PATH=$T/bin:$PATH SYSCTL_RC=1; FREE_GB_OVERRIDE=80 config_block_reason)"
+# A stub df on PATH exercises the real disk read: 62986328 KiB is 64.497999872 GB, which must
+# hold a 64.5 line (rounding it to 64.50 would pass it), and 62988282 KiB (64.500000768) clears.
+print -r -- '#!/bin/zsh -f
+print "Filesystem 1024-blocks Used Available Capacity Mounted"; print "/dev/stub 1 1 ${DF_AVAIL_KIB:-0} 1% /"' > $T/bin/df && chmod +x $T/bin/df || { print -r -- "setup failed: stub df"; exit 2; }
+check "stub df 64.498 GB holds a 64.5 line" "under line" "$(unset FREE_GB_OVERRIDE; export PATH=$T/bin:$PATH DF_AVAIL_KIB=62986328; START_AT_GB=64.5 config_block_reason)"
+check "stub df one KiB under the line (64.499999744 GB) holds it" "under line" "$(unset FREE_GB_OVERRIDE; export PATH=$T/bin:$PATH DF_AVAIL_KIB=62988281; START_AT_GB=64.5 config_block_reason)"
+check "stub df 64.500001 GB clears a 64.5 line" clear "$(unset FREE_GB_OVERRIDE; export PATH=$T/bin:$PATH DF_AVAIL_KIB=62988282; START_AT_GB=64.5 config_block_reason)"
 check "invalid load override blocks" "unreadable" "$(LOAD1_OVERRIDE=0invalid FREE_GB_OVERRIDE=80 config_block_reason)"
 check "real load reads as a number" clear "$(unset LOAD1_OVERRIDE LOADAVG_RAW; LOAD_MAX=100000 FREE_GB_OVERRIDE=80 config_block_reason)"
 # gate_then.zsh, from a copy in the temp folder (so it reads the copy's out/STOP, never the

@@ -18,8 +18,14 @@
 # while the one-minute load average is 110 or more (or unreadable). heavy_run.sh can queue
 # for a slot, so microcosm/gate_then.zsh checks the gate and STOP again once the slot is ours.
 # WAIT_UNTIL bounds waiting: a configuration that waited at the gate, or was refused at its
-# slot, gives up once it passes, including while queued; one that found the gate clear starts
-# however late it is. GRID_SLEEP_S (default 300) is the wait between checks, at least 1.
+# slot, gives up at the first check after it passes. The runner checks it after each wait (so
+# at most GRID_SLEEP_S late), just before each slot request, and gate_then.zsh checks it once
+# heavy_run.sh grants the slot. The runner can't see heavy_run.sh's own queue, so a ticket
+# still queued at the deadline stays there until its slot comes; then it runs nothing and the
+# batch ends. A configuration that found the gate clear starts however late it is.
+# GRID_SLEEP_S (default 300) is the wait between checks, at least 1. Free disk can still fall
+# between gate_then.zsh's check and grid.py's own: grid.py then exits before writing meta.json
+# and the batch ends, as for any failed configuration.
 # A configuration that ends without its meta.json failed: the batch stops there.
 # Touch microcosm/out/STOP to end the batch before its next configuration. The runner checks
 # STOP before each slot request and gate_then.zsh checks it once the slot is granted; a STOP
