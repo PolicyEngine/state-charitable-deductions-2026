@@ -1,0 +1,97 @@
+{
+  "type": "bar",
+  "orientation": "horizontal",
+  "stacked": true,
+  "title": "Income tax saved per $1 given to charity, by income, 2026",
+  "subtitle": "Cents per $1 given, for all US tax units in their own states, by adjusted gross income",
+  "xKey": "income",
+  "series": [
+    {
+      "key": "federal",
+      "name": "Federal income tax",
+      "color": "primary"
+    },
+    {
+      "key": "state",
+      "name": "State income tax",
+      "color": "tertiary"
+    }
+  ],
+  "data": [
+    {
+      "income": "$0-10k",
+      "federal": 0.0,
+      "state": 0.0
+    },
+    {
+      "income": "$10-20k",
+      "federal": 0.1,
+      "state": 0.0
+    },
+    {
+      "income": "$20-30k",
+      "federal": 0.7,
+      "state": 0.3
+    },
+    {
+      "income": "$30-40k",
+      "federal": 3.2,
+      "state": 1.0
+    },
+    {
+      "income": "$40-50k",
+      "federal": 2.2,
+      "state": 0.6
+    },
+    {
+      "income": "$50-75k",
+      "federal": 3.5,
+      "state": 1.0
+    },
+    {
+      "income": "$75-100k",
+      "federal": 5.2,
+      "state": 1.1
+    },
+    {
+      "income": "$100-150k",
+      "federal": 7.4,
+      "state": 2.3
+    },
+    {
+      "income": "$150-200k",
+      "federal": 11.6,
+      "state": 2.3
+    },
+    {
+      "income": "$200-300k",
+      "federal": 11.9,
+      "state": 2.8
+    },
+    {
+      "income": "$300-500k",
+      "federal": 16.1,
+      "state": 2.4
+    },
+    {
+      "income": "$500k-1M",
+      "federal": 21.1,
+      "state": 2.5
+    },
+    {
+      "income": "$1-2M",
+      "federal": 26.8,
+      "state": 3.7
+    },
+    {
+      "income": "$2M+",
+      "federal": 31.3,
+      "state": 3.8
+    }
+  ],
+  "format": {
+    "decimals": 1,
+    "suffix": "¢"
+  },
+  "source": "PolicyEngine US 2.191.0 on Microcosm microdata"
+}

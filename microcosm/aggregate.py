@@ -23,8 +23,8 @@ Measures, per tax unit, for each tax:
 
 last_dollar gift-weighted rates weight each tax unit by weight x what it gives,
 so they answer "per extra dollar Americans give, how much tax falls?" at the
-gifts Microcosm imputes. The post headlines last_dollar_state_gift_weighted
-from the state placements.
+gifts Microcosm imputes. The post headlines average_state from the state
+placements; the README explains why it prefers the average.
 
 All statistics use tax-unit weights through microdf's MicroSeries. Rates
 called "gift-weighted" divide total saving by total gifts. Counts of sample

@@ -73,6 +73,6 @@ Income bands with fewer than 30 giving records stay off the charts (`MIN_GIVER_R
 
 ```
 .venv-2191/bin/python -I microcosm/aggregate.py 2.191.0
-.venv-2191/bin/python -I scripts/post_figures.py 2.191.0
+.venv-2191/bin/python -I scripts/post_charts.py 2.191.0
 python3 scripts/post_table.py
 ```

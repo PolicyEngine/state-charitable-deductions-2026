@@ -1,6 +1,6 @@
 """Print the post's state table: each state's giving subsidy beside its rules.
 
-Joins results/subsidy-by-state-2026.csv (scripts/post_figures.py) with
+Joins results/subsidy-by-state-2026.csv (scripts/post_charts.py) with
 results/law-labels-2026.csv (short labels from the law/ pages). States that
 give nothing for an ordinary cash gift share a row.
 
@@ -12,16 +12,22 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sub = {r["state"]: r for r in csv.DictReader(open(ROOT / "results/subsidy-by-state-2026.csv"))}
 law = {r["state"]: r for r in csv.DictReader(open(ROOT / "results/law-labels-2026.csv"))}
-STD = {"Federal $1,000/$2,000 deduction": "New federal deduction", "Own deduction": "State deduction",
-       "Own credit": "State credit", "Can itemize on state return": "May itemize on state return",
-       "Nothing": "Nothing"}
-ITEM = {"Deduction, 0.5% floor": "Deduction above 0.5% floor", "Deduction, 0.5% floor (likely)": "Deduction above 0.5% floor",
-        "Deduction, no floor": "Deduction, no floor", "Deduction, own floor": "Deduction above 1% floor",
-        "Credit": "Credit", "Credit, 0.5% floor": "Credit above 0.5% floor", "No deduction": "Nothing"}
+STD = {"Federal $1,000/$2,000 deduction": "Federal deduction", "Own deduction": "State deduction",
+       "Own credit": "State credit", "Can itemize on state return": "Can itemize for state",
+       "Nothing": "None"}
+ITEM = {"Deduction, 0.5% floor": "Deduction, 0.5% floor", "Deduction, 0.5% floor (likely)": "Deduction, 0.5% floor",
+        "Deduction, no floor": "Deduction, no floor", "Deduction, own floor": "Deduction, 1% floor",
+        "Credit": "Credit", "Credit, 0.5% floor": "Credit, 0.5% floor", "No deduction": "None"}
+
+
+# Limits at high incomes that cut a state's figure well below its rate (law/ pages).
+HIGH_INCOME = {"CO": "; none at income of $300,000+", "ME": "; capped, phased out by income",
+               "NY": "; half or a quarter above $1 million", "UT": "; phased out by income"}
 
 
 def std(s):
-    return " + ".join(STD[p] for p in s.split(" + "))
+    parts = [STD[p] for p in s.split(" + ")]
+    return "; ".join(parts[:1] + [x[0].lower() + x[1:] for x in parts[1:]])
 
 
 def fmt(x):
@@ -37,16 +43,15 @@ for st, r in sub.items():
         none_tax.append(st)
     else:
         rows.append(r)
-print("| State | State income tax saved per $1 given | Federal and state | Filers who take the standard deduction | Filers who itemize |")
+print("| State | State tax saved per $1 given | Federal and state | Federal standard deduction | Federal itemizers |")
 print("| --- | --- | --- | --- | --- |")
 for r in rows:  # already ranked
     l = law[r["state"]]
     if l["starts_from"] == "No wage income tax":
-        s, i = "No wage income tax", "Capital gains tax deduction"
+        s = i = "Capital gains tax deduction"
     else:
         s, i = std(l["standard_filers"]), ITEM[l["itemizers"]]
-        if l["top_income_limit"] == "Add-back above $300k AGI":
-            i += ", none at income of $300,000 or more"
+        i += HIGH_INCOME.get(r["state"], "")
     print(f"| {r['name']} | {fmt(r['state_cents'])}¢ | {fmt(r['federal_state_cents'])}¢ | {s} | {i} |")
 
 
@@ -57,5 +62,5 @@ def group(codes, s, i):
     print(f"| {label} | 0¢ | {min(fs):.1f}¢ to {max(fs):.1f}¢ | {s} | {i} |")
 
 
-group(none_tax, "Nothing", "Nothing")
-group(none_wage, "No wage income tax", "No wage income tax")
+group(none_tax, "None", "None")
+group(none_wage, "No wage tax", "No wage tax")
