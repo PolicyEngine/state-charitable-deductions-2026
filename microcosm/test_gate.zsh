@@ -3,7 +3,7 @@
 # FREE_GB_OVERRIDE / LOAD1_OVERRIDE / LOADAVG_RAW / NOW_HM / NOW_S overrides. Never reads or touches the real
 # fleet-ops files. usage: zsh microcosm/test_gate.zsh
 cd "${0:A:h}/.."
-T=$(mktemp -d "${TMPDIR:-/tmp}/gate-test.XXXXXX")
+T=$(mktemp -d "${TMPDIR:-/tmp}/gate-test.XXXXXX") && [ -d "$T" ] && [ "$T" != / ] || { print -r -- "setup failed: no temp folder"; exit 2; }
 export WS=$T/WRITE_STOP MARGIN_FILE=$T/fleet-margin-gb HOLD=$T/HOLD LOAD1_OVERRIDE=10.00
 source microcosm/gate.zsh
 fail=0
@@ -53,7 +53,7 @@ check "truncated load read blocks" "unreadable" "$(unset LOAD1_OVERRIDE; LOADAVG
 check "failed sysctl blocks despite good-looking output" "unreadable" "$(unset LOAD1_OVERRIDE; LOADAVG_RAW='{ 1.00 1.00 1.00 }' LOADAVG_RC=1 FREE_GB_OVERRIDE=80 config_block_reason)"
 # A stub sysctl on PATH exercises the real read: valid output with exit 1 must hold the start.
 mkdir -p $T/bin; print -r -- '#!/bin/zsh -f
-print -r -- "{ 1.00 1.00 1.00 }"; exit ${SYSCTL_RC:-0}' > $T/bin/sysctl; chmod +x $T/bin/sysctl
+print -r -- "{ 1.00 1.00 1.00 }"; exit ${SYSCTL_RC:-0}' > $T/bin/sysctl && chmod +x $T/bin/sysctl || { print -r -- "setup failed: stub sysctl"; exit 2; }
 check "stub sysctl exit 0 reads clear" clear "$(unset LOAD1_OVERRIDE LOADAVG_RAW; export PATH=$T/bin:$PATH SYSCTL_RC=0; FREE_GB_OVERRIDE=80 config_block_reason)"
 check "stub sysctl exit 1 holds the start" "unreadable" "$(unset LOAD1_OVERRIDE LOADAVG_RAW; export PATH=$T/bin:$PATH SYSCTL_RC=1; FREE_GB_OVERRIDE=80 config_block_reason)"
 check "invalid load override blocks" "unreadable" "$(LOAD1_OVERRIDE=0invalid FREE_GB_OVERRIDE=80 config_block_reason)"

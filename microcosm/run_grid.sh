@@ -48,14 +48,14 @@ for c in "$@"; do
       print -r -- "$(date -u +%FT%TZ) waiting before $c: $reason"
       sleep $GRID_SLEEP_S; waited=1
     done
-    # Just before asking for a slot: STOP every time, and WAIT_UNTIL after any wait, since
-    # either can change during a sleep that ends with the gate clear.
-    [ -e microcosm/out/STOP ] && { print -r -- "$(date -u +%FT%TZ) STOP file present; ending before $c"; exit 0; }
-    if [ $waited = 1 ] && [ "$(date +%s)" -ge "$WAIT_UNTIL" ]; then print -r -- "$(date -u +%FT%TZ) gave up waiting before $c (deadline passed while waiting)"; exit 1; fi
     print -r -- "$(date -u +%FT%TZ) start $c at policyengine-us $VER (free $(free_gb) GB)"
     # gate_then.zsh checks the gate again once heavy_run.sh hands over a slot; if it has
     # closed, it leaves GATE_REFUSED_FILE and runs nothing.
     rm -f "$GATE_REFUSED_FILE"
+    # Last, just before asking for a slot: WAIT_UNTIL after any wait, then STOP, since either
+    # can change during a sleep that ends with the gate clear.
+    if [ $waited = 1 ] && [ "$(date +%s)" -ge "$WAIT_UNTIL" ]; then print -r -- "$(date -u +%FT%TZ) gave up waiting before $c (deadline passed while waiting)"; exit 1; fi
+    [ -e microcosm/out/STOP ] && { print -r -- "$(date -u +%FT%TZ) STOP file present; ending before $c"; exit 0; }
     HEAVY_CAP_MB=24576 "$HEAVY_RUN" "giving-$VER-$c" zsh -f microcosm/gate_then.zsh $PY -I microcosm/grid.py "$c" \
       2>>microcosm/out/grid.err
     rc=$?
