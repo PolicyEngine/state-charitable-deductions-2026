@@ -42,13 +42,17 @@ def write(config, describe_obs=True, state=None):
         df.to_pickle(d / f"{name}.pkl.gz", compression="gzip")
     (d / "meta.json").write_text("{}")
 write("actual-2026-core"); write("state-TX", state="TX"); write("actual-2026-decomp")
+# An observed-only configuration: with no zero-giving runs, the itemizer share must stay blank.
+write("actual-2025")
+for f in (root / "actual-2025").glob("zero*.pkl.gz"): f.unlink()
 r = subprocess.run([sys.executable, "-I", str(repo / "microcosm/aggregate.py"), ver], capture_output=True, text=True)
 print(r.stdout, r.stderr[-2000:])
 out = repo / "microcosm/results" / ver
 nat = pd.read_csv(out / "national.csv"); st = pd.read_csv(out / "states-population-constant.csv")
 dec = pd.read_csv(out / "decomposition-2026.csv")
 d170 = dec[(dec.reform == "no_170p") & (dec.table == "all")]
-a = nat[(nat.table == "all")].iloc[0]
+a = nat[(nat.table == "all") & (nat.config == "actual-2026-core")].iloc[0]
+obs_only = nat[(nat.table == "all") & (nat.config == "actual-2025")]
 wi = (w * item).sum() / w.sum(); wi0 = (w * item0).sum() / w.sum()
 checks = {
   "first_dollar_state_mean == 0.05": abs(a.first_dollar_state_mean - ST) < 1e-3,
@@ -63,6 +67,7 @@ checks = {
   "state table present": len(st) == 3 and st.placed_in.iloc[0] == "TX",
   "state itemizer share at zero giving": abs(st[st.table == "all"].itemizes_at_zero_share.iloc[0] - wi0) < 2e-6 and abs(wi0 - wi) > 0.05,
   "national itemizer share at zero giving": abs(a.itemizes_at_zero_share - wi0) < 2e-6,
+  "itemizer share blank without zero-giving runs": len(obs_only) == 1 and pd.isna(obs_only.itemizes_at_zero_share.iloc[0]),
   "itemizer share blank without a described zero scenario": len(d170) == 1 and ("itemizes_at_zero_share" not in dec or pd.isna(d170.itemizes_at_zero_share.iloc[0])),
   "decomposition has first-dollar measures": len(d170) == 1 and "first_dollar_state_mean" in dec and abs(d170.first_dollar_state_mean.iloc[0] - ST) < 1e-3,
   "decomposition has last-dollar measures": len(d170) == 1 and "last_dollar_total_mean" in dec and abs(d170.last_dollar_total_mean.iloc[0] - (ST + LOC + FED * wi)) < 2e-3,

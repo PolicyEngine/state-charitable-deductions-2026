@@ -8,19 +8,24 @@
 #     plus 0.35 kept for Fiscal Lab's A2. The margin file is read at every check;
 #     a missing, unreadable, non-numeric or over-2-hour-old file holds the start.
 # Overrides for tests only: FREE_GB_OVERRIDE, LOAD1_OVERRIDE, LOADAVG_RAW (what sysctl -n vm.loadavg
-# prints, e.g. "{ 1.50 2.50 3.50 }"), NOW_HM (HHMM UTC), NOW_S (epoch).
+# prints, e.g. "{ 1.50 2.50 3.50 }"), LOADAVG_RC (that command's exit status, default 0),
+# NOW_HM (HHMM UTC), NOW_S (epoch).
 WS=${WS:-$HOME/reviews/fleet-ops/WRITE_STOP}
 MARGIN_FILE=${MARGIN_FILE:-$HOME/reviews/fleet-ops/fleet-margin-gb}
 free_gb() {
   if [ -n "${FREE_GB_OVERRIDE:-}" ]; then print -r -- "$FREE_GB_OVERRIDE"
   else df -k ~ | tail -1 | awk '{printf "%.2f", $4*1024/1e9}'; fi
 }
-# The one-minute load average: the second field of "{ 1m 5m 15m }". Empty if unreadable.
+# The one-minute load average from sysctl's "{ 1m 5m 15m }". Empty when sysctl fails or
+# prints anything else, which config_block_reason treats as a hold.
 load1() {
   if [ -n "${LOAD1_OVERRIDE:-}" ]; then print -r -- "$LOAD1_OVERRIDE"; return; fi
-  local raw
-  if (( ${+LOADAVG_RAW} )); then raw=$LOADAVG_RAW; else raw=$(sysctl -n vm.loadavg 2>/dev/null); fi
-  print -r -- "$raw" | awk '$1 == "{" {print $2}'
+  local raw rc
+  if (( ${+LOADAVG_RAW} )); then raw=$LOADAVG_RAW; rc=${LOADAVG_RC:-0}
+  else raw=$(sysctl -n vm.loadavg 2>/dev/null); rc=$?; fi
+  [ "$rc" = 0 ] || return 0
+  [[ $raw == '{ '<->.<->' '<->.<->' '<->.<->' }'(' '|) ]] || return 0
+  print -r -- "$raw" | awk '{print $2}'
 }
 now_hm() { print -r -- "${NOW_HM:-$(date -u +%H%M)}"; }
 now_s() { print -r -- "${NOW_S:-$(date +%s)}"; }

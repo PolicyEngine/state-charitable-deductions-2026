@@ -9,5 +9,11 @@
 # for a niced start, 71 and 137), so run_grid.sh can't mistake its codes for this one.
 source "${0:A:h}/gate.zsh"
 reason=$(config_block_reason)
-[ -n "$reason" ] && { print -r -- "$(date -u +%FT%TZ) gate closed when the heavy slot came free: $reason" >&2; exit 79; }
+# GATE_REFUSED_FILE (set by run_grid.sh) records the refusal apart from the exit status,
+# so a command that happens to exit 79 doesn't read as a refusal.
+if [ -n "$reason" ]; then
+  [ -n "${GATE_REFUSED_FILE:-}" ] && : > "$GATE_REFUSED_FILE"
+  print -r -- "$(date -u +%FT%TZ) gate closed when the heavy slot came free: $reason" >&2
+  exit 79
+fi
 exec "$@"

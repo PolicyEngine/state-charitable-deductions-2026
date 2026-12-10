@@ -31,6 +31,9 @@ set_py() {
 set_py ${PY:-.venv/bin/python}
 export START_AT_GB=${START_AT_GB:-64.5}
 WAIT_UNTIL=${WAIT_UNTIL:-$(( $(date +%s) + 172800 ))}
+HEAVY_RUN=${HEAVY_RUN:-$HOME/reviews/us-hub/scripts/heavy_run.sh}   # tests substitute a stub
+GRID_SLEEP_S=${GRID_SLEEP_S:-300}
+export GATE_REFUSED_FILE=$PWD/microcosm/out/gate-refused.$$
 source microcosm/gate.zsh
 over=0
 for c in "$@"; do
@@ -42,15 +45,21 @@ for c in "$@"; do
       if [ "$(date +%s)" -ge "$WAIT_UNTIL" ]; then print -r -- "$(date -u +%FT%TZ) gave up waiting before $c ($reason)"; exit 1; fi
       [ -e microcosm/out/STOP ] && { print -r -- "$(date -u +%FT%TZ) STOP file present; ending before $c"; exit 0; }
       print -r -- "$(date -u +%FT%TZ) waiting before $c: $reason"
-      sleep 300
+      sleep $GRID_SLEEP_S
     done
     print -r -- "$(date -u +%FT%TZ) start $c at policyengine-us $VER (free $(free_gb) GB)"
-    # gate_then.zsh checks the gate again once heavy_run.sh hands over a slot (exit 79: closed).
-    HEAVY_CAP_MB=24576 ~/reviews/us-hub/scripts/heavy_run.sh "giving-$VER-$c" zsh -f microcosm/gate_then.zsh $PY -I microcosm/grid.py "$c" \
+    # gate_then.zsh checks the gate again once heavy_run.sh hands over a slot; if it has
+    # closed, it leaves GATE_REFUSED_FILE and runs nothing.
+    rm -f "$GATE_REFUSED_FILE"
+    HEAVY_CAP_MB=24576 "$HEAVY_RUN" "giving-$VER-$c" zsh -f microcosm/gate_then.zsh $PY -I microcosm/grid.py "$c" \
       2>>microcosm/out/grid.err
     rc=$?
-    if [ $rc = 79 ] && [ ! -e "$C/$c/meta.json" ]; then
-      print -r -- "$(date -u +%FT%TZ) gate closed when the heavy slot came free; $c waits again"; continue
+    if [ -e "$GATE_REFUSED_FILE" ] && [ ! -e "$C/$c/meta.json" ]; then
+      rm -f "$GATE_REFUSED_FILE"
+      print -r -- "$(date -u +%FT%TZ) gate closed when the heavy slot came free; $c waits again"
+      [ -e microcosm/out/STOP ] && { print -r -- "$(date -u +%FT%TZ) STOP file present; ending before $c"; exit 0; }
+      if [ "$(date +%s)" -ge "$WAIT_UNTIL" ]; then print -r -- "$(date -u +%FT%TZ) gave up waiting before $c (gate closed at the slot)"; exit 1; fi
+      sleep $GRID_SLEEP_S; continue
     fi
     break
   done
