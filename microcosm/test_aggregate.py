@@ -62,6 +62,8 @@ checks = {
   "share_state_local == 0.06": abs(a.share_state_local_gift_weighted - (ST + LOC)) < 1e-3,
   "average_state == 0.05": abs(a.average_state - ST) < 1e-3,
   "last_dollar_total_mean": abs(a.last_dollar_total_mean - (ST + LOC + FED * wi)) < 2e-3,
+  "last_dollar_federal_state_mean == federal + state": abs(a.last_dollar_federal_state_mean - (ST + FED * wi)) < 2e-3
+      and abs(a.last_dollar_federal_state_mean - a.last_dollar_federal_mean - a.last_dollar_state_mean) < 2e-4,
   "itemizer row federal first dollar == 0.22": abs(nat[(nat.table == "itemizer status") & (nat.group == "itemizes")].first_dollar_federal_mean.iloc[0] - FED) < 1e-3,
   "share units exclude AGI<=0": a.share_units_m == round(float(w[agi > 0].sum()) / 1e6, 3) and a.share_units_m < round(float(w.sum()) / 1e6, 3),
   "state table present": len(st[st.table.isin(["all", "itemizer status"])]) == 3 and st.placed_in.iloc[0] == "TX",

@@ -2,7 +2,8 @@
 
 Taxes per tax unit: federal (income_tax), state (state_income_tax, after
 refundable credits), local (local_income_tax_before_refundable_credits),
-state_local (state + local) and total (all three). In policyengine-us 2.2.2,
+state_local (state + local), federal_state (federal + state, the pair the post
+charts) and total (all three). In policyengine-us 2.2.2,
 NYC and Maryland county tax sit inside state_income_tax, so for that version
 only state_local and total mean the same thing as in 2.154.1.
 
@@ -47,7 +48,7 @@ CACHE = HERE / "cache" / VERSION
 RESULTS = HERE / "results" / VERSION
 COLS = {"federal": "income_tax", "state": "state_income_tax",
         "local": "local_income_tax_before_refundable_credits"}
-TAXES = ["federal", "state", "local", "state_local", "total"]
+TAXES = ["federal", "state", "local", "state_local", "federal_state", "total"]
 AGI_BANDS = [-np.inf, 0, 25e3, 50e3, 75e3, 100e3, 200e3, 500e3, 1e6, np.inf]
 AGI_LABELS = ["under $0", "$0-25k", "$25-50k", "$50-75k", "$75-100k", "$100-200k",
               "$200-500k", "$500k-1M", "$1M+"]
@@ -69,6 +70,7 @@ def taxes(df):
     """The five tax measures for one scenario, as float64 arrays."""
     out = {k: df[c].to_numpy(dtype=np.float64) for k, c in COLS.items()}
     out["state_local"] = out["state"] + out["local"]
+    out["federal_state"] = out["federal"] + out["state"]
     out["total"] = out["federal"] + out["state_local"]
     return out
 

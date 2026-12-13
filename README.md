@@ -69,10 +69,13 @@ The post's headline measure is the income tax a tax unit saves on what it gives,
 
 `aggregate.py` also reports the gift-weighted saving on a unit's next $100 (`last_dollar_<tax>_gift_weighted`). It ranks states almost the same way (Spearman 0.96), but a $100 step that tips a unit into or out of itemizing moves its federal and state taxes in opposite directions by far more than $100, so a handful of records swing the state-only figure: under Colorado's rules, 24 of 16,669 giving records move it from 1.6 cents to -0.4 cents, while their federal and state saving together stays positive. The post uses the average measure, which spreads such a step over the whole gift.
 
+The post's next-dollar chart asks GiveCalc's question of the whole population: how much income tax a tax unit saves on the next dollar it gives. For each tax unit, `aggregate.py` divides the fall in federal plus state income tax from $100 more in cash gifts by $100 (`last_dollar_federal_state`). The chart averages that over all tax units in each income band, givers or not (`last_dollar_federal_state_mean`). It shows federal and state together, because a few records' state income tax jumps by far more than $100 when they give $100 more, which swings the state part alone: in policyengine-us 2.191.0, state income tax rises by $427 to $899 for two Maryland records and one each in Nebraska and DC, and falls by $231 and $263 for two Virginia records. Without one of the Maryland records, the state part for $150,000 to $200,000 moves from 0.2 to 1.4 cents. `microcosm/next_dollar_check.py` drops, in each band, the record that moves the combined figure most (`next-dollar-check.csv`). That moves it by 0.1 cents or less in 11 of the 15 bands, by 0.25 and 0.36 cents for $500,000 to $1 million and $1 million to $2 million, from 18.0 to 19.2 cents for $150,000 to $200,000, and from 30.7 to 32.2 cents for $2 million or more (203 records). In Microcosm, 88% of tax units with adjusted gross income of $50,000 to $75,000 give nothing, and their next dollar would save them 11.9 cents of federal income tax under the 2026 deduction for filers who don't itemize; givers at that income would save 7.3 cents.
+
 Income bands with fewer than 30 giving records stay off the charts (`MIN_GIVER_RECORDS`); every row of the tables reports its sample and giving record counts. `results/law-labels-2026.csv` compresses each `law/` page into the short labels the post's table uses.
 
 ```
 .venv-2191/bin/python -I microcosm/aggregate.py 2.191.0
+.venv-2191/bin/python -I microcosm/next_dollar_check.py 2.191.0
 .venv-2191/bin/python -I scripts/post_charts.py 2.191.0
 python3 scripts/post_table.py
 ```

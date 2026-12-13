@@ -134,6 +134,28 @@ def federal_change(n):
     }
 
 
+def next_dollar_by_income(n):
+    """Federal and state income tax saved on each tax unit's next $100 given (aggregate.py's
+    last_dollar), averaged over all tax units at each income, givers or not: the rate GiveCalc
+    charts for one household. Federal and state go together because a $100 step that tips a
+    unit into or out of itemizing moves the two in opposite directions (see the README)."""
+    d = bands(n[n.config == CORE], negative=True)
+    return {
+        "type": "bar", "orientation": "horizontal", "legend": False,
+        "title": "Income tax saved on the next $1 given to charity, by income, 2026",
+        "subtitle": "Federal and state income tax, averaged over all US tax units in their own states, "
+                    "by adjusted gross income",
+        "xKey": "income",
+        "series": [{"key": "saved", "name": "Federal and state income tax", "color": "primary"}],
+        "data": [{"income": label(r.group),
+                  "saved": cents(r.last_dollar_federal_state_mean)}
+                 for r in d.itertuples()],
+        "yLabel": "Cents saved on the next $1 given",
+        "format": {"decimals": 1, "suffix": "¢"},
+        "source": SOURCE,
+    }
+
+
 def state_by_income(default="OR"):
     s = pd.read_csv(RES / "states-population-constant.csv")
     f = bands(s, negative=True)
@@ -181,7 +203,8 @@ def main():
     national = cents(n[(n.config == CORE) & (n.table == "all")].average_state.iloc[0])
     OUT.mkdir(parents=True, exist_ok=True)
     charts = {"state-subsidy-map": state_map(t, national), "subsidy-by-income": by_income(n),
-              "federal-2025-2026": federal_change(n), "state-subsidy-by-income": state_by_income(),
+              "federal-2025-2026": federal_change(n), "next-dollar-by-income": next_dollar_by_income(n),
+              "state-subsidy-by-income": state_by_income(),
               "gifts-by-income": gifts_by_income(n)}
     for name, spec in charts.items():
         (OUT / f"{name}.json").write_text(json.dumps(spec, indent=2, ensure_ascii=False) + "\n")
