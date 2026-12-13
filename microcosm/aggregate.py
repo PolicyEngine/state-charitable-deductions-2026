@@ -2,7 +2,8 @@
 
 Taxes per tax unit: federal (income_tax), state (state_income_tax, after
 refundable credits), local (local_income_tax_before_refundable_credits),
-state_local (state + local) and total (all three). In policyengine-us 2.2.2,
+state_local (state + local), federal_state (federal + state, the pair the post
+charts) and total (all three). In policyengine-us 2.2.2,
 NYC and Maryland county tax sit inside state_income_tax, so for that version
 only state_local and total mean the same thing as in 2.154.1.
 
@@ -47,7 +48,7 @@ CACHE = HERE / "cache" / VERSION
 RESULTS = HERE / "results" / VERSION
 COLS = {"federal": "income_tax", "state": "state_income_tax",
         "local": "local_income_tax_before_refundable_credits"}
-TAXES = ["federal", "state", "local", "state_local", "total"]
+TAXES = ["federal", "state", "local", "state_local", "federal_state", "total"]
 AGI_BANDS = [-np.inf, 0, 25e3, 50e3, 75e3, 100e3, 200e3, 500e3, 1e6, np.inf]
 AGI_LABELS = ["under $0", "$0-25k", "$25-50k", "$50-75k", "$75-100k", "$100-200k",
               "$200-500k", "$500k-1M", "$1M+"]
@@ -66,9 +67,10 @@ def load(config, name):
 
 
 def taxes(df):
-    """The five tax measures for one scenario, as float64 arrays."""
+    """The six tax measures for one scenario, as float64 arrays."""
     out = {k: df[c].to_numpy(dtype=np.float64) for k, c in COLS.items()}
     out["state_local"] = out["state"] + out["local"]
+    out["federal_state"] = out["federal"] + out["state"]
     out["total"] = out["federal"] + out["state_local"]
     return out
 
@@ -139,45 +141,48 @@ def summarize(df, group_cols, label):
     for key, g in groups:
         w = g["weight"].to_numpy(dtype=float)
         row = {"table": label, "group": key if isinstance(key, str) else " / ".join(map(str, np.atleast_1d(key))),
-               "records": len(g), "tax_units_m": round(float(w.sum()) / 1e6, 3)}
+               "records": len(g), "tax_units_m": round(float(w.sum()) / 1e6, 6)}
         if "itemizes_at_zero" in g:
             # Share of tax units that itemize on the federal return when nobody gives.
             row["itemizes_at_zero_share"] = round(float(w[g["itemizes_at_zero"].to_numpy()].sum() / w.sum()), 6)
+        # Rates, counts (millions) and totals (billions) keep six decimals so each chart
+        # rounds once. At four decimals for rates and two for gift totals, 26 bars of the
+        # post's charts showed 0.1 cents off and one showed $0.1 billion off.
         for tag in ["first_dollar", "last_dollar"]:
             for k in TAXES:
                 c = f"{tag}_{k}"
                 if c not in g:
                     continue
                 s = ms(g[c].values, w)
-                row[f"{c}_mean"] = round(float(s.mean()), 4)
+                row[f"{c}_mean"] = round(float(s.mean()), 6)
                 row[f"{c}_share_positive"] = round(float((s > 0.005).mean()), 4)
         if "share_gift" in g:
             gives = g["share_gift"].to_numpy(dtype=float) > 0
             gw = w[gives]
             gift_total = float(ms(g["share_gift"].values[gives], gw).sum())
-            row["share_units_m"] = round(float(gw.sum()) / 1e6, 3)
-            row["share_gifts_b"] = round(gift_total / 1e9, 2)
+            row["share_units_m"] = round(float(gw.sum()) / 1e6, 6)
+            row["share_gifts_b"] = round(gift_total / 1e9, 6)
             for k in TAXES:
                 saved = g[f"share_saved_{k}"].to_numpy(dtype=float)[gives]
-                row[f"share_{k}_gift_weighted"] = round(float(ms(saved, gw).sum()) / max(gift_total, 1.0), 4)
+                row[f"share_{k}_gift_weighted"] = round(float(ms(saved, gw).sum()) / max(gift_total, 1.0), 6)
                 rate = saved / g["share_gift"].to_numpy(dtype=float)[gives]
-                row[f"share_{k}_unit_mean"] = round(float(ms(rate, gw).mean()), 4)
+                row[f"share_{k}_unit_mean"] = round(float(ms(rate, gw).mean()), 6)
         if "saved_total" in g:
             gives = g["gift"].to_numpy(dtype=float) > 0
             gift_total = float(ms(g["gift"].values, w).sum())
-            row["givers_m"] = round(float(w[gives].sum()) / 1e6, 3)
-            row["gifts_b"] = round(gift_total / 1e9, 2)
+            row["givers_m"] = round(float(w[gives].sum()) / 1e6, 6)
+            row["gifts_b"] = round(gift_total / 1e9, 6)
             for k in TAXES:
                 saved = float(ms(g[f"saved_{k}"].values, w).sum())
-                row[f"saved_{k}_b"] = round(saved / 1e9, 3)
-                row[f"average_{k}"] = round(saved / max(gift_total, 1.0), 4)
+                row[f"saved_{k}_b"] = round(saved / 1e9, 6)
+                row[f"average_{k}"] = round(saved / max(gift_total, 1.0), 6)
             row["giver_records"] = int(gives.sum())
             if gives.any():
                 gwt = w * g["gift"].to_numpy(dtype=float)  # each unit counts by what it gives
                 for k in TAXES:
                     if f"last_dollar_{k}" in g:
                         row[f"last_dollar_{k}_gift_weighted"] = round(
-                            float(ms(g[f"last_dollar_{k}"].values, gwt).mean()), 4)
+                            float(ms(g[f"last_dollar_{k}"].values, gwt).mean()), 6)
         rows.append(row)
     return rows
 
