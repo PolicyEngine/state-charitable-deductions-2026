@@ -67,7 +67,7 @@ def load(config, name):
 
 
 def taxes(df):
-    """The five tax measures for one scenario, as float64 arrays."""
+    """The six tax measures for one scenario, as float64 arrays."""
     out = {k: df[c].to_numpy(dtype=np.float64) for k, c in COLS.items()}
     out["state_local"] = out["state"] + out["local"]
     out["federal_state"] = out["federal"] + out["state"]
@@ -145,13 +145,15 @@ def summarize(df, group_cols, label):
         if "itemizes_at_zero" in g:
             # Share of tax units that itemize on the federal return when nobody gives.
             row["itemizes_at_zero_share"] = round(float(w[g["itemizes_at_zero"].to_numpy()].sum() / w.sum()), 6)
+        # Rates keep six decimals so a chart rounds once, to a tenth of a cent;
+        # at four, 27 bars of the post's charts rounded twice and moved 0.1 cents.
         for tag in ["first_dollar", "last_dollar"]:
             for k in TAXES:
                 c = f"{tag}_{k}"
                 if c not in g:
                     continue
                 s = ms(g[c].values, w)
-                row[f"{c}_mean"] = round(float(s.mean()), 4)
+                row[f"{c}_mean"] = round(float(s.mean()), 6)
                 row[f"{c}_share_positive"] = round(float((s > 0.005).mean()), 4)
         if "share_gift" in g:
             gives = g["share_gift"].to_numpy(dtype=float) > 0
@@ -161,9 +163,9 @@ def summarize(df, group_cols, label):
             row["share_gifts_b"] = round(gift_total / 1e9, 2)
             for k in TAXES:
                 saved = g[f"share_saved_{k}"].to_numpy(dtype=float)[gives]
-                row[f"share_{k}_gift_weighted"] = round(float(ms(saved, gw).sum()) / max(gift_total, 1.0), 4)
+                row[f"share_{k}_gift_weighted"] = round(float(ms(saved, gw).sum()) / max(gift_total, 1.0), 6)
                 rate = saved / g["share_gift"].to_numpy(dtype=float)[gives]
-                row[f"share_{k}_unit_mean"] = round(float(ms(rate, gw).mean()), 4)
+                row[f"share_{k}_unit_mean"] = round(float(ms(rate, gw).mean()), 6)
         if "saved_total" in g:
             gives = g["gift"].to_numpy(dtype=float) > 0
             gift_total = float(ms(g["gift"].values, w).sum())
@@ -172,14 +174,14 @@ def summarize(df, group_cols, label):
             for k in TAXES:
                 saved = float(ms(g[f"saved_{k}"].values, w).sum())
                 row[f"saved_{k}_b"] = round(saved / 1e9, 3)
-                row[f"average_{k}"] = round(saved / max(gift_total, 1.0), 4)
+                row[f"average_{k}"] = round(saved / max(gift_total, 1.0), 6)
             row["giver_records"] = int(gives.sum())
             if gives.any():
                 gwt = w * g["gift"].to_numpy(dtype=float)  # each unit counts by what it gives
                 for k in TAXES:
                     if f"last_dollar_{k}" in g:
                         row[f"last_dollar_{k}_gift_weighted"] = round(
-                            float(ms(g[f"last_dollar_{k}"].values, gwt).mean()), 4)
+                            float(ms(g[f"last_dollar_{k}"].values, gwt).mean()), 6)
         rows.append(row)
     return rows
 

@@ -6,6 +6,10 @@ last_dollar_federal_state), averaged over all tax units in each fine income band
 For each band this writes:
   mean_cents          that average, in cents per dollar (the chart's bar)
   drop_one_cents      the average without the one record whose removal moves it most
+  average_cents       federal plus state tax saved per dollar already given
+                      (all savings over all gifts, the post's headline measure)
+  average_drop_one_cents
+                      that figure without the one giving record whose removal moves it most
   givers_share        weighted share of tax units with imputed gifts
   givers_federal_cents, nongivers_federal_cents
                       the federal part of the average for givers and for non-givers
@@ -43,10 +47,19 @@ def main():
         without = (mean * w.sum() - v * w) / (w.sum() - w)  # the mean with each record left out
         i = int(np.argmax(np.abs(without - mean)))
         gives = g["gift"].to_numpy(dtype=float) > 0
+        gift = g["gift"].to_numpy(dtype=float) * w
+        saved = g["saved_federal_state"].to_numpy(dtype=float) * w
+        average = saved.sum() / gift.sum() if gift.sum() > 0 else np.nan
+        if gives.sum() > 1:
+            avg_without = (saved.sum() - saved[gives]) / (gift.sum() - gift[gives])
+            avg_drop = float(avg_without[np.argmax(np.abs(avg_without - average))])
+        else:
+            avg_drop = np.nan
         fed = g["last_dollar_federal"].to_numpy(dtype=float)
         rows.append({
             "band": band, "records": len(g), "giver_records": int(gives.sum()),
             "mean_cents": round(100 * mean, 2), "drop_one_cents": round(100 * float(without[i]), 2),
+            "average_cents": round(100 * average, 2), "average_drop_one_cents": round(100 * avg_drop, 2),
             "givers_share": round(float(w[gives].sum() / w.sum()), 3),
             "givers_federal_cents": round(100 * weighted_mean(fed[gives], w[gives]), 2) if gives.any() else None,
             "nongivers_federal_cents": round(100 * weighted_mean(fed[~gives], w[~gives]), 2) if (~gives).any() else None,
