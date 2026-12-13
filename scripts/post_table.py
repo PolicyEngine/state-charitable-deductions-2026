@@ -62,5 +62,5 @@ def group(codes, s, i):
     print(f"| {label} | 0¢ | {min(fs):.1f}¢ to {max(fs):.1f}¢ | {s} | {i} |")
 
 
-group(none_tax, "None", "None")
+group(none_tax, "No general deduction or credit", "No general deduction or credit")
 group(none_wage, "No wage tax", "No wage tax")
