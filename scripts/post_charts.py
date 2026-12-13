@@ -137,8 +137,9 @@ def federal_change(n):
 def next_dollar_by_income(n):
     """Federal and state income tax saved on each tax unit's next $100 given (aggregate.py's
     last_dollar), averaged over all tax units at each income, givers or not: the rate GiveCalc
-    charts for one household. Federal and state go together because a $100 step that tips a
-    unit into or out of itemizing moves the two in opposite directions (see the README)."""
+    charts for one household. Federal and state go together: a few records' state tax jumps by
+    far more than $100 on the $100 step, which moves a band's average by up to 1.2 cents, swamping
+    a state part of 0 to 2.1 cents but not a combined figure of 0 to 30.7 cents (see the README)."""
     d = bands(n[n.config == CORE], negative=True)
     return {
         "type": "bar", "orientation": "horizontal", "legend": False,

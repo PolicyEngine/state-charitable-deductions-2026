@@ -141,12 +141,13 @@ def summarize(df, group_cols, label):
     for key, g in groups:
         w = g["weight"].to_numpy(dtype=float)
         row = {"table": label, "group": key if isinstance(key, str) else " / ".join(map(str, np.atleast_1d(key))),
-               "records": len(g), "tax_units_m": round(float(w.sum()) / 1e6, 3)}
+               "records": len(g), "tax_units_m": round(float(w.sum()) / 1e6, 6)}
         if "itemizes_at_zero" in g:
             # Share of tax units that itemize on the federal return when nobody gives.
             row["itemizes_at_zero_share"] = round(float(w[g["itemizes_at_zero"].to_numpy()].sum() / w.sum()), 6)
-        # Rates keep six decimals so a chart rounds once, to a tenth of a cent;
-        # at four, 27 bars of the post's charts rounded twice and moved 0.1 cents.
+        # Rates, counts (millions) and totals (billions) keep six decimals so each chart
+        # rounds once. At four decimals for rates and two for gift totals, 26 bars of the
+        # post's charts showed 0.1 cents off and one showed $0.1 billion off.
         for tag in ["first_dollar", "last_dollar"]:
             for k in TAXES:
                 c = f"{tag}_{k}"
@@ -159,8 +160,8 @@ def summarize(df, group_cols, label):
             gives = g["share_gift"].to_numpy(dtype=float) > 0
             gw = w[gives]
             gift_total = float(ms(g["share_gift"].values[gives], gw).sum())
-            row["share_units_m"] = round(float(gw.sum()) / 1e6, 3)
-            row["share_gifts_b"] = round(gift_total / 1e9, 2)
+            row["share_units_m"] = round(float(gw.sum()) / 1e6, 6)
+            row["share_gifts_b"] = round(gift_total / 1e9, 6)
             for k in TAXES:
                 saved = g[f"share_saved_{k}"].to_numpy(dtype=float)[gives]
                 row[f"share_{k}_gift_weighted"] = round(float(ms(saved, gw).sum()) / max(gift_total, 1.0), 6)
@@ -169,11 +170,11 @@ def summarize(df, group_cols, label):
         if "saved_total" in g:
             gives = g["gift"].to_numpy(dtype=float) > 0
             gift_total = float(ms(g["gift"].values, w).sum())
-            row["givers_m"] = round(float(w[gives].sum()) / 1e6, 3)
-            row["gifts_b"] = round(gift_total / 1e9, 2)
+            row["givers_m"] = round(float(w[gives].sum()) / 1e6, 6)
+            row["gifts_b"] = round(gift_total / 1e9, 6)
             for k in TAXES:
                 saved = float(ms(g[f"saved_{k}"].values, w).sum())
-                row[f"saved_{k}_b"] = round(saved / 1e9, 3)
+                row[f"saved_{k}_b"] = round(saved / 1e9, 6)
                 row[f"average_{k}"] = round(saved / max(gift_total, 1.0), 6)
             row["giver_records"] = int(gives.sum())
             if gives.any():
