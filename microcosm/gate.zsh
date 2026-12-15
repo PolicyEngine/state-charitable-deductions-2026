@@ -3,7 +3,8 @@
 #   - WRITE_STOP: only its existence is read; never touch that name.
 #   - No start inside 00:25-00:35, 04:25-04:35, 08:25-08:35 or 16:25-16:35Z.
 #   - A grid configuration starts only while the one-minute load average is under
-#     LOAD_MAX (110), the line local_start uses (Fleet ops, 2026-12-09).
+#     LOAD_MAX (110), the line local_start uses (Fleet ops, 2026-12-09). launch_grid.sh
+#     passes on a LOAD_MAX set for one batch.
 #   - A full write starts only at free >= 63.0 + fleet-margin-gb + its own peak,
 #     plus 0.35 kept for Fiscal Lab's A2. The margin file is read at every check;
 #     a missing, unreadable, non-numeric or over-2-hour-old file holds the start.
@@ -11,6 +12,9 @@
 #     memory free, as memory_pressure -Q reports it, or at least MEM_AVAIL_GIB_MIN (40) GiB
 #     available (free + inactive + speculative pages, as heavy_run.sh counts them); when
 #     neither reads as a number, the start holds (Fleet ops, 2026-12-15).
+#     MEM_FREE_PCT_MIN=none drops the percent line, so only the GiB line can clear it:
+#     run_grid.sh sets that for the national configurations (actual-*), the largest ones,
+#     since percent free overstates the room when the compressor holds much of memory.
 #     run_grid.sh sources this file once, so a batch started before this line checks it only
 #     in gate_then.zsh, which sources the file afresh when each heavy slot comes.
 # Overrides for tests only: MEM_FREE_PCT_OVERRIDE, MEM_AVAIL_GIB_OVERRIDE, VM_STAT_RAW,
@@ -58,8 +62,9 @@ mem_avail_gib() {
 # Why memory holds a grid configuration (empty when either line is met).
 mem_block_reason() {
   local p=$(mem_free_pct) a=$(mem_avail_gib) pmin=${MEM_FREE_PCT_MIN:-50} amin=${MEM_AVAIL_GIB_MIN:-40}
-  [[ $p == <->(.<->|) ]] && ! below "$p" "$pmin" && return 0
+  [[ $pmin != none && $p == <->(.<->|) ]] && ! below "$p" "$pmin" && return 0
   [[ $a == <->(.<->|) ]] && ! below "$a" "$amin" && return 0
+  if [[ $pmin == none ]]; then print -r -- "memory ${a:-unreadable} GiB available, under ${amin} GiB"; return; fi
   print -r -- "memory ${p:-unreadable}% free and ${a:-unreadable} GiB available, under ${pmin}% and ${amin} GiB"
 }
 now_hm() { print -r -- "${NOW_HM:-$(date -u +%H%M)}"; }

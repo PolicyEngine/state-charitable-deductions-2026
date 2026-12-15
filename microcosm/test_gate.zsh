@@ -100,6 +100,8 @@ check "memory_pressure free percentage" "52" "$(unset MEM_FREE_PCT_OVERRIDE; MEM
 check "memory_pressure without the line reads empty" clear "$(unset MEM_FREE_PCT_OVERRIDE; MEMORY_PRESSURE_RAW='nothing here' mem_free_pct)"
 check "memory 50% free clears" clear "$(MEM_FREE_PCT_OVERRIDE=50 MEM_AVAIL_GIB_OVERRIDE=1 FREE_GB_OVERRIDE=80 config_block_reason)"
 check "memory 40 GiB available clears" clear "$(MEM_FREE_PCT_OVERRIDE=1 MEM_AVAIL_GIB_OVERRIDE=40 FREE_GB_OVERRIDE=80 config_block_reason)"
+check "percent line off: 80% free doesn't clear" "memory 39.99 GiB available, under 40 GiB" "$(MEM_FREE_PCT_MIN=none MEM_FREE_PCT_OVERRIDE=80 MEM_AVAIL_GIB_OVERRIDE=39.99 FREE_GB_OVERRIDE=80 config_block_reason)"
+check "percent line off: 40 GiB clears" clear "$(MEM_FREE_PCT_MIN=none MEM_FREE_PCT_OVERRIDE=1 MEM_AVAIL_GIB_OVERRIDE=40 FREE_GB_OVERRIDE=80 config_block_reason)"
 check "memory under both lines holds" "under 50% and 40 GiB" "$(MEM_FREE_PCT_OVERRIDE=49.9 MEM_AVAIL_GIB_OVERRIDE=39.99 FREE_GB_OVERRIDE=80 config_block_reason)"
 check "memory unreadable holds" "unreadable% free and unreadable GiB" "$(unset MEM_FREE_PCT_OVERRIDE MEM_AVAIL_GIB_OVERRIDE; MEMORY_PRESSURE_RAW='' VM_STAT_RAW='' FREE_GB_OVERRIDE=80 config_block_reason)"
 check "one readable line is enough" clear "$(unset MEM_AVAIL_GIB_OVERRIDE; VM_STAT_RAW='' MEM_FREE_PCT_OVERRIDE=60 FREE_GB_OVERRIDE=80 config_block_reason)"

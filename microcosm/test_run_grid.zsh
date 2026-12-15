@@ -137,6 +137,13 @@ setup; run SLOT_MAKES_LATE=1 WAIT_UNTIL=$(soon)
 [[ $rc = 0 && $ev == "slot" ]] && meta; expect "a start that never waited ignores a deadline passed while queued" $?
 setup; run WAIT_UNTIL=1
 [[ $rc = 0 && $ev == "slot" ]] && meta; expect "a clear gate past WAIT_UNTIL with no wait still starts" $?
+setup; run MEM_FREE_PCT_MIN=none MEM_AVAIL_GIB_OVERRIDE=30
+[[ $rc = 0 && $ev == "slot" ]] && meta; expect "a state placement starts on the percent-free line alone" $?
+cfgs=(actual-x)
+setup; run MEM_AVAIL_GIB_OVERRIDE=30
+[[ $rc = 0 && $ev == sleep* && $ev != *slot* && $out == *"under 40 GiB"* ]]; expect "a national configuration waits on 80% free but 30 GiB available" $?
+setup; run MEM_AVAIL_GIB_OVERRIDE=40
+[[ $rc = 0 && $ev == "slot" ]] && [ -e $T/microcosm/cache/9.9.test/actual-x/meta.json ]; expect "a national configuration starts at 40 GiB available" $?
 cfgs=(cfg cfg2)
 setup; touch $T/HOLD; run HOLD=$T/HOLD SLEEP_CLEARS_HOLD=1 LATE_AFTER_RUN=1 WAIT_UNTIL=$(soon)
 [[ $rc = 0 && $ev == "sleep slot slot" && -e $T/microcosm/cache/9.9.test/cfg2/meta.json ]] && meta

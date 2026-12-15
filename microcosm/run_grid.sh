@@ -15,7 +15,7 @@
 # From 2026-12-01 the checks live in microcosm/gate.zsh (config_block_reason): it also
 # refuses a configuration start inside the 00:25-00:35, 04:25-04:35, 08:25-08:35 and
 # 16:25-16:35Z no-start windows, while the file named by HOLD exists (if HOLD is set), and
-# while the one-minute load average is 110 or more (or unreadable). heavy_run.sh can queue
+# while the one-minute load average is LOAD_MAX (110) or more (or unreadable). heavy_run.sh can queue
 # for a slot, so microcosm/gate_then.zsh checks the gate and STOP again once the slot is ours.
 # WAIT_UNTIL bounds waiting: a configuration that waited at the gate, or was refused at its
 # slot, gives up at the first check after it passes. The runner checks it after each wait (so
@@ -52,6 +52,8 @@ for c in "$@"; do
   case $c in --py=*) set_py "${c#--py=}"; print -r -- "$(date -u +%FT%TZ) now using $PY (policyengine-us $VER)"; continue ;; esac
   [ -e microcosm/out/STOP ] && { print -r -- "$(date -u +%FT%TZ) STOP file present; ending before $c"; exit 0; }
   [ -e "$C/$c/meta.json" ] && { print -r -- "$(date -u +%FT%TZ) $c already done at $VER"; continue; }
+  # The national configurations need the GiB line; see MEM_FREE_PCT_MIN in gate.zsh.
+  case $c in actual-*) export MEM_FREE_PCT_MIN=none ;; *) unset MEM_FREE_PCT_MIN ;; esac
   waited=0
   while :; do
     while reason=$(config_block_reason); [ -n "$reason" ]; do
