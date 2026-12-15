@@ -89,7 +89,7 @@ run() {  # run <env assignments...>: runs the copy on $cfgs; sets out, rc, ev an
   local t0=$SECONDS
   env -i HOME=$T TMPDIR=${TMPDIR:-/tmp} PATH=$T/bin:/usr/bin:/bin:/usr/sbin:/sbin STUB_DIR=$T \
       HEAVY_RUN=$T/heavy_run PY=$T/py GRID_SLEEP_S=300 WS=$T/WRITE_STOP FREE_GB_OVERRIDE=80 \
-      START_AT_GB=64.5 NOW_HM=2200 LOAD1_OVERRIDE=10.00 LOAD_MAX=110 "$@" \
+      START_AT_GB=64.5 NOW_HM=2200 LOAD1_OVERRIDE=10.00 LOAD_MAX=110 MEM_FREE_PCT_OVERRIDE=80 MEM_AVAIL_GIB_OVERRIDE=80 "$@" \
       /usr/bin/perl -e 'my $t = shift; setpgrp(0, 0); my $p = fork; defined $p or die "fork: $!\n";
         if (!$p) { exec @ARGV or die "exec: $!\n" }
         $SIG{ALRM} = sub { print STDERR "test timeout: killed the runner group after ${t}s\n"; kill "-KILL", $$ };

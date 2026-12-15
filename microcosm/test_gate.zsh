@@ -4,7 +4,7 @@
 # fleet-ops files. usage: zsh microcosm/test_gate.zsh
 cd "${0:A:h}/.."
 T=$(mktemp -d "${TMPDIR:-/tmp}/gate-test.XXXXXX") && [ -d "$T" ] && [ "$T" != / ] || { print -r -- "setup failed: no temp folder"; exit 2; }
-export WS=$T/WRITE_STOP MARGIN_FILE=$T/fleet-margin-gb HOLD=$T/HOLD LOAD1_OVERRIDE=10.00
+export WS=$T/WRITE_STOP MARGIN_FILE=$T/fleet-margin-gb HOLD=$T/HOLD LOAD1_OVERRIDE=10.00 MEM_FREE_PCT_OVERRIDE=80 MEM_AVAIL_GIB_OVERRIDE=80
 source microcosm/gate.zsh
 fail=0
 check() {  # check <name> <expected: block|clear|hold-text> <actual reason>
@@ -87,5 +87,45 @@ got=$(GATE_REFUSED_FILE=$T/refused LOAD1_OVERRIDE=200 gt); rc=$?
 [[ $rc == 79 && -e $T/refused ]] && print -r -- "ok   gate_then leaves the refusal file when closed" || { print -r -- "FAIL gate_then refusal file: rc $rc"; fail=1; }
 rm -f $T/refused; got=$(GATE_REFUSED_FILE=$T/refused gt); rc=$?
 [[ $rc == 0 && ! -e $T/refused ]] && print -r -- "ok   gate_then leaves no refusal file when clear" || { print -r -- "FAIL gate_then refusal file when clear: rc $rc"; fail=1; }
+# Memory line: either 50% free or 40 GiB available lets a configuration start.
+VMS='Mach Virtual Memory Statistics: (page size of 16384 bytes)
+Pages free:                                    10261.
+Pages active:                                2166801.
+Pages inactive:                              2162188.
+Pages speculative:                              3432.'
+check "vm_stat free+inactive+speculative in GiB" "33.20" "$(unset MEM_AVAIL_GIB_OVERRIDE; VM_STAT_RAW=$VMS mem_avail_gib)"
+check "vm_stat missing a count reads empty" clear "$(unset MEM_AVAIL_GIB_OVERRIDE; VM_STAT_RAW=${VMS%%Pages speculative*} mem_avail_gib)"
+check "vm_stat without a page size reads empty" clear "$(unset MEM_AVAIL_GIB_OVERRIDE; VM_STAT_RAW=${VMS#*bytes)} mem_avail_gib)"
+check "memory_pressure free percentage" "52" "$(unset MEM_FREE_PCT_OVERRIDE; MEMORY_PRESSURE_RAW=$'The system has 137438953472 (8388608 pages with a page size of 16384).\nSystem-wide memory free percentage: 52%' mem_free_pct)"
+check "memory_pressure without the line reads empty" clear "$(unset MEM_FREE_PCT_OVERRIDE; MEMORY_PRESSURE_RAW='nothing here' mem_free_pct)"
+check "memory 50% free clears" clear "$(MEM_FREE_PCT_OVERRIDE=50 MEM_AVAIL_GIB_OVERRIDE=1 FREE_GB_OVERRIDE=80 config_block_reason)"
+check "memory 40 GiB available clears" clear "$(MEM_FREE_PCT_OVERRIDE=1 MEM_AVAIL_GIB_OVERRIDE=40 FREE_GB_OVERRIDE=80 config_block_reason)"
+check "memory under both lines holds" "under 50% and 40 GiB" "$(MEM_FREE_PCT_OVERRIDE=49.9 MEM_AVAIL_GIB_OVERRIDE=39.99 FREE_GB_OVERRIDE=80 config_block_reason)"
+check "memory unreadable holds" "unreadable% free and unreadable GiB" "$(unset MEM_FREE_PCT_OVERRIDE MEM_AVAIL_GIB_OVERRIDE; MEMORY_PRESSURE_RAW='' VM_STAT_RAW='' FREE_GB_OVERRIDE=80 config_block_reason)"
+check "one readable line is enough" clear "$(unset MEM_AVAIL_GIB_OVERRIDE; VM_STAT_RAW='' MEM_FREE_PCT_OVERRIDE=60 FREE_GB_OVERRIDE=80 config_block_reason)"
+check "real memory reads as numbers" clear "$(unset MEM_FREE_PCT_OVERRIDE MEM_AVAIL_GIB_OVERRIDE; MEM_FREE_PCT_MIN=0 MEM_AVAIL_GIB_MIN=0 FREE_GB_OVERRIDE=80 config_block_reason)"
+got=$(MEM_FREE_PCT_OVERRIDE=10 MEM_AVAIL_GIB_OVERRIDE=10 gt); rc=$?; closed "memory"
+# Batch cutoff in out/NO_START_AFTER: past it, gate_then touches STOP and refuses; before it, runs.
+print 2026-12-16T06:00:00Z > $T/gt/out/NO_START_AFTER
+got=$(NOW_S=1797400799 gt); rc=$?
+check "gate_then runs a second before the cutoff" "ran" "$got rc=$rc"; [ -e $T/gt/out/STOP ] && { print -r -- "FAIL STOP touched before the cutoff"; fail=1; }
+got=$(NOW_S=1797400800 gt); rc=$?; closed "the cutoff"
+[ -e $T/gt/out/STOP ] && print -r -- "ok   gate_then touches STOP at the cutoff" || { print -r -- "FAIL gate_then left no STOP at the cutoff"; fail=1; }
+rm -f $T/gt/out/STOP
+got=$(NOW_S=1797400800 MEM_FREE_PCT_OVERRIDE=1 MEM_AVAIL_GIB_OVERRIDE=1 gt); rc=$?; closed "the cutoff with memory short too"
+[ -e $T/gt/out/STOP ] && print -r -- "ok   the cutoff touches STOP even when memory also holds" || { print -r -- "FAIL cutoff with memory short left no STOP"; fail=1; }
+rm -f $T/gt/out/STOP
+print 2026-12-16 06:00 > $T/gt/out/NO_START_AFTER
+got=$(gt); rc=$?; closed "an unreadable cutoff"
+[ -e $T/gt/out/STOP ] && { print -r -- "FAIL an unreadable cutoff touched STOP"; fail=1; } || print -r -- "ok   an unreadable cutoff holds without STOP"
+print 2026-13-45T99:00:00Z > $T/gt/out/NO_START_AFTER
+got=$(gt); rc=$?; closed "an impossible cutoff date"
+rm -f $T/gt/out/NO_START_AFTER $T/gt/out/STOP
+# A gate.zsh that fails to load must refuse, never run the command ungated.
+print -r -- 'config_block_reason() {' > $T/gt/gate.zsh
+got=$(GATE_REFUSED_FILE=$T/refused gt); rc=$?; closed "a gate.zsh that fails to load"
+[ -e $T/refused ] && print -r -- "ok   a broken gate.zsh leaves the refusal file" || { print -r -- "FAIL broken gate.zsh left no refusal file"; fail=1; }
+: > $T/gt/gate.zsh; rm -f $T/refused
+got=$(gt); rc=$?; closed "a gate.zsh without config_block_reason"
 rm -r $T
 (( fail )) && { print "FAILED"; exit 1; } || print "all passed"

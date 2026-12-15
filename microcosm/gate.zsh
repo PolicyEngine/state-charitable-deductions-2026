@@ -7,7 +7,14 @@
 #   - A full write starts only at free >= 63.0 + fleet-margin-gb + its own peak,
 #     plus 0.35 kept for Fiscal Lab's A2. The margin file is read at every check;
 #     a missing, unreadable, non-numeric or over-2-hour-old file holds the start.
-# Overrides for tests only: FREE_GB_OVERRIDE, LOAD1_OVERRIDE, LOADAVG_RAW (what sysctl -n vm.loadavg
+#   - A grid configuration also starts only with at least MEM_FREE_PCT_MIN (50) percent of
+#     memory free, as memory_pressure -Q reports it, or at least MEM_AVAIL_GIB_MIN (40) GiB
+#     available (free + inactive + speculative pages, as heavy_run.sh counts them); when
+#     neither reads as a number, the start holds (Fleet ops, 2026-12-15).
+#     run_grid.sh sources this file once, so a batch started before this line checks it only
+#     in gate_then.zsh, which sources the file afresh when each heavy slot comes.
+# Overrides for tests only: MEM_FREE_PCT_OVERRIDE, MEM_AVAIL_GIB_OVERRIDE, VM_STAT_RAW,
+# MEMORY_PRESSURE_RAW (what those commands print), FREE_GB_OVERRIDE, LOAD1_OVERRIDE, LOADAVG_RAW (what sysctl -n vm.loadavg
 # prints, e.g. "{ 1.50 2.50 3.50 }"), LOADAVG_RC (that command's exit status, default 0),
 # NOW_HM (HHMM UTC), NOW_S (epoch).
 WS=${WS:-$HOME/reviews/fleet-ops/WRITE_STOP}
@@ -29,6 +36,31 @@ load1() {
   [ "$rc" = 0 ] || return 0
   [[ $raw == '{ '<->.<->' '<->.<->' '<->.<->' }'(' '|) ]] || return 0
   print -r -- "$raw" | awk '{print $2}'
+}
+# Percent of memory free, from memory_pressure -Q; empty when it can't be read.
+mem_free_pct() {
+  if [ -n "${MEM_FREE_PCT_OVERRIDE:-}" ]; then print -r -- "$MEM_FREE_PCT_OVERRIDE"; return; fi
+  local raw
+  if (( ${+MEMORY_PRESSURE_RAW} )); then raw=$MEMORY_PRESSURE_RAW; else raw=$(memory_pressure -Q 2>/dev/null) || return 0; fi
+  print -r -- "$raw" | awk -F': ' '/System-wide memory free percentage/ {v=$2; gsub("%", "", v); print v; exit}'
+}
+# GiB available: free + inactive + speculative pages times the page size vm_stat states;
+# empty unless all three counts and the page size read.
+mem_avail_gib() {
+  if [ -n "${MEM_AVAIL_GIB_OVERRIDE:-}" ]; then print -r -- "$MEM_AVAIL_GIB_OVERRIDE"; return; fi
+  local raw
+  if (( ${+VM_STAT_RAW} )); then raw=$VM_STAT_RAW; else raw=$(vm_stat 2>/dev/null) || return 0; fi
+  print -r -- "$raw" | awk '
+    /page size of/ { for (i = 1; i < NF; i++) if ($i == "of") ps = $(i + 1) }
+    /^Pages (free|inactive|speculative):/ { v = $NF; gsub("\\.", "", v); if (v ~ /^[0-9]+$/) { s += v; n++ } }
+    END { if (ps ~ /^[0-9]+$/ && ps > 0 && n == 3) printf "%.2f", s * ps / 1073741824 }'
+}
+# Why memory holds a grid configuration (empty when either line is met).
+mem_block_reason() {
+  local p=$(mem_free_pct) a=$(mem_avail_gib) pmin=${MEM_FREE_PCT_MIN:-50} amin=${MEM_AVAIL_GIB_MIN:-40}
+  [[ $p == <->(.<->|) ]] && ! below "$p" "$pmin" && return 0
+  [[ $a == <->(.<->|) ]] && ! below "$a" "$amin" && return 0
+  print -r -- "memory ${p:-unreadable}% free and ${a:-unreadable} GiB available, under ${pmin}% and ${amin} GiB"
 }
 now_hm() { print -r -- "${NOW_HM:-$(date -u +%H%M)}"; }
 now_s() { print -r -- "${NOW_S:-$(date +%s)}"; }
@@ -69,5 +101,7 @@ config_block_reason() {
   local l=$(load1)
   [[ $l == <->(.<->|) ]] || { print -r -- "load1 '$l' unreadable"; return; }
   below "$l" "${LOAD_MAX:-110}" || { print -r -- "load1 $l not under ${LOAD_MAX:-110}"; return; }
+  local m=$(mem_block_reason)
+  [ -n "$m" ] && { print -r -- "$m"; return; }
   return 0
 }
