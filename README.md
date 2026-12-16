@@ -68,13 +68,14 @@ python -I microcosm/compare_parts.py microcosm/runner-check/2.229.6/mac <folder 
 python -I microcosm/aggregate.py 2.229.6 --parts-from <folder of parts>
 python -I scripts/post_charts.py 2.229.6
 python -I microcosm/check_chart_values.py 2.229.6 --parts-from <folder of parts>
+python -I microcosm/lead_check.py 2.229.6
 python -I scripts/post_facts.py 2.229.6
 python3 scripts/post_table.py
 python -I microcosm/test_parts.py "$PWD"
 python -I microcosm/test_aggregate.py "$PWD"
 ```
 
-`microcosm/run_grid.sh` runs configurations on one machine instead, into the git-ignored `microcosm/cache/`. Without `--parts-from`, `aggregate.py` and `check_chart_values.py` read that cache, and `microcosm/next_dollar_check.py <version>` writes the table the runners send with the 2026 national part.
+`microcosm/run_grid.sh` runs configurations on one machine instead, into the git-ignored `microcosm/cache/`. Without `--parts-from`, `aggregate.py` and `check_chart_values.py` read that cache, and `microcosm/next_dollar_check.py <version>` writes the table the runners send with the 2026 national part. `microcosm/lead_check.py` always reads the cache, for the two top states.
 
 ## Giving subsidy by state (post figures)
 

@@ -3,7 +3,7 @@
 usage: python -I scripts/post_facts.py <policyengine-us version>
 
 Reads microcosm/results/<version>/ (national, decomposition-2026,
-states-population-constant, next-dollar-check), results/sweep-<version>.csv
+states-population-constant, next-dollar-check, lead-check), results/sweep-<version>.csv
 and results/states-<version>.csv (the household sweep), and
 results/law-labels-2026.csv, and writes results/post-facts-<version>.json.
 The post's builder reads only this file and the chart files, so a figure in
