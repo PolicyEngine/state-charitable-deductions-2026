@@ -1,0 +1,7 @@
+actual-2026-core
+state-AK
+state-AZ
+state-HI
+state-ID
+state-OR
+alone-state-OR
