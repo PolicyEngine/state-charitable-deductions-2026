@@ -11,7 +11,7 @@ first. That covers the two boundaries that once rounded twice: the next-dollar b
 $30-40k (7.95 cents) and the gifts bar for $500k-1M ($73.45 billion). The state charts
 need all 51 placements, so this check leaves them out.
 
-Run: .venv-2229/bin/python -I microcosm/check_chart_values.py [version, default 2.229.6]
+Run: .venv-2191/bin/python -I microcosm/check_chart_values.py [version, default 2.191.0]
 With --parts-from <dir>, the unrounded values come from grid_part.py's files instead of the cache.
 """
 
@@ -24,7 +24,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 _ap = argparse.ArgumentParser()
-_ap.add_argument("version", nargs="?", default="2.229.6")
+_ap.add_argument("version", nargs="?", default="2.191.0")
 _ap.add_argument("--parts-from", type=Path)
 ARGS = _ap.parse_args()
 VERSION = ARGS.version

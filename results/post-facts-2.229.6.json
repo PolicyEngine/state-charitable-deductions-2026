@@ -1971,6 +1971,19 @@
    "units_share": 0.893633729544512
   }
  },
+ "lead_check": {
+  "bootstrap_high": 0.565,
+  "bootstrap_low": 0.093,
+  "bootstrap_share_first_leads": 0.9972,
+  "first": "OR",
+  "gap_cents": 0.326,
+  "gap_drop_one_max": 0.392,
+  "gap_drop_one_min": 0.293,
+  "gap_from_itemize_both": -0.033,
+  "gap_from_standard_both": 0.317,
+  "giver_records": 16669,
+  "second": "CA"
+ },
  "min_giver_records": 30,
  "national_2025": {
   "federal_cents": 18.7247,

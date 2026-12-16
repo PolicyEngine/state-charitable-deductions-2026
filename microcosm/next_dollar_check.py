@@ -17,7 +17,7 @@ For each band this writes:
 Reads the git-ignored cache; writes only aggregates, to
 microcosm/results/<version>/next-dollar-check.csv.
 
-Run: .venv-2229/bin/python -I microcosm/next_dollar_check.py [version, default 2.229.6]
+Run: .venv-2191/bin/python -I microcosm/next_dollar_check.py [version, default 2.191.0]
 """
 
 import sys
@@ -28,7 +28,7 @@ import pandas as pd
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-VERSION = sys.argv[1] if len(sys.argv) > 1 else "2.229.6"
+VERSION = sys.argv[1] if len(sys.argv) > 1 else "2.191.0"
 sys.argv = [sys.argv[0], VERSION]  # aggregate.py reads its version from argv
 import aggregate  # noqa: E402
 

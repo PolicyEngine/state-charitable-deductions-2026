@@ -108,6 +108,7 @@ def main():
         fine = g[g.table == "fine agi band"]
         states[st] = {
             **summary(a),
+            "itemizer_status": {r.group: summary(r) for _, r in g[g.table == "itemizer status"].iterrows()},
             "law": {k: (None if pd.isna(v) else v) for k, v in law.loc[st].items()},
             "bands": {r.group: {"shown": bool(r.giver_records >= MIN_GIVER_RECORDS),
                                 "state_cents": CENTS * r.average_state,
@@ -116,6 +117,7 @@ def main():
             "itemizer_status": {r.group: summary(r) for _, r in g[g.table == "itemizer status"].iterrows()},
         }
     facts["states"] = states
+    facts["lead_check"] = pd.read_csv(RES / "lead-check.csv").iloc[0].to_dict()
 
     facts["next_dollar_check"] = nd.to_dict(orient="records")
 
