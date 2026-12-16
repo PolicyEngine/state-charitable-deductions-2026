@@ -32,9 +32,13 @@ called "gift-weighted" divide total saving by total gifts. Counts of sample
 records accompany every row.
 
 Run: .venv/bin/python -I microcosm/aggregate.py [policyengine-us version, default 2.154.1]
-Writes microcosm/results/<version>/*.csv.
+Writes microcosm/results/<version>/*.csv. With --states-from <dir>, the state table comes from the
+51 pairs of files state_run.py wrote there (one state per machine) instead of from the cache, and
+states-provenance.csv records the machine and code behind each.
 """
 
+import argparse
+import json
 import sys
 from pathlib import Path
 
@@ -187,7 +191,46 @@ def summarize(df, group_cols, label):
     return rows
 
 
-def main():
+def state_rows(config):
+    """The state table's rows for one placement; empty when its scenarios are not all there."""
+    if not (CACHE / config / "meta.json").exists():
+        return []
+    df = unit_measures(config)
+    if df is None or "first_dollar_total" not in df:
+        return []
+    return [{"placed_in": config.split("-", 1)[1], **r}
+            for cols, name in [([], "all"), (["itemizes"], "itemizer status"),
+                               (["agi_band_fine"], "fine agi band")]
+            for r in summarize(df, cols, name)]
+
+
+def collect_states(folder, states, version, dataset_sha256):
+    """One state table from state_run.py's files: every state there, all from the same code,
+    packages, model version and Microcosm file, and every tax unit in each."""
+    tables, notes = [], []
+    for st in sorted(states):
+        note = json.loads((folder / f"{st}.json").read_text())
+        t = pd.read_csv(folder / f"{st}.csv")
+        want = {"config": f"state-{st}", "policyengine-us": version, "dataset_sha256": dataset_sha256}
+        wrong = {k: note.get(k) for k, v in want.items() if note.get(k) != v}
+        assert not wrong, f"{st}: {wrong}"
+        assert set(t.placed_in) == {st}, f"{st}.csv holds {sorted(set(t.placed_in))}"
+        n = t[t.table == "all"].records
+        assert len(n) == 1 and all(t[t.table == k].records.sum() == n.iloc[0]
+                                   for k in ("itemizer status", "fine agi band")), f"{st}: tax units missing"
+        tables.append(t)
+        notes.append(note)
+    for key in ("code", "python", "platform", "policyengine-core"):
+        assert len({json.dumps(n[key], sort_keys=True) for n in notes}) == 1, f"states differ in {key}"
+    assert len({len(t) for t in tables}) == 1, "states differ in their rows"
+    assert len({t[t.table == "all"].records.iloc[0] for t in tables}) == 1, "states differ in their tax units"
+    keep = ["state", "policyengine-us", "policyengine-core", "dataset_sha256", "python", "platform",
+            "commit", "run", "finished", "peak_rss_gib"]
+    return (pd.concat(tables, ignore_index=True),
+            pd.DataFrame([{"state": n["config"].split("-", 1)[1], **n} for n in notes])[keep])
+
+
+def main(states_from=None):
     RESULTS.mkdir(parents=True, exist_ok=True)
     written = {}
     out = []
@@ -221,22 +264,21 @@ def main():
         pd.DataFrame(decomp).to_csv(RESULTS / "decomposition-2026.csv", index=False)
         written["decomposition"] = len(decomp)
 
-    states = []
-    for p in sorted(CACHE.glob("state-*")):
-        if not (p / "meta.json").exists():
-            continue
-        df = unit_measures(p.name)
-        if df is None or "first_dollar_total" not in df:
-            continue
-        for cols, name in [([], "all"), (["itemizes"], "itemizer status"),
-                           (["agi_band_fine"], "fine agi band")]:
-            for r in summarize(df, cols, name):
-                states.append({"placed_in": p.name.split("-", 1)[1], **r})
-    if states:
-        pd.DataFrame(states).to_csv(RESULTS / "states-population-constant.csv", index=False)
+    if states_from is not None:
+        sys.path.insert(0, str(HERE))
+        from grid import DATASET_SHA256, STATE_FIPS
+        states, notes = collect_states(states_from, STATE_FIPS, VERSION, DATASET_SHA256)
+        notes.to_csv(RESULTS / "states-provenance.csv", index=False)
+    else:
+        states = pd.DataFrame([r for p in sorted(CACHE.glob("state-*")) for r in state_rows(p.name)])
+    if len(states):
+        states.to_csv(RESULTS / "states-population-constant.csv", index=False)
         written["states"] = len(states)
     print(f"policyengine-us {VERSION}: wrote {written}")
 
 
 if __name__ == "__main__":
-    main()
+    ap = argparse.ArgumentParser()
+    ap.add_argument("version", nargs="?")
+    ap.add_argument("--states-from", type=Path)
+    main(ap.parse_args().states_from)

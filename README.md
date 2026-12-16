@@ -61,6 +61,13 @@ PY=.venv-2191/bin/python microcosm/run_grid.sh <configuration>...
 .venv-2191/bin/python -I microcosm/test_aggregate.py "$PWD"
 ```
 
+`.github/workflows/state-placements.yml` runs the state placements on GitHub's runners, one state each. Each runner downloads the public Microcosm release, checks its hash, installs `microcosm/requirements-2.229.6.txt`, runs `microcosm/state_run.py` and keeps only the state's totals and their provenance. Before the first run we put the Mac's totals for five states in `microcosm/runner-check/2.229.6/mac/` and fixed the limits in `microcosm/compare_state_runs.py`; if any of the five misses them, no runner's state enters the tables. `aggregate.py <version> --states-from <folder>` joins the 51 states into the state table.
+
+```
+python -I microcosm/compare_state_runs.py microcosm/runner-check/2.229.6/mac <folder of downloaded runs>
+python -I microcosm/test_state_runs.py "$PWD"
+```
+
 Record-level model output stays out of the repository (`microcosm/cache/` is git-ignored); only aggregate tables are committed. Charitable giving in Microcosm is imputed, so measures that depend on what a unit already gives (the saving on its next gift, and the share of gifts taxes pay for) carry that imputation. The first-$100 and 2%-of-income measures do not.
 
 ## Giving subsidy by state (post figures)
