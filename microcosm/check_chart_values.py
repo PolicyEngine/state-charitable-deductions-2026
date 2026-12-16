@@ -12,8 +12,10 @@ $30-40k (7.95 cents) and the gifts bar for $500k-1M ($73.45 billion). The state 
 need all 51 placements, so this check leaves them out.
 
 Run: .venv-2191/bin/python -I microcosm/check_chart_values.py [version, default 2.191.0]
+With --parts-from <dir>, the unrounded values come from grid_part.py's files instead of the cache.
 """
 
+import argparse
 import json
 import sys
 from decimal import ROUND_HALF_UP, Decimal
@@ -21,7 +23,11 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-VERSION = sys.argv[1] if len(sys.argv) > 1 else "2.191.0"
+_ap = argparse.ArgumentParser()
+_ap.add_argument("version", nargs="?", default="2.191.0")
+_ap.add_argument("--parts-from", type=Path)
+ARGS = _ap.parse_args()
+VERSION = ARGS.version
 sys.argv = [sys.argv[0], VERSION]  # aggregate.py and post_charts.py read their version from argv
 sys.path.insert(0, str(HERE.parent / "scripts"))
 import aggregate  # noqa: E402
@@ -38,6 +44,9 @@ def shown(x, decimals):
 
 
 def bands(config):
+    """Each income band's unrounded chart values."""
+    if ARGS.parts_from is not None:
+        return json.loads((ARGS.parts_from / f"{config}.json").read_text())["bands"]
     df = aggregate.unit_measures(config)
     out = {}
     for band, g in df.groupby("agi_band_fine", observed=True):

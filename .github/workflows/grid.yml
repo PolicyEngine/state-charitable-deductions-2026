@@ -1,14 +1,14 @@
-# Places every household in each state listed in microcosm/runner-states.txt, one runner per state,
-# and keeps the state's totals (microcosm/state_run.py). Pushing a change to that list on any branch
-# but main starts a run. Each runner downloads the public Microcosm release and checks its sha256.
-# The artifacts hold aggregate rows and provenance only; record-level output stays on the runner and
-# goes when it does. The job needs no secrets.
-name: State placements
+# Runs the parts of the Microcosm grid listed in microcosm/runner-parts.txt, one runner to a part, and
+# keeps each part's totals (microcosm/grid_part.py). Pushing a change to that list on any branch but
+# main starts a run. Each runner downloads the public Microcosm release and checks its sha256. The
+# artifacts hold aggregate rows and provenance only; record-level output stays on the runner and goes
+# when it does. The jobs need no secrets.
+name: Microcosm grid
 
 on:
   push:
     branches-ignore: [main]
-    paths: [microcosm/runner-states.txt]
+    paths: [microcosm/runner-parts.txt]
 
 permissions:
   contents: read
@@ -18,7 +18,7 @@ jobs:
     runs-on: ubuntu-24.04-arm
     timeout-minutes: 5
     outputs:
-      states: ${{ steps.read.outputs.states }}
+      parts: ${{ steps.read.outputs.parts }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -27,21 +27,21 @@ jobs:
         run: |
           python3 -I - <<'PY' >> "$GITHUB_OUTPUT"
           import json, re
-          states = open("microcosm/runner-states.txt").read().split()
-          assert states and len(set(states)) == len(states) and all(re.fullmatch("[A-Z]{2}", s) for s in states), states
-          print("states=" + json.dumps(states))
+          parts = open("microcosm/runner-parts.txt").read().split()
+          assert parts and len(set(parts)) == len(parts) and all(re.fullmatch("[A-Za-z0-9_-]+", p) for p in parts), parts
+          print("parts=" + json.dumps(parts))
           PY
 
-  place:
+  part:
     needs: list
     runs-on: ubuntu-24.04-arm
     timeout-minutes: 180
     strategy:
       fail-fast: false
       matrix:
-        state: ${{ fromJSON(needs.list.outputs.states) }}
+        part: ${{ fromJSON(needs.list.outputs.parts) }}
     env:
-      STATE: ${{ matrix.state }}
+      PART: ${{ matrix.part }}
       RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
       # The thread limits the Mac's runs use (microcosm/grid_job.sh).
       OMP_NUM_THREADS: "4"
@@ -71,13 +71,13 @@ jobs:
             "https://huggingface.co/datasets/policyengine/populace-us/resolve/populace-us-2024-spm-20260915/populace_us_2024.h5"
           echo "6496cc4393d4d3c6574f76eca231de5898c803b9067645591fd5c4d3e65aee84  $dir/populace_us_2024.h5" | sha256sum --check
           df -h / && free -h
-      - name: Place every household in the state
-        run: python -I microcosm/state_run.py "$STATE" state-run
+      - name: Run the part
+        run: python -I microcosm/grid_part.py "$PART" part
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: state-${{ matrix.state }}
+          name: ${{ matrix.part }}
           path: |
-            state-run/${{ matrix.state }}.csv
-            state-run/${{ matrix.state }}.json
+            part/*.csv
+            part/*.json
           if-no-files-found: error
           retention-days: 90

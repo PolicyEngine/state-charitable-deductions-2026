@@ -61,11 +61,12 @@ PY=.venv-2191/bin/python microcosm/run_grid.sh <configuration>...
 .venv-2191/bin/python -I microcosm/test_aggregate.py "$PWD"
 ```
 
-`.github/workflows/state-placements.yml` runs the state placements on GitHub's runners, one state each. Each runner downloads the public Microcosm release, checks its hash, installs `microcosm/requirements-2.229.6.txt`, runs `microcosm/state_run.py` and keeps only the state's totals and their provenance. Before the first run we put the Mac's totals for five states in `microcosm/runner-check/2.229.6/mac/` and fixed the limits in `microcosm/compare_state_runs.py`; if any of the five misses them, no runner's state enters the tables. `aggregate.py <version> --states-from <folder>` joins the 51 states into the state table.
+The grid also runs on GitHub's runners, in 57 parts that cover the 54 configurations (`microcosm/grid_part.py`; 2026 law with federal changes undone takes four). `.github/workflows/grid.yml` runs each part listed in `microcosm/runner-parts.txt` on a runner of its own, which downloads the public Microcosm release, checks its hash, installs `microcosm/requirements-2.229.6.txt` and keeps only the part's totals and provenance. We put the Mac's totals for six parts in `microcosm/runner-check/2.229.6/mac/` and fixed the limits in `microcosm/compare_parts.py` before those parts first ran there; if any misses them, no runner's part enters the tables. `aggregate.py --parts-from` then joins all 57.
 
 ```
-python -I microcosm/compare_state_runs.py microcosm/runner-check/2.229.6/mac <folder of downloaded runs>
-python -I microcosm/test_state_runs.py "$PWD"
+python -I microcosm/compare_parts.py microcosm/runner-check/2.229.6/mac <folder of parts>
+python -I microcosm/aggregate.py 2.229.6 --parts-from <folder of parts>
+python -I microcosm/test_parts.py "$PWD"
 ```
 
 Record-level model output stays out of the repository (`microcosm/cache/` is git-ignored); only aggregate tables are committed. Charitable giving in Microcosm is imputed, so measures that depend on what a unit already gives (the saving on its next gift, and the share of gifts taxes pay for) carry that imputation. The first-$100 and 2%-of-income measures do not.
