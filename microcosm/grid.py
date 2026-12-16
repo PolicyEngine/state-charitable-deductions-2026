@@ -46,6 +46,8 @@ heavy_run.sh's 24 GiB ceiling on 2026-12-15. State placements stay well under it
 in one process.
 
 Run: heavy_run.sh giving-<config> <python> -I microcosm/grid.py <config>
+     grid.py <config> --next runs only the first unfinished scenario; run_grid.sh uses it for the
+     national configurations, so each scenario takes its own heavy slot
      grid.py <config> <scenario> is the form a national configuration uses for each child
 """
 
@@ -55,6 +57,7 @@ import hashlib
 import importlib.metadata as md
 import json
 import os
+import re
 import resource
 import subprocess
 import sys
@@ -79,8 +82,18 @@ DATASET = (HERE.parent / "data/releases/microcosm-us-2024-national/"
 DATASET_SHA256 = "6496cc4393d4d3c6574f76eca231de5898c803b9067645591fd5c4d3e65aee84"
 BUMP = 100.0
 SHARE = 0.02
-START_AT_GB = 64.5  # free disk (1e9 bytes) needed to start a configuration
-STOP_BELOW_GB = 62.3  # free disk below which a running configuration stops
+
+
+def disk_line(name, default):
+    """A free-disk line in GB (1e9 bytes) from the environment, where a batch sets its own."""
+    text = os.environ.get(name) or default
+    if not re.fullmatch(r"\d+(\.\d+)?", text):
+        raise SystemExit(f"{name} must be a plain number of GB, not {text!r}")
+    return float(text)
+
+
+START_AT_GB = disk_line("START_AT_GB", "64.5")  # needed to start a configuration
+STOP_BELOW_GB = disk_line("STOP_BELOW_GB", "62.3")  # a running configuration stops below this
 
 STATE_FIPS = {
     "AL": 1, "AK": 2, "AZ": 4, "AR": 5, "CA": 6, "CO": 8, "CT": 9, "DE": 10, "DC": 11,
@@ -302,7 +315,7 @@ def free_gb():
 
 
 def disk_guard():
-    """Fleet ops' disk lines (2026-11-28, moved at 22:35Z): start only at >= 64.5 GB free; stop below 62.3."""
+    """Stop the run when free disk falls below STOP_BELOW_GB."""
     while True:
         if free_gb() < STOP_BELOW_GB:
             log(f"free disk {free_gb():.2f} GB < {STOP_BELOW_GB}: stopping (finished scenarios are kept)")
@@ -338,7 +351,7 @@ def child(config, name):
     run_scenario(config, matches[0], {})
 
 
-def main(config):
+def main(config, only_next=False):
     if free_gb() < START_AT_GB:
         log(f"{config}: free disk {free_gb():.2f} GB < {START_AT_GB}; not starting")
         sys.exit(2)
@@ -350,6 +363,8 @@ def main(config):
     out_dir.mkdir(parents=True, exist_ok=True)
     todo = [s for s in scenarios(config) if not (out_dir / f"{s[0]}.pkl.gz").exists()]
     log(f"{config}: policyengine-us {PE_US}, {len(todo)} scenarios to run")
+    if only_next:
+        todo = todo[:1]
     if config.startswith("actual-"):
         # The child holds the disk guard, so a stop for disk ends the process doing the work.
         for s in todo:
@@ -363,6 +378,9 @@ def main(config):
         for s in todo:
             run_scenario(config, s, inputs)
     missing = [s[0] for s in scenarios(config) if not (out_dir / f"{s[0]}.pkl.gz").exists()]
+    if only_next and missing:
+        log(f"{config}: {len(missing)} scenarios left")
+        return
     assert not missing, f"{config}: no file for {missing}"
     meta = {"config": config, **provenance(), "bump": BUMP, "share": SHARE,
             "finished": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
@@ -370,7 +388,9 @@ def main(config):
 
 
 if __name__ == "__main__":
-    if len(sys.argv) == 3:
+    if sys.argv[2:] == ["--next"]:
+        main(sys.argv[1], only_next=True)
+    elif len(sys.argv) == 3:
         child(sys.argv[1], sys.argv[2])
     else:
         main(sys.argv[1])

@@ -7,9 +7,9 @@
 # go to microcosm/cache/<policyengine-us version>/<config>.
 #
 # Disk lines (Fleet ops, 2026-11-28): a configuration starts only with at least
-# START_AT_GB free (1e9 bytes) and while ~/reviews/fleet-ops/WRITE_STOP is absent
+# START_AT_GB free (1e9 bytes; launch_grid.sh passes on a batch's own lines) and while ~/reviews/fleet-ops/WRITE_STOP is absent
 # (only its existence is read; never touch that name); grid.py stops itself below
-# 62.3 (Fleet ops lines from 22:35Z; 72/70.3 before 18:16Z, 66/64.3 to 22:35Z). Before each
+# STOP_BELOW_GB, 62.3 unless the batch sets it (Fleet ops lines from 22:35Z; 72/70.3 before 18:16Z, 66/64.3 to 22:35Z). Before each
 # configuration this waits, checking every 5 minutes, until free disk reaches the
 # line, and gives up at WAIT_UNTIL (epoch seconds; default 48 hours from start).
 # From 2026-12-01 the checks live in microcosm/gate.zsh (config_block_reason): it also
@@ -26,6 +26,10 @@
 # GRID_SLEEP_S (default 300) is the wait between checks, at least 1. Free disk can still fall
 # between gate_then.zsh's check and grid.py's own: grid.py then exits before writing meta.json
 # and the batch ends, as for any failed configuration.
+# Each request declares HEAVY_DISK_GB=0.01, above the 1 to 8 MB a run writes, so
+# heavy_run.sh also checks the fleet's current small-writer lines (disk_lines.py) before the
+# ticket, at the slot and every 10 seconds while the configuration runs.
+# A batch cutoff in microcosm/out/NO_START_AFTER (cutoff.zsh) is checked before every wait and slot.
 # A configuration that ends without its meta.json failed: the batch stops there.
 # Touch microcosm/out/STOP to end the batch before its next configuration. The runner checks
 # STOP before each slot request and gate_then.zsh checks it once the slot is granted; a STOP
@@ -40,25 +44,37 @@ set_py() {
   C=microcosm/cache/$VER
 }
 set_py ${PY:-.venv/bin/python}
-export START_AT_GB=${START_AT_GB:-64.5}
+export START_AT_GB=${START_AT_GB:-64.5} STOP_BELOW_GB=${STOP_BELOW_GB:-62.3}
 WAIT_UNTIL=${WAIT_UNTIL:-$(( $(date +%s) + 172800 ))}
 HEAVY_RUN=${HEAVY_RUN:-$HOME/reviews/us-hub/scripts/heavy_run.sh}   # tests substitute a stub
 GRID_SLEEP_S=${GRID_SLEEP_S:-300}
 [[ $GRID_SLEEP_S == <1-> ]] || { print -r -- "GRID_SLEEP_S must be a positive whole number of seconds, not '$GRID_SLEEP_S'"; exit 2; }
 export GATE_REFUSED_FILE=$PWD/microcosm/out/gate-refused.$$
-source microcosm/gate.zsh
+source microcosm/gate.zsh && source microcosm/cutoff.zsh || { print -r -- "gate.zsh or cutoff.zsh did not load"; exit 1; }
+# Why the next configuration can't ask for a slot yet (empty when it can). The batch cutoff
+# (out/NO_START_AFTER) comes first; past it, cutoff_reason touches STOP, which ends the batch.
+why_wait() {
+  local r=$(ask cutoff_reason microcosm/out)
+  [ -n "$r" ] || r=$(ask config_block_reason)
+  print -r -- "$r"
+}
 over=0
 for c in "$@"; do
   case $c in --py=*) set_py "${c#--py=}"; print -r -- "$(date -u +%FT%TZ) now using $PY (policyengine-us $VER)"; continue ;; esac
   [ -e microcosm/out/STOP ] && { print -r -- "$(date -u +%FT%TZ) STOP file present; ending before $c"; exit 0; }
   [ -e "$C/$c/meta.json" ] && { print -r -- "$(date -u +%FT%TZ) $c already done at $VER"; continue; }
-  # The national configurations need the GiB line; see MEM_FREE_PCT_MIN in gate.zsh.
-  case $c in actual-*) export MEM_FREE_PCT_MIN=none ;; *) unset MEM_FREE_PCT_MIN ;; esac
+  # The national configurations need the GiB line; see MEM_FREE_PCT_MIN in gate.zsh. They run one
+  # scenario per heavy slot (--next), so other sessions' jobs can take the slot in between. A
+  # batch can set the state placements' own memory lines and heavy_run.sh memory cap.
+  case $c in
+    actual-*) export MEM_FREE_PCT_MIN=none MEM_AVAIL_GIB_MIN=40; cap=24576; next=(--next) ;;
+    *) export MEM_FREE_PCT_MIN=${STATE_MEM_FREE_PCT_MIN:-50} MEM_AVAIL_GIB_MIN=${STATE_MEM_AVAIL_GIB_MIN:-40}; cap=${STATE_CAP_MB:-24576}; next=() ;;
+  esac
   waited=0
   while :; do
-    while reason=$(config_block_reason); [ -n "$reason" ]; do
+    while reason=$(why_wait); [ -n "$reason" ]; do
+      [ -e microcosm/out/STOP ] && { print -r -- "$(date -u +%FT%TZ) STOP file present; ending before $c ($reason)"; exit 0; }
       if [ "$(date +%s)" -ge "$WAIT_UNTIL" ]; then print -r -- "$(date -u +%FT%TZ) gave up waiting before $c ($reason)"; exit 1; fi
-      [ -e microcosm/out/STOP ] && { print -r -- "$(date -u +%FT%TZ) STOP file present; ending before $c"; exit 0; }
       print -r -- "$(date -u +%FT%TZ) waiting before $c: $reason"
       sleep $GRID_SLEEP_S || { print -r -- "$(date -u +%FT%TZ) sleep failed; ending before $c"; exit 1; }; waited=1
     done
@@ -73,15 +89,24 @@ for c in "$@"; do
     # can change during a sleep that ends with the gate clear.
     if [ $waited = 1 ] && [ "$(date +%s)" -ge "$WAIT_UNTIL" ]; then print -r -- "$(date -u +%FT%TZ) gave up waiting before $c (deadline passed while waiting)"; exit 1; fi
     [ -e microcosm/out/STOP ] && { print -r -- "$(date -u +%FT%TZ) STOP file present; ending before $c"; exit 0; }
-    HEAVY_CAP_MB=24576 "$HEAVY_RUN" "giving-$VER-$c" zsh -f microcosm/gate_then.zsh $PY -I microcosm/grid.py "$c" \
+    had=($C/$c/*.pkl.gz(N))
+    HEAVY_CAP_MB=$cap HEAVY_DISK_GB=0.01 "$HEAVY_RUN" "giving-$VER-$c" zsh -f microcosm/gate_then.zsh $PY -I microcosm/grid.py "$c" $next \
       2>>microcosm/out/grid.err
     rc=$?
-    if [ -e "$GATE_REFUSED_FILE" ] && [ ! -e "$C/$c/meta.json" ]; then
+    # heavy_run.sh exits 69, running nothing, when the fleet's disk lines or its write-stop refuse.
+    if { [ -e "$GATE_REFUSED_FILE" ] || [ $rc = 69 ]; } && [ ! -e "$C/$c/meta.json" ]; then
       rm -f "$GATE_REFUSED_FILE"
       print -r -- "$(date -u +%FT%TZ) gate closed when the heavy slot came free; $c waits again"; waited=1
       [ -e microcosm/out/STOP ] && { print -r -- "$(date -u +%FT%TZ) STOP file present; ending before $c"; exit 0; }
       if [ "$(date +%s)" -ge "$WAIT_UNTIL" ]; then print -r -- "$(date -u +%FT%TZ) gave up waiting before $c (gate closed at the slot)"; exit 1; fi
       sleep $GRID_SLEEP_S || { print -r -- "$(date -u +%FT%TZ) sleep failed; ending before $c"; exit 1; }; continue
+    fi
+    # A national configuration with scenarios left asks for its next slot.
+    have=($C/$c/*.pkl.gz(N))
+    if (( $#next && rc == 0 && $#have > $#had )) && [ ! -e "$C/$c/meta.json" ]; then
+      print -r -- "$(date -u +%FT%TZ) $c: $#have scenarios done; asking for the next slot"
+      [ -e microcosm/out/STOP ] && { print -r -- "$(date -u +%FT%TZ) STOP file present; ending during $c (finished scenarios are kept)"; exit 0; }
+      continue
     fi
     break
   done

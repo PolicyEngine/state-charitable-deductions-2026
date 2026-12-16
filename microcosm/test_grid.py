@@ -75,6 +75,18 @@ with tempfile.TemporaryDirectory() as d:
           and not (cfg("actual-2025") / "zero_bump.pkl.gz").exists(), (r.returncode, r.stderr[-300:]))
     r, rows = run("actual-2025", T_FREE="64")
     check("a configuration doesn't start below the upper line", r.returncode == 2 and not rows, (r.returncode, rows))
+    left = len(list(cfg("actual-2025").glob("*.pkl.gz")))
+    steps = []
+    while not (cfg("actual-2025") / "meta.json").exists() and len(steps) < 6:
+        r, rows = run("actual-2025", "--next")
+        steps.append((r.returncode, len(rows), len(list(cfg("actual-2025").glob("*.pkl.gz")))))
+    check("--next runs one scenario a call and writes meta.json after the last",
+          left == 2 and steps == [(0, 1, 3), (0, 1, 4), (0, 1, 5)], (left, steps))
+    (cfg("actual-2025") / "meta.json").unlink()
+    (cfg("actual-2025") / "zero_share.pkl.gz").unlink()
+    r, rows = run("actual-2025", "--next", T_FAIL="zero_share")
+    check("--next fails when its scenario fails", r.returncode == 1 and len(rows) == 1
+          and not (cfg("actual-2025") / "meta.json").exists(), (r.returncode, rows))
     r, rows = run("actual-2025", "no_such")
     check("an unknown scenario is refused", r.returncode == 1 and not rows, (r.returncode, rows))
     r, rows = run("actual-2025", "zero_share", T_HOG="zero_share")

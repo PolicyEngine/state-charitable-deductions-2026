@@ -11,7 +11,7 @@ fail=0
 setup() {  # a fresh copy of the runner in $T; stops the whole test if any setup step fails
   T=$(mktemp -d "${TMPDIR:-/tmp}/run-grid-test.XXXXXX") && [ -d "$T" ] && [[ $T == */run-grid-test.* ]] || { print -r -- "setup failed: no temp folder"; exit 2; }
   mkdir -p $T/microcosm/out $T/bin && : > $T/events || exit 2
-  cp $src/run_grid.sh $src/gate.zsh $src/gate_then.zsh $T/microcosm/ || exit 2
+  cp $src/run_grid.sh $src/gate.zsh $src/gate_then.zsh $src/cutoff.zsh $T/microcosm/ || exit 2
   cat > $T/py <<'EOF' || exit 2
 #!/bin/zsh -f
 # Stub interpreter: "-I -c ..." prints a version; "-I microcosm/grid.py <config>" ($3) acts per
@@ -23,6 +23,11 @@ case ${GRID_MODE:-ok} in
       [[ ${LATE_AFTER_RUN:-0} = 1 ]] && touch $STUB_DIR/late
       [[ ${STOP_DURING_RUN:-0} = 1 ]] && touch microcosm/out/STOP ;;
   exit79) exit 79 ;;
+  steps) # a national configuration's --next: one scenario a call, meta.json with the third
+      [[ $4 == --next ]] || exit 5
+      d=microcosm/cache/9.9.test/$3; mkdir -p $d; f=($d/*.pkl.gz(N)); print x > $d/s$#f.pkl.gz
+      (( $#f == 2 )) && print "{}" > $d/meta.json ;;
+  idle) ;;  # exits 0 and writes nothing
 esac
 exit 0
 EOF
@@ -32,13 +37,16 @@ EOF
 # through. On the first call only: REFUSE_FIRST=1 shows the gate a load of 200 (STOP_AT_SLOT=1
 # also touches STOP); STOP_CLEAR_GATE=1 touches STOP with the gate clear; SLOT_MAKES_LATE=1 moves
 # the stub clock past any deadline, as if the slot took that long; HANG_AT_SLOT=1 hangs, leaving
-# a background child. Past 5 calls it fails, so a retry loop ends the test instead of hanging it.
+# a background child; EXIT69_FIRST=1 exits 69 and runs nothing, as when the fleet's disk lines
+# refuse. Past 5 calls it fails, so a retry loop ends the test instead of hanging it.
 print slot >> $STUB_DIR/events
+print "cap $HEAVY_CAP_MB disk $HEAVY_DISK_GB" >> $STUB_DIR/declared
 n=$(grep -c slot $STUB_DIR/events)
 (( n > 5 )) && { print -r -- "stub heavy_run: over 5 calls" >&2; exit 1; }
 shift
 if [[ $n = 1 ]]; then
   [[ ${HANG_AT_SLOT:-0} = 1 ]] && { /bin/sleep 300 & print $! > $STUB_DIR/child.pid; /bin/sleep 300; }
+  [[ ${EXIT69_FIRST:-0} = 1 ]] && exit 69
   [[ ${STOP_CLEAR_GATE:-0} = 1 ]] && touch microcosm/out/STOP
   [[ ${SLOT_MAKES_LATE:-0} = 1 ]] && touch $STUB_DIR/late
   if [[ ${REFUSE_FIRST:-0} = 1 ]]; then
@@ -139,11 +147,38 @@ setup; run WAIT_UNTIL=1
 [[ $rc = 0 && $ev == "slot" ]] && meta; expect "a clear gate past WAIT_UNTIL with no wait still starts" $?
 setup; run MEM_FREE_PCT_MIN=none MEM_AVAIL_GIB_OVERRIDE=30
 [[ $rc = 0 && $ev == "slot" ]] && meta; expect "a state placement starts on the percent-free line alone" $?
+# The batch cutoff, end to end. 99999999999 is the stub clock's reading once it is "late".
+cut() { print $1 > $T/microcosm/out/NO_START_AFTER; }
+setup; cut 2026-01-01T00:00:00Z; run
+[[ $rc = 0 && $ev == "" && $out == *"STOP file present"*"no configuration starts from 2026-01-01T00:00:00Z"* && -e $T/microcosm/out/STOP ]] && ! meta; expect "a passed cutoff ends the batch before any slot or sleep" $?
+setup; cut 2099-01-01T00:00:00Z; run
+[[ $rc = 0 && $ev == "slot" && ! -e $T/microcosm/out/STOP ]] && meta; expect "a cutoff to come lets the configuration run" $?
+setup; cut 2099-01-01T00:00:00Z; run SLOT_MAKES_LATE=1
+[[ $rc = 0 && $ev == "slot" && $out == *"STOP file present"* ]] && ! meta; expect "a cutoff that passes while queued runs nothing, with one slot and no sleep" $?
+setup; cut 2099-01-01T00:00:00Z; run MEM_FREE_PCT_OVERRIDE=49 MEM_AVAIL_GIB_OVERRIDE=30 SLEEP_MAKES_LATE=1
+[[ $rc = 0 && $ev == "sleep" && $out == *"no configuration starts from"* ]] && ! meta; expect "a cutoff that passes during a memory wait ends the batch, no slot" $?
+setup; cut 2026-02-30T00:00:00Z; run
+[[ $rc = 0 && $ev == sleep* && $ev != *slot* && $out == *"waiting before cfg: NO_START_AFTER '2026-02-30T00:00:00Z' unreadable"* ]]; expect "an impossible cutoff date waits and starts nothing" $?
+setup; run EXIT69_FIRST=1
+[[ $rc = 0 && $ev == "slot sleep slot" && $out == *"waits again"* ]] && meta; expect "heavy_run refusing for disk (exit 69) sleeps, then retries" $?
+setup; /bin/rm $T/microcosm/cutoff.zsh; run
+[[ $rc != 0 && $ev == "" ]]; expect "a missing cutoff.zsh ends the batch before any slot" $?
 cfgs=(actual-x)
 setup; run MEM_AVAIL_GIB_OVERRIDE=30
 [[ $rc = 0 && $ev == sleep* && $ev != *slot* && $out == *"under 40 GiB"* ]]; expect "a national configuration waits on 80% free but 30 GiB available" $?
 setup; run MEM_AVAIL_GIB_OVERRIDE=40
 [[ $rc = 0 && $ev == "slot" ]] && [ -e $T/microcosm/cache/9.9.test/actual-x/meta.json ]; expect "a national configuration starts at 40 GiB available" $?
+setup; run GRID_MODE=steps
+[[ $rc = 0 && $ev == "slot slot slot" && $out == *"2 scenarios done; asking for the next slot"*"end actual-x"* && $(sort -u $T/declared) == "cap 24576 disk 0.01" ]]; expect "a national configuration takes one slot per scenario" $?
+setup; run GRID_MODE=steps REFUSE_FIRST=1
+[[ $rc = 0 && $ev == "slot sleep slot slot slot" ]]; expect "and waits again when one slot is refused" $?
+setup; run GRID_MODE=idle
+[[ $rc = 1 && $ev == "slot" && $out == *"FAILED"* ]]; expect "a national run that writes no scenario fails, with no retry" $?
+setup; run MEM_AVAIL_GIB_OVERRIDE=30 STATE_MEM_AVAIL_GIB_MIN=28
+[[ $ev == sleep* && $ev != *slot* ]]; expect "the state placements' memory line doesn't loosen a national one" $?
+cfgs=(cfg)
+setup; run MEM_FREE_PCT_OVERRIDE=42 MEM_AVAIL_GIB_OVERRIDE=20 STATE_MEM_FREE_PCT_MIN=40 STATE_CAP_MB=14336
+[[ $rc = 0 && $ev == "slot" && $(<$T/declared) == "cap 14336 disk 0.01" ]] && meta; expect "a batch's own state memory line and cap reach the slot" $?
 cfgs=(cfg cfg2)
 setup; touch $T/HOLD; run HOLD=$T/HOLD SLEEP_CLEARS_HOLD=1 LATE_AFTER_RUN=1 WAIT_UNTIL=$(soon)
 [[ $rc = 0 && $ev == "sleep slot slot" && -e $T/microcosm/cache/9.9.test/cfg2/meta.json ]] && meta
