@@ -23,7 +23,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from post_charts import MIN_GIVER_RECORDS  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
-VERSION = sys.argv[1] if len(sys.argv) > 1 else "2.191.0"
+VERSION = sys.argv[1] if len(sys.argv) > 1 else "2.229.6"
 RES = ROOT / "microcosm" / "results" / VERSION
 CENTS = 100
 

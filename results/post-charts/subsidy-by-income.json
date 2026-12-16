@@ -56,26 +56,26 @@
     {
       "income": "$75-100k",
       "federal": 5.179,
-      "state": 1.145
+      "state": 1.13
     },
     {
       "income": "$100-150k",
       "federal": 7.357,
-      "state": 2.301
+      "state": 2.29
     },
     {
       "income": "$150-200k",
-      "federal": 11.615,
+      "federal": 11.609,
       "state": 2.279
     },
     {
       "income": "$200-300k",
       "federal": 11.893,
-      "state": 2.809
+      "state": 2.807
     },
     {
       "income": "$300-500k",
-      "federal": 16.084,
+      "federal": 16.083,
       "state": 2.392
     },
     {
@@ -98,5 +98,5 @@
     "decimals": 1,
     "suffix": "¢"
   },
-  "source": "policyengine-us 2.191.0 on Microcosm microdata"
+  "source": "policyengine-us 2.229.6 on Microcosm microdata"
 }

@@ -14,7 +14,7 @@ imputes. State figures place every US tax unit in each state in turn
 The specs follow the website's chart blocks (policyengine-app-v2,
 website/src/components/blog/BlogChart.tsx and BlogStateMap.tsx).
 
-Run: .venv-2191/bin/python -I scripts/post_charts.py [version, default 2.191.0]
+Run: .venv-2229/bin/python -I scripts/post_charts.py [version, default 2.229.6]
 """
 
 import json
@@ -24,7 +24,7 @@ from pathlib import Path
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parent.parent
-VERSION = sys.argv[1] if len(sys.argv) > 1 else "2.191.0"
+VERSION = sys.argv[1] if len(sys.argv) > 1 else "2.229.6"
 RES = ROOT / "microcosm" / "results" / VERSION
 OUT = ROOT / "results" / "post-charts"
 MIN_GIVER_RECORDS = 30  # income bands with fewer giving records are left off the charts
