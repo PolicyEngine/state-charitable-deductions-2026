@@ -38,6 +38,7 @@ jobs:
     timeout-minutes: 180
     strategy:
       fail-fast: false
+      max-parallel: 30
       matrix:
         part: ${{ fromJSON(needs.list.outputs.parts) }}
     env:
@@ -71,6 +72,11 @@ jobs:
             "https://huggingface.co/datasets/policyengine/populace-us/resolve/populace-us-2024-spm-20260915/populace_us_2024.h5"
           echo "6496cc4393d4d3c6574f76eca231de5898c803b9067645591fd5c4d3e65aee84  $dir/populace_us_2024.h5" | sha256sum --check
           df -h / && free -h
+      - name: Add swap
+        # The 2026 national scenario peaked at 14.6 GiB on these 16 GB runners (2026-12-16).
+        run: |
+          sudo fallocate -l 12G /swap-grid && sudo chmod 600 /swap-grid
+          sudo mkswap /swap-grid && sudo swapon /swap-grid && free -h
       - name: Run the part
         run: python -I microcosm/grid_part.py "$PART" part
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
