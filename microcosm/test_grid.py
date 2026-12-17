@@ -10,6 +10,14 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 STUB = '''
+class ScenarioRows(list):
+    """Just the operations run_scenario needs from its synthetic result."""
+    def to_pickle(self, path, compression):
+        import gzip, pickle
+        assert compression == "gzip"
+        with gzip.open(path, "wb") as f:
+            pickle.dump(list(self), f)
+
 def check_dataset(): pass
 def free_gb(): return float(os.environ.get("T_FREE", "70"))
 START_AT_GB, STOP_BELOW_GB = 64.5, 62.3
@@ -18,9 +26,11 @@ def run_one(config, name, year, giving, bump, reform, inputs):
     with open(os.environ["T_LOG"], "a") as f: print(config, name, os.getpid(), file=f)
     if name == os.environ.get("T_FAIL"): raise RuntimeError("stub failure")
     if name == os.environ.get("T_KILL"): os.kill(os.getpid(), 9)
-    if name == os.environ.get("T_HOG"): np.ones(int(1.5 * 2**27)).sum()
+    if name == os.environ.get("T_HOG"):
+        import numpy as np
+        np.ones(int(1.5 * 2**27)).sum()
     if name == os.environ.get("T_SLOW"): time.sleep(5)
-    return pd.DataFrame({"x": [1.0]})
+    return ScenarioRows([{"x": 1.0}])
 '''
 fails = 0
 
@@ -34,8 +44,12 @@ def check(label, ok, detail=""):
 with tempfile.TemporaryDirectory() as d:
     d = Path(d)
     (d / "microcosm").mkdir()
-    g = d / "microcosm/grid.py"
+    g = d / "microcosm/scenario_fixture.py"
     src = (HERE / "grid.py").read_text()
+    # The fixture exercises child dispatch, file publication and resource checks.
+    # Avoid loading the tax and analysis libraries in every synthetic child.
+    for line in ("import numpy as np", "import pandas as pd", "from policyengine_core.reforms import Reform"):
+        src = src.replace(line + "\n", "")
     mark = 'if __name__ == "__main__":'
     assert src.count(mark) == 1
     g.write_text(src.replace(mark, STUB + mark))
@@ -47,7 +61,7 @@ with tempfile.TemporaryDirectory() as d:
         log = d / f"log{n}"
         log.touch()
         r = subprocess.run([sys.executable, "-I", str(g), *args], capture_output=True, text=True,
-                           env={**os.environ, "T_LOG": str(log), **env})
+                           env={**os.environ, "HOME": str(d), "T_LOG": str(log), **env})
         return r, [l.split() for l in log.read_text().splitlines()]
 
     def cfg(c):
