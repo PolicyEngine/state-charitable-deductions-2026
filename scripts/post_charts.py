@@ -124,7 +124,7 @@ def state_map(t, national):
     return {
         "type": "stateMap",
         "title": "State income tax saved per $1 given to charity, 2026",
-        "subtitle": "We apply each state's 2026 rules to every US household",
+        "subtitle": "We apply each state's 2026 rules to every US tax unit",
         "stateKey": "state", "valueKey": "cents",
         "data": [{"state": r.state, "cents": r.state_cents} for r in t.itertuples()],
         "bins": [{"below": 0.05, "label": "0¢"}, {"below": 2, "label": "0.1¢ to 1.9¢"},
@@ -178,15 +178,15 @@ def next_dollar_by_income(n):
     d = bands(n[n.config == CORE], negative=True)
     return {
         "type": "bar", "orientation": "horizontal", "legend": False,
-        "title": "Income tax saved on the next $1 given to charity, by income, 2026",
-        "subtitle": "Federal and state income tax, averaged over all US tax units in their own states, "
-                    "by adjusted gross income",
+        "title": "Income tax saved per $1 on another $100 given to charity, by income, 2026",
+        "subtitle": "Federal and state income tax on another $100 given in cash, averaged over all US tax units "
+                    "in their own states, by adjusted gross income",
         "xKey": "income",
         "series": [{"key": "saved", "name": "Federal and state income tax", "color": "primary"}],
         "data": [{"income": label(r.group),
                   "saved": cents(r.last_dollar_federal_state_mean)}
                  for r in d.itertuples()],
-        "yLabel": "Cents saved on the next $1 given",
+        "yLabel": "Cents saved per $1 of the next $100",
         "format": {"decimals": 1, "suffix": "¢"},
         "source": SOURCE,
     }

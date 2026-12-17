@@ -1,7 +1,7 @@
 {
   "type": "stateMap",
   "title": "State income tax saved per $1 given to charity, 2026",
-  "subtitle": "We apply each state's 2026 rules to every US household",
+  "subtitle": "We apply each state's 2026 rules to every US tax unit",
   "stateKey": "state",
   "valueKey": "cents",
   "data": [
