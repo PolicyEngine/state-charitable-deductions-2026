@@ -72,13 +72,8 @@ why_wait() {
   if [[ -z $r ]]; then r=$(ask config_block_reason) || return 1; fi
   print -r -- "$r"
 }
-# Mirror grid.scenarios without loading the model in the waiting process. A stale marker
-# can survive several --next calls, and unrelated pickles must not count as progress.
-core=(observed observed_bump zero zero_bump zero_share)
-decomp=()
-for reform in no_170p no_floor no_68 no_all; do
-  for scenario in $core; do decomp+=("${scenario}_$reform"); done
-done
+# A stale marker can survive several --next calls, and unrelated pickles must not count.
+source microcosm/scenarios.zsh || { print -r -- "scenarios.zsh did not load"; exit 1; }
 count_scenarios() {
   local scenario
   have=0
@@ -91,7 +86,7 @@ over=0
 for c in "$@"; do
   case $c in --py=*) set_py "${c#--py=}"; print -r -- "$(date -u +%FT%TZ) now using $PY (policyengine-us $VER)"; continue ;; esac
   [ -e microcosm/out/STOP ] && { print -r -- "$(date -u +%FT%TZ) STOP file present; ending before $c"; exit 0; }
-  if [[ $c == actual-2026-decomp ]]; then expected=($decomp); else expected=($core); fi
+  set_expected_scenarios "$c" && (( $#expected )) || { print -r -- "no scenarios for $c"; exit 1; }
   count_scenarios
   complete && { print -r -- "$(date -u +%FT%TZ) $c already done at $VER"; continue; }
   # The national configurations need the GiB line; see MEM_FREE_PCT_MIN in gate.zsh. They run one

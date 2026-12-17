@@ -5,13 +5,41 @@
 # folder, heavy lock or fleet-ops files. Each case runs in its own process group under a
 # 60-second limit that kills the whole group, and writes its output to a file, so a runner
 # that hangs, or leaves a child behind, can't hang the test.
-# usage: zsh microcosm/test_run_grid.zsh
+# usage: zsh microcosm/test_run_grid.zsh (with the grid test packages on Python's path)
 src="${0:A:h}"
 fail=0
+# Import the producer once for all fixtures. No model or dataset is run.
+producer=$(python -I - "$src" <<'PY'
+import sys
+sys.path.insert(0, sys.argv[1])
+import grid
+
+configs = ["actual-2026-core", "actual-2026-decomp", "actual-2025"]
+configs.extend(f"state-{state}" for state in grid.STATE_FIPS)
+for config in configs:
+    print(config, *(row[0] for row in grid.scenarios(config)))
+PY
+) || exit 2
+source "$src/scenarios.zsh" || exit 2
+typeset -A scenarios
+while read -r config names; do
+  scenarios[$config]=$names
+  set_expected_scenarios "$config"
+  if [[ "${(j: :)expected}" != "$names" ]]; then
+    print -r -- "FAIL $config: grid.scenarios gives '$names', runner expects '$expected'"
+    fail=1
+  fi
+done <<< "$producer"
+(( fail )) || print -r -- "ok   runner matches grid.scenarios for all ${#scenarios} configurations"
 setup() {  # a fresh copy of the runner in $T; stops the whole test if any setup step fails
   T=$(mktemp -d "${TMPDIR:-/tmp}/run-grid-test.XXXXXX") && [ -d "$T" ] && [[ $T == */run-grid-test.* ]] || { print -r -- "setup failed: no temp folder"; exit 2; }
   mkdir -p $T/microcosm/out $T/bin && : > $T/events || exit 2
-  cp $src/run_grid.sh $src/gate.zsh $src/gate_then.zsh $src/cutoff.zsh $T/microcosm/ || exit 2
+  cp $src/run_grid.sh $src/scenarios.zsh $src/gate.zsh $src/gate_then.zsh $src/cutoff.zsh $T/microcosm/ || exit 2
+  # The synthetic cfg, cfg2 and actual-x use the core scenarios.
+  local config
+  for config in $cfgs; do
+    print -r -- "${scenarios[$config]:-$scenarios[actual-2026-core]}" > $T/$config.names || exit 2
+  done
   cat > $T/py <<'EOF' || exit 2
 #!/bin/zsh -f
 # Stub interpreter: "-I -c ..." prints a version; "-I microcosm/grid.py <config>" ($3) acts per
@@ -19,7 +47,7 @@ setup() {  # a fresh copy of the runner in $T; stops the whole test if any setup
 # STOP_DURING_RUN=1 touches STOP while a configuration runs.
 [[ $2 == -c ]] && { print 9.9.test; exit 0; }
 d=microcosm/cache/9.9.test/$3
-names=(observed observed_bump zero zero_bump zero_share)
+names=( $(<$STUB_DIR/$3.names) )
 case ${GRID_MODE:-ok} in
   ok) mkdir -p $d || exit 1
       for name in $names; do print x > $d/$name.pkl.gz || exit 1; done
@@ -215,17 +243,21 @@ setup; run GRID_MODE=idle
 setup; run MEM_AVAIL_GIB_OVERRIDE=30 STATE_MEM_AVAIL_GIB_MIN=28
 [[ $ev == sleep* && $ev != *slot* ]]; expect "the state placements' memory line doesn't loosen a national one" $?
 cfgs=(actual-2026-core)
+names=( ${=scenarios[$cfgs[1]]} )
 setup; d=$T/microcosm/cache/9.9.test/$cfgs[1]; mkdir -p $d; print "{}" > $d/meta.json
-for name in observed observed_bump zero unrelated extra; do print x > $d/$name.pkl.gz; done
+for name in $names[1,3] unrelated extra; do print x > $d/$name.pkl.gz; done
 run GRID_MODE=steps
-[[ $rc = 0 && $ev == "slot slot" && -s $d/zero_bump.pkl.gz && -s $d/zero_share.pkl.gz ]]; expect "a stale marker with two missing scenarios needs two slots even with extra files" $?
+[[ $rc = 0 && $ev == "slot slot" && -s $d/$names[4].pkl.gz && -s $d/$names[5].pkl.gz ]]; expect "a stale marker with two missing scenarios needs two slots even with extra files" $?
 cfgs=(actual-2026-decomp)
+names=( ${=scenarios[$cfgs[1]]} )
 setup; d=$T/microcosm/cache/9.9.test/$cfgs[1]; mkdir -p $d; print "{}" > $d/meta.json
-for reform in no_170p no_68 no_floor no_all; do
-  for name in observed observed_bump zero zero_bump zero_share; do print x > $d/${name}_$reform.pkl.gz; done
-done
+for name in $names; do print x > $d/$name.pkl.gz; done
 run GRID_MODE=idle
 [[ $rc = 0 && -z $ev && $out == *"already done"* ]]; expect "all twenty decomposition files and a marker skip the slot" $?
+setup; d=$T/microcosm/cache/9.9.test/$cfgs[1]; mkdir -p $d
+for name in $names[3,-1]; do print x > $d/$name.pkl.gz; done
+run GRID_MODE=steps
+[[ $rc = 0 && $ev == "slot slot" && $out == *"19 scenarios done"* ]]; expect "the first decomposition pair advances the count in both slots" $?
 cfgs=(state-OR)
 setup; run GRID_MODE=partial
 [[ $rc = 1 && $ev == slot && $out == *"FAILED"* ]]; expect "a new marker with only one state scenario fails" $?

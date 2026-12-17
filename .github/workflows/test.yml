@@ -51,7 +51,7 @@ jobs:
           python -I microcosm/test_aggregate.py "$PWD"
           python -I microcosm/test_grid.py
           python -I scripts/test_sweep.py
-      - name: Test the Mac start gate and runner
+      - name: Test the Mac start gate, runner scenario names and launch settings
         run: |
           zsh -f microcosm/test_gate.zsh
           zsh -f microcosm/test_run_grid.zsh
