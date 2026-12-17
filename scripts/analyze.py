@@ -2,7 +2,7 @@
 tax and which federal 2026 changes reach that saving in PolicyEngine US.
 
 "Saves" = state income tax without the gift minus state income tax with it
-(positive = the gift lowers state tax), rounded to the dollar.
+(positive = the gift lowers state tax), rounded to cents after subtraction.
 
 A federal change "reaches" a state's tax when switching it off for 2026
 changes the state saving by more than $1 for the archetype it applies to:
@@ -33,7 +33,7 @@ def load(path):
 
 def saving(tax, year, reform, state, arch, gift, base_gift=0):
     t = tax[(year, reform, state, arch)]
-    return round(t[base_gift] - t[gift], 2)
+    return t[base_gift] - t[gift]
 
 
 CHECKS = {
@@ -58,8 +58,8 @@ def main(src, dst):
             ("top_single_1m", 110_000, 100_000),
         ]:
             label = f"{arch}_{gift}" + (f"_over_{base}" if base else "")
-            row[f"save_2025_{label}"] = saving(tax, 2025, "baseline", st, arch, gift, base)
-            row[f"save_2026_{label}"] = saving(tax, 2026, "baseline", st, arch, gift, base)
+            for year in (2025, 2026):
+                row[f"save_{year}_{label}"] = round(saving(tax, year, "baseline", st, arch, gift, base), 2)
         for change, cases in CHECKS.items():
             deltas = []
             for arch, gift, base in cases:
@@ -68,7 +68,7 @@ def main(src, dst):
                 deltas.append(round(b - s, 2))
             row[f"reaches_{change}"] = any(abs(d) > 1 for d in deltas)
             row[f"effect_{change}"] = ";".join(f"{d:.2f}" for d in deltas)
-        row["state_tax_2026_std_single_75k_no_gift"] = tax[(2026, "baseline", st, "std_single_75k")][0]
+        row["state_tax_2026_std_single_75k_no_gift"] = round(tax[(2026, "baseline", st, "std_single_75k")][0], 2)
         rows.append(row)
     with open(dst, "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=list(rows[0]))
