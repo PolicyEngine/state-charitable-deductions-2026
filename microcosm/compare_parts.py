@@ -20,8 +20,7 @@ the tables. Columns whose sha256 match hold identical values for every tax unit;
 first, and a mismatch there alone fails nothing.
 
 A run folder may also hold alone-state-XX, the same state with each scenario in a process of its own.
-There every sha256 must match state-XX's: one difference means a scenario changes the next one in its
-process, and the comparison fails.
+Both parts must record the corresponding execution steps, and every sha256 must match.
 
 Run: python -I microcosm/compare_parts.py <reference folder> <run folder>
 """
@@ -34,11 +33,14 @@ from pathlib import Path
 import pandas as pd
 
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parent / "scripts"))
-_argv, sys.argv = sys.argv, sys.argv[:1]  # post_charts.py reads a version from argv
-from post_charts import MIN_GIVER_RECORDS, bands, cents  # noqa: E402
+_argv, sys.argv = sys.argv, sys.argv[:1]  # Both chart modules read their arguments on import.
+from check_chart_values import shown as chart_label  # noqa: E402
+from post_charts import CORE, MIN_GIVER_RECORDS, bands, by_income, cents  # noqa: E402
 
 sys.argv = _argv
+from grid_part import PARTS, scenarios  # noqa: E402
 
 KEYS = ["config", "year", "reform", "placed_in", "table", "group", "records"]  # those a table has
 LIMITS = [  # (column pattern, limit); the first match applies
@@ -69,7 +71,19 @@ def displayed(d):
             shown = {"state": cents(state), "federal": cents(federal), "federal and state": cents(state + federal),
                      "next dollar": cents(r.last_dollar_federal_state_mean), "gifts": round(float(r.gifts_b), 1),
                      "share that itemizes": round(float(r.itemizes_at_zero_share), 3)}
+            if r.table == "fine agi band":
+                shown["federal by year"] = cents(r.average_federal)
+            if r.table == "all" and r.config == CORE:
+                shown["map summary"] = cents(r.average_state)
             out.update({f"{k}, {r.group}": v for k, v in shown.items()})
+        # Apply the site's rounding to the actual chart fields. It adds the stack
+        # before formatting its components, which can differ from saved / gifts.
+        chart = by_income(d)
+        for row in chart["data"]:
+            values = {s["key"]: row[s["key"]] for s in chart["series"]}
+            values["total"] = sum(values.values())
+            for key, value in values.items():
+                out[f"stack {key}, {row['income']}"] = chart_label(value, chart["format"]["decimals"])
         return out
     a = d[d.table == "all"].iloc[0]
     state, federal = a.saved_state_b / a.gifts_b, a.saved_federal_b / a.gifts_b
@@ -94,6 +108,25 @@ def problems(ref, run):
         bad = ~(((x - y).abs() <= limit(c, ref) + 1e-12) | both_blank)  # a blank on one side fails
         out += [f"{c}, {ref.table[i]} {ref.group[i]}: {x[i]} against {y[i]}" for i in ref.index[bad]]
     return out
+
+
+def isolation_problems(part, shared, alone):
+    """Check that one run shared a process and the other timed each state scenario."""
+    if part not in PARTS or not part.startswith("state-"):
+        return [f"unknown state part {part}"]
+    found = []
+    separate = [f"{c}/{name}" for c, name in scenarios(part) if c == part]
+    for label, note, expected in ((part, shared, [part]), (f"alone-{part}", alone, separate)):
+        if note.get("part") != label:
+            found.append(f"expected {label}, got {note.get('part')}")
+        steps = note.get("steps")
+        for key in expected:
+            step = steps.get(key) if isinstance(steps, dict) else None
+            if not isinstance(step, dict) or not all(
+                type(step.get(k)) in (int, float) and step[k] > 0 for k in ("seconds", "peak_rss_gib")
+            ):
+                found.append(f"{label} has no execution record for {key}")
+    return found
 
 
 def main(reference, run):
@@ -124,13 +157,17 @@ def main(reference, run):
     print(f"{len(parts) - failed} of {len(parts)} parts pass")
     for p in sorted(run.glob("alone-*.json")):
         shared = run / p.name.removeprefix("alone-")
-        a, b = (json.loads(f.read_text())["sha256"] if f.exists() else {} for f in (shared, p))
+        first, second = (json.loads(f.read_text()) if f.exists() else {} for f in (shared, p))
+        found = isolation_problems(shared.stem, first, second)
+        a, b = first.get("sha256", {}), second.get("sha256", {})
         differ = sorted(k for k in a.keys() | b.keys() if a.get(k) != b.get(k))
-        print(f"{p.stem}: {'FAIL' if differ else 'pass'}; {len(b) - len(differ)} of {len(b)} columns identical "
+        print(f"{p.stem}: {'FAIL' if found or differ else 'pass'}; {len(b) - len(differ)} of {len(b)} columns identical "
               f"to {shared.stem}'s, whose scenarios share a process")
+        for f in found:
+            print(f"    {f}")
         for k in differ[:40]:
             print(f"    not identical: {k}")
-        failed += bool(differ)
+        failed += bool(found or differ)
     return 1 if failed else 0
 
 
