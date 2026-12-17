@@ -10,9 +10,11 @@ sed '/^plutil -lint/,$d' "$src/launch_grid.sh" > "$writer" || exit 2
 [[ $(tail -1 "$writer") == PL ]] && ! grep -q launchctl "$writer" || exit 2
 P=$T/Library/LaunchAgents/com.maxghenis.giving-grid-t.plist
 go() { /bin/rm -f $P; out=$(env -i HOME=$T PATH=/usr/bin:/bin "$@" /bin/zsh -f "$writer" t cfg 2>&1); rc=$?; }
-val() { /usr/bin/plutil -extract EnvironmentVariables.$1 raw -o - $P 2>/dev/null || print unset; }
+# Some plutil releases print a missing key's error on stdout, so keep the output only on success.
+val() { local v; v=$(/usr/bin/plutil -extract EnvironmentVariables.$1 raw -o - $P 2>/dev/null) && print -r -- "$v" || print unset; }
 expect() { if [ "$2" = 0 ]; then print -r -- "ok   $1"; else print -r -- "FAIL $1: rc $rc, $out"; fail=1; fi; }
-go; [[ $rc = 0 && $(val LOAD_MAX) == 110 && $(val START_AT_GB) == 64.5 && $(val STOP_BELOW_GB) == 62.3 && $(val HQ_MIN_FREE_GB) == unset ]]; expect "the defaults" $?
+go; d="$(val LOAD_MAX) $(val START_AT_GB) $(val STOP_BELOW_GB) $(val HQ_MIN_FREE_GB)"
+[[ $rc = 0 && $d == "110 64.5 62.3 unset" ]]; r=$?; out="$out (read $d)"; expect "the defaults" $r
 go LOAD_MAX=300 LOAD_MAX_THEN=150 LOAD_MAX_FROM_S=1797422400 START_AT_GB=58.55 STOP_BELOW_GB=57.0 HQ_MIN_FREE_GB=58 STATE_CAP_MB=14336 STATE_MEM_FREE_PCT_MIN=40 STATE_MEM_AVAIL_GIB_MIN=28
 [[ $rc = 0 && "$(for v in LOAD_MAX LOAD_MAX_THEN LOAD_MAX_FROM_S START_AT_GB STOP_BELOW_GB HQ_MIN_FREE_GB STATE_CAP_MB STATE_MEM_FREE_PCT_MIN STATE_MEM_AVAIL_GIB_MIN; do val $v; done | tr '\n' ' ')" == "300 150 1797422400 58.55 57.0 58 14336 40 28 " ]]; expect "a batch's own lines reach the job" $?
 # Feed the scheduled lines from the plist into the gate without starting a job.
