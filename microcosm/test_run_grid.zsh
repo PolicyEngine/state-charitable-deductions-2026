@@ -18,15 +18,26 @@ setup() {  # a fresh copy of the runner in $T; stops the whole test if any setup
 # GRID_MODE. LATE_AFTER_RUN=1 moves the stub clock past any deadline once a configuration finishes;
 # STOP_DURING_RUN=1 touches STOP while a configuration runs.
 [[ $2 == -c ]] && { print 9.9.test; exit 0; }
+d=microcosm/cache/9.9.test/$3
+names=(observed observed_bump zero zero_bump zero_share)
 case ${GRID_MODE:-ok} in
-  ok) mkdir -p microcosm/cache/9.9.test/$3 && print "{}" > microcosm/cache/9.9.test/$3/meta.json || exit 1
+  ok) mkdir -p $d || exit 1
+      for name in $names; do print x > $d/$name.pkl.gz || exit 1; done
+      print "{}" > $d/meta.json || exit 1
       [[ ${LATE_AFTER_RUN:-0} = 1 ]] && touch $STUB_DIR/late
       [[ ${STOP_DURING_RUN:-0} = 1 ]] && touch microcosm/out/STOP ;;
   exit79) exit 79 ;;
-  steps) # a national configuration's --next: one scenario a call, meta.json with the third
+  steps) # One scenario per call, leaving any stale marker in place until the last.
       [[ $4 == --next ]] || exit 5
-      d=microcosm/cache/9.9.test/$3; mkdir -p $d; f=($d/*.pkl.gz(N)); print x > $d/s$#f.pkl.gz
-      (( $#f == 2 )) && print "{}" > $d/meta.json ;;
+      mkdir -p $d
+      for name in $names; do
+        [[ -e $d/$name.pkl.gz ]] && continue
+        print x > $d/$name.pkl.gz
+        break
+      done
+      for name in $names; do [[ -s $d/$name.pkl.gz ]] || exit 0; done
+      print "{}" > $d/meta.json ;;
+  partial) mkdir -p $d; print x > $d/zero.pkl.gz; print "{}" > $d/meta.json ;;
   idle) ;;  # exits 0 and writes nothing
 esac
 exit 0
@@ -38,13 +49,19 @@ EOF
 # also touches STOP); STOP_CLEAR_GATE=1 touches STOP with the gate clear; SLOT_MAKES_LATE=1 moves
 # the stub clock past any deadline, as if the slot took that long; HANG_AT_SLOT=1 hangs, leaving
 # a background child; EXIT69_FIRST=1 exits 69 and runs nothing, as when the fleet's disk lines
-# refuse. Past 5 calls it fails, so a retry loop ends the test instead of hanging it.
+# refuse. Past 6 calls it fails, so a retry loop ends the test instead of hanging it.
 print slot >> $STUB_DIR/events
 print "cap $HEAVY_CAP_MB disk $HEAVY_DISK_GB" >> $STUB_DIR/declared
 n=$(grep -c slot $STUB_DIR/events)
-(( n > 5 )) && { print -r -- "stub heavy_run: over 5 calls" >&2; exit 1; }
+(( n > 6 )) && { print -r -- "stub heavy_run: over 6 calls" >&2; exit 1; }
 shift
 if [[ $n = 1 ]]; then
+  if [[ -n ${WRAPPER_EXIT:-} ]]; then
+    d=microcosm/cache/9.9.test/cfg
+    mkdir -p $d; : > $d/meta.json
+    if [[ -n ${COMPLETE_AT_STOP:-} ]]; then "$@" || exit 1; fi
+    exit $WRAPPER_EXIT
+  fi
   [[ ${HANG_AT_SLOT:-0} = 1 ]] && { /bin/sleep 300 & print $! > $STUB_DIR/child.pid; /bin/sleep 300; }
   [[ ${EXIT69_FIRST:-0} = 1 ]] && exit 69
   [[ ${STOP_CLEAR_GATE:-0} = 1 ]] && touch microcosm/out/STOP
@@ -67,6 +84,7 @@ print sleep >> $STUB_DIR/events
 [[ ${SLEEP_FAILS:-0} = 1 ]] && exit 1
 [[ ${SLEEP_TOUCHES_STOP:-0} = 1 ]] && touch microcosm/out/STOP
 [[ ${SLEEP_MAKES_LATE:-0} = 1 ]] && touch $STUB_DIR/late
+[[ ${SLEEP_BREAKS_CLOCK:-0} = 1 ]] && touch $STUB_DIR/bad-clock
 [[ ${SLEEP_CLEARS_HOLD:-0} = 1 ]] && /bin/rm -f $STUB_DIR/HOLD
 exit 0
 EOF
@@ -74,7 +92,11 @@ EOF
 #!/bin/zsh -f
 # Stub date: "+%s" reads far in the future once a stub has moved the clock (the late file);
 # otherwise the real date.
-[[ "$*" == "+%s" && -e $STUB_DIR/late ]] && { print 99999999999; exit 0; }
+if [[ "$*" == "+%s" ]]; then
+  [[ -e $STUB_DIR/bad-clock || ${BAD_CLOCK:-} == empty ]] && exit 1
+  [[ ${BAD_CLOCK:-} == plausible ]] && { print 100; exit 1; }
+  [[ -e $STUB_DIR/late ]] && { print 99999999999; exit 0; }
+fi
 exec /bin/date "$@"
 EOF
   cat > $T/bin/rm <<'EOF' || exit 2
@@ -163,23 +185,61 @@ setup; run EXIT69_FIRST=1
 [[ $rc = 0 && $ev == "slot sleep slot" && $out == *"waits again"* ]] && meta; expect "heavy_run refusing for disk (exit 69) sleeps, then retries" $?
 setup; /bin/rm $T/microcosm/cutoff.zsh; run
 [[ $rc != 0 && $ev == "" ]]; expect "a missing cutoff.zsh ends the batch before any slot" $?
+setup; print -r -- 'ask() { return 1; }' >> $T/microcosm/cutoff.zsh; run LOAD1_OVERRIDE=200
+[[ $rc = 1 && -z $ev && $out == *"ask failed"* ]]; expect "ask failing before a slot stops the batch at high load" $?
+setup; cut 2026-01-01T00:00:00Z; print -r -- 'ask() { return 1; }' >> $T/microcosm/cutoff.zsh; run
+[[ $rc = 1 && -z $ev && $out == *"ask failed"* ]]; expect "ask failing after cutoff requests no slot" $?
+setup; print -r -- 'ask() { [[ $1 != config_block_reason ]]; }' >> $T/microcosm/cutoff.zsh; run
+[[ $rc = 1 && -z $ev && $out == *"ask failed"* ]]; expect "failure of just the configuration query stops the batch" $?
+setup; run BAD_CLOCK=empty WAIT_UNTIL=1 MEM_FREE_PCT_OVERRIDE=49 MEM_AVAIL_GIB_OVERRIDE=30
+[[ $rc = 1 && -z $ev && $out == *"cannot enforce WAIT_UNTIL"* ]]; expect "an unreadable epoch during a memory hold stops before sleeping" $?
+setup; run BAD_CLOCK=plausible
+[[ $rc = 1 && -z $ev && $out == *"cannot enforce WAIT_UNTIL"* ]]; expect "failed date cannot set the default deadline" $?
+setup; run BAD_CLOCK=plausible WAIT_UNTIL=500 REFUSE_FIRST=1
+[[ $rc = 1 && $ev == slot && $out == *"cannot enforce WAIT_UNTIL"* ]]; expect "a failed date at a refused slot prevents retry" $?
+setup; touch $T/HOLD; run HOLD=$T/HOLD SLEEP_CLEARS_HOLD=1 SLEEP_BREAKS_CLOCK=1 WAIT_UNTIL=$(soon)
+[[ $rc = 1 && $ev == sleep && $out == *"cannot enforce WAIT_UNTIL"* ]]; expect "a broken epoch after waiting prevents a slot request" $?
+setup; run WAIT_UNTIL=bad
+[[ $rc != 0 && -z $ev && $out == *"WAIT_UNTIL"* ]]; expect "a malformed deadline is refused" $?
 cfgs=(actual-x)
 setup; run MEM_AVAIL_GIB_OVERRIDE=30
 [[ $rc = 0 && $ev == sleep* && $ev != *slot* && $out == *"under 40 GiB"* ]]; expect "a national configuration waits on 80% free but 30 GiB available" $?
 setup; run MEM_AVAIL_GIB_OVERRIDE=40
 [[ $rc = 0 && $ev == "slot" ]] && [ -e $T/microcosm/cache/9.9.test/actual-x/meta.json ]; expect "a national configuration starts at 40 GiB available" $?
 setup; run GRID_MODE=steps
-[[ $rc = 0 && $ev == "slot slot slot" && $out == *"2 scenarios done; asking for the next slot"*"end actual-x"* && $(sort -u $T/declared) == "cap 24576 disk 0.01" ]]; expect "a national configuration takes one slot per scenario" $?
+[[ $rc = 0 && $ev == "slot slot slot slot slot" && $out == *"4 scenarios done; asking for the next slot"*"end actual-x"* && $(sort -u $T/declared) == "cap 24576 disk 0.01" ]]; expect "a national configuration takes one slot per scenario" $?
 setup; run GRID_MODE=steps REFUSE_FIRST=1
-[[ $rc = 0 && $ev == "slot sleep slot slot slot" ]]; expect "and waits again when one slot is refused" $?
+[[ $rc = 0 && $ev == "slot sleep slot slot slot slot slot" ]]; expect "and waits again when one slot is refused" $?
 setup; run GRID_MODE=idle
 [[ $rc = 1 && $ev == "slot" && $out == *"FAILED"* ]]; expect "a national run that writes no scenario fails, with no retry" $?
 setup; run MEM_AVAIL_GIB_OVERRIDE=30 STATE_MEM_AVAIL_GIB_MIN=28
 [[ $ev == sleep* && $ev != *slot* ]]; expect "the state placements' memory line doesn't loosen a national one" $?
+cfgs=(actual-2026-core)
+setup; d=$T/microcosm/cache/9.9.test/$cfgs[1]; mkdir -p $d; print "{}" > $d/meta.json
+for name in observed observed_bump zero unrelated extra; do print x > $d/$name.pkl.gz; done
+run GRID_MODE=steps
+[[ $rc = 0 && $ev == "slot slot" && -s $d/zero_bump.pkl.gz && -s $d/zero_share.pkl.gz ]]; expect "a stale marker with two missing scenarios needs two slots even with extra files" $?
+cfgs=(actual-2026-decomp)
+setup; d=$T/microcosm/cache/9.9.test/$cfgs[1]; mkdir -p $d; print "{}" > $d/meta.json
+for reform in no_170p no_68 no_floor no_all; do
+  for name in observed observed_bump zero zero_bump zero_share; do print x > $d/${name}_$reform.pkl.gz; done
+done
+run GRID_MODE=idle
+[[ $rc = 0 && -z $ev && $out == *"already done"* ]]; expect "all twenty decomposition files and a marker skip the slot" $?
+cfgs=(state-OR)
+setup; run GRID_MODE=partial
+[[ $rc = 1 && $ev == slot && $out == *"FAILED"* ]]; expect "a new marker with only one state scenario fails" $?
 cfgs=(cfg)
 setup; run MEM_FREE_PCT_OVERRIDE=42 MEM_AVAIL_GIB_OVERRIDE=20 STATE_MEM_FREE_PCT_MIN=40 STATE_CAP_MB=14336
 [[ $rc = 0 && $ev == "slot" && $(<$T/declared) == "cap 14336 disk 0.01" ]] && meta; expect "a batch's own state memory line and cap reach the slot" $?
 cfgs=(cfg cfg2)
+for code in 73 137; do
+  for complete in "" 1; do
+    setup; run WRAPPER_EXIT=$code COMPLETE_AT_STOP=$complete
+    [[ $rc = 1 && $ev == slot && $out == *"heavy_run exit $code"* && ! -e $T/microcosm/cache/9.9.test/cfg2 ]]
+    expect "wrapper exit $code ends the batch with a ${complete:+complete }marker" $?
+  done
+done
 setup; touch $T/HOLD; run HOLD=$T/HOLD SLEEP_CLEARS_HOLD=1 LATE_AFTER_RUN=1 WAIT_UNTIL=$(soon)
 [[ $rc = 0 && $ev == "sleep slot slot" && -e $T/microcosm/cache/9.9.test/cfg2/meta.json ]] && meta
 expect "the wait flag resets per configuration: a clear second start past the deadline runs" $?
