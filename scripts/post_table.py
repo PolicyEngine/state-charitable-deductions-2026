@@ -20,9 +20,20 @@ ITEM = {"Deduction, 0.5% floor": "Deduction, 0.5% floor", "Deduction, 0.5% floor
         "Credit": "Credit", "Credit, 0.5% floor": "Credit, 0.5% floor", "No deduction": "None"}
 
 
-# Limits at high incomes that cut a state's figure well below its rate (law/ pages).
-HIGH_INCOME = {"CO": "; capped at income of $300,000+", "ME": "; capped, phased out by income",
-               "NY": "; half or a quarter above $1 million", "UT": "; phased out by income"}
+# A state's own limits on gifts at high incomes, on top of the federal 2/37 limit that most states
+# take with federal itemized deductions (law/ pages; "own limit" in law-labels-2026.csv).
+LIMITED = "; limited at high incomes"
+HIGH_INCOME = {"CA": LIMITED, "DC": LIMITED, "HI": LIMITED, "MD": LIMITED, "MN": LIMITED,
+               "VA": LIMITED, "WI": LIMITED,
+               "CO": "; itemized deductions capped at $1,000 ($2,000 joint) at AGI of $300,000+",
+               "ME": "; capped, phased out by income",
+               "NY": "; 50% above $1 million of AGI, 25% above $10 million",
+               "UT": "; phased out by income"}
+# Minnesota filers who itemize federally may take Minnesota's own deduction instead (law/MN.md).
+ALSO = {"MN": "; or state deduction"}
+for st, l in law.items():
+    own = "own limit" in l["top_income_limit"].lower() or "Add-back" in l["top_income_limit"]
+    assert own <= (st in HIGH_INCOME), f"{st}'s own high-income limit needs a label"
 
 
 def std(s):
@@ -47,11 +58,9 @@ print("| State | State tax saved per $1 given | Federal and state tax saved | Fe
 print("| --- | --- | --- | --- | --- |")
 for r in rows:  # already ranked
     l = law[r["state"]]
-    if l["starts_from"] == "No wage income tax":
-        s = i = "Capital gains tax deduction"
-    else:
-        s, i = std(l["standard_filers"]), ITEM[l["itemizers"]]
-        i += HIGH_INCOME.get(r["state"], "")
+    assert l["starts_from"] != "No wage income tax", r["state"]
+    s, i = std(l["standard_filers"]), ITEM[l["itemizers"]]
+    i += HIGH_INCOME.get(r["state"], "") + ALSO.get(r["state"], "")
     print(f"| {r['name']} | {fmt(r['state_cents'])}¢ | {fmt(r['federal_state_cents'])}¢ | {s} | {i} |")
 
 

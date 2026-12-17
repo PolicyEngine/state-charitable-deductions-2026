@@ -20,12 +20,44 @@ from pathlib import Path
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from post_charts import MIN_GIVER_RECORDS  # noqa: E402
+from post_charts import MIN_GIVER_RECORDS, NAMES, income_tax_only  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 VERSION = sys.argv[1] if len(sys.argv) > 1 else "2.229.6"
 RES = ROOT / "microcosm" / "results" / VERSION
 CENTS = 100
+FINE = ["under $0", "$0-10k", "$10-20k", "$20-30k", "$30-40k", "$40-50k", "$50-75k", "$75-100k",
+        "$100-150k", "$150-200k", "$200-300k", "$300-500k", "$500k-1M", "$1-2M", "$2M+"]
+AGI = ["under $0", "$0-25k", "$25-50k", "$50-75k", "$75-100k", "$100-200k", "$200-500k", "$500k-1M", "$1M+"]
+STATUS = ["itemizes", "standard deduction"]
+REFORMS = ["no_170p", "no_68", "no_all", "no_floor"]
+
+
+def complete(n, d, s, law, hh):
+    """Stop before writing if any table lacks a row the post reads, or holds one twice."""
+    def groups(df, table, want, where):
+        got = list(df[df.table == table].group)
+        assert sorted(got) == sorted(want) and len(set(got)) == len(got), (where, table, got)
+
+    for config in ("actual-2025", "actual-2026-core"):
+        c = n[n.config == config]
+        groups(c, "all", ["all"], config)
+        groups(c, "fine agi band", FINE, config)
+        groups(c, "agi band", AGI, config)
+        groups(c, "itemizer status", STATUS, config)
+        groups(c, "state (actual)", list(NAMES), config)
+    assert sorted(d.reform.unique()) == REFORMS, sorted(d.reform.unique())
+    for reform, g in d.groupby("reform"):
+        groups(g, "all", ["all"], reform)
+        groups(g, "agi band", AGI, reform)
+        groups(g, "itemizer status (2026 law)", STATUS, reform)
+    assert sorted(s.placed_in.unique()) == sorted(NAMES), sorted(set(NAMES) ^ set(s.placed_in))
+    for st, g in s.groupby("placed_in"):
+        groups(g, "all", ["all"], st)
+        groups(g, "fine agi band", FINE, st)
+        groups(g, "itemizer status", STATUS, st)
+    for name, idx in (("law labels", law.index), ("household sweep", hh.index)):
+        assert idx.is_unique and sorted(idx) == sorted(NAMES), (name, sorted(set(NAMES) ^ set(idx)))
 
 
 def row(df, **eq):
@@ -74,12 +106,15 @@ def bands(n, config):
 def main():
     n = pd.read_csv(RES / "national.csv")
     d = pd.read_csv(RES / "decomposition-2026.csv")
-    s = pd.read_csv(RES / "states-population-constant.csv")
+    s = income_tax_only(pd.read_csv(RES / "states-population-constant.csv"))
     nd = pd.read_csv(RES / "next-dollar-check.csv")
-    law = pd.read_csv(ROOT / "results" / "law-labels-2026.csv").set_index("state")
+    # The labels use the word "None"; only an empty cell is missing.
+    law = pd.read_csv(ROOT / "results" / "law-labels-2026.csv", keep_default_na=False,
+                      na_values=[""]).set_index("state")
     hh = pd.read_csv(ROOT / "results" / f"states-{VERSION}.csv").set_index("state")
     sweep = pd.read_csv(ROOT / "results" / f"sweep-{VERSION}.csv")
 
+    complete(n, d, s, law, hh)
     facts = {"version": VERSION, "min_giver_records": MIN_GIVER_RECORDS}
     for year, config in (("2025", "actual-2025"), ("2026", "actual-2026-core")):
         facts[f"national_{year}"] = summary(row(n, config=config, table="all"))
@@ -124,11 +159,13 @@ def main():
     # Household example: single filer, $75,000 of wages, standard deduction, $1,000 gift.
     def fed_save(year, arch, gift):
         b = sweep[(sweep.year == int(year)) & (sweep.reform == "baseline") & (sweep.archetype == arch)]
-        # federal income tax is the same in every state; take the first state's rows
-        st = b.state.iloc[0]
-        t0 = b[(b.state == st) & (b.gift == 0)].income_tax.iloc[0]
-        t1 = b[(b.state == st) & (b.gift == gift)].income_tax.iloc[0]
-        return t0 - t1
+        # Federal income tax differs by state (state taxes enter it), but the gift saves the same
+        # federal tax in every state; check that, then report it.
+        t = b.pivot_table(index="state", columns="gift", values="income_tax", aggfunc="first")
+        assert len(t) == len(NAMES) and t[[0, gift]].notna().all().all(), (year, len(t))
+        saved = t[0] - t[gift]
+        assert saved.max() - saved.min() < 0.005, (year, saved.min(), saved.max())
+        return float(saved.iloc[0])
     facts["household_75k"] = {
         "federal_save_2025": fed_save(2025, "std_single_75k", 1000),
         "federal_save_2026": fed_save(2026, "std_single_75k", 1000),
@@ -139,7 +176,7 @@ def main():
     }
 
     out = ROOT / "results" / f"post-facts-{VERSION}.json"
-    out.write_text(json.dumps(facts, indent=1, sort_keys=True, default=float) + "\n")
+    out.write_text(json.dumps(facts, indent=1, sort_keys=True, default=float, allow_nan=False) + "\n")
     print(f"wrote {out.relative_to(ROOT)}: {len(states)} states, "
           f"{sum(b['shown'] for b in facts['bands_2026'])} shown bands")
 

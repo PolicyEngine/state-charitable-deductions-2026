@@ -46,6 +46,41 @@ NAMES = {
 }
 
 
+# Washington has no income tax in 2026; it taxes capital gains under an excise tax (chapter 82.87
+# RCW; law/no-wage-income-tax.md). policyengine-us counts that tax in Washington's state income tax
+# and gives its charitable deduction for any gift, without the law's test that the charity be
+# managed in Washington. We leave the tax out, so Washington's rules save no state income tax.
+# Its other 2026 pieces don't move with gifts: the Working Families Tax Credit, and a tax on
+# income that starts in 2028. In national.csv, Washington's residents save $0 of state income
+# tax on their gifts, so the rule changes only Washington's row in states-population-constant.csv.
+NOT_INCOME_TAX = {"WA"}
+TAXES = ("federal", "state", "local", "state_local", "federal_state", "total")
+
+
+def income_tax_only(s):
+    """states-population-constant.csv with the state income tax of NOT_INCOME_TAX placements set to
+    zero: state columns become 0, and federal_state and total take the federal values. Local
+    income tax must be zero in those rows, so state_local becomes 0 too."""
+    s = s.copy()
+    rows = s.placed_in.isin(NOT_INCOME_TAX)
+    cols = {tax: [c for c in s.columns if any(c in (f"{pre}_{tax}_{suf}", f"{pre}_{tax}")
+                                              for pre in ("first_dollar", "last_dollar", "share", "saved",
+                                                          "average")
+                                              for suf in ("mean", "share_positive", "gift_weighted",
+                                                          "unit_mean", "b"))]
+            for tax in TAXES}
+    assert {len(v) for v in cols.values()} == {9}, cols
+    # (A band where nobody gives leaves some unit means empty in every state.)
+    local = s.loc[rows, cols["local"]].fillna(0).abs().to_numpy()
+    assert (local == 0).all(), "local income tax in a no-income-tax state"
+    for tax in ("state", "state_local"):
+        s.loc[rows, cols[tax]] = 0.0
+    for tax in ("federal_state", "total"):
+        for c in cols[tax]:
+            s.loc[rows, c] = s.loc[rows, c.replace(f"_{tax}", "_federal", 1)]
+    return s
+
+
 def cents(x):
     return round(100 * float(x), 1) + 0.0  # + 0.0 turns -0.0 into 0.0
 
@@ -68,7 +103,7 @@ def bands(df, negative=False):
 
 
 def state_table():
-    s = pd.read_csv(RES / "states-population-constant.csv")
+    s = income_tax_only(pd.read_csv(RES / "states-population-constant.csv"))
     a = s[s.table == "all"].set_index("placed_in")
     # Totals carry more digits than the rounded average_<tax> columns.
     state, federal = a.saved_state_b / a.gifts_b, a.saved_federal_b / a.gifts_b
@@ -158,7 +193,7 @@ def next_dollar_by_income(n):
 
 
 def state_by_income(default="OR"):
-    s = pd.read_csv(RES / "states-population-constant.csv")
+    s = income_tax_only(pd.read_csv(RES / "states-population-constant.csv"))
     f = bands(s, negative=True)
     order = sorted(NAMES, key=lambda c: NAMES[c])
     groups = list(dict.fromkeys(f[f.placed_in == default].group))

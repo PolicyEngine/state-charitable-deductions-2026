@@ -2465,7 +2465,7 @@
     "itemizers": "Deduction, 0.5% floor",
     "standard_filers": "Can itemize on state return",
     "starts_from": "Own base",
-    "top_income_limit": null,
+    "top_income_limit": "None",
     "unsettled": null
    },
    "next_dollar_federal_cents": 10.234,
@@ -2603,7 +2603,7 @@
     "itemizers": "Deduction, no floor",
     "standard_filers": "Can itemize on state return",
     "starts_from": "Own base",
-    "top_income_limit": null,
+    "top_income_limit": "None",
     "unsettled": null
    },
    "next_dollar_federal_cents": 10.2403,
@@ -3155,7 +3155,7 @@
     "itemizers": "No deduction",
     "standard_filers": "Nothing",
     "starts_from": "Federal AGI",
-    "top_income_limit": null,
+    "top_income_limit": "None",
     "unsettled": "Non-itemizer deduction's effect on Connecticut minimum tax"
    },
    "next_dollar_federal_cents": 10.208499999999999,
@@ -4259,7 +4259,7 @@
     "itemizers": "No deduction",
     "standard_filers": "Nothing",
     "starts_from": "Federal AGI",
-    "top_income_limit": null,
+    "top_income_limit": "None",
     "unsettled": null
    },
    "next_dollar_federal_cents": 10.2331,
@@ -4397,7 +4397,7 @@
     "itemizers": "No deduction",
     "standard_filers": "Nothing",
     "starts_from": "Federal AGI",
-    "top_income_limit": null,
+    "top_income_limit": "None",
     "unsettled": null
    },
    "next_dollar_federal_cents": 10.240200000000002,
@@ -4535,7 +4535,7 @@
     "itemizers": "Deduction, 0.5% floor",
     "standard_filers": "Can itemize on state return",
     "starts_from": "Federal AGI",
-    "top_income_limit": null,
+    "top_income_limit": "None",
     "unsettled": "Possible cap for federal standard filers who itemize in Kansas"
    },
    "next_dollar_federal_cents": 10.2163,
@@ -4811,7 +4811,7 @@
     "itemizers": "No deduction",
     "standard_filers": "Nothing",
     "starts_from": "Federal AGI",
-    "top_income_limit": null,
+    "top_income_limit": "None",
     "unsettled": null
    },
    "next_dollar_federal_cents": 10.2591,
@@ -4949,7 +4949,7 @@
     "itemizers": "Deduction, no floor",
     "standard_filers": "Own deduction",
     "starts_from": "Own base",
-    "top_income_limit": null,
+    "top_income_limit": "None",
     "unsettled": null
    },
    "next_dollar_federal_cents": 10.2336,
@@ -5363,7 +5363,7 @@
     "itemizers": "No deduction",
     "standard_filers": "Nothing",
     "starts_from": "Federal AGI",
-    "top_income_limit": null,
+    "top_income_limit": "None",
     "unsettled": null
    },
    "next_dollar_federal_cents": 10.240499999999999,
@@ -6053,7 +6053,7 @@
     "itemizers": "Deduction, 0.5% floor",
     "standard_filers": "Can itemize on state return",
     "starts_from": "Federal AGI",
-    "top_income_limit": null,
+    "top_income_limit": "None",
     "unsettled": "Charitable amount for federal standard filers who itemize in North Carolina"
    },
    "next_dollar_federal_cents": 10.241999999999999,
@@ -6605,7 +6605,7 @@
     "itemizers": "No deduction",
     "standard_filers": "Nothing",
     "starts_from": "Own base",
-    "top_income_limit": null,
+    "top_income_limit": "None",
     "unsettled": null
    },
    "next_dollar_federal_cents": 10.2142,
@@ -7157,7 +7157,7 @@
     "itemizers": "No deduction",
     "standard_filers": "Nothing",
     "starts_from": "Federal AGI",
-    "top_income_limit": null,
+    "top_income_limit": "None",
     "unsettled": null
    },
    "next_dollar_federal_cents": 10.256400000000001,
@@ -7571,7 +7571,7 @@
     "itemizers": "No deduction",
     "standard_filers": "Nothing",
     "starts_from": "Own base",
-    "top_income_limit": null,
+    "top_income_limit": "None",
     "unsettled": null
    },
    "next_dollar_federal_cents": 10.2479,
@@ -7709,7 +7709,7 @@
     "itemizers": "No deduction",
     "standard_filers": "Nothing",
     "starts_from": "Federal AGI",
-    "top_income_limit": null,
+    "top_income_limit": "None",
     "unsettled": "Possible effect through Rhode Island alternative minimum tax"
    },
    "next_dollar_federal_cents": 10.2372,
@@ -7847,7 +7847,7 @@
     "itemizers": "No deduction",
     "standard_filers": "Nothing",
     "starts_from": "Federal AGI",
-    "top_income_limit": null,
+    "top_income_limit": "None",
     "unsettled": null
    },
    "next_dollar_federal_cents": 10.2521,
@@ -8675,7 +8675,7 @@
     "itemizers": "Credit",
     "standard_filers": "Own credit",
     "starts_from": "Federal AGI",
-    "top_income_limit": null,
+    "top_income_limit": "None",
     "unsettled": "Whether the 0.5% floor reduces the charitable credit"
    },
    "next_dollar_federal_cents": 10.1711,
@@ -8696,9 +8696,9 @@
      "state_cents": 0.0
     },
     "$1-2M": {
-     "federal_state_cents": 26.7736,
+     "federal_state_cents": 26.7239,
      "shown": true,
-     "state_cents": 0.04970000000000001
+     "state_cents": 0.0
     },
     "$10-20k": {
      "federal_state_cents": 0.11150000000000002,
@@ -8726,9 +8726,9 @@
      "state_cents": 0.0
     },
     "$2M+": {
-     "federal_state_cents": 32.2286,
+     "federal_state_cents": 31.2554,
      "shown": true,
-     "state_cents": 0.9732
+     "state_cents": 0.0
     },
     "$30-40k": {
      "federal_state_cents": 3.2163999999999997,
@@ -8767,26 +8767,26 @@
     }
    },
    "federal_cents": 16.112000000000002,
-   "federal_state_cents": 16.2175,
+   "federal_state_cents": 16.112000000000002,
    "gifts_b": 405.583418,
    "givers_m": 33.842881,
    "givers_share": 0.2046339760518331,
    "itemizer_status": {
     "itemizes": {
      "federal_cents": 20.720299999999998,
-     "federal_state_cents": 20.868100000000002,
+     "federal_state_cents": 20.720299999999998,
      "gifts_b": 289.458045,
      "givers_m": 9.103975,
      "givers_share": 0.7536852362061315,
      "itemizes_at_zero_share": 0.691906,
      "next_dollar_federal_cents": 15.9169,
      "next_dollar_federal_share_positive": 0.639,
-     "next_dollar_federal_state_cents": 15.9227,
-     "next_dollar_state_cents": 0.0058,
+     "next_dollar_federal_state_cents": 15.9169,
+     "next_dollar_state_cents": 0.0,
      "records": 6917,
      "saved_federal_b": 59.976645,
-     "saved_state_b": 0.427831,
-     "state_cents": 0.1478,
+     "saved_state_b": 0.0,
+     "state_cents": 0.0,
      "tax_units_m": 12.07928
     },
     "standard deduction": {
@@ -8818,12 +8818,12 @@
    },
    "next_dollar_federal_cents": 10.1554,
    "next_dollar_federal_share_positive": 0.6335,
-   "next_dollar_federal_state_cents": 10.1558,
-   "next_dollar_state_cents": 0.00039999999999999996,
+   "next_dollar_federal_state_cents": 10.1554,
+   "next_dollar_state_cents": 0.0,
    "records": 79729,
    "saved_federal_b": 65.347542,
-   "saved_state_b": 0.427831,
-   "state_cents": 0.1055,
+   "saved_state_b": 0.0,
+   "state_cents": 0.0,
    "tax_units_m": 165.382512
   },
   "WI": {
@@ -9089,7 +9089,7 @@
     "itemizers": "No deduction",
     "standard_filers": "Nothing",
     "starts_from": "Federal AGI",
-    "top_income_limit": null,
+    "top_income_limit": "None",
     "unsettled": null
    },
    "next_dollar_federal_cents": 10.2392,

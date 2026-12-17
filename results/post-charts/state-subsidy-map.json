@@ -130,10 +130,6 @@
       "cents": 0.2
     },
     {
-      "state": "WA",
-      "cents": 0.1
-    },
-    {
       "state": "IL",
       "cents": 0.0
     },
@@ -163,6 +159,10 @@
     },
     {
       "state": "TN",
+      "cents": 0.0
+    },
+    {
+      "state": "WA",
       "cents": 0.0
     },
     {
