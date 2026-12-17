@@ -44,13 +44,14 @@ jobs:
           PY
           python -m pip install --no-deps --only-binary :all: --require-hashes \
             -r "$RUNNER_TEMP/test-requirements.txt"
-      - name: Test the grid, aggregation and household calculations
+      - name: Test the grid, aggregation, household calculations and post facts
         run: |
           python -I microcosm/test_parts.py "$PWD"
           python -I microcosm/test_verify_parts.py
           python -I microcosm/test_aggregate.py "$PWD"
           python -I microcosm/test_grid.py
           python -I scripts/test_sweep.py
+          python -I scripts/test_post_facts.py
       - name: Test the Mac start gate, runner scenario names and launch settings
         run: |
           zsh -f microcosm/test_gate.zsh

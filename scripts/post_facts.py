@@ -33,6 +33,30 @@ STATUS = ["itemizes", "standard deduction"]
 REFORMS = ["no_170p", "no_68", "no_all", "no_floor"]
 
 
+def check_diagnostics(lead, nd):
+    if len(lead) != 1:
+        raise ValueError(f"lead-check.csv must have exactly one row, found {len(lead)}")
+    bands = pd.Index(nd["band"])
+    missing = pd.Index(FINE).difference(bands).tolist()
+    extra = bands.difference(FINE).tolist()
+    repeated = bands[bands.duplicated()].unique().tolist()
+    if missing or extra or repeated:
+        raise ValueError(
+            f"next-dollar-check.csv must have each of the {len(FINE)} bands once. "
+            f"Missing {missing}, unexpected {extra}, repeated {repeated}"
+        )
+
+
+def check_sweep(sweep):
+    if not sweep.policyengine_us.isin([VERSION]).all():
+        raise ValueError(f"household sweep must contain only version {VERSION}")
+    key = ["policyengine_us", "year", "reform", "state", "archetype", "gift"]
+    duplicates = sweep.duplicated(key)
+    if duplicates.any():
+        example = sweep.loc[duplicates, key].iloc[0].to_dict()
+        raise ValueError(f"household sweep has a duplicate key {example}")
+
+
 def complete(n, d, s, law, hh):
     """Stop before writing if any table lacks a row the post reads, or holds one twice."""
     def groups(df, table, want, where):
@@ -107,6 +131,7 @@ def main():
     n = pd.read_csv(RES / "national.csv")
     d = pd.read_csv(RES / "decomposition-2026.csv")
     s = income_tax_only(pd.read_csv(RES / "states-population-constant.csv"))
+    lead = pd.read_csv(RES / "lead-check.csv")
     nd = pd.read_csv(RES / "next-dollar-check.csv")
     # The labels use the word "None"; only an empty cell is missing.
     law = pd.read_csv(ROOT / "results" / "law-labels-2026.csv", keep_default_na=False,
@@ -114,6 +139,8 @@ def main():
     hh = pd.read_csv(ROOT / "results" / f"states-{VERSION}.csv").set_index("state")
     sweep = pd.read_csv(ROOT / "results" / f"sweep-{VERSION}.csv")
 
+    check_diagnostics(lead, nd)
+    check_sweep(sweep)
     complete(n, d, s, law, hh)
     facts = {"version": VERSION, "min_giver_records": MIN_GIVER_RECORDS}
     for year, config in (("2025", "actual-2025"), ("2026", "actual-2026-core")):
@@ -152,8 +179,7 @@ def main():
             "itemizer_status": {r.group: summary(r) for _, r in g[g.table == "itemizer status"].iterrows()},
         }
     facts["states"] = states
-    facts["lead_check"] = pd.read_csv(RES / "lead-check.csv").iloc[0].to_dict()
-
+    facts["lead_check"] = lead.iloc[0].to_dict()
     facts["next_dollar_check"] = nd.to_dict(orient="records")
 
     # Household example: single filer, $75,000 of wages, standard deduction, $1,000 gift.
@@ -161,10 +187,12 @@ def main():
         b = sweep[(sweep.year == int(year)) & (sweep.reform == "baseline") & (sweep.archetype == arch)]
         # Federal income tax differs by state (state taxes enter it), but the gift saves the same
         # federal tax in every state; check that, then report it.
-        t = b.pivot_table(index="state", columns="gift", values="income_tax", aggfunc="first")
-        assert len(t) == len(NAMES) and t[[0, gift]].notna().all().all(), (year, len(t))
+        t = b.pivot(index="state", columns="gift", values="income_tax")
+        if set(t.index) != set(NAMES) or t.reindex(columns=[0, gift]).isna().any().any():
+            raise ValueError(f"household sweep lacks income tax for {year} {arch} at gifts 0 and {gift}")
         saved = t[0] - t[gift]
-        assert saved.max() - saved.min() < 0.005, (year, saved.min(), saved.max())
+        if not saved.max() - saved.min() < 0.005:
+            raise ValueError(f"household sweep has conflicting federal savings for {year} {arch}")
         return float(saved.iloc[0])
     facts["household_75k"] = {
         "federal_save_2025": fed_save(2025, "std_single_75k", 1000),
