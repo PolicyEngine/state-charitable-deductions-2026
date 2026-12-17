@@ -78,7 +78,7 @@ align-items:center;justify-content:center;font-size:13px;line-height:1.25}}
 .t b{{font-size:15px;font-weight:600}}
 </style></head><body>
 <div class="left"><h1>State income tax saved per $1 given to charity, 2026</h1>
-<p>Cents, for every US household under each state's rules</p><ul>{legend}</ul></div>
+<p>Cents, for every US tax unit under each state's rules</p><ul>{legend}</ul></div>
 <div class="map">{"".join(tiles)}</div>
 </body></html>
 """
