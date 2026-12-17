@@ -16,23 +16,27 @@ refuse() {
   print -r -- "$(date -u +%FT%TZ) gate closed when the heavy slot came free: $1" >&2
   exit 79
 }
+check_start() {
+  local reason
+  reason=$(ask "$@") || refuse "ask failed for $1"
+  [ -z "$reason" ] || refuse "$reason"
+}
 # The cutoff comes first, so it ends the batch even when gate.zsh fails to load.
 { [ -r "$here/cutoff.zsh" ] && source "$here/cutoff.zsh" && (( ${+functions[ask]} )) } || refuse "cutoff.zsh did not load"
-reason=$(ask cutoff_reason "$here/out")
-[ -z "$reason" ] || refuse "$reason"
+check_start cutoff_reason "$here/out"
 { [ -r "$here/gate.zsh" ] && source "$here/gate.zsh" } || refuse "gate.zsh did not load"
-reason=$(ask config_block_reason)
-[ -z "$reason" ] || refuse "$reason"
+check_start config_block_reason
+# The memory probes can span a scheduled limit change or the start of a closed window.
+check_start load_block_reason
+check_start window_block_reason
 # GATE_DEADLINE (epoch seconds) is set by run_grid.sh only for an attempt that already
 # waited, so a deadline that passed while that attempt queued for the slot refuses too.
 if [ -n "${GATE_DEADLINE:-}" ]; then
-  now=$(epoch_now)
-  [[ $now == <-> && $GATE_DEADLINE == <-> ]] || refuse "clock or deadline unreadable"
+  now=$(epoch_now) && [[ $now == <-> && $GATE_DEADLINE == <-> ]] || refuse "clock or deadline unreadable"
   (( now < GATE_DEADLINE )) || refuse "deadline passed while waiting"
 fi
 # The checks above take a moment, so the cutoff is read again last. Then STOP: one touched while
 # heavy_run.sh queued also counts, since the configuration hasn't started.
-reason=$(ask cutoff_reason "$here/out")
-[ -z "$reason" ] || refuse "$reason"
+check_start cutoff_reason "$here/out"
 [ -e "$here/out/STOP" ] && refuse "STOP file present"
 exec "$@"

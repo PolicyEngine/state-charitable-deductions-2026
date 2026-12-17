@@ -8,11 +8,11 @@ ask() {
   r=$("$@") || r=${r:-"$1 failed"}
   print -r -- "$r"
 }
-# The current time in epoch seconds (NOW_S overrides it in tests), or nothing when it can't be read.
+# The current time in epoch seconds (NOW_S overrides it in tests). Discard failed reads.
 epoch_now() {
-  local n=${NOW_S:-$(date +%s 2>/dev/null)}
+  local n=${NOW_S:-}
+  if [[ -z $n ]]; then n=$(date +%s 2>/dev/null) || return 1; fi
   [[ $n == <-> ]] && print -r -- "$n"
-  return 0
 }
 # cutoff_reason <out folder>: <out folder>/NO_START_AFTER holds one UTC time written as
 # YYYY-MM-DDTHH:MM:SSZ (Fleet ops, 2026-12-15). From that second no configuration starts: this
@@ -20,17 +20,16 @@ epoch_now() {
 # resumes it once STOP and the cutoff are cleared. A file that holds anything else, a date that
 # doesn't exist, or an unreadable clock holds the start without STOP.
 cutoff_reason() {
-  local f=$1/NO_START_AFTER t s n
+  local f=$1/NO_START_AFTER t s n roundtrip
   [ -e "$f" ] || [ -L "$f" ] || return 0
   t=$(cat "$f" 2>/dev/null)
   if [[ $t == [0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]T[0-9][0-9]:[0-9][0-9]:[0-9][0-9]Z ]]; then
     # macOS date turns February 30 into March 2, so the parsed time must print back unchanged.
-    s=$(date -j -u -f '%Y-%m-%dT%H:%M:%SZ' "$t" +%s 2>/dev/null)
-    [[ $s == <-> && "$(date -u -r "$s" +%Y-%m-%dT%H:%M:%SZ 2>/dev/null)" == "$t" ]] || s=""
+    s=$(date -j -u -f '%Y-%m-%dT%H:%M:%SZ' "$t" +%s 2>/dev/null) && [[ $s == <-> ]] &&
+      roundtrip=$(date -u -r "$s" +%Y-%m-%dT%H:%M:%SZ 2>/dev/null) && [[ $roundtrip == "$t" ]] || s=""
   fi
   [ -n "$s" ] || { print -r -- "NO_START_AFTER '$t' unreadable"; return 0; }
-  n=$(epoch_now)
-  [ -n "$n" ] || { print -r -- "clock unreadable, so the cutoff $t can't be checked"; return 0; }
+  n=$(epoch_now) && [[ $n == <-> ]] || { print -r -- "clock unreadable, so the cutoff $t can't be checked"; return 0; }
   (( n < s )) && return 0
   : > "$1/STOP"
   print -r -- "no configuration starts from $t (touched STOP)"

@@ -59,12 +59,16 @@ check "stub sysctl exit 1 holds the start" "unreadable" "$(unset LOAD1_OVERRIDE 
 # A stub df on PATH exercises the real disk read: 62986328 KiB is 64.497999872 GB, which must
 # hold a 64.5 line (rounding it to 64.50 would pass it), and 62988282 KiB (64.500000768) clears.
 print -r -- '#!/bin/zsh -f
-print "Filesystem 1024-blocks Used Available Capacity Mounted"; print "/dev/stub 1 1 ${DF_AVAIL_KIB:-0} 1% /"' > $T/bin/df && chmod +x $T/bin/df || { print -r -- "setup failed: stub df"; exit 2; }
+print "Filesystem 1024-blocks Used Available Capacity Mounted"; print "/dev/stub 1 1 ${DF_AVAIL_KIB:-0} 1% /"
+exit ${DF_RC:-0}' > $T/bin/df && chmod +x $T/bin/df || { print -r -- "setup failed: stub df"; exit 2; }
 check "stub df 64.498 GB holds a 64.5 line" "under line" "$(unset FREE_GB_OVERRIDE; export PATH=$T/bin:$PATH DF_AVAIL_KIB=62986328; START_AT_GB=64.5 config_block_reason)"
 check "stub df one KiB under the line (64.499999744 GB) holds it" "under line" "$(unset FREE_GB_OVERRIDE; export PATH=$T/bin:$PATH DF_AVAIL_KIB=62988281; START_AT_GB=64.5 config_block_reason)"
 check "stub df 64.500001 GB clears a 64.5 line" clear "$(unset FREE_GB_OVERRIDE; export PATH=$T/bin:$PATH DF_AVAIL_KIB=62988282; START_AT_GB=64.5 config_block_reason)"
 check "invalid load override blocks" "unreadable" "$(LOAD1_OVERRIDE=0invalid FREE_GB_OVERRIDE=80 config_block_reason)"
-check "real load reads as a number" clear "$(unset LOAD1_OVERRIDE LOADAVG_RAW; LOAD_MAX=100000 FREE_GB_OVERRIDE=80 config_block_reason)"
+check "failed df with plausible free space holds" "unreadable" "$(unset FREE_GB_OVERRIDE; export PATH=$T/bin:$PATH DF_AVAIL_KIB=100000000 DF_RC=1; config_block_reason)"
+check "df with trailing junk holds" "unreadable" "$(unset FREE_GB_OVERRIDE; export PATH=$T/bin:$PATH DF_AVAIL_KIB=100000000junk; config_block_reason)"
+check "24:00 is not a clock reading" "unreadable" "$(NOW_HM=2400 FREE_GB_OVERRIDE=80 config_block_reason)"
+check "a failed date with plausible HHMM holds" "unreadable" "$(unset NOW_HM; date() { print 2200; return 1; }; FREE_GB_OVERRIDE=80 config_block_reason)"
 # gate_then.zsh, from a copy in the temp folder (so it reads the copy's out/STOP, never the
 # checkout's): runs the command when everything is clear; otherwise exits 79 without running
 # it and, when GATE_REFUSED_FILE is set, leaves that file.
@@ -115,21 +119,25 @@ check "a repeated count holds" "unreadable GiB" "$(mem "$(vms 100 1400000 140000
 check "a count with trailing text holds" "unreadable GiB" "$(mem "$(vms 2621440 1 1x)")"
 check "a count without its full stop holds" "unreadable GiB" "$(mem "$(vms 2621440 1 1 | sed 's/ 1\.$/ 1/')")"
 check "a page size in other words holds" "unreadable GiB" "$(mem "$(vms 2621440 1 1 | sed 's/16384 bytes/16384 KB/')")"
+conflict=$(vms 2621440 0 0 | sed 's/: (page size/: (page size of 4096 bytes) (page size/')
+check "two page sizes in one vm_stat header hold the national start" "unreadable GiB" "$(MEM_FREE_PCT_MIN=none mem "$conflict")"
 pct() { (unset MEM_FREE_PCT_OVERRIDE; MEMORY_PRESSURE_RAW=$1 mem_free_pct); }
 for bad in '5%0' '50' '50%%' '-50%' '50 %' '101%' '1e2%' ''; do
   check "memory percentage '$bad' reads empty" clear "$(pct "System-wide memory free percentage: $bad")"
 done
 check "two percentage lines read empty" clear "$(pct $'System-wide memory free percentage: 60%\nSystem-wide memory free percentage: 60%')"
 check "memory percentage 100% reads" "100" "$(pct 'System-wide memory free percentage: 100%')"
-# Each real reader on its own, so one that breaks can't hide behind the other.
-real_pct=$(unset MEM_FREE_PCT_OVERRIDE; mem_free_pct); real_gib=$(unset MEM_AVAIL_GIB_OVERRIDE; mem_avail_gib)
-[[ $real_pct == <0-100> ]] && print -r -- "ok   the real memory_pressure reads $real_pct%" || { print -r -- "FAIL the real memory_pressure read '$real_pct'"; fail=1; }
-[[ $real_gib == <->.<-> ]] && (( real_gib > 0 )) && print -r -- "ok   the real vm_stat reads $real_gib GiB" || { print -r -- "FAIL the real vm_stat read '$real_gib'"; fail=1; }
-# A later load line replaces the first from its second on, and when the clock can't be read.
+# Exercise the command readers independently of the host's pressure or sandbox permissions.
+memory_pressure() { [[ $1 == -Q ]] && print 'System-wide memory free percentage: 72%'; }
+vm_stat() { vms 2621440 0 0; }
+check "memory_pressure command reads the percent" "72" "$(unset MEM_FREE_PCT_OVERRIDE; mem_free_pct)"
+check "vm_stat command reads GiB" "40.000000000" "$(unset MEM_AVAIL_GIB_OVERRIDE; mem_avail_gib)"
+# A later load line replaces the first from its second on.
 later() { (export LOAD_MAX=300 LOAD_MAX_THEN=150 LOAD_MAX_FROM_S=1797422400 LOAD1_OVERRIDE=200 FREE_GB_OVERRIDE=80; NOW_S=$1; config_block_reason); }
 check "load 200 clears the first line until the change" clear "$(later 1797422399)"
 check "load 200 holds from the change" "load1 200 not under 150" "$(later 1797422400)"
-check "load 200 holds when the clock can't be read" "not under 150" "$(now_s() { :; }; later 1)"
+check "load 200 holds when the clock can't be read" "unreadable" "$(now_s() { :; }; later 1)"
+check "a bad epoch cannot activate a future increase" "unreadable" "$(NOW_S=bad LOAD_MAX=110 LOAD_MAX_THEN=300 LOAD_MAX_FROM_S=1797422400 LOAD1_OVERRIDE=200 FREE_GB_OVERRIDE=80 config_block_reason)"
 # Readings that fail hold; none may clear.
 check "unreadable free disk holds" "free disk '' or line '64.5' unreadable" "$(free_gb() { :; }; config_block_reason)"
 check "an unreadable disk line holds" "unreadable" "$(START_AT_GB=low FREE_GB_OVERRIDE=80 config_block_reason)"
@@ -141,8 +149,17 @@ check "a missing memory check holds" "mem_block_reason failed" "$(unfunction mem
 check "memory under both lines holds" "under 50% and 40 GiB" "$(MEM_FREE_PCT_OVERRIDE=49.9 MEM_AVAIL_GIB_OVERRIDE=39.99 FREE_GB_OVERRIDE=80 config_block_reason)"
 check "memory unreadable holds" "unreadable% free and unreadable GiB" "$(unset MEM_FREE_PCT_OVERRIDE MEM_AVAIL_GIB_OVERRIDE; MEMORY_PRESSURE_RAW='' VM_STAT_RAW='' FREE_GB_OVERRIDE=80 config_block_reason)"
 check "one readable line is enough" clear "$(unset MEM_AVAIL_GIB_OVERRIDE; VM_STAT_RAW='' MEM_FREE_PCT_OVERRIDE=60 FREE_GB_OVERRIDE=80 config_block_reason)"
-check "real memory reads as numbers" clear "$(unset MEM_FREE_PCT_OVERRIDE MEM_AVAIL_GIB_OVERRIDE; MEM_FREE_PCT_MIN=0 MEM_AVAIL_GIB_MIN=0 FREE_GB_OVERRIDE=80 config_block_reason)"
+check "both memory commands read as numbers" clear "$(unset MEM_FREE_PCT_OVERRIDE MEM_AVAIL_GIB_OVERRIDE; MEM_FREE_PCT_MIN=0 MEM_AVAIL_GIB_MIN=0 FREE_GB_OVERRIDE=80 config_block_reason)"
 got=$(MEM_FREE_PCT_OVERRIDE=10 MEM_AVAIL_GIB_OVERRIDE=10 gt); rc=$?; closed "memory"
+# Advance the clock during the memory check. The slot must still be clear at dispatch.
+print -r -- 'mem_block_reason() { : > "$CLOCK_CHANGED"; }
+now_s() { if [[ -e $CLOCK_CHANGED ]]; then print 101; else print 100; fi; }
+now_hm() { if [[ -e $CLOCK_CHANGED ]]; then print "$AFTER_HM"; else print 0424; fi; }' >> $T/gt/gate.zsh
+export CLOCK_CHANGED=$T/changed
+got=$(AFTER_HM=0424 LOAD_MAX=300 LOAD_MAX_THEN=150 LOAD_MAX_FROM_S=101 LOAD1_OVERRIDE=200 gt); rc=$?; closed "a load limit that drops during the memory check"
+rm -f $CLOCK_CHANGED
+got=$(AFTER_HM=0425 gt); rc=$?; closed "04:24 becoming 04:25 during the memory check"
+cp microcosm/gate.zsh $T/gt/ || exit 2
 # Batch cutoff in out/NO_START_AFTER: past it, gate_then touches STOP and refuses; before it, runs.
 print 2026-12-16T06:00:00Z > $T/gt/out/NO_START_AFTER
 got=$(NOW_S=1797400799 gt); rc=$?
@@ -174,8 +191,9 @@ print 2026-12-16T06:00:00Z > $T/gt/out/NO_START_AFTER
 print -r -- '#!/bin/zsh -f
 [[ "$*" == "+%s" ]] || exec /bin/date "$@"
 n=$(head -1 $CLOCK); [ -n "$n" ] || exit 1
-tail -n +2 $CLOCK > $CLOCK.new; mv $CLOCK.new $CLOCK; print $n' > $T/bin/date && chmod +x $T/bin/date || { print -r -- "setup failed: stub date"; exit 2; }
+tail -n +2 $CLOCK > $CLOCK.new; mv $CLOCK.new $CLOCK; print $n; exit ${DATE_RC:-0}' > $T/bin/date && chmod +x $T/bin/date || { print -r -- "setup failed: stub date"; exit 2; }
 clocked() { print -l $@ > $T/clock; (unset NOW_S; export PATH=$T/bin:$PATH CLOCK=$T/clock; gt); }
+got=$(DATE_RC=1 clocked 1797400798 1797400799); rc=$?; closed "failed date printing a pre-cutoff epoch"; no_stop "failed date"
 got=$(clocked 1797400798 1797400799); rc=$?; check "both clock reads before the cutoff run the command" "ran" "$got rc=$rc"; no_stop "a clock before the cutoff"
 got=$(clocked 1797400799 1797400800); rc=$?; closed "a cutoff that passes during the checks"
 [ -e $T/gt/out/STOP ] && print -r -- "ok   the second cutoff check touches STOP" || { print -r -- "FAIL the second cutoff check left no STOP"; fail=1; }
@@ -187,6 +205,12 @@ got=$(NOW_S=1797400800 gt); rc=$?; closed "the cutoff with a broken gate.zsh"
 [ -e $T/gt/out/STOP ] && print -r -- "ok   the cutoff touches STOP with a broken gate.zsh" || { print -r -- "FAIL cutoff with a broken gate.zsh left no STOP"; fail=1; }
 mv $T/gate.good $T/gt/gate.zsh
 rm -f $T/gt/out/NO_START_AFTER $T/gt/out/STOP
+print -r -- 'ask() { return 1; }' >> $T/gt/cutoff.zsh
+got=$(LOAD1_OVERRIDE=200 gt); rc=$?; closed "ask itself failing at high load"
+print 2026-12-16T06:00:00Z > $T/gt/out/NO_START_AFTER
+got=$(NOW_S=1797400800 gt); rc=$?; closed "ask itself failing after the cutoff"
+rm -f $T/gt/out/NO_START_AFTER
+cp microcosm/cutoff.zsh $T/gt/ || exit 2
 # A gate.zsh that fails to load must refuse, never run the command ungated.
 print -r -- 'config_block_reason() {' > $T/gt/gate.zsh
 got=$(GATE_REFUSED_FILE=$T/refused gt); rc=$?; closed "a gate.zsh that fails to load"
@@ -198,7 +222,9 @@ return 1' > $T/gt/gate.zsh
 got=$(gt); rc=$?; closed "a gate.zsh that defines a clear gate, then fails"
 print -r -- 'config_block_reason() { return 1; }' > $T/gt/gate.zsh
 got=$(gt); rc=$?; closed "a gate that fails without a reason"
-print -r -- 'config_block_reason() { :; }' > $T/gt/gate.zsh
+print -r -- 'config_block_reason() { :; }
+load_block_reason() { :; }
+window_block_reason() { :; }' > $T/gt/gate.zsh
 got=$(gt); rc=$?; check "the stub gate clears when it loads whole" "ran" "$got rc=$rc"
 rm $T/gt/gate.zsh; got=$(gt); rc=$?; closed "a missing gate.zsh"
 print -r -- 'config_block_reason() { :; }' > $T/gt/gate.zsh

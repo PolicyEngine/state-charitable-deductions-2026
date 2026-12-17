@@ -30,8 +30,11 @@ MARGIN_FILE=${MARGIN_FILE:-$HOME/reviews/fleet-ops/fleet-margin-gb}
 # never reads above grid.py's own figure, and the gate never passes a configuration that grid.py
 # would refuse at the same moment.
 free_gb() {
-  if [ -n "${FREE_GB_OVERRIDE:-}" ]; then print -r -- "$FREE_GB_OVERRIDE"
-  else df -k ~ | tail -1 | awk '{printf "%.9f", $4*1024/1e9}'; fi
+  if [ -n "${FREE_GB_OVERRIDE:-}" ]; then print -r -- "$FREE_GB_OVERRIDE"; return; fi
+  local raw
+  raw=$(df -k ~) || return 1
+  print -r -- "$raw" | awk 'END { if (NR < 2 || $4 !~ /^[0-9]+$/) exit 1
+                                  printf "%.9f", $4*1024/1e9 }'
 }
 # The one-minute load average from sysctl's "{ 1m 5m 15m }". Empty when sysctl fails or
 # prints anything else, which config_block_reason treats as a hold.
@@ -67,7 +70,7 @@ mem_avail_gib() {
   local raw
   if (( ${+VM_STAT_RAW} )); then raw=$VM_STAT_RAW; else raw=$(vm_stat 2>/dev/null) || return 0; fi
   print -r -- "$raw" | awk '
-    /page size of/ { h++; if ($0 !~ /\(page size of [0-9]+ bytes\)$/) bad = 1; ps = $(NF - 1) }
+    /page size of/ { h++; if ($0 !~ /^Mach Virtual Memory Statistics: \(page size of [0-9]+ bytes\)$/) bad = 1; ps = $(NF - 1) }
     /^Pages (free|inactive|speculative)/ {
       if ($0 !~ /^Pages (free|inactive|speculative): +[0-9]+\.$/) bad = 1
       c[$2]++; v = $NF; sub(/\.$/, "", v); s += v }
@@ -83,13 +86,13 @@ mem_block_reason() {
   if [[ $pmin == none ]]; then print -r -- "memory ${a:-unreadable} GiB available, under ${amin} GiB"; return 0; fi
   print -r -- "memory ${p:-unreadable}% free and ${a:-unreadable} GiB available, under ${pmin}% and ${amin} GiB"
 }
-now_hm() { print -r -- "${NOW_HM:-$(date -u +%H%M)}"; }
-now_s() { print -r -- "${NOW_S:-$(date +%s)}"; }
+now_hm() { if [[ -n ${NOW_HM:-} ]]; then print -r -- "$NOW_HM"; else date -u +%H%M; fi; }
+now_s() { if [[ -n ${NOW_S:-} ]]; then print -r -- "$NOW_S"; else date +%s; fi; }
 # Why the clock holds a start: inside a no-start window, or no readable time (empty otherwise).
 window_block_reason() {
   local hm w
-  hm=$(now_hm)
-  [[ $hm == [0-2][0-9][0-5][0-9] ]] || { print -r -- "clock '$hm' unreadable"; return 0; }
+  hm=$(now_hm) && [[ $hm == ([01][0-9]|2[0-3])[0-5][0-9] ]] ||
+    { print -r -- "clock '$hm' unreadable"; return 0; }
   for w in 0025:0035 0425:0435 0825:0835 1625:1635; do
     (( 10#$hm >= 10#${w%:*} && 10#$hm <= 10#${w#*:} )) && { print -r -- "no-start window (${hm}Z)"; return 0; }
   done
@@ -98,8 +101,7 @@ window_block_reason() {
 # Why free disk holds a start under <line> (empty when it doesn't).
 disk_block_reason() {
   local f
-  f=$(free_gb)
-  num "$f" "$1" || { print -r -- "free disk '$f' or line '$1' unreadable"; return 0; }
+  f=$(free_gb) && num "$f" "$1" || { print -r -- "free disk '$f' or line '$1' unreadable"; return 0; }
   at_least "$f" "$1" || print -r -- "free $f GB under line $1"
   return 0
 }
@@ -108,8 +110,9 @@ full_write_line() {
   [ -r "$MARGIN_FILE" ] || { print -r -- "hold:margin file missing or unreadable"; return; }
   local m=$(head -1 "$MARGIN_FILE" | tr -d '[:space:]')
   [[ $m == <->(.<->|) ]] || { print -r -- "hold:margin '$m' is not a number"; return; }
-  local now=$(now_s) mt=$(stat -f %m "$MARGIN_FILE" 2>/dev/null)
-  [[ $now == <-> && $mt == <-> ]] || { print -r -- "hold:margin file's age unreadable"; return; }
+  local now mt
+  now=$(now_s) && mt=$(stat -f %m "$MARGIN_FILE" 2>/dev/null) && [[ $now == <-> && $mt == <-> ]] ||
+    { print -r -- "hold:margin file's age unreadable"; return; }
   local age=$(( now - mt ))
   (( age <= 7200 )) || { print -r -- "hold:margin file is ${age}s old"; return; }
   awk -v m="$m" -v p="${PEAK_GB:-2.5}" -v a="${A2_RESERVE_GB:-0.35}" 'BEGIN{printf "%.2f", 63.0+m+p+a}'
@@ -135,18 +138,19 @@ full_write_disk_reason() {
   disk_block_reason "$line"
 }
 config_disk_reason() { disk_block_reason "${START_AT_GB:-64.5}"; }
-# The load line now. With a later line set, an unreadable clock takes the later one.
+# A scheduled change needs a valid clock to determine which limit applies.
 load_max() {
   local now
-  if [ -n "${LOAD_MAX_FROM_S:-}" ]; then
-    now=$(now_s)
-    [[ $now == <-> && $LOAD_MAX_FROM_S == <-> ]] && (( now < LOAD_MAX_FROM_S )) || { print -r -- "${LOAD_MAX_THEN:-110}"; return 0; }
+  if [[ -n ${LOAD_MAX_FROM_S:-} || -n ${LOAD_MAX_THEN:-} ]]; then
+    now=$(now_s) && [[ $now == <-> && $LOAD_MAX_FROM_S == <-> ]] && num "$LOAD_MAX_THEN" || return 1
+    if (( now >= LOAD_MAX_FROM_S )); then print -r -- "$LOAD_MAX_THEN"; return; fi
   fi
   print -r -- "${LOAD_MAX:-110}"
 }
 load_block_reason() {
   local l max
-  l=$(load1); max=$(load_max)
+  l=$(load1)
+  max=$(load_max) || { print -r -- "clock or scheduled load limit unreadable"; return 0; }
   num "$l" || { print -r -- "load1 '$l' unreadable"; return 0; }
   under "$l" "$max" || print -r -- "load1 $l not under $max"
   return 0
