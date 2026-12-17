@@ -91,7 +91,14 @@ now_s() { if [[ -n ${NOW_S:-} ]]; then print -r -- "$NOW_S"; else date +%s; fi; 
 # Why the clock holds a start: inside a no-start window, or no readable time (empty otherwise).
 window_block_reason() {
   local hm w
-  hm=$(now_hm) && [[ $hm == ([01][0-9]|2[0-3])[0-5][0-9] ]] ||
+  if (( $# )); then
+    # UTC hours and minutes from the dispatch epoch, independent of the local zone.
+    [[ $1 == <-> ]] || { print -r -- "clock unreadable"; return 0; }
+    printf -v hm '%02d%02d' $(( $1 / 3600 % 24 )) $(( $1 / 60 % 60 )) || return 1
+  else
+    hm=$(now_hm) || hm=""
+  fi
+  [[ $hm == ([01][0-9]|2[0-3])[0-5][0-9] ]] ||
     { print -r -- "clock '$hm' unreadable"; return 0; }
   for w in 0025:0035 0425:0435 0825:0835 1625:1635; do
     (( 10#$hm >= 10#${w%:*} && 10#$hm <= 10#${w#*:} )) && { print -r -- "no-start window (${hm}Z)"; return 0; }
@@ -142,22 +149,24 @@ config_disk_reason() { disk_block_reason "${START_AT_GB:-64.5}"; }
 load_max() {
   local now
   if [[ -n ${LOAD_MAX_FROM_S:-} || -n ${LOAD_MAX_THEN:-} ]]; then
-    now=$(now_s) && [[ $now == <-> && $LOAD_MAX_FROM_S == <-> ]] && num "$LOAD_MAX_THEN" || return 1
+    if (( $# )); then now=$1; else now=$(now_s) || return 1; fi
+    [[ $now == <-> && $LOAD_MAX_FROM_S == <-> ]] && num "$LOAD_MAX_THEN" || return 1
     if (( now >= LOAD_MAX_FROM_S )); then print -r -- "$LOAD_MAX_THEN"; return; fi
   fi
   print -r -- "${LOAD_MAX:-110}"
 }
+# Dispatch supplies the epoch and the load already measured. The waiting loop probes afresh.
 load_block_reason() {
   local l max
-  l=$(load1)
-  max=$(load_max) || { print -r -- "clock or scheduled load limit unreadable"; return 0; }
+  if (( $# )); then l=$2; else l=$(load1) || return 1; fi
+  max=$(load_max "$@") || { print -r -- "clock or scheduled load limit unreadable"; return 0; }
   num "$l" || { print -r -- "load1 '$l' unreadable"; return 0; }
   under "$l" "$max" || print -r -- "load1 $l not under $max"
   return 0
 }
 # Why a full write may not start now (empty when it may). HOLD is an optional hold-file path.
 full_write_block_reason() { first_reason file_block_reason window_block_reason full_write_disk_reason; }
-# Why a grid configuration may not start now (empty when it may): run_grid.sh's per-configuration line.
-config_block_reason() {
-  first_reason file_block_reason window_block_reason config_disk_reason load_block_reason mem_block_reason
-}
+# The configuration disk line is separate from the full-write margin above.
+config_probe_reason() { first_reason file_block_reason config_disk_reason mem_block_reason; }
+# run_grid.sh's waiting loop checks both resources and time restrictions on every pass.
+config_block_reason() { first_reason config_probe_reason window_block_reason load_block_reason; }

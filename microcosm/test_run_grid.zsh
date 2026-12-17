@@ -118,12 +118,13 @@ exit 0
 EOF
   cat > $T/bin/date <<'EOF' || exit 2
 #!/bin/zsh -f
-# Stub date: "+%s" reads far in the future once a stub has moved the clock (the late file);
-# otherwise the real date.
+# Pin the epoch outside the no-start windows unless a stub has moved the clock.
 if [[ "$*" == "+%s" ]]; then
   [[ -e $STUB_DIR/bad-clock || ${BAD_CLOCK:-} == empty ]] && exit 1
   [[ ${BAD_CLOCK:-} == plausible ]] && { print 100; exit 1; }
   [[ -e $STUB_DIR/late ]] && { print 99999999999; exit 0; }
+  print "$STUB_EPOCH"
+  exit 0
 fi
 exec /bin/date "$@"
 EOF
@@ -142,12 +143,13 @@ EOF
   chmod +x $T/py $T/heavy_run $T/bin/sleep $T/bin/date $T/bin/rm || { print -r -- "setup failed: stubs"; exit 2; }
 }
 cfgs=(cfg)
+epoch=1797400800  # 2026-12-16 06:00 UTC
 limit=60
 run() {  # run <env assignments...>: runs the copy on $cfgs; sets out, rc, ev and secs
   local t0=$SECONDS
   env -i HOME=$T TMPDIR=${TMPDIR:-/tmp} PATH=$T/bin:/usr/bin:/bin:/usr/sbin:/sbin STUB_DIR=$T \
       HEAVY_RUN=$T/heavy_run PY=$T/py GRID_SLEEP_S=300 WS=$T/WRITE_STOP FREE_GB_OVERRIDE=80 \
-      START_AT_GB=64.5 NOW_HM=2200 LOAD1_OVERRIDE=10.00 LOAD_MAX=110 MEM_FREE_PCT_OVERRIDE=80 MEM_AVAIL_GIB_OVERRIDE=80 "$@" \
+      START_AT_GB=64.5 STUB_EPOCH=$epoch NOW_HM=0600 LOAD1_OVERRIDE=10.00 LOAD_MAX=110 MEM_FREE_PCT_OVERRIDE=80 MEM_AVAIL_GIB_OVERRIDE=80 "$@" \
       /usr/bin/perl -e 'my $t = shift; setpgrp(0, 0); my $p = fork; defined $p or die "fork: $!\n";
         if (!$p) { exec @ARGV or die "exec: $!\n" }
         $SIG{ALRM} = sub { print STDERR "test timeout: killed the runner group after ${t}s\n"; kill "-KILL", $$ };
@@ -162,7 +164,7 @@ expect() {  # expect <name> <condition status> : prints ok or FAIL with what hap
   [[ $T == */run-grid-test.* ]] && /bin/rm -rf -- "$T"
 }
 meta() { [ -e $T/microcosm/cache/9.9.test/cfg/meta.json ]; }
-soon() { echo $(( $(/bin/date +%s) + 3600 )); }
+soon() { echo $(( epoch + 3600 )); }
 setup; run
 [[ $rc = 0 && $ev == "slot" && $out == *"end cfg"* ]] && meta; expect "a clear gate runs the configuration once" $?
 setup; run REFUSE_FIRST=1
