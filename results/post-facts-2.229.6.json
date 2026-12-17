@@ -4122,7 +4122,7 @@
     "standard_filers": "Federal $1,000/$2,000 deduction",
     "starts_from": "Federal taxable income",
     "top_income_limit": "Federal 2/37 limit",
-    "unsettled": "Whether federal standard filers may itemize in Idaho"
+    "unsettled": "Whether federal itemizers who take Idaho's standard deduction also get the federal non-itemizer deduction; whether federal standard filers may itemize in Idaho"
    },
    "next_dollar_federal_cents": 10.2278,
    "next_dollar_federal_share_positive": 0.6379,

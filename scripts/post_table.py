@@ -29,8 +29,11 @@ HIGH_INCOME = {"CA": LIMITED, "DC": LIMITED, "HI": LIMITED, "MD": LIMITED, "MN":
                "ME": "; capped, phased out by income",
                "NY": "; 50% above $1 million of AGI, 25% above $10 million",
                "UT": "; phased out by income"}
-# Minnesota filers who itemize federally may take Minnesota's own deduction instead (law/MN.md).
-ALSO = {"MN": "; or state deduction"}
+# Filers who itemize federally may take the state's standard deduction and its deduction for
+# gifts instead: Minnesota's and Arizona's own (law/MN.md, law/AZ.md), Hawaii's and Idaho's from
+# the federal $1,000/$2,000 deduction (law/HI.md; law/ID.md, not confirmed for 2026).
+ALSO = {"MN": "; or state deduction", "AZ": "; or state deduction",
+        "HI": "; or federal deduction", "ID": "; or federal deduction"}
 for st, l in law.items():
     own = "own limit" in l["top_income_limit"].lower() or "Add-back" in l["top_income_limit"]
     assert own <= (st in HIGH_INCOME), f"{st}'s own high-income limit needs a label"
