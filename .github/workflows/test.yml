@@ -1,0 +1,69 @@
+name: Tests and published tables
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: macos-15
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13.15"
+      - name: Install the test packages from the grid lockfile
+        run: |
+          # grid.py reads policyengine-us metadata and imports policyengine_core.reforms.
+          # Keep those imports and the table dependencies. No model or dataset is run.
+          python -I - <<'PY' > "$RUNNER_TEMP/test-requirements.txt"
+          from pathlib import Path
+
+          packages = set("""
+          anyio asttokens certifi charset-normalizer decorator dpath executing filelock
+          h11 h2 h5py hpack httpcore2 httpx2 huggingface-hub hyperframe idna ipython jedi
+          jinja2 jsonpickle markupsafe microdf-python networkx numexpr numpy pandas parso
+          policyengine-core policyengine-us prompt-toolkit psutil pure-eval pygments
+          python-dateutil pyvis pyyaml requests sortedcontainers stack-data tqdm traitlets
+          truststore typing-extensions tzdata urllib3 wcwidth
+          """.split())
+          lock = Path("microcosm/requirements-2.229.6.txt").read_text()
+          for requirement in lock.replace("\\\n", "").splitlines():
+              name = requirement.partition("==")[0]
+              if name in packages:
+                  print(requirement)
+                  packages.remove(name)
+          assert not packages, f"Unpinned packages: {sorted(packages)}"
+          PY
+          python -m pip install --no-deps --only-binary :all: --require-hashes \
+            -r "$RUNNER_TEMP/test-requirements.txt"
+      - name: Test the grid, aggregation and household calculations
+        run: |
+          python -I microcosm/test_parts.py "$PWD"
+          python -I microcosm/test_verify_parts.py
+          python -I microcosm/test_aggregate.py "$PWD"
+          python -I microcosm/test_grid.py
+          python -I scripts/test_sweep.py
+      - name: Test the Mac start gate and runner
+        run: |
+          zsh -f microcosm/test_gate.zsh
+          zsh -f microcosm/test_run_grid.zsh
+          zsh -f microcosm/test_launch_grid.zsh
+      - name: Verify the archived parts and reproduce the published results
+        run: |
+          parts=microcosm/results/2.229.6/parts
+          python -I microcosm/verify_parts.py 2.229.6 "$parts"
+          python -I microcosm/compare_parts.py microcosm/runner-check/2.229.6/mac "$parts"
+          python -I microcosm/aggregate.py 2.229.6 --parts-from "$parts"
+          python -I scripts/post_charts.py 2.229.6
+          python -I microcosm/check_chart_values.py 2.229.6 --parts-from "$parts"
+          python -I scripts/post_facts.py 2.229.6
+          python -I scripts/post_table.py
+          git diff --exit-code
