@@ -130,7 +130,7 @@ def state_map(t, national):
         "bins": [{"below": 0.05, "label": "0¢"}, {"below": 2, "label": "0.1¢ to 1.9¢"},
                  {"below": 3, "label": "2.0¢ to 2.9¢"}, {"below": 4, "label": "3.0¢ to 3.9¢"},
                  {"below": 5, "label": "4.0¢ to 4.9¢"}, {"label": "5.0¢ and up"}],
-        "summary": {"label": "Households in their own states", "value": national},
+        "summary": {"label": "Donors in their own states", "value": national},
         "format": {"decimals": 1, "suffix": "¢"},
         "source": SOURCE,
     }
