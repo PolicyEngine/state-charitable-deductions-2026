@@ -4,6 +4,8 @@
 
 New Jersey's gross income tax applies to the state's own list of income categories, not to federal adjusted gross income (AGI), and it allows no itemized, standard or charitable deduction. An ordinary cash gift therefore does not lower New Jersey income tax in 2026, and none of the three 2026 federal charitable changes reaches the state for a cash gift. Two narrow state provisions can apply: a deduction for donating an interest in New Jersey land for conservation, which equals the federal deduction allowed, and a credit of up to 100% for cash that a business owner gives to an approved neighborhood revitalization project.
 
+A gift can still raise New Jersey tax. New Jersey's child and dependent care credit equals a percentage of the federal child and dependent care credit, which federal law limits to the filer's federal income tax (26 U.S.C. 26(a)). When a gift lowers federal tax below the federal credit, the federal credit falls, the New Jersey credit falls with it, and New Jersey tax rises.
+
 ## Starting point and federal conformity
 
 - **Starting point.** N.J.S.A. 54A:2-1 imposes the tax on New Jersey gross income, less the deductions the act provides. N.J.S.A. 54A:5-1 defines gross income as a list of categories: wages, net profits from business, gains, rents, interest, dividends and others. The Division of Taxation states that the tax "is not computed based on federal adjusted gross income."
@@ -15,9 +17,9 @@ New Jersey's gross income tax applies to the state's own list of income categori
 
 New Jersey allows no itemized deductions and no standard deduction. N.J.S.A. 54A:3-1 grants personal exemptions: $1,000 for the filer and for a spouse, $1,500 per dependent, and added exemptions for age 65 or older, blindness or disability, and veterans ($6,000). Separate sections allow a fixed list of deductions: alimony (54A:3-2), medical expenses (54A:3-3), medical savings accounts (54A:3-4), self-employed health insurance (54A:3-5), qualified conservation contributions (54A:3-6), health enterprise zone amounts (54A:3-7 and 3-8), the alternative business calculation adjustment (54A:3-9), organ and bone marrow donation (54A:3-10), NJBEST contributions (54A:3-12), NJCLASS loans (54A:3-13) and tuition (54A:3-14). N.J.S.A. 54A:3A-17 adds a property tax deduction of up to $15,000. The 2025 Form NJ-1040 follows the same list (lines 30 to 38 and line 41).
 
-None of these deductions covers a cash gift. Federal itemizing does not change New Jersey tax, except through the conservation deduction described below. Some of the state's own deductions have income limits: the NJBEST, NJCLASS and tuition deductions apply only at gross income of $200,000 or less. None of these concerns gifts.
+None of these deductions covers a cash gift. Federal itemizing does not change New Jersey tax, except through the conservation deduction described below and the dependent care credit described in the summary. Some of the state's own deductions have income limits: the NJBEST, NJCLASS and tuition deductions apply only at gross income of $200,000 or less. None of these concerns gifts.
 
-New Jersey allows no deduction for federal income tax. N.J.S.A. 54A:5-1(b) computes business net profits without deducting taxes based on income, and the deduction list includes none for federal tax. The federal tax saved on a gift therefore does not change New Jersey tax.
+New Jersey allows no deduction for federal income tax. N.J.S.A. 54A:5-1(b) computes business net profits without deducting taxes based on income, and the deduction list includes none for federal tax. The federal tax saved on a gift therefore reaches New Jersey tax only through the dependent care credit described in the summary.
 
 ## The three federal changes for 2026
 

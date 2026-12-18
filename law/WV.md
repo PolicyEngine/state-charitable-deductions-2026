@@ -2,7 +2,9 @@
 
 ## Summary
 
-West Virginia starts from federal adjusted gross income and has allowed no standard or itemized deductions since 1987. A cash gift to a typical charity does not change federal adjusted gross income, so it does not change West Virginia income tax in 2026. Gifts lower West Virginia tax only through credits for specific recipients or kinds of gifts: the Neighborhood Investment Program credit for gifts to certified projects, and two credits for gifts of food and vehicles.
+West Virginia starts from federal adjusted gross income and has allowed no standard or itemized deductions since 1987. A cash gift to a typical charity does not change federal adjusted gross income, so it does not lower West Virginia income tax in 2026. Gifts lower West Virginia tax only through credits for specific recipients or kinds of gifts: the Neighborhood Investment Program credit for gifts to certified projects, and two credits for gifts of food and vehicles.
+
+A gift can still raise West Virginia tax. West Virginia's child and dependent care credit equals 50 percent of the federal credit allowed (11-21-26), and federal law limits that credit to the filer's federal income tax (26 U.S.C. 26(a)). When a gift lowers federal tax below the federal credit, both credits fall, and West Virginia tax rises.
 
 ## Starting point and federal conformity
 
@@ -12,7 +14,7 @@ West Virginia conforms to the federal Code as of a fixed date. Senate Bill 400 (
 
 P.L. 119-21 became law on July 4, 2025, inside that window. The Code West Virginia uses for 2026 therefore includes its charitable changes. The only departure from P.L. 119-21 written into 11-21-9 concerns gambling losses (11-21-9(g)). All three charitable changes, however, work after federal adjusted gross income. West Virginia's starting point sits above them, so they do not change West Virginia tax.
 
-West Virginia allows no subtraction for federal income tax (11-21-12(c); 2025 Schedule M). A gift's federal tax saving therefore has no path into West Virginia tax.
+West Virginia allows no subtraction for federal income tax (11-21-12(c); 2025 Schedule M). A gift's federal tax saving therefore reaches West Virginia tax only through the dependent care credit described in the summary.
 
 Senate Bill 392 (2026), Chapter 277, approved March 31, 2026, added 11-21-4j. It sets 2026 rates retroactive to January 1, 2026. Rates run from 2.11% on the first $10,000 of taxable income to 4.58% above $60,000 for single, joint and head-of-household filers. Married people filing separately use brackets half as wide. West Virginia has no surtax.
 
