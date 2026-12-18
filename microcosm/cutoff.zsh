@@ -33,8 +33,11 @@ cutoff_at() {
   local out=$1 now=$2 seconds=$3 utc=$4
   [[ -n $seconds ]] || return 0
   (( now < seconds )) && return 0
-  : > "$out/STOP"
-  print -r -- "no configuration starts from $utc (touched STOP)"
+  if : > "$out/STOP"; then
+    print -r -- "no configuration starts from $utc (touched STOP)"
+  else
+    print -r -- "no configuration starts from $utc (could not touch STOP)"
+  fi
 }
 # The waiting loop needs a fresh cutoff and time on every check.
 cutoff_reason() {

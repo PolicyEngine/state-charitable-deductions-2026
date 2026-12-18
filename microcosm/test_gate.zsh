@@ -76,7 +76,7 @@ unset GATE_REFUSED_FILE GATE_DEADLINE
 # Dispatch uses the epoch for the window too. Pin ordinary starts to 06:00 UTC.
 export NOW_S=1797400800
 mkdir -p $T/gt/out && cp microcosm/{gate,gate_then,cutoff}.zsh $T/gt/ || { print -r -- "setup failed: gate_then copy"; exit 2; }
-gt() { FREE_GB_OVERRIDE=80 zsh -f $T/gt/gate_then.zsh print ran 2>/dev/null; }
+gt() { FREE_GB_OVERRIDE=80 zsh -f $T/gt/gate_then.zsh print ran 2>$T/gt.err; }
 closed() {  # closed <name>: after a gt call, expects exit 79 and no command output
   [[ $rc == 79 && $got != *ran* ]] && print -r -- "ok   gate_then closed by $1 (rc $rc)" || { print -r -- "FAIL gate_then closed by $1: rc $rc, output '$got'"; fail=1; }
 }
@@ -266,19 +266,58 @@ done
 print 2026-12-16T06:00:00Z > $T/gt/out/NO_START_AFTER
 got=$(DATE_RC=1 clocked 1797400799 1797404400 1797404400); rc=$?; closed "failed date printing a pre-cutoff epoch"; no_stop "failed date"
 got=$(clocked "" 1797404400 1797404400); rc=$?; closed "a clock that can't be read"; no_stop "a clock that can't be read"
+# A broken gate always refuses. Only a passed cutoff should end the batch.
+broken_gate() {
+  local when epoch want stop marker got rc
+  for when in before after; do
+    if [[ $when == before ]]; then epoch=1797400799 want=absent; else epoch=1797400900 want=present; fi
+    rm -f $T/gt/out/STOP $T/refused || exit 2
+    got=$(NOW_S=$epoch GATE_REFUSED_FILE=$T/refused gt); rc=$?
+    stop=absent marker=absent
+    [[ -e $T/gt/out/STOP ]] && stop=present
+    [[ -f $T/refused ]] && marker=present
+    if [[ $rc == 79 && -z $got && $marker == present && $stop == $want ]]; then
+      print -r -- "ok   $1 $when the cutoff (rc $rc, STOP $stop)"
+    else
+      print -r -- "FAIL $1 $when the cutoff: rc $rc, output '$got', refusal marker $marker, STOP $stop (want $want)"
+      fail=1
+    fi
+  done
+  rm -f $T/gt/out/STOP $T/refused || exit 2
+}
+for code in 1 0 79; do
+  print -r -- "exit $code" > $T/gt/gate.zsh || exit 2
+  broken_gate "gate.zsh exiting $code"
+done
+print -r -- 'config_probe_reason() {' > $T/gt/gate.zsh || exit 2
+broken_gate "gate.zsh with a parse error"
+rm $T/gt/gate.zsh || exit 2
+broken_gate "missing gate.zsh"
+for check in config_probe_reason ask; do
+  cp microcosm/gate.zsh $T/gt/ || exit 2
+  print -r -- "$check() { return 1; }" >> $T/gt/gate.zsh || exit 2
+  broken_gate "gate.zsh's $check returning 1"
+done
 cp microcosm/gate.zsh $T/gt/ || exit 2
-# With a cutoff that has passed, a gate.zsh that fails to load still ends the batch.
-mv $T/gt/gate.zsh $T/gate.good; print -r -- 'config_probe_reason() {' > $T/gt/gate.zsh
-got=$(NOW_S=1797400800 gt); rc=$?; closed "the cutoff with a broken gate.zsh"
-[ -e $T/gt/out/STOP ] && print -r -- "ok   the cutoff touches STOP with a broken gate.zsh" || { print -r -- "FAIL cutoff with a broken gate.zsh left no STOP"; fail=1; }
-mv $T/gate.good $T/gt/gate.zsh
-rm -f $T/gt/out/NO_START_AFTER $T/gt/out/STOP
-print -r -- 'ask() { return 1; }' >> $T/gt/cutoff.zsh
-got=$(LOAD1_OVERRIDE=200 gt); rc=$?; closed "ask itself failing at high load"
-print 2026-12-16T06:00:00Z > $T/gt/out/NO_START_AFTER
-got=$(NOW_S=1797400800 gt); rc=$?; closed "ask itself failing after the cutoff"
+print -r -- 'window_block_reason() { exit 0; }' >> $T/gt/gate.zsh || exit 2
+broken_gate "window_block_reason exiting 0"
+cp microcosm/gate.zsh $T/gt/ || exit 2
+print -r -- 'ask() { return 1; }' >> $T/gt/cutoff.zsh || exit 2
+broken_gate "ask itself failing"
 rm -f $T/gt/out/NO_START_AFTER
+got=$(LOAD1_OVERRIDE=200 gt); rc=$?; closed "ask itself failing at high load"
 cp microcosm/cutoff.zsh $T/gt/ || exit 2
+# A dangling link into a missing directory makes the STOP write fail even as root.
+print 2026-12-16T06:00:00Z > $T/gt/out/NO_START_AFTER || exit 2
+ln -s $T/missing/STOP $T/gt/out/STOP || exit 2
+got=$(NOW_S=1797400900 gt); rc=$?
+err=$(<$T/gt.err)
+if [[ $rc == 79 && -z $got && ! -e $T/gt/out/STOP && $err == *"could not touch STOP"* && $err != *"touched STOP"* ]]; then
+  print "ok   an unwritable STOP refuses and reports the failed write"
+else
+  print -r -- "FAIL unwritable STOP: rc $rc, output '$got', error '$err'"; fail=1
+fi
+rm $T/gt/out/STOP $T/gt/out/NO_START_AFTER || exit 2
 # A gate.zsh that fails to load must refuse, never run the command ungated.
 print -r -- 'config_probe_reason() {' > $T/gt/gate.zsh
 got=$(GATE_REFUSED_FILE=$T/refused gt); rc=$?; closed "a gate.zsh that fails to load"
