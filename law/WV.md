@@ -4,7 +4,7 @@
 
 West Virginia starts from federal adjusted gross income and has allowed no standard or itemized deductions since 1987. A cash gift to a typical charity does not change federal adjusted gross income, so it does not lower West Virginia income tax in 2026. Gifts lower West Virginia tax only through credits for specific recipients or kinds of gifts: the Neighborhood Investment Program credit for gifts to certified projects, and two credits for gifts of food and vehicles.
 
-A gift can still raise West Virginia tax. West Virginia's child and dependent care credit equals 50 percent of the federal credit allowed (11-21-26), and federal law limits that credit to the filer's federal income tax (26 U.S.C. 26(a)). When a gift lowers federal tax below the federal credit, both credits fall, and West Virginia tax rises.
+A gift can still raise West Virginia tax. West Virginia's child and dependent care credit is a nonrefundable credit equal to 50 percent of the federal credit allowed (11-21-26), and federal law limits that credit to the filer's federal income tax (26 U.S.C. 26(a)). When a gift lowers federal tax below the federal credit, both credits fall, and West Virginia tax rises if the filer loses state credit they could have used.
 
 ## Starting point and federal conformity
 
@@ -12,7 +12,7 @@ West Virginia adjusted gross income equals federal adjusted gross income with th
 
 West Virginia conforms to the federal Code as of a fixed date. Senate Bill 400 (2026), Chapter 279, amended 11-21-9. The Legislature passed it on February 23, 2026, and it took effect from passage. The Governor approved it on March 2, 2026. Under 11-21-9(a), West Virginia gives effect to federal amendments made after December 31, 2024 and before January 1, 2026, whether retroactive or prospective. It gives no effect to amendments made on or after January 1, 2026.
 
-P.L. 119-21 became law on July 4, 2025, inside that window. The Code West Virginia uses for 2026 therefore includes its charitable changes. The only departure from P.L. 119-21 written into 11-21-9 concerns gambling losses (11-21-9(g)). All three charitable changes, however, work after federal adjusted gross income. West Virginia's starting point sits above them, so they do not change West Virginia tax.
+P.L. 119-21 became law on July 4, 2025, inside that window. The Code West Virginia uses for 2026 therefore includes its charitable changes. The only departure from P.L. 119-21 written into 11-21-9 concerns gambling losses (11-21-9(g)). All three charitable changes, however, work after federal adjusted gross income. West Virginia's starting point sits above them, so they do not change West Virginia adjusted gross income or taxable income.
 
 West Virginia allows no subtraction for federal income tax (11-21-12(c); 2025 Schedule M). A gift's federal tax saving therefore reaches West Virginia tax only through the dependent care credit described in the summary.
 
@@ -20,7 +20,7 @@ Senate Bill 392 (2026), Chapter 277, approved March 31, 2026, added 11-21-4j. It
 
 ## Itemized deductions
 
-West Virginia allows no itemized deduction for gifts. Section 11-21-15(e) ends the West Virginia itemized deduction for taxable years beginning after December 31, 1986. Sections 11-21-13 and 11-21-14(c) end other deductions and the standard deduction for the same years. Whether a person itemizes on the federal return does not affect West Virginia tax on a gift.
+West Virginia allows no itemized deduction for gifts. Section 11-21-15(e) ends the West Virginia itemized deduction for taxable years beginning after December 31, 1986. Sections 11-21-13 and 11-21-14(c) end other deductions and the standard deduction for the same years. Whether a person itemizes on the federal return does not change West Virginia taxable income.
 
 The only item tied to federal itemized deductions is a subtraction for West Virginia gaming and gambling losses, up to West Virginia gambling winnings (11-21-12n). The 2025 IT-140 instructions allow it only to filers who itemized on the federal return. It does not cover gifts.
 
@@ -28,11 +28,11 @@ Form IT-140 lets filers give part of a refund to the Children's Trust Fund and t
 
 ## The three federal changes for 2026
 
-**Deduction for non-itemizers (26 U.S.C. 170(p)).** From 2026, federal law lets people who take the standard deduction deduct up to $1,000 of cash gifts ($2,000 on a joint return). Federal law subtracts this amount after adjusted gross income, in computing taxable income. West Virginia starts from federal adjusted gross income and has no deduction stage, so the deduction does not reach West Virginia. The 2026 acts reviewed create no West Virginia subtraction for it. The Governor's March 2, 2026 release on Senate Bills 393 and 400 lists charitable deductions of up to $1,000 and $2,000 among the benefits of conformity. No statute or Tax Division form carries that deduction into West Virginia taxable income (see "Not confirmed").
+**Deduction for non-itemizers (26 U.S.C. 170(p)).** From 2026, federal law lets people who take the standard deduction deduct up to $1,000 of cash gifts ($2,000 on a joint return). Federal law subtracts this amount after adjusted gross income, in computing taxable income. West Virginia starts from federal adjusted gross income and has no deduction stage, so the deduction does not enter West Virginia taxable income. The 2026 acts reviewed create no West Virginia subtraction for it. The Governor's March 2, 2026 release on Senate Bills 393 and 400 lists charitable deductions of up to $1,000 and $2,000 among the benefits of conformity. No statute or Tax Division form carries that deduction into West Virginia taxable income (see "Not confirmed").
 
-**The 0.5% floor (26 U.S.C. 170(b)(1)(I)).** From 2026, federal law allows itemized charitable deductions only to the extent they exceed 0.5% of the contribution base. West Virginia has no itemized deductions, so the floor does not reach West Virginia.
+**The 0.5% floor (26 U.S.C. 170(b)(1)(I)).** From 2026, federal law allows itemized charitable deductions only to the extent they exceed 0.5% of the contribution base. West Virginia has no itemized deductions, so the floor does not enter West Virginia taxable income.
 
-**The 2/37 limit (26 U.S.C. 68).** From 2026, federal law reduces the value of itemized deductions for taxpayers in the 37% bracket. The limit works on itemized deductions, after adjusted gross income. West Virginia has no itemized deductions and no comparable limit in its rate schedule, so the limit does not reach West Virginia.
+**The 2/37 limit (26 U.S.C. 68).** From 2026, federal law reduces the value of itemized deductions for taxpayers in the 37% bracket. The limit works on itemized deductions, after adjusted gross income. West Virginia has no itemized deductions and no comparable limit in its rate schedule, so the limit does not enter West Virginia taxable income.
 
 ## West Virginia's own credits for gifts
 
