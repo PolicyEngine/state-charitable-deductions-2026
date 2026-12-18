@@ -40,15 +40,26 @@ Configurations:
                        county left blank so the model uses the state's first
                        county; 2026 law
 
+The national configurations (actual-*) run each scenario in a process of its own, so
+one scenario's memory is gone before the next starts: 20 scenarios in one process passed
+heavy_run.sh's 24 GiB ceiling on 2026-12-15. State placements stay well under it and run
+in one process.
+
 Run: heavy_run.sh giving-<config> <python> -I microcosm/grid.py <config>
+     grid.py <config> --next runs only the first unfinished scenario; run_grid.sh uses it for the
+     national configurations, so each scenario takes its own heavy slot
+     grid.py <config> <scenario> is the form a national configuration uses for each child
 """
 
+import ctypes
 import gc
 import hashlib
 import importlib.metadata as md
 import json
 import os
+import re
 import resource
+import subprocess
 import sys
 import threading
 import time
@@ -71,8 +82,18 @@ DATASET = (HERE.parent / "data/releases/microcosm-us-2024-national/"
 DATASET_SHA256 = "6496cc4393d4d3c6574f76eca231de5898c803b9067645591fd5c4d3e65aee84"
 BUMP = 100.0
 SHARE = 0.02
-START_AT_GB = 64.5  # free disk (1e9 bytes) needed to start a configuration
-STOP_BELOW_GB = 62.3  # free disk below which a running configuration stops
+
+
+def disk_line(name, default):
+    """A free-disk line in GB (1e9 bytes) from the environment, where a batch sets its own."""
+    text = os.environ.get(name) or default
+    if not re.fullmatch(r"\d+(\.\d+)?", text):
+        raise SystemExit(f"{name} must be a plain number of GB, not {text!r}")
+    return float(text)
+
+
+START_AT_GB = disk_line("START_AT_GB", "64.5")  # needed to start a configuration
+STOP_BELOW_GB = disk_line("STOP_BELOW_GB", "62.3")  # a running configuration stops below this
 
 STATE_FIPS = {
     "AL": 1, "AK": 2, "AZ": 4, "AR": 5, "CA": 6, "CO": 8, "CT": 9, "DE": 10, "DC": 11,
@@ -135,9 +156,28 @@ def scenarios(config):
     raise SystemExit(f"unknown configuration {config}")
 
 
+def peak_footprint_gib():
+    """This process's highest physical footprint so far, which counts compressed pages.
+
+    heavy_run.sh's memory ceiling reads the footprint; under memory pressure resident size
+    falls while the footprint doesn't. The value is ri_lifetime_max_phys_footprint from
+    macOS's proc_pid_rusage (RUSAGE_INFO_V4: a 16-byte uuid, then 64-bit fields, of which
+    it is the 29th). None where that call isn't available.
+    """
+    try:
+        buf = (ctypes.c_uint64 * 64)()
+        if ctypes.CDLL("/usr/lib/libproc.dylib").proc_pid_rusage(os.getpid(), 4, ctypes.byref(buf)) != 0:
+            return None
+        return buf[2 + 28] / 2**30
+    except (OSError, AttributeError):
+        return None
+
+
 def log(msg):
-    peak = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 2**30
-    print(f"[{time.strftime('%H:%M:%S')}] {msg} (peak RSS {peak:.1f} GB)", file=sys.stderr, flush=True)
+    rss = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 2**30
+    fp = peak_footprint_gib()
+    peak = f"peak RSS {rss:.1f} GiB" + ("" if fp is None else f", peak footprint {fp:.1f} GiB")
+    print(f"[{time.strftime('%H:%M:%S')}] {msg} ({peak})", file=sys.stderr, flush=True)
 
 
 def check_dataset():
@@ -275,7 +315,7 @@ def free_gb():
 
 
 def disk_guard():
-    """Fleet ops' disk lines (2026-11-28, moved at 22:35Z): start only at >= 64.5 GB free; stop below 62.3."""
+    """Stop the run when free disk falls below STOP_BELOW_GB."""
     while True:
         if free_gb() < STOP_BELOW_GB:
             log(f"free disk {free_gb():.2f} GB < {STOP_BELOW_GB}: stopping (finished scenarios are kept)")
@@ -283,34 +323,74 @@ def disk_guard():
         time.sleep(30)
 
 
-def main(config):
+def run_scenario(config, scenario, inputs):
+    """Compute one scenario and write its file."""
+    name, year, giving, bump, reform = scenario
+    out_dir = CACHE / config
+    if year not in inputs:
+        inputs[year] = giving_inputs(year)
+    t = time.time()
+    df = run_one(config, name, year, giving, bump, reform, inputs[year])
+    tmp = out_dir / f"{name}.pkl.gz.tmp"
+    df.to_pickle(tmp, compression="gzip")
+    tmp.rename(out_dir / f"{name}.pkl.gz")
+    size = (out_dir / f"{name}.pkl.gz").stat().st_size / 1e6
+    log(f"{config}/{name}: {len(df)} tax units in {time.time() - t:.0f}s, {size:.1f} MB")
+
+
+def start_disk_guard():
+    threading.Thread(target=disk_guard, daemon=True).start()
+
+
+def child(config, name):
+    """Run one scenario of a configuration its parent has already cleared to start."""
+    matches = [s for s in scenarios(config) if s[0] == name]
+    if len(matches) != 1:
+        raise SystemExit(f"{config} has no scenario {name}")
+    start_disk_guard()
+    run_scenario(config, matches[0], {})
+
+
+def main(config, only_next=False):
     if free_gb() < START_AT_GB:
         log(f"{config}: free disk {free_gb():.2f} GB < {START_AT_GB}; not starting")
         sys.exit(2)
     if os.path.exists(os.path.expanduser("~/reviews/fleet-ops/WRITE_STOP")):
         log(f"{config}: Fleet ops' WRITE_STOP is up; not starting")
         sys.exit(2)
-    threading.Thread(target=disk_guard, daemon=True).start()
     check_dataset()
     out_dir = CACHE / config
     out_dir.mkdir(parents=True, exist_ok=True)
     todo = [s for s in scenarios(config) if not (out_dir / f"{s[0]}.pkl.gz").exists()]
     log(f"{config}: policyengine-us {PE_US}, {len(todo)} scenarios to run")
-    inputs = {}
-    for name, year, giving, bump, reform in todo:
-        if year not in inputs:
-            inputs[year] = giving_inputs(year)
-        t = time.time()
-        df = run_one(config, name, year, giving, bump, reform, inputs[year])
-        tmp = out_dir / f"{name}.pkl.gz.tmp"
-        df.to_pickle(tmp, compression="gzip")
-        tmp.rename(out_dir / f"{name}.pkl.gz")
-        size = (out_dir / f"{name}.pkl.gz").stat().st_size / 1e6
-        log(f"{config}/{name}: {len(df)} tax units in {time.time() - t:.0f}s, {size:.1f} MB")
+    if only_next:
+        todo = todo[:1]
+    if config.startswith("actual-"):
+        # The child holds the disk guard, so a stop for disk ends the process doing the work.
+        for s in todo:
+            rc = subprocess.run([sys.executable, "-I", os.path.abspath(__file__), config, s[0]]).returncode
+            if rc != 0:
+                log(f"{config}/{s[0]}: its process exited {rc}; stopping (finished scenarios are kept)")
+                sys.exit(rc if rc > 0 else 1)
+    else:
+        start_disk_guard()
+        inputs = {}
+        for s in todo:
+            run_scenario(config, s, inputs)
+    missing = [s[0] for s in scenarios(config) if not (out_dir / f"{s[0]}.pkl.gz").exists()]
+    if only_next and missing:
+        log(f"{config}: {len(missing)} scenarios left")
+        return
+    assert not missing, f"{config}: no file for {missing}"
     meta = {"config": config, **provenance(), "bump": BUMP, "share": SHARE,
             "finished": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
     (out_dir / "meta.json").write_text(json.dumps(meta, indent=1))
 
 
 if __name__ == "__main__":
-    main(sys.argv[1])
+    if sys.argv[2:] == ["--next"]:
+        main(sys.argv[1], only_next=True)
+    elif len(sys.argv) == 3:
+        child(sys.argv[1], sys.argv[2])
+    else:
+        main(sys.argv[1])

@@ -157,7 +157,9 @@ def run(year, reform_name, version, or_prior=None):
                 "archetype": arch,
                 "gift": int(gift),
                 **{
-                    var: (None if out[var][k] is None else round(float(out[var][k]), 2))
+                    # Keep the model value so that subtracting two liabilities
+                    # cannot introduce a cent of rounding error.
+                    var: (None if out[var][k] is None else float(out[var][k]))
                     for var in out
                 },
             }

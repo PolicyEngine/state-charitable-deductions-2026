@@ -32,9 +32,14 @@ called "gift-weighted" divide total saving by total gifts. Counts of sample
 records accompany every row.
 
 Run: .venv/bin/python -I microcosm/aggregate.py [policyengine-us version, default 2.154.1]
-Writes microcosm/results/<version>/*.csv.
+Writes microcosm/results/<version>/*.csv. With --parts-from <dir>, the rows come from the files
+grid_part.py wrote there, one machine to a part, instead of from the cache: every part must be there,
+next-dollar-check.csv comes too, and provenance.csv records the machine and code behind each part.
 """
 
+import argparse
+import json
+import shutil
 import sys
 from pathlib import Path
 
@@ -187,56 +192,108 @@ def summarize(df, group_cols, label):
     return rows
 
 
-def main():
-    RESULTS.mkdir(parents=True, exist_ok=True)
-    written = {}
+def national_rows(config, year):
+    """national.csv's rows for households in their own states in one year."""
+    df = unit_measures(config)
+    if df is None:
+        return []
+    return [{"config": config, "year": year, **r}
+            for cols, name in [([], "all"), (["agi_band"], "agi band"), (["itemizes"], "itemizer status"),
+                               (["filing_status"], "filing status"), (["tax_unit_state"], "state (actual)"),
+                               (["itemizes", "agi_band"], "itemizer status / agi band"),
+                               (["agi_band_fine"], "fine agi band")]
+            for r in summarize(df, cols, name)]
+
+
+def decomposition_rows(reform):
+    """decomposition-2026.csv's rows for one federal change undone."""
+    df = unit_measures("actual-2026-decomp", f"_{reform}")
+    if df is None:
+        return []
     out = []
-    for config, year in [("actual-2026-core", 2026), ("actual-2025", 2025)]:
-        df = unit_measures(config)
-        if df is None:
-            continue
-        for cols, name in [([], "all"), (["agi_band"], "agi band"), (["itemizes"], "itemizer status"),
-                           (["filing_status"], "filing status"), (["tax_unit_state"], "state (actual)"),
-                           (["itemizes", "agi_band"], "itemizer status / agi band"),
-                           (["agi_band_fine"], "fine agi band")]:
-            for r in summarize(df, cols, name):
-                out.append({"config": config, "year": year, **r})
-    if out:
-        pd.DataFrame(out).to_csv(RESULTS / "national.csv", index=False)
-        written["national"] = len(out)
+    for cols, name in [([], "all"), (["itemizes"], "itemizer status (2026 law)"), (["agi_band"], "agi band")]:
+        if cols == ["itemizes"]:
+            base = load("actual-2026-core", "observed")
+            df["itemizes"] = np.where(base["tax_unit_itemizes"].astype(bool), "itemizes", "standard deduction")
+        out += [{"reform": reform, **r} for r in summarize(df, cols, name)]
+    return out
 
-    decomp = []
-    for reform in ["no_170p", "no_floor", "no_68", "no_all"]:
-        df = unit_measures("actual-2026-decomp", f"_{reform}")
-        if df is None:
-            continue
-        for cols, name in [([], "all"), (["itemizes"], "itemizer status (2026 law)"),
-                           (["agi_band"], "agi band")]:
-            if cols == ["itemizes"]:
-                base = load("actual-2026-core", "observed")
-                df["itemizes"] = np.where(base["tax_unit_itemizes"].astype(bool), "itemizes", "standard deduction")
-            for r in summarize(df, cols, name):
-                decomp.append({"reform": reform, **r})
-    if decomp:
-        pd.DataFrame(decomp).to_csv(RESULTS / "decomposition-2026.csv", index=False)
-        written["decomposition"] = len(decomp)
 
-    states = []
-    for p in sorted(CACHE.glob("state-*")):
-        if not (p / "meta.json").exists():
-            continue
-        df = unit_measures(p.name)
-        if df is None or "first_dollar_total" not in df:
-            continue
-        for cols, name in [([], "all"), (["itemizes"], "itemizer status"),
-                           (["agi_band_fine"], "fine agi band")]:
-            for r in summarize(df, cols, name):
-                states.append({"placed_in": p.name.split("-", 1)[1], **r})
-    if states:
-        pd.DataFrame(states).to_csv(RESULTS / "states-population-constant.csv", index=False)
-        written["states"] = len(states)
-    print(f"policyengine-us {VERSION}: wrote {written}")
+def state_rows(config):
+    """states-population-constant.csv's rows for one placement."""
+    df = unit_measures(config)
+    if df is None or "first_dollar_total" not in df:
+        return []
+    return [{"placed_in": config.split("-", 1)[1], **r}
+            for cols, name in [([], "all"), (["itemizes"], "itemizer status"),
+                               (["agi_band_fine"], "fine agi band")]
+            for r in summarize(df, cols, name)]
+
+
+NATIONAL = {"actual-2026-core": 2026, "actual-2025": 2025}
+DECOMPOSITION = ["no_170p", "no_floor", "no_68", "no_all"]
+
+
+def part_rows(part):
+    """The rows one part of the grid adds: a national year, one change undone (decomp-<change>), or a state."""
+    if part in NATIONAL:
+        return national_rows(part, NATIONAL[part])
+    if part.startswith("decomp-"):
+        return decomposition_rows(part.removeprefix("decomp-"))
+    return state_rows(part)
+
+
+def collect(folder, parts, version, dataset_sha256):
+    """({table: rows}, provenance) from grid_part.py's files: every part there, all from the same code,
+    packages, kind of machine, model version and Microcosm file, with every tax unit in each."""
+    tables, notes = {"national": [], "decomposition-2026": [], "states-population-constant": []}, []
+    for part in parts:
+        note = json.loads((folder / f"{part}.json").read_text())
+        t = pd.read_csv(folder / f"{part}.csv")
+        want = {"part": part, "policyengine-us": version, "dataset_sha256": dataset_sha256}
+        wrong = {k: note.get(k) for k, v in want.items() if note.get(k) != v}
+        assert not wrong, f"{part}: {wrong}"
+        table, column, value = (("national", "config", part) if part in NATIONAL else
+                                ("decomposition-2026", "reform", part.removeprefix("decomp-"))
+                                if part.startswith("decomp-") else
+                                ("states-population-constant", "placed_in", part.removeprefix("state-")))
+        assert set(t[column]) == {value}, f"{part}.csv holds {sorted(set(t[column]))}"
+        n = t[t.table == "all"].records
+        assert len(n) == 1 and (t.groupby("table").records.sum() == n.iloc[0]).all(), f"{part}: tax units missing"
+        tables[table].append(t)
+        notes.append({**note, "tax_units": int(n.iloc[0])})
+    for key in ("code", "python", "platform", "policyengine-core", "tax_units"):
+        assert len({json.dumps(n[key], sort_keys=True) for n in notes}) == 1, f"parts differ in {key}"
+    for table in ("decomposition-2026", "states-population-constant"):
+        layouts = {json.dumps([list(t.columns), t[["table", "group"]].values.tolist()]) for t in tables[table]}
+        assert len(layouts) <= 1, f"{table}: parts differ in rows"
+    keep = ["part", "policyengine-us", "policyengine-core", "dataset_sha256", "python", "platform",
+            "commit", "run", "finished", "peak_rss_gib"]
+    return ({k: pd.concat(v, ignore_index=True) for k, v in tables.items() if v}, pd.DataFrame(notes)[keep])
+
+
+def main(parts_from=None):
+    RESULTS.mkdir(parents=True, exist_ok=True)
+    if parts_from is not None:
+        sys.path.insert(0, str(HERE))
+        from grid import DATASET_SHA256
+        from grid_part import PARTS
+        tables, notes = collect(parts_from, PARTS, VERSION, DATASET_SHA256)
+        notes.to_csv(RESULTS / "provenance.csv", index=False)
+        shutil.copyfile(parts_from / "next-dollar-check.csv", RESULTS / "next-dollar-check.csv")
+    else:
+        finished = [p.name for p in sorted(CACHE.glob("state-*")) if (p / "meta.json").exists()]
+        rows = {"national": [r for part in NATIONAL for r in part_rows(part)],
+                "decomposition-2026": [r for reform in DECOMPOSITION for r in decomposition_rows(reform)],
+                "states-population-constant": [r for part in finished for r in part_rows(part)]}
+        tables = {k: pd.DataFrame(v) for k, v in rows.items() if v}
+    for name, table in tables.items():
+        table.to_csv(RESULTS / f"{name}.csv", index=False)
+    print(f"policyengine-us {VERSION}: wrote { {k: len(v) for k, v in tables.items()} }")
 
 
 if __name__ == "__main__":
-    main()
+    ap = argparse.ArgumentParser()
+    ap.add_argument("version", nargs="?")
+    ap.add_argument("--parts-from", type=Path)
+    main(ap.parse_args().parts_from)

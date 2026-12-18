@@ -37,7 +37,7 @@ def weighted_mean(v, w):
     return float((v * w).sum() / w.sum())
 
 
-def main():
+def check_rows():
     df = aggregate.unit_measures("actual-2026-core")
     rows = []
     for band, g in df.groupby("agi_band_fine", observed=True):
@@ -64,8 +64,12 @@ def main():
             "givers_federal_cents": round(100 * weighted_mean(fed[gives], w[gives]), 2) if gives.any() else None,
             "nongivers_federal_cents": round(100 * weighted_mean(fed[~gives], w[~gives]), 2) if (~gives).any() else None,
         })
+    return rows
+
+
+def main():
     out = aggregate.RESULTS / "next-dollar-check.csv"
-    pd.DataFrame(rows).to_csv(out, index=False)
+    pd.DataFrame(check_rows()).to_csv(out, index=False)
     print(f"wrote {out.relative_to(HERE.parent)}")
 
 

@@ -7,6 +7,9 @@ microcosm/cache/
 microcosm/out/*.err
 microcosm/out/*.log
 microcosm/out/STOP
+microcosm/out/NO_START_AFTER
 microcosm/out/FIRST_SIZE
 microcosm/out/HOLD-2157
 .venv-2157/
+.venv-2191/
+.venv-2229/

@@ -11,7 +11,7 @@ DC,Federal AGI,Nothing,"Deduction, 0.5% floor",Federal 2/37 limit + own limit,,I
 FL,No wage income tax,No wage income tax,No wage income tax,No wage income tax,,
 GA,Federal AGI,Nothing,"Deduction, 0.5% floor",Federal 2/37 limit,,
 HI,Federal AGI,"Federal $1,000/$2,000 deduction + Can itemize on state return","Deduction, 0.5% floor",Own limit,,Whether Hawaii AGI is the floor's contribution base
-ID,Federal taxable income,"Federal $1,000/$2,000 deduction","Deduction, 0.5% floor",Federal 2/37 limit,,Whether federal standard filers may itemize in Idaho
+ID,Federal taxable income,"Federal $1,000/$2,000 deduction","Deduction, 0.5% floor",Federal 2/37 limit,,Whether federal itemizers who take Idaho's standard deduction also get the federal non-itemizer deduction; whether federal standard filers may itemize in Idaho
 IL,Federal AGI,Nothing,No deduction,None,,
 IN,Federal AGI,Nothing,No deduction,None,,
 IA,Federal taxable income,"Federal $1,000/$2,000 deduction","Deduction, 0.5% floor",Federal 2/37 limit,,Treatment of the non-itemizer deduction in low-income tests

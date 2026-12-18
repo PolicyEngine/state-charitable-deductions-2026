@@ -2,8 +2,8 @@
   "type": "bar",
   "orientation": "horizontal",
   "legend": false,
-  "title": "Income tax saved on the next $1 given to charity, by income, 2026",
-  "subtitle": "Federal and state income tax, averaged over all US tax units in their own states, by adjusted gross income",
+  "title": "Income tax saved per $1 on another $100 given to charity, by income, 2026",
+  "subtitle": "Federal and state income tax on another $100 given in cash, averaged over all US tax units in their own states, by adjusted gross income",
   "xKey": "income",
   "series": [
     {
@@ -74,10 +74,10 @@
       "saved": 30.7
     }
   ],
-  "yLabel": "Cents saved on the next $1 given",
+  "yLabel": "Cents saved per $1 of the next $100",
   "format": {
     "decimals": 1,
     "suffix": "¢"
   },
-  "source": "policyengine-us 2.191.0 on Microcosm microdata"
+  "source": "policyengine-us 2.229.6 on Microcosm microdata"
 }

@@ -1,0 +1,219 @@
+{
+ "part": "actual-2025",
+ "policyengine-us": "2.229.6",
+ "policyengine-core": "3.49.12",
+ "dataset_file": "populace-us-2024-spm-20260915/populace_us_2024.h5",
+ "dataset_sha256": "6496cc4393d4d3c6574f76eca231de5898c803b9067645591fd5c4d3e65aee84",
+ "route": "policyengine_us.Microsimulation(dataset=<file>), hash checked",
+ "bump": 100.0,
+ "share": 0.02,
+ "finished": "2026-12-16T02:48:17Z",
+ "commit": "80cafcb0fe0d209f9782883094a3d45e4cd92fbb",
+ "run": "https://github.com/PolicyEngine/state-charitable-deductions-2026/actions/runs/49695681171",
+ "code": {
+  "microcosm/grid.py": "32d856b4c7ffe9f7e3f7492ecbda3b6647ae0047995ddedf2edf74283084dd81",
+  "microcosm/aggregate.py": "2614bfca742f35e5e9a65f5e19801bb6ce80c56af48e56699e2d1efe941576f3",
+  "microcosm/grid_part.py": "84e18dbf7feb77eec2c59b7704189edabb139c5001d3b1553b09eb46f2c8930c",
+  "microcosm/next_dollar_check.py": "84619c0c04df3b263f6b35ba2662d6cd46456903a4be51d53bdfd53e5e0d6319",
+  "microcosm/check_chart_values.py": "345f4d4c5bb1d040019ec2d6f30c9cc063aa1e4c55962feba73c09cf9bd801a3"
+ },
+ "python": "3.13.15",
+ "platform": "Linux aarch64",
+ "numpy": "2.5.5",
+ "pandas": "3.1.2",
+ "steps": {
+  "actual-2025/observed": {
+   "seconds": 905,
+   "peak_rss_gib": 14.49
+  },
+  "actual-2025/observed_bump": {
+   "seconds": 711,
+   "peak_rss_gib": 14.57
+  },
+  "actual-2025/zero": {
+   "seconds": 671,
+   "peak_rss_gib": 14.72
+  },
+  "actual-2025/zero_bump": {
+   "seconds": 674,
+   "peak_rss_gib": 14.65
+  },
+  "actual-2025/zero_share": {
+   "seconds": 670,
+   "peak_rss_gib": 14.7
+  }
+ },
+ "peak_rss_gib": 14.72,
+ "sha256": {
+  "inputs-2025/cash": "6eef09c7837f1b73a0a471e8381de4b8a833a2ee39aa7d6bc84ad7fa81ea75f8",
+  "inputs-2025/noncash": "168e0685b7f09853bbd4057569ce2432e914d0af02b373ed068471843dcf5bce",
+  "inputs-2025/flag": "8902e99baeab50465fb4c51fde4551b3889772342c3441e4eb3d80d265fa377c",
+  "inputs-2025/share_gift": "c8b6b5b02d229d55f8b0f381f80137e32064309438d8f7cdc470e704978d530f",
+  "inputs-2025/or_prior": "859e8693eea6d8107c6e7f5fc840d88bae691991bfc3956e1f0709caf02907a3",
+  "actual-2025/observed/tax_unit_id": "63df2cd7ce712f1842bb1bfce3dec4f83ced39484bd7801422faf7960f2b565e",
+  "actual-2025/observed/weight": "48cdbad19b971371104b8ddaba943d8f1bc9f5ed9f267791e5ebd49b89ab198c",
+  "actual-2025/observed/income_tax": "e701c16beffe918b9922e377e334e1dc57050c21d795df92d92d3c753045eeee",
+  "actual-2025/observed/state_income_tax": "170004e5530ec09b2f509408189f57fd57583e80292ecf3be4c101b35d950aba",
+  "actual-2025/observed/local_income_tax_before_refundable_credits": "8ffb19b9c59a30b6582fa8247a43e46e6902f9e5938e87ec197149d03f1e2180",
+  "actual-2025/observed/local_income_tax": "b3c86f7083f4e9bccc803652b20586437a5793e9a760accaef9cbc475dc1bab5",
+  "actual-2025/observed/gift_cash": "5826485237a21ac03b4083e0c2764f30dae2ac62e76def4fd6fd96b6e70ff82b",
+  "actual-2025/observed/gift_noncash": "84f27dd1dd9e14cad74d8ee3f210af0b9fa590143b632338a9f8b4b3d3c8dd9f",
+  "actual-2025/observed/adjusted_gross_income": "a850050a3fe2fee70ac028d4ec9b3ac6db04236e289ca561e153825730ebdc36",
+  "actual-2025/observed/taxable_income": "0379009bdfa91045254d8357f69c2d7817217bdd67bcd10315365db9fb45be26",
+  "actual-2025/observed/tax_unit_itemizes": "18add2fda9b964b7575f8cc45eed0675245f5ac34a23efb32233cdb59b521a1d",
+  "actual-2025/observed/filing_status": "4566f3962a53c22cb15976a15cd2a44d487235d2eaf0a7880a541ebb00754a6c",
+  "actual-2025/observed/charitable_deduction": "acf553f363b151f6e766af8834b9ea337e0586560d004f2edc6812ddd84d7143",
+  "actual-2025/observed/charitable_deduction_for_non_itemizers": "f2bcd75ea31226189f649da79a8e50e0c232c3fbda45130e5e4f5e23ab2f2165",
+  "actual-2025/observed/itemized_taxable_income_deductions": "5e20a81778c74678e663d13ce5450565f3aa73fc5b1149281237a727753c31d6",
+  "actual-2025/observed/salt_deduction": "b3ea57cae772782b7c44fe343eef54f01e5d38c415fad47a6fd12433a9d0e58b",
+  "actual-2025/observed/tax_unit_state": "e47649b44a81d75f826d1333360942434b51d4c4ac41ff0398ad6056fd0aaeae",
+  "actual-2025/observed_bump/tax_unit_id": "63df2cd7ce712f1842bb1bfce3dec4f83ced39484bd7801422faf7960f2b565e",
+  "actual-2025/observed_bump/weight": "48cdbad19b971371104b8ddaba943d8f1bc9f5ed9f267791e5ebd49b89ab198c",
+  "actual-2025/observed_bump/income_tax": "22832d5fa820bb69484357203522a2775f24424734a88255f292fe9783d339ca",
+  "actual-2025/observed_bump/state_income_tax": "67ed0e79b3db598f80f5790ad749914202b85f71eb3ba5f70b8706ebdfdda595",
+  "actual-2025/observed_bump/local_income_tax_before_refundable_credits": "6e81c8afecbf2adece127ec499d746700bb74f31135f3adbe7ab9dd908aef5bb",
+  "actual-2025/observed_bump/local_income_tax": "a3a7e9685b5b95545d11ba49bfe019c59a758d355bd1f353906e86acb5a4af6d",
+  "actual-2025/observed_bump/gift_cash": "4801072daa1ce7736dffff9e54a694b01251fac55dcf803dd55478e4b612b93a",
+  "actual-2025/observed_bump/gift_noncash": "84f27dd1dd9e14cad74d8ee3f210af0b9fa590143b632338a9f8b4b3d3c8dd9f",
+  "actual-2025/zero/tax_unit_id": "63df2cd7ce712f1842bb1bfce3dec4f83ced39484bd7801422faf7960f2b565e",
+  "actual-2025/zero/weight": "48cdbad19b971371104b8ddaba943d8f1bc9f5ed9f267791e5ebd49b89ab198c",
+  "actual-2025/zero/income_tax": "c2f2108e2148b8d2ce39acde26d6ed87db570559d6e8119efb34e4173934851f",
+  "actual-2025/zero/state_income_tax": "3b762cd04476fc79d27ed2cc728d7df2b0a91f3ab925b0bfff4bb7acf4fb309d",
+  "actual-2025/zero/local_income_tax_before_refundable_credits": "3da02b821e096381b62c532f4bc6a314e30241a904933922b9b7397894413665",
+  "actual-2025/zero/local_income_tax": "ced18590ca2532e14781cb18ac2917cca3fdc677d2fa7a1604ce150c133cd209",
+  "actual-2025/zero/gift_cash": "f2bcd75ea31226189f649da79a8e50e0c232c3fbda45130e5e4f5e23ab2f2165",
+  "actual-2025/zero/gift_noncash": "f2bcd75ea31226189f649da79a8e50e0c232c3fbda45130e5e4f5e23ab2f2165",
+  "actual-2025/zero/adjusted_gross_income": "a850050a3fe2fee70ac028d4ec9b3ac6db04236e289ca561e153825730ebdc36",
+  "actual-2025/zero/taxable_income": "c0a2bf33e608da22e89f93d04796b24372bdead8a4735eecfc550fb4b91e5183",
+  "actual-2025/zero/tax_unit_itemizes": "5e3a54e8a8e3dcf7c1a6583c9289b6f81f4e5dcac04abfef5f3d42e6cefe0202",
+  "actual-2025/zero/filing_status": "4566f3962a53c22cb15976a15cd2a44d487235d2eaf0a7880a541ebb00754a6c",
+  "actual-2025/zero/charitable_deduction": "f2bcd75ea31226189f649da79a8e50e0c232c3fbda45130e5e4f5e23ab2f2165",
+  "actual-2025/zero/charitable_deduction_for_non_itemizers": "f2bcd75ea31226189f649da79a8e50e0c232c3fbda45130e5e4f5e23ab2f2165",
+  "actual-2025/zero/itemized_taxable_income_deductions": "9e83a415ae9dfba6d3ba2b5f0bb60206c010b5a8affa63454d7fdae10fe9d80a",
+  "actual-2025/zero/salt_deduction": "abe4ba4ea4c035f2fba70ab05d7355f129483e1728c586526bb9f3d43cb45e66",
+  "actual-2025/zero/tax_unit_state": "e47649b44a81d75f826d1333360942434b51d4c4ac41ff0398ad6056fd0aaeae",
+  "actual-2025/zero_bump/tax_unit_id": "63df2cd7ce712f1842bb1bfce3dec4f83ced39484bd7801422faf7960f2b565e",
+  "actual-2025/zero_bump/weight": "48cdbad19b971371104b8ddaba943d8f1bc9f5ed9f267791e5ebd49b89ab198c",
+  "actual-2025/zero_bump/income_tax": "85c973edf4383df1e7e6e4e4722692ba2852de5ea1fe0ff47304fd591e80d63a",
+  "actual-2025/zero_bump/state_income_tax": "2908a9e307137d9ba998c2e453bf0caed0789d954ef99a470f55f5514ea7cc13",
+  "actual-2025/zero_bump/local_income_tax_before_refundable_credits": "305f6852d89438aae0a7184beced3c6fa98673e80f2b8077d1ec86a650a450c9",
+  "actual-2025/zero_bump/local_income_tax": "421be0b4abadbbaa183c0251aea3e9171a766cac8f10eda9d5e1aafdd265720b",
+  "actual-2025/zero_bump/gift_cash": "47b31613fa44493c708fca937a7fc2c758373ec1f1a5c80f0eab28bde34e2a43",
+  "actual-2025/zero_bump/gift_noncash": "f2bcd75ea31226189f649da79a8e50e0c232c3fbda45130e5e4f5e23ab2f2165",
+  "actual-2025/zero_share/tax_unit_id": "63df2cd7ce712f1842bb1bfce3dec4f83ced39484bd7801422faf7960f2b565e",
+  "actual-2025/zero_share/weight": "48cdbad19b971371104b8ddaba943d8f1bc9f5ed9f267791e5ebd49b89ab198c",
+  "actual-2025/zero_share/income_tax": "8b2c5746c8f2f728e94a241bba4131afa26e271dbb79b2da13e9b30198243c76",
+  "actual-2025/zero_share/state_income_tax": "3e591226b26a919274801efae964e05ef16c23acec7957e8b08256f90397c3d6",
+  "actual-2025/zero_share/local_income_tax_before_refundable_credits": "d9bd6b4aea5da3752b8c570c0af2811d80711d1d1b2a6215354ca389978b434c",
+  "actual-2025/zero_share/local_income_tax": "bb8515e2e34a6f1563ad75d977af8f169fdf131e0beb4336eb46f72703273271",
+  "actual-2025/zero_share/gift_cash": "c7b85d31b2b4dbfda501ed36babdffc5dc77a3153492154e064406d03597e5bd",
+  "actual-2025/zero_share/gift_noncash": "f2bcd75ea31226189f649da79a8e50e0c232c3fbda45130e5e4f5e23ab2f2165"
+ },
+ "bands": {
+  "Below $0": {
+   "federal": 0.0,
+   "state": 0.0,
+   "next": 0.0,
+   "gifts_b": 1.5754347419312564,
+   "giver_records": 45
+  },
+  "$0-10k": {
+   "federal": 0.0,
+   "state": 1.5162598753643868e-11,
+   "next": 5.648269851929117e-05,
+   "gifts_b": 2.0948165238343,
+   "giver_records": 219
+  },
+  "$10-20k": {
+   "federal": 0.0,
+   "state": 0.0031402261294317894,
+   "next": 0.0007381430439510222,
+   "gifts_b": 1.2007485969363716,
+   "giver_records": 183
+  },
+  "$20-30k": {
+   "federal": 0.0003161710512398516,
+   "state": 0.0025968913322490573,
+   "next": 0.0017388555733556018,
+   "gifts_b": 1.9134734140918317,
+   "giver_records": 296
+  },
+  "$30-40k": {
+   "federal": 0.0034869457711465645,
+   "state": 0.006968770463194604,
+   "next": 0.002728690043950577,
+   "gifts_b": 1.4469401727197528,
+   "giver_records": 440
+  },
+  "$40-50k": {
+   "federal": 0.005825315166854306,
+   "state": 0.00932450018602208,
+   "next": 0.003968743634286798,
+   "gifts_b": 3.0520205991284066,
+   "giver_records": 566
+  },
+  "$50-75k": {
+   "federal": 0.017648782306202426,
+   "state": 0.011158984973979456,
+   "next": 0.008125720329253608,
+   "gifts_b": 9.583590384537937,
+   "giver_records": 1564
+  },
+  "$75-100k": {
+   "federal": 0.022968280370224848,
+   "state": 0.011628330271784957,
+   "next": 0.015638571349777784,
+   "gifts_b": 11.734508423991743,
+   "giver_records": 1686
+  },
+  "$100-150k": {
+   "federal": 0.062028142976492506,
+   "state": 0.02532977743557828,
+   "next": 0.05387864918575401,
+   "gifts_b": 27.907060478456785,
+   "giver_records": 2924
+  },
+  "$150-200k": {
+   "federal": 0.09961700217585225,
+   "state": 0.025595471963331864,
+   "next": 0.07673825647740827,
+   "gifts_b": 36.09176065835578,
+   "giver_records": 2411
+  },
+  "$200-300k": {
+   "federal": 0.13036711295874415,
+   "state": 0.03134840506301949,
+   "next": 0.11952281421368127,
+   "gifts_b": 52.241629342857024,
+   "giver_records": 2565
+  },
+  "$300-500k": {
+   "federal": 0.17984496148383594,
+   "state": 0.02520469846018814,
+   "next": 0.19215328342923466,
+   "gifts_b": 74.08006493238291,
+   "giver_records": 2002
+  },
+  "$500k-1M": {
+   "federal": 0.23235288227217266,
+   "state": 0.027171320314749666,
+   "next": 0.2157867309371448,
+   "gifts_b": 68.03848505954748,
+   "giver_records": 1042
+  },
+  "$1-2M": {
+   "federal": 0.3020536552987721,
+   "state": 0.03748989487721985,
+   "next": 0.22422527857009095,
+   "gifts_b": 57.25858233742377,
+   "giver_records": 601
+  },
+  "$2M+": {
+   "federal": 0.3569662098325813,
+   "state": 0.040412471088159534,
+   "next": 0.2969965625370328,
+   "gifts_b": 36.395591260547384,
+   "giver_records": 125
+  }
+ }
+}
