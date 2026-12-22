@@ -2,7 +2,7 @@
 
 ## Summary
 
-Indiana starts from federal adjusted gross income, adjusts it, and taxes the result at a flat 2.95% rate in 2026. It allows no itemized deductions. A cash gift to a typical charity does not change federal adjusted gross income, so it does not change Indiana income tax. Gifts lower Indiana tax only through six credits for gifts to specific kinds of recipients and one deduction for gifts to a regional development authority infrastructure fund.
+Indiana starts from federal adjusted gross income, adjusts it, and taxes the result at a flat 2.95% rate in 2026. It allows no itemized deductions. A cash gift to a typical charity does not change federal adjusted gross income, so it does not change Indiana income tax. Gifts, apart from gifts sent straight from an IRA, lower Indiana tax only through six credits for gifts to specific kinds of recipients and one deduction for gifts to a regional development authority infrastructure fund.
 
 ## Starting point and federal conformity
 

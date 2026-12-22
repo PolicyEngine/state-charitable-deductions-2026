@@ -2,7 +2,7 @@
 
 ## Summary
 
-Ohio starts from federal adjusted gross income and allows no standard or itemized deduction, so a cash gift to a typical charity does not change Ohio income tax in 2026. None of the three 2026 federal charitable changes reaches Ohio. Gifts lower Ohio tax only through two Ohio provisions: a deduction of up to $750 per taxpayer for gifts to a qualifying pregnancy resource center, and a credit of up to $750 per taxpayer for gifts to a certified scholarship granting organization.
+Ohio starts from federal adjusted gross income and allows no standard or itemized deduction, so a cash gift to a typical charity does not change Ohio income tax in 2026. None of the three 2026 federal charitable changes reaches Ohio. Gifts, apart from gifts sent straight from an IRA, lower Ohio tax only through two Ohio provisions: a deduction of up to $750 per taxpayer for gifts to a qualifying pregnancy resource center, and a credit of up to $750 per taxpayer for gifts to a certified scholarship granting organization.
 
 ## Starting point and federal conformity
 

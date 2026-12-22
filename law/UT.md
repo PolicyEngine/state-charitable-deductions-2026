@@ -2,7 +2,7 @@
 
 ## Summary
 
-Utah taxes income at a flat 4.45% in 2026 and starts from federal adjusted gross income, so a charitable gift never lowers Utah taxable income. Gifts to certified sheltered workshops and to the Carson Smith Opportunity Scholarship Program earn their own credits. Any other gift lowers Utah tax only through the nonrefundable taxpayer tax credit. That credit gives a federal itemizer 6% of allowed itemized deductions less state or local income tax, but it phases out by 1.3 cents per dollar of state taxable income above a base amount ($18,696 for a single filer on the draft 2026 form).
+Utah taxes income at a flat 4.45% in 2026 and starts from federal adjusted gross income, so a cash gift does not lower Utah taxable income. Gifts to certified sheltered workshops and to the Carson Smith Opportunity Scholarship Program earn their own credits. Any other gift lowers Utah tax only through the nonrefundable taxpayer tax credit. That credit gives a federal itemizer 6% of allowed itemized deductions less state or local income tax, but it phases out by 1.3 cents per dollar of state taxable income above a base amount ($18,696 for a single filer on the draft 2026 form).
 
 ## Starting point and federal conformity
 

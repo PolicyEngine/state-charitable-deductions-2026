@@ -14,7 +14,7 @@ AI research agents drafted each state's summary from primary sources. A second a
 
 ## Layout
 
-- `law/`: one page per state and DC, plus `no-wage-income-tax.md` for the nine states without a wage income tax. Each page covers the starting point, conformity, the three federal changes, itemized deductions and the state's own gift provisions, with open questions marked as not confirmed.
+- `law/`: one page per state and DC, plus `no-wage-income-tax.md` for the nine states without a wage income tax. Each page covers the starting point, conformity, the three federal changes, itemized deductions and the state's own gift provisions, with open questions marked as not confirmed. The pages cover gifts a filer makes with their own cash or property. They leave out gifts sent straight from an IRA to a charity by an owner aged 70½ or older (26 U.S.C. 408(d)(8)), which stay out of federal adjusted gross income and so can lower tax in any state that starts from it.
 - `results/law-2026.csv`: one row per page, summarizing the same points.
 - `scripts/`: the household sweep (`sweep.py`, `analyze.py`, and `sweep_baseline.py` for unreleased builds) and the comparison with the law (`law_vs_model.py`).
 - `results/`: outputs, one file per run.
