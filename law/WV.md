@@ -2,7 +2,7 @@
 
 ## Summary
 
-West Virginia starts from federal adjusted gross income and has allowed no standard or itemized deductions since 1987. A cash gift to a typical charity does not change federal adjusted gross income, so it does not lower West Virginia income tax in 2026. Gifts lower West Virginia tax in two ways. Credits cover specific recipients or kinds of gifts: the Neighborhood Investment Program credit for gifts to certified projects, and two credits for gifts of food and vehicles. A gift sent straight from an IRA to a charity by an owner aged 70½ or older (a qualified charitable distribution, 26 U.S.C. 408(d)(8)) stays out of federal adjusted gross income, and so out of West Virginia income, up to the federal limit.
+West Virginia starts from federal adjusted gross income and has allowed no standard or itemized deductions since 1987. A cash gift to a typical charity does not change federal adjusted gross income, so it does not lower West Virginia income tax in 2026. Credits lower West Virginia tax for specific recipients or kinds of gifts: the Neighborhood Investment Program credit for gifts to certified projects, and two credits for gifts of food and vehicles. Separately, an IRA owner aged 70½ or older who sends money straight to a public charity, other than a donor-advised fund or supporting organization, keeps it out of federal adjusted gross income, up to $111,000 in 2026 (26 U.S.C. 408(d)(8)). That lowers West Virginia tax when it replaces a withdrawal the owner would have paid tax on.
 
 A gift can still raise West Virginia tax. West Virginia's child and dependent care credit is a nonrefundable credit equal to 50 percent of the federal credit allowed (11-21-26), and federal law limits that credit to the filer's federal income tax (26 U.S.C. 26(a)). When a gift lowers federal tax below the federal credit, both credits fall, and West Virginia tax rises if the filer loses state credit they could have used.
 
@@ -20,7 +20,7 @@ Senate Bill 392 (2026), Chapter 277, approved March 31, 2026, added 11-21-4j. It
 
 ## Itemized deductions
 
-West Virginia allows no itemized deduction for gifts. Section 11-21-15(e) ends the West Virginia itemized deduction for taxable years beginning after December 31, 1986. Sections 11-21-13 and 11-21-14(c) end other deductions and the standard deduction for the same years. Whether a person itemizes on the federal return does not change how West Virginia treats a gift.
+West Virginia allows no itemized deduction for gifts. Section 11-21-15(e) ends the West Virginia itemized deduction for taxable years beginning after December 31, 1986. Sections 11-21-13 and 11-21-14(c) end other deductions and the standard deduction for the same years. Whether a person itemizes on the federal return does not change whether West Virginia deducts a gift.
 
 The only item tied to federal itemized deductions is a subtraction for West Virginia gaming and gambling losses, up to West Virginia gambling winnings (11-21-12n). The 2025 IT-140 instructions allow it only to filers who itemized on the federal return. It does not cover gifts.
 
@@ -91,6 +91,7 @@ These cases show the law's arithmetic for 2026. Each gift is cash. Each filer is
 - West Virginia Tax Division, Schedule NIPA-2 and instructions: https://tax.wv.gov/Documents/TaxForms/2015/nipa2.pdf ; https://tax.wv.gov/Documents/TaxForms/2015/nipa2.instructions.pdf . "Credit limit (50% of Line 8a)"
 - W. Va. Code 11-13DD-2 and 11-13DD-3, Farm to Food Bank tax credit: https://code.wvlegislature.gov/11-13DD-2/ (archived copy read: http://web.archive.org/web/20251118045407/https://code.wvlegislature.gov/11-13DD-2/) ; https://code.wvlegislature.gov/11-13DD-3/ (archived copy read: http://web.archive.org/web/20251109155358/https://code.wvlegislature.gov/11-13DD-3/). "30 percent of the value of the donated edible agricultural products"
 - 26 U.S.C. 408(d)(8), gifts made straight from an IRA: https://www.law.cornell.edu/uscode/text/26/408
+- IRS Notice 2025-67, 2026 limit on gifts made straight from an IRA: https://www.irs.gov/pub/irs-drop/n-25-67.pdf ("increased from $108,000 to $111,000")
 - W. Va. Code 11-13FF-2, vehicle donation credit: https://code.wvlegislature.gov/11-13FF-2/ (archived copy read: http://web.archive.org/web/20251010032755/https://code.wvlegislature.gov/11-13FF-2/). "50 percent of the program value of the vehicle or $2,000, whichever is less"
 - West Virginia Tax Division, Schedule DSV-1: https://tax.wv.gov/Documents/TaxForms/2021/dsv1.pdf
 - West Virginia Legislature, Completed Legislation, 2026 Regular Session: https://www.wvlegislature.gov/Bill_Status/Bills_all_pass.cfm?year=2026&sessiontype=RS&btype=bill
@@ -99,4 +100,4 @@ These cases show the law's arithmetic for 2026. Each gift is cash. Each filer is
 - Office of the Governor, release on passage of Senate Bills 393 and 400 (March 2, 2026): https://governor.wv.gov/article/governor-morrisey-applauds-passage-trump-tax-cut-conformity-west-virginia-code . "charitable deductions of up to $1,000 for single filers and $2,000 for joint filers"
 - Office of the Governor, release on applications for the federal scholarship tax credit (November 19, 2026): https://governor.wv.gov/article/governor-morrisey-announces-applications-education-freedom-tax-credit . "The federal tax credit takes effect January 1, 2027."
 
-Sources read between November 27 and November 28, 2026. 26 U.S.C. 408(d)(8), W. Va. Code 11-13FF-2 and the 2025 IT-140 instructions were read again on December 22, 2026.
+Sources read between November 27 and November 28, 2026. 26 U.S.C. 408(d)(8), IRS Notice 2025-67, W. Va. Code 11-13FF-2 and the 2025 IT-140 instructions were read on December 22, 2026.

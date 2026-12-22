@@ -2,7 +2,7 @@
 
 ## Summary
 
-Utah taxes income at a flat 4.45% in 2026 and starts from federal adjusted gross income, so a cash gift does not lower Utah taxable income. Gifts to certified sheltered workshops and to the Carson Smith Opportunity Scholarship Program earn their own credits. Any other gift lowers Utah tax only through the nonrefundable taxpayer tax credit. That credit gives a federal itemizer 6% of allowed itemized deductions less state or local income tax, but it phases out by 1.3 cents per dollar of state taxable income above a base amount ($18,696 for a single filer on the draft 2026 form).
+Utah taxes income at a flat 4.45% in 2026 and starts from federal adjusted gross income, so a gift of a filer's own cash does not lower Utah taxable income. Gifts to certified sheltered workshops and to the Carson Smith Opportunity Scholarship Program earn their own credits. Any other gift, apart from gifts sent straight from an IRA (26 U.S.C. 408(d)(8); see the README), lowers Utah tax only through the nonrefundable taxpayer tax credit. That credit gives a federal itemizer 6% of allowed itemized deductions less state or local income tax, but it phases out by 1.3 cents per dollar of state taxable income above a base amount ($18,696 for a single filer on the draft 2026 form).
 
 ## Starting point and federal conformity
 
@@ -119,4 +119,6 @@ Federal law
 - 26 U.S.C. 68 (overall limitation on itemized deductions): https://www.law.cornell.edu/uscode/text/26/68
 - 26 U.S.C. 164 (state and local tax deduction limit and its phase-down to $10,000; 164(b)(7)): https://www.law.cornell.edu/uscode/text/26/164
 
-Sources read between November 27 and November 28, 2026.
+- 26 U.S.C. 408(d)(8), gifts made straight from an IRA: https://www.law.cornell.edu/uscode/text/26/408
+
+Sources read between November 27 and November 28, 2026. 26 U.S.C. 408(d)(8) was read on December 22, 2026.

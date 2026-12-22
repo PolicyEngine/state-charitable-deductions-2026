@@ -2,7 +2,7 @@
 
 ## Summary
 
-Maine's income tax starts from federal adjusted gross income (AGI), so in 2026 a cash gift lowers Maine tax only for a resident who itemizes on the federal return. That resident may deduct federal itemized deductions, gifts included, after state adjustments, a state cap and an income phase-out that removes all itemized deductions at higher incomes. Maine follows the Internal Revenue Code as of December 31, 2025. The federal 0.5% floor and the section 68 limit therefore carry into that deduction. The federal $1,000/$2,000 deduction for non-itemizers does not reach Maine. Maine has no charitable credit or subtraction of its own.
+Maine's income tax starts from federal adjusted gross income (AGI), so in 2026 a gift of a filer's own cash lowers Maine tax only for a resident who itemizes on the federal return. That resident may deduct federal itemized deductions, gifts included, after state adjustments, a state cap and an income phase-out that removes all itemized deductions at higher incomes. Maine follows the Internal Revenue Code as of December 31, 2025. The federal 0.5% floor and the section 68 limit therefore carry into that deduction. The federal $1,000/$2,000 deduction for non-itemizers does not reach Maine. Maine has no charitable credit or subtraction of its own.
 
 ## Starting point and federal conformity
 
@@ -40,7 +40,7 @@ None of these adjustments concerns charitable gifts, so the Maine gift amount eq
 
 ## Maine's own credits and deductions for gifts
 
-Maine has no credit and no subtraction for charitable gifts. Gifts, apart from gifts sent straight from an IRA, lower Maine tax only through the Maine itemized deduction.
+Maine has no credit and no subtraction for charitable gifts. Gifts, apart from gifts sent straight from an IRA (26 U.S.C. 408(d)(8); see the README), lower Maine tax only through the Maine itemized deduction. Maine subtracts retirement income, IRA withdrawals included, up to a limit (36 MRSA 5122(2)(M-2)), so a gift from an IRA may save no Maine tax either.
 
 - **Maine itemized deduction** (36 MRSA 5125).
   - Gives: a deduction of federal itemized deductions, including charitable gifts, after the 5125(3) adjustments, for residents who itemized on the federal return.
@@ -95,9 +95,10 @@ Each example is a single Maine resident with wage income. The Maine saving equal
 - LD 2010, bill status: https://legislature.maine.gov/legis/bills/display_ps.asp?ld=2010&snum=132
 - PL 2015, c. 267 (LD 1019, 127th Legislature), chaptered law, Part DD: https://legislature.maine.gov/legis/bills/getPDF.asp?paper=HP0702&item=32&snum=127
 - Maine Revenue Services, 2026 Individual Income Tax Rates (revised May 20, 2026): https://www.maine.gov/revenue/sites/maine.gov.revenue/files/2026-05/ind_tax_rate_sched_2026_rev.pdf (read in an archived copy: http://web.archive.org/web/20261008030306/https://www.maine.gov/revenue/sites/maine.gov.revenue/files/2026-05/ind_tax_rate_sched_2026_rev.pdf)
-- Maine Revenue Services, 2026 estimated tax worksheet for the phase-out of itemized and standard deductions: https://www.maine.gov/revenue/sites/maine.gov.revenue/files/inline-files/26_item_stand_%20ded_phaseout_wksht_0.pdf ("maximum 2026 Maine itemized deductions")
+- Maine Revenue Services, 2026 estimated tax worksheet for the phase-out of itemized and standard deductions: https://www.maine.gov/revenue/sites/maine.gov.revenue/files/inline-files/26_item_stand_%20ded_phaseout_wksht_0.pdf (read in an archived copy: https://web.archive.org/web/2026/https://www.maine.gov/revenue/sites/maine.gov.revenue/files/inline-files/26_item_stand_%20ded_phaseout_wksht_0.pdf) ("maximum 2026 Maine itemized deductions")
 - Maine Revenue Services, Maine Tax Alert, Vol. 36, Issue 10, August 2026: https://www.maine.gov/revenue/sites/maine.gov.revenue/files/inline-files/ta_august2026_vol36_iss10.pdf (read in an archived copy: http://web.archive.org/web/20261008202532/https://www.maine.gov/revenue/sites/maine.gov.revenue/files/inline-files/ta_august2026_vol36_iss10.pdf)
 - Maine Revenue Services, 2017 Form 1040ME, Schedule 2 (TAXSIM copy; cited only under "Not confirmed"): https://taxsim.nber.org/historical_state_tax_forms/ME/2017/17_1040me_sch2_d.pdf
 - Maine Revenue Services, Office of Tax Policy, Consolidated Report on Maine Tax Conformity and the Provisions of Federal Public Law No. 119-21, February 26, 2026 (archived copy; cited only under "Not confirmed"): http://web.archive.org/web/20260413121324/https://www.maine.gov/revenue/sites/maine.gov.revenue/files/inline-files/Consolidated%20Report%20on%20Maine%20Tax%20Conformity%20and%20the%20Provisions%20of%20Federal%20Public%20Law%20No.%20119-21.pdf
+- 26 U.S.C. 408(d)(8), gifts made straight from an IRA: https://www.law.cornell.edu/uscode/text/26/408
 
-Sources read between November 27 and November 28, 2026. The 2026 phase-out worksheet was read on December 22, 2026.
+Sources read between November 27 and November 28, 2026. The 2026 phase-out worksheet and 26 U.S.C. 408(d)(8) were read on December 22, 2026.

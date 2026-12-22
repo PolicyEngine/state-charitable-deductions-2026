@@ -18,7 +18,7 @@ As a result, the charitable changes in P.L. 119-21 reach North Dakota for 2026 t
 
 The next regular session meets in 2027.
 
-North Dakota has no deduction for federal income tax. Section 57-38-30.3(1) allows only the adjustments and credits that section lists, and none covers federal income tax. The old optional method in § 57-38-29 was repealed in 2009, and the surtax in § 57-38-30.2 was repealed in 1975. The 2026 rates are 0%, 1.95% and 2.50%. The statute indexes the brackets for inflation each year (§ 57-38-30.3(1)(g)). For 2026, Form ND-1ES sets the 0% bracket at up to $49,575 of taxable income for single filers, $66,400 for heads of household and $82,800 for joint filers. The 2.50% rate applies above $250,400, $277,600 and $304,850. A gift saves no North Dakota tax for a filer whose taxable income is already in the 0% bracket.
+North Dakota has no deduction for federal income tax. Section 57-38-30.3(1) allows only the adjustments and credits that section lists, and none covers federal income tax. The old optional method in § 57-38-29 was repealed in 2009, and the surtax in § 57-38-30.2 was repealed in 1975. The 2026 rates are 0%, 1.95% and 2.50%. The statute indexes the brackets for inflation each year (§ 57-38-30.3(1)(g)). For 2026, Form ND-1ES sets the 0% bracket at up to $49,575 of taxable income for single filers, $66,400 for heads of household and $82,800 for joint filers. The 2.50% rate applies above $250,400, $277,600 and $304,850. For married people filing separately, the amounts are $41,400 and $152,425. A gift saves no North Dakota tax for a filer whose taxable income is already in the 0% bracket.
 
 ## Itemized deductions
 

@@ -2,7 +2,7 @@
 
 ## Summary
 
-Ohio starts from federal adjusted gross income and allows no standard or itemized deduction, so a cash gift to a typical charity does not change Ohio income tax in 2026. None of the three 2026 federal charitable changes reaches Ohio. Gifts, apart from gifts sent straight from an IRA, lower Ohio tax only through two Ohio provisions: a deduction of up to $750 per taxpayer for gifts to a qualifying pregnancy resource center, and a credit of up to $750 per taxpayer for gifts to a certified scholarship granting organization.
+Ohio starts from federal adjusted gross income and allows no standard or itemized deduction, so a cash gift to a typical charity does not change Ohio income tax in 2026. None of the three 2026 federal charitable changes reaches Ohio. Gifts, apart from gifts sent straight from an IRA (26 U.S.C. 408(d)(8); see the README), lower Ohio tax only through two Ohio provisions: a deduction of up to $750 per taxpayer for gifts to a qualifying pregnancy resource center, and a credit of up to $750 per taxpayer for gifts to a certified scholarship granting organization.
 
 ## Starting point and federal conformity
 
@@ -89,5 +89,6 @@ These cases show the law's arithmetic for 2026. Each gift is cash.
 - 26 U.S.C. 63, taxable income defined: https://www.law.cornell.edu/uscode/text/26/63 . "the deduction provided in section 170(p)"
 - 26 U.S.C. 170, charitable contributions, including subsections (b)(1)(I) and (p): https://www.law.cornell.edu/uscode/text/26/170 . "contribution base for the taxable year"
 - 26 U.S.C. 68, overall limitation on itemized deductions: https://www.law.cornell.edu/uscode/text/26/68 . "the amount of the itemized deductions otherwise allowable"
+- 26 U.S.C. 408(d)(8), gifts made straight from an IRA: https://www.law.cornell.edu/uscode/text/26/408
 
-Sources read between November 27 and November 28, 2026.
+Sources read between November 27 and November 28, 2026. 26 U.S.C. 408(d)(8) was read on December 22, 2026.

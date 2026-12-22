@@ -2,7 +2,7 @@
 
 ## Summary
 
-Indiana starts from federal adjusted gross income, adjusts it, and taxes the result at a flat 2.95% rate in 2026. It allows no itemized deductions. A cash gift to a typical charity does not change federal adjusted gross income, so it does not change Indiana income tax. Gifts, apart from gifts sent straight from an IRA, lower Indiana tax only through six credits for gifts to specific kinds of recipients and one deduction for gifts to a regional development authority infrastructure fund.
+Indiana starts from federal adjusted gross income, adjusts it, and taxes the result at a flat 2.95% rate in 2026. It allows no itemized deductions. A cash gift to a typical charity does not change federal adjusted gross income, so it does not change Indiana income tax. Gifts, apart from gifts sent straight from an IRA (26 U.S.C. 408(d)(8); see the README), lower Indiana tax only through six credits for gifts to specific kinds of recipients and one deduction for gifts to a regional development authority infrastructure fund.
 
 ## Starting point and federal conformity
 
@@ -93,5 +93,6 @@ These cases show the law's arithmetic for 2026. Each gift is cash.
 - Indiana Department of Revenue, Income Tax Information Bulletin #120: https://www.in.gov/dor/files/reference/ib120.pdf . "carried forward for up to five years"
 - IC 6-3-2-26, infrastructure fund gift deduction (unofficial copy): https://codes.findlaw.com/in/title-6-taxation/in-code-sect-6-3-2-26/
 - Indiana Department of Revenue, Income Tax Information Bulletin #113: https://www.in.gov/dor/files/ib113.pdf . "even if the taxpayer does not actually claim the deduction"
+- 26 U.S.C. 408(d)(8), gifts made straight from an IRA: https://www.law.cornell.edu/uscode/text/26/408
 
-Sources read between November 27 and November 28, 2026.
+Sources read between November 27 and November 28, 2026. 26 U.S.C. 408(d)(8) was read on December 22, 2026.
