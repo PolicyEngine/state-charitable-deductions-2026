@@ -14,7 +14,7 @@ Indiana conforms to the federal Code as of a fixed date. Senate Enrolled Act 243
 
 P.L. 119-21 became law on July 4, 2025, so the Code Indiana adopts for 2026 includes its charitable changes. Indiana departs from some P.L. 119-21 items, such as qualified production property and foreign research expenditures, but from no charitable item. All three charitable changes, however, apply after federal adjusted gross income, in computing federal taxable income. Indiana's starting point sits above them, so they do not change Indiana's tax base for ordinary gifts.
 
-Indiana allows no deduction for federal income tax. A gift's federal tax saving therefore reaches Indiana tax through one credit only, the adoption credit (IC 6-3-3-13). That credit is 20% of the federal adoption credit allowable for the year, up to $2,500 per child, and is refundable. Federal tax limits the nonrefundable part of the federal credit, including amounts carried forward (26 U.S.C. 23(c), 26(a)). When that limit binds and the $2,500 cap does not, a gift that cuts federal tax by $100 also cuts the year's Indiana credit by $20, so Indiana tax after credits rises by $20. The unused federal credit carries forward for up to five years and can support a later Indiana credit. The refundable part of the federal credit, up to $5,120 per child in 2026, does not depend on federal tax.
+Indiana allows no deduction for federal income tax. A gift's federal tax saving therefore reaches Indiana tax through one credit only, the adoption credit (IC 6-3-3-13). Indiana bases that credit on the federal adoption credit allowable for the year. Federal tax limits the nonrefundable part of the federal credit (26 U.S.C. 23(c), 26(a)), so a gift that lowers federal tax can shrink both credits.
 
 The 2.95% rate applies to taxable years beginning in 2026 and falls to 2.9% in 2027 (IC 6-3-2-1). Indiana has no higher rate for high incomes. Counties also tax Indiana adjusted gross income (IC 6-3.6), so a gift that leaves Indiana adjusted gross income unchanged also leaves county income tax unchanged.
 
@@ -99,7 +99,6 @@ These cases show the law's arithmetic for 2026. Each gift is cash.
 - Indiana Department of Revenue, Income Tax Information Bulletin #113: https://www.in.gov/dor/files/ib113.pdf . "even if the taxpayer does not actually claim the deduction"
 - 26 U.S.C. 23, adoption expenses, including subsections (a)(4) and (c): https://www.law.cornell.edu/uscode/text/26/23
 - 26 U.S.C. 26, limitation based on tax liability: https://www.law.cornell.edu/uscode/text/26/26
-- IRS, 2026 Instructions for Form 8839: https://www.irs.gov/pub/irs-pdf/i8839.pdf . "Up to $5,120 of the adoption credit is refundable"
 - 26 U.S.C. 408(d)(8), gifts made straight from an IRA: https://www.law.cornell.edu/uscode/text/26/408
 
-Sources read between November 27 and November 28, 2026. IC 6-3-3-13, Bulletin #111, 26 U.S.C. 23, 26 and 408(d)(8), and the Form 8839 instructions were read on December 22, 2026.
+Sources read between November 27 and November 28, 2026. IC 6-3-3-13, Bulletin #111, 26 U.S.C. 23, 26 and 408(d)(8) were read on December 22, 2026.

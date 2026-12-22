@@ -16,7 +16,7 @@ Arkansas adopts the Internal Revenue Code section by section, each at a fixed da
 - Ark. Code 26-51-436(4) adopts 26 U.S.C. 68, the overall limit on itemized deductions, as in effect on January 1, 2011.
 - Other sections carry their own dates. For example, Act 614 of 2025 keeps section 162 at January 1, 2019 and section 213 at January 1, 2011.
 
-Both dates that matter for gifts fall before P.L. 119-21 became law on July 4, 2025. The legislature's lists of code sections amended show that no act of the 2025 regular session, the 2026 fiscal session or the 2026 First Extraordinary Session changed 26-51-419, 26-51-430 (standard deduction) or 26-51-436. Acts 1 and 2 of the 2026 First Extraordinary Session changed only tax rates. No act adopting P.L. 119-21 passed. The P.L. 119-21 charitable changes therefore do not reach Arkansas's own deductions for 2026. By changing federal tax, they can still change one Arkansas credit, the adoption credit. DFA's 2025 instructions set it at 20% of the amount allowed on the federal return.
+Both dates that matter for gifts fall before P.L. 119-21 became law on July 4, 2025. The legislature's lists of code sections amended show that no act of the 2025 regular session, the 2026 fiscal session or the 2026 First Extraordinary Session changed 26-51-419, 26-51-430 (standard deduction) or 26-51-436. Acts 1 and 2 of the 2026 First Extraordinary Session changed only tax rates. No act adopting P.L. 119-21 passed. The P.L. 119-21 charitable changes therefore do not reach Arkansas's own deductions for 2026. By changing federal tax, they can still change one Arkansas credit, the adoption credit. DFA's 2025 instructions base it on the amount allowed on the federal return.
 
 ## Itemized deductions
 

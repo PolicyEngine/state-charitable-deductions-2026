@@ -16,7 +16,7 @@ Georgia taxes 2026 income at a flat 4.99% and starts from federal adjusted gross
 
 HB 1199 treats a list of Code sections as not in effect, among them sections 63(b)(7), 163(h)(4), 168(k), 168(n), 174A, 224 and 225. It treats section 170(p) as it read "before the 2025 enactment of federal Public Law 119-21." The exception list does not include section 68 or section 170(b)(1)(I).
 
-**Result for 2026.** The non-itemizer deduction does not reach Georgia's tax base. By cutting federal tax, it can still shrink Georgia's child and dependent care credit, which is 50% of the federal credit "claimed and allowed" (O.C.G.A. 48-7-29.10). Read by the statute's text, the other two P.L. 119-21 charitable changes do: the 0.5% floor and the 2/37 limit.
+**Result for 2026.** The non-itemizer deduction does not reach Georgia's tax base. By cutting federal tax, it can still shrink Georgia's child and dependent care credit, a share of the federal credit "claimed and allowed" (O.C.G.A. 48-7-29.10). Read by the statute's text, the other two P.L. 119-21 charitable changes do: the 0.5% floor and the 2/37 limit.
 
 ## Itemized deductions
 

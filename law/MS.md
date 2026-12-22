@@ -74,7 +74,7 @@ Most of the credits below cover only voluntary cash gifts. Most also require the
 
 ## Worked examples
 
-Each example uses a single filer with only wage income in 2026. Each gift is cash to a public charity that earns no state credit. Mississippi taxable income exceeds $10,000 in each case, so each dollar of Mississippi deduction saves 4 cents. Mississippi allows no deduction for federal income tax, and these filers earn too much for its dependent care credit, so federal savings do not feed back into their Mississippi tax. That credit is 25% of the federal credit claimed, for filers with federal AGI of $50,000 or less (Miss. Code 27-7-22.49). For them, a gift that shrinks the federal credit also shrinks Mississippi's.
+Each example uses a single filer with only wage income in 2026. Each gift is cash to a public charity that earns no state credit. Mississippi taxable income exceeds $10,000 in each case, so each dollar of Mississippi deduction saves 4 cents. Mississippi allows no deduction for federal income tax, and these filers earn too much for its dependent care credit, so federal savings do not feed back into their Mississippi tax. That credit is a share of the federal credit claimed, for filers with federal AGI of $50,000 or less (Miss. Code 27-7-22.49). For them, a gift that lowers federal tax can shrink both credits.
 
 **$75,000 of wages, $1,000 gift, no other deductible costs.**
 - The floor is 0.5% x $75,000 = $375, so the federal allowable gift is $625.
