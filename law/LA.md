@@ -14,7 +14,7 @@ Louisiana conforms on a rolling basis. It reads the AGI on the current year's fe
 
 P.L. 119-21 therefore reaches Louisiana for 2026 through federal AGI and through the federal amounts the medical deduction uses. The three charitable changes sit below federal AGI, so they do not reach Louisiana's tax base.
 
-Louisiana also allows no deduction for federal income tax paid. Act 395 of 2021 repealed it for tax years beginning on or after January 1, 2022. A lower federal tax bill from a gift therefore reaches Louisiana tax only through the child care credits. For federal AGI above $25,000, Louisiana bases its child care credit on the federal credit claimed (R.S. 47:297.4). Federal tax limits the federal credit (26 U.S.C. 26(a)), so a gift that lowers federal tax can shrink both, along with the school readiness credit, which builds on the Louisiana credit (R.S. 47:6104).
+Louisiana also allows no deduction for federal income tax paid. Act 395 of 2021 repealed it for tax years beginning on or after January 1, 2022. A lower federal tax bill from a gift can still reach Louisiana tax through the child care credits. For federal AGI above $25,000, Louisiana bases its child care credit on the federal credit claimed (R.S. 47:297.4). Federal tax limits the federal credit (26 U.S.C. 26(a)), so a gift that lowers federal tax can shrink both, along with the school readiness credit, which builds on the Louisiana credit (R.S. 47:6104).
 
 ## Itemized deductions
 

@@ -4,7 +4,7 @@ This page covers gifts a filer makes with their own cash or property. Gifts sent
 
 ## Summary
 
-Ohio starts from federal adjusted gross income and allows no standard or itemized deduction, so a cash gift to a typical charity does not change Ohio's tax base in 2026. It can raise Ohio tax through one credit: a gift can shrink the federal dependent care credit, and with it Ohio's credit (R.C. 5747.054; see the next section). None of the three 2026 federal charitable changes reaches Ohio's base. Gifts, apart from gifts sent straight from an IRA (26 U.S.C. 408(d)(8); see the README), lower Ohio tax only through two Ohio provisions: a deduction of up to $750 per taxpayer for gifts to a qualifying pregnancy resource center, and a credit of up to $750 per taxpayer for gifts to a certified scholarship granting organization.
+Ohio starts from federal adjusted gross income and allows no standard or itemized deduction, so a cash gift to a typical charity does not change Ohio's tax base in 2026. It can still raise Ohio tax: a gift can shrink the federal dependent care credit, and with it Ohio's credit (R.C. 5747.054; see the next section). None of the three 2026 federal charitable changes reaches Ohio's base. Gifts, apart from gifts sent straight from an IRA (26 U.S.C. 408(d)(8); see the README), lower Ohio tax only through two Ohio provisions: a deduction of up to $750 per taxpayer for gifts to a qualifying pregnancy resource center, and a credit of up to $750 per taxpayer for gifts to a certified scholarship granting organization.
 
 ## Starting point and federal conformity
 
@@ -14,7 +14,7 @@ Ohio conforms to the federal Code as of a fixed date. R.C. 5701.11 reads referen
 
 P.L. 119-21 became law on July 4, 2025, before March 5, 2026, so the Code Ohio adopts for 2026 includes its charitable changes. All three changes, however, work after federal adjusted gross income. Ohio's starting point sits above them, so they do not change Ohio's tax base for ordinary gifts.
 
-Ohio allows no deduction for federal income tax. R.C. 5747.01(A)(41) instead adds back certain income taxes deducted in computing adjusted gross income. A gift's federal tax saving therefore reaches Ohio tax through one credit only, the child care and dependent care credit (R.C. 5747.054). Federal tax limits the federal credit (26 U.S.C. 26(a)), so a gift that lowers federal tax can shrink it. The Department's 2026 draft worksheet uses the federal credit after that limit for modified adjusted gross income of at least $20,000 but less than $40,000, and before it below $20,000. The statute can be read to disregard the federal limit at every income level; see Not confirmed.
+Ohio allows no deduction for federal income tax. R.C. 5747.01(A)(41) instead adds back certain income taxes deducted in computing adjusted gross income. A gift's federal tax saving can still reach Ohio tax through the child care and dependent care credit (R.C. 5747.054). Federal tax limits the federal credit (26 U.S.C. 26(a)), so a gift that lowers federal tax can shrink it. The Department's 2026 draft worksheet uses the federal credit after that limit for modified adjusted gross income of at least $20,000 but less than $40,000, and before it below $20,000. For couples who claim the joint filing credit, a smaller dependent care credit raises that credit, which offsets part of the change (R.C. 5747.05(E)). The statute can be read to disregard the federal limit at every income level; see Not confirmed.
 
 ## Itemized deductions
 
@@ -78,6 +78,7 @@ These cases show the law's arithmetic for 2026. Each gift is cash.
 - R.C. 5747.025, personal exemptions: https://codes.ohio.gov/ohio-revised-code/section-5747.025
 - R.C. 5747.054, dependent care credit: https://codes.ohio.gov/ohio-revised-code/section-5747.054 . "in any case without regard to any limitation imposed by section 26"
 - R.C. 5747.73, credit for donations to scholarship organizations: https://codes.ohio.gov/ohio-revised-code/section-5747.73 . "seven hundred fifty dollars for all other taxpayers"
+- R.C. 5747.05, joint filing credit in (E): https://codes.ohio.gov/ohio-revised-code/section-5747.05
 - R.C. 5747.98, order for claiming credits: https://codes.ohio.gov/ohio-revised-code/section-5747.98 . "donations to scholarship granting organizations"
 - R.C. 5180.71, Ohio parenting and pregnancy program: https://codes.ohio.gov/ohio-revised-code/section-5180.71 . "primary purpose is to promote childbirth"
 - R.C. 5748.01, school district income tax definitions: https://codes.ohio.gov/ohio-revised-code/section-5748.01
@@ -97,4 +98,4 @@ These cases show the law's arithmetic for 2026. Each gift is cash.
 - IRS, 2026 Form 2441: https://www.irs.gov/pub/irs-pdf/f2441.pdf . "Enter the smaller of line 9c or line 10"
 - 26 U.S.C. 408(d)(8), gifts made straight from an IRA: https://www.law.cornell.edu/uscode/text/26/408
 
-Sources read between November 27 and November 28, 2026. R.C. 5747.054, 26 U.S.C. 26, 26 U.S.C. 408(d)(8) and Form 2441 were read on December 22, 2026.
+Sources read between November 27 and November 28, 2026. R.C. 5747.05 and 5747.054, 26 U.S.C. 26, 26 U.S.C. 408(d)(8) and Form 2441 were read on December 22, 2026.

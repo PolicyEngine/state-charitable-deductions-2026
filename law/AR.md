@@ -4,7 +4,7 @@ This page covers gifts a filer makes with their own cash or property. Gifts sent
 
 ## Summary
 
-In 2026 Arkansas lets a filer deduct cash gifts to charity only as an itemized deduction, under the federal charitable rules as they stood on January 1, 2019. None of the charitable changes in P.L. 119-21 reach Arkansas's own deductions, so an itemizer deducts the full gift, up to the percentage ceilings, with no 0.5% floor and no 2/37 limit, and each $1 given lowers tax by 3.7 cents in the top bracket. Arkansas also offers a credit for 100% of gifts to scholarship-granting organizations, within a statewide cap, and several smaller credits for specific gifts.
+In 2026 Arkansas lets a filer deduct cash gifts to charity only as an itemized deduction, under the federal charitable rules as they stood on January 1, 2019. None of the charitable changes in P.L. 119-21 reach Arkansas's own deductions, so an itemizer deducts the full gift, up to the percentage ceilings, with no 0.5% floor and no 2/37 limit, and each $1 given lowers tax by 3.7 cents in the top bracket. It lowers tax by more where net income falls between $94,701 and $97,600, because a bracket adjustment phases out there (see the rate tables below). Arkansas also offers a credit for 100% of gifts to scholarship-granting organizations, within a statewide cap, and several smaller credits for specific gifts.
 
 ## Starting point and federal conformity
 
@@ -129,4 +129,4 @@ Rules, forms and guidance
 - DFA business incentives and credits page, "first-come, first-served basis up to $6,000,000 per calendar year": https://www.dfa.arkansas.gov/office/taxes/tax-credits-special-refunds/business-incentives-and-credits/
 - DFA business incentives and tax credits program costs through December 31, 2025 (October 2026): https://www.dfa.arkansas.gov/wp-content/uploads/BusinessIncentivesandTaxCreditsCostreport_10022026.pdf
 
-Sources read between November 27 and November 28, 2026. The adoption credit instructions were read on December 22, 2026.
+Sources read between November 27 and November 28, 2026. The adoption credit instructions were read, and Act 1 read again, on December 22, 2026.
