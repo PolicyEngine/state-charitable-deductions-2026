@@ -2,7 +2,7 @@
 
 ## Summary
 
-Indiana starts from federal adjusted gross income, adjusts it, and taxes the result at a flat 2.95% rate in 2026. It allows no itemized deductions. A cash gift to a typical charity does not change federal adjusted gross income, so it does not change Indiana income tax. Gifts, apart from gifts sent straight from an IRA (26 U.S.C. 408(d)(8); see the README), lower Indiana tax only through six credits for gifts to specific kinds of recipients and one deduction for gifts to a regional development authority infrastructure fund.
+Indiana starts from federal adjusted gross income, adjusts it, and taxes the result at a flat 2.95% rate in 2026. It allows no itemized deductions. A cash gift to a typical charity does not change federal adjusted gross income, so it does not change Indiana's tax base. It can change Indiana tax through one credit: a gift can shrink the federal adoption credit a filer can use this year, and with it Indiana's credit (IC 6-3-3-13; see the next section). Gifts, apart from gifts sent straight from an IRA (26 U.S.C. 408(d)(8); see the README), lower Indiana tax only through six credits for gifts to specific kinds of recipients and one deduction for gifts to a regional development authority infrastructure fund.
 
 ## Starting point and federal conformity
 
@@ -10,15 +10,15 @@ Indiana individual income tax begins with federal adjusted gross income as defin
 
 Indiana conforms to the federal Code as of a fixed date. Senate Enrolled Act 243 (2026), enacted as P.L. 128-2026 and signed March 5, 2026, amended IC 6-3-1-11 so that Indiana uses the Code as amended and in effect on January 1, 2026. The change applies from January 1, 2026. Before it, Indiana used the Code as of January 1, 2023. Earlier, Senate Enrolled Act 212 (signed January 29, 2026) adopted the July 4, 2025 version of three Code sections (23, 168(e)(3)(B)(vi) and 223(c)(2)(E)), effective from 2025.
 
-P.L. 119-21 became law on July 4, 2025, so the Code Indiana adopts for 2026 includes its charitable changes. Indiana departs from some P.L. 119-21 items, such as qualified production property and foreign research expenditures, but from no charitable item. All three charitable changes, however, apply after federal adjusted gross income, in computing federal taxable income. Indiana's starting point sits above them, so they do not change Indiana tax on ordinary gifts.
+P.L. 119-21 became law on July 4, 2025, so the Code Indiana adopts for 2026 includes its charitable changes. Indiana departs from some P.L. 119-21 items, such as qualified production property and foreign research expenditures, but from no charitable item. All three charitable changes, however, apply after federal adjusted gross income, in computing federal taxable income. Indiana's starting point sits above them, so they do not change Indiana's tax base for ordinary gifts.
 
-Indiana allows no deduction for federal income tax. A gift's federal tax saving therefore has no path into Indiana tax.
+Indiana allows no deduction for federal income tax. A gift's federal tax saving therefore reaches Indiana tax through one credit only, the adoption credit (IC 6-3-3-13). That credit is 20% of the federal adoption credit allowable for the year, up to $2,500 per child, and is refundable. Federal tax limits the nonrefundable part of the federal credit, including amounts carried forward (26 U.S.C. 23(c), 26(a)). When that limit binds and the $2,500 cap does not, a gift that cuts federal tax by $100 also cuts the year's Indiana credit by $20, so Indiana tax after credits rises by $20. The unused federal credit carries forward for up to five years and can support a later Indiana credit. The refundable part of the federal credit, up to $5,120 per child in 2026, does not depend on federal tax.
 
 The 2.95% rate applies to taxable years beginning in 2026 and falls to 2.9% in 2027 (IC 6-3-2-1). Indiana has no higher rate for high incomes. Counties also tax Indiana adjusted gross income (IC 6-3.6), so a gift that leaves Indiana adjusted gross income unchanged also leaves county income tax unchanged.
 
 ## Itemized deductions
 
-Indiana does not allow itemized deductions for individuals. The 2025 Form IT-40 booklet, the latest one posted, says "Generally, Indiana does not allow you to claim itemized deductions." Whether a person itemizes on the federal return does not affect Indiana tax on an ordinary gift. The only itemized-related item in the Indiana base is a subtraction for recoveries of itemized deductions taken in earlier years (Section 111).
+Indiana does not allow itemized deductions for individuals. The 2025 Form IT-40 booklet, the latest one posted, says "Generally, Indiana does not allow you to claim itemized deductions." Apart from the adoption credit above, whether a person itemizes on the federal return does not affect Indiana tax on an ordinary gift. The only itemized-related item in the Indiana base is a subtraction for recoveries of itemized deductions taken in earlier years (Section 111).
 
 One narrow exception exists: the infrastructure fund gift deduction (IC 6-3-2-26), described below. Indiana allows it whether or not the taxpayer claims the gift on the federal return.
 
@@ -26,7 +26,7 @@ One narrow exception exists: the infrastructure fund gift deduction (IC 6-3-2-26
 
 **Deduction for non-itemizers (26 U.S.C. 170(p)).** From 2026, federal law lets people who take the standard deduction deduct up to $1,000 of cash gifts ($2,000 on a joint return). Federal law subtracts this amount after adjusted gross income. Indiana starts from adjusted gross income, so the deduction does not reach Indiana. Senate Enrolled Act 243 created 2026-only Indiana deductions equal to three other federal deductions that sit below adjusted gross income (tips, overtime and car loan interest). It created no Indiana counterpart for the 170(p) deduction. The Department of Revenue's guidance for the 2026 filing year lists no charitable deduction or add-back.
 
-**The 0.5% floor (26 U.S.C. 170(b)(1)(I)).** From 2026, federal law reduces itemized charitable deductions by 0.5% of the contribution base. Indiana has no itemized deductions, so the floor does not affect Indiana tax on ordinary gifts. The infrastructure fund gift deduction equals the federal deduction allowable under Section 170. Whether the floor reduces that amount is not confirmed. No Department of Revenue guidance found addresses it.
+**The 0.5% floor (26 U.S.C. 170(b)(1)(I)).** From 2026, federal law reduces itemized charitable deductions by 0.5% of the contribution base. Indiana has no itemized deductions, so the floor does not reach Indiana's tax base for ordinary gifts. The infrastructure fund gift deduction equals the federal deduction allowable under Section 170. Whether the floor reduces that amount is not confirmed. No Department of Revenue guidance found addresses it.
 
 **The 2/37 limit (26 U.S.C. 68).** From 2026, federal law reduces the value of itemized deductions for taxpayers in the 37% bracket. The limit works on itemized deductions, after adjusted gross income. Indiana has no itemized deductions and a single flat rate, so the limit does not reach Indiana.
 
@@ -76,6 +76,8 @@ These cases show the law's arithmetic for 2026. Each gift is cash.
 - Indiana Department of Revenue, individual deductions page: https://www.in.gov/dor/i-am-a/individual/deductions/
 - Indiana Department of Revenue, individual tax credits page: https://www.in.gov/dor/i-am-a/individual/tax-credits/
 - IC 6-3-2-1, income tax rate (unofficial copy): https://codes.findlaw.com/in/title-6-taxation/in-code-sect-6-3-2-1/ . "two and ninety-five hundredths percent (2.95%)"
+- IC 6-3-3-13, adoption credit, in the 2026 Indiana Code, Title 6: https://iga.in.gov/ic/2026/Title_6.pdf . "multiplied by twenty percent (20%)"
+- Indiana Department of Revenue, Income Tax Information Bulletin #111 (May 2026): https://www.in.gov/dor/files/ib111.pdf . "lesser of $2,500 per eligible child or 20% of the federal adoption credit"
 - IC 6-3-3-5, college and university contribution credit (unofficial copy): https://codes.findlaw.com/in/title-6-taxation/in-code-sect-6-3-3-5/
 - Indiana Department of Revenue, Income Tax Information Bulletin #14: https://www.in.gov/dor/files/reference/ib14.pdf . "50% of the total amount given during the tax year"
 - IC 6-3.1-30.5-8, school scholarship tax credit (unofficial copy): https://codes.findlaw.com/in/title-6-taxation/in-code-sect-6-3-1-30-5-8/
@@ -93,6 +95,9 @@ These cases show the law's arithmetic for 2026. Each gift is cash.
 - Indiana Department of Revenue, Income Tax Information Bulletin #120: https://www.in.gov/dor/files/reference/ib120.pdf . "carried forward for up to five years"
 - IC 6-3-2-26, infrastructure fund gift deduction (unofficial copy): https://codes.findlaw.com/in/title-6-taxation/in-code-sect-6-3-2-26/
 - Indiana Department of Revenue, Income Tax Information Bulletin #113: https://www.in.gov/dor/files/ib113.pdf . "even if the taxpayer does not actually claim the deduction"
+- 26 U.S.C. 23, adoption expenses, including subsections (a)(4) and (c): https://www.law.cornell.edu/uscode/text/26/23
+- 26 U.S.C. 26, limitation based on tax liability: https://www.law.cornell.edu/uscode/text/26/26
+- IRS, 2026 Instructions for Form 8839, draft: https://www.irs.gov/pub/irs-dft/i8839--dft.pdf . "Up to $5,120 of the adoption credit is refundable"
 - 26 U.S.C. 408(d)(8), gifts made straight from an IRA: https://www.law.cornell.edu/uscode/text/26/408
 
-Sources read between November 27 and November 28, 2026. 26 U.S.C. 408(d)(8) was read on December 22, 2026.
+Sources read between November 27 and November 28, 2026. IC 6-3-3-13, Bulletin #111, 26 U.S.C. 23, 26 and 408(d)(8), and the draft Form 8839 instructions were read on December 22, 2026.

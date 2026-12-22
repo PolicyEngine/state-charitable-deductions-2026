@@ -276,9 +276,11 @@ IN,https://billtexts.s3.amazonaws.com/_data/in/https-iga-in-gov-pdf-documents-12
 IN,https://codes.findlaw.com/in/title-6-taxation/in-code-sect-6-3-1-18-10/,"IC 6-3.1-18-10 (FindLaw copy, current as of Jan 1, 2026)",false,2026-11-27 to 2026-11-28
 IN,https://codes.findlaw.com/in/title-6-taxation/in-code-sect-6-3-1-35-8-3/,"IC 6-3.1-35.8-3 (FindLaw copy, current as of Jan 1, 2026)",false,2026-11-27 to 2026-11-28
 IN,https://codes.findlaw.com/in/title-6-taxation/in-code-sect-6-3-3-5/,"IC 6-3-3-5 (FindLaw copy, current as of Jan 1, 2026)",false,2026-11-27 to 2026-11-28
+IN,https://iga.in.gov/ic/2026/Title_6.pdf,"Indiana Code 2026, Title 6, IC 6-3-3-13 (adoption credit)",true,2026-12-22 to 2026-12-22
 IN,https://secure.in.gov/dor/files/TB-February_2026.pdf,"Indiana DOR Tax Bulletin, February 2026",true,2026-11-27 to 2026-11-28
 IN,https://www.in.gov/dcs/files/Foster-Care-Tax-Credit.pdf,"Indiana DCS State Form 57167, Foster Care Support Tax Credit application",true,2026-11-27 to 2026-11-28
 IN,https://www.in.gov/dor/files/ib108.pdf,"Indiana DOR Income Tax Information Bulletin #108, School Scholarship Tax Credit (Dec 2023)",true,2026-11-27 to 2026-11-28
+IN,https://www.in.gov/dor/files/ib111.pdf,"Indiana DOR Income Tax Information Bulletin #111, Income Tax Credit for Eligible Adoptions (May 2026)",true,2026-12-22 to 2026-12-22
 IN,https://www.in.gov/dor/files/ib59.pdf,"Indiana DOR Income Tax Information Bulletin #59, Summary of Tax Credits (Jan 2024)",true,2026-11-27 to 2026-11-28
 IN,https://www.in.gov/dor/files/legislative-session-2026-news-release.pdf,"Indiana DOR highlights details from the 2026 Legislative Session (Apr 15, 2026)",true,2026-11-27 to 2026-11-28
 IN,https://www.in.gov/dor/files/legislative-synopsis-2026.pdf,"Indiana DOR, Legislative Synopsis 2026",true,2026-11-27 to 2026-11-28
@@ -293,6 +295,9 @@ IN,https://www.in.gov/dor/tax-forms/other-forms/foster-credit/,"Indiana DOR, Fos
 IN,https://www.in.gov/ihcda/files/2026-NAP-Manual.pdf,IHCDA 2026 Neighborhood Assistance Program Manual (updated June 2026),true,2026-11-27 to 2026-11-28
 IN,https://www.in.gov/ihcda/files/IDA-Tax-Credit-Manual-Updated-2026.pdf,IHCDA IDA Tax Credit Program Manual (updated 2026),true,2026-11-27 to 2026-11-28
 IN,https://www.in.gov/sba/files/2026-Post-Session-Report.pdf,"Indiana State Budget Agency, Post Session Report - 2026 Regular Session (Apr 9, 2026)",true,2026-11-27 to 2026-11-28
+IN,https://www.irs.gov/pub/irs-dft/i8839--dft.pdf,"IRS, 2026 Instructions for Form 8839 (draft)",true,2026-12-22 to 2026-12-22
+IN,https://www.law.cornell.edu/uscode/text/26/23,"26 U.S.C. 23, adoption expenses",true,2026-12-22 to 2026-12-22
+IN,https://www.law.cornell.edu/uscode/text/26/26,"26 U.S.C. 26, limitation based on tax liability",true,2026-12-22 to 2026-12-22
 IN,https://www.law.cornell.edu/uscode/text/26/408,"26 U.S.C. 408, qualified charitable distributions at (d)(8)",true,2026-12-22 to 2026-12-22
 KS,https://budget.kansas.gov/wp-content/uploads/CRE_long_memo-11.21.2025.pdf,"Consensus revenue estimates memo (KLRD and Division of the Budget), 2025-11-21",true,2026-11-27 to 2026-11-28
 KS,https://www.kansas.gov/kdor/webfile/help/modal-itemized-deduct.html,KDOR WebFile help: Itemized deductions,true,2026-11-27 to 2026-11-28
@@ -729,6 +734,7 @@ OH,https://codes.ohio.gov/ohio-revised-code/section-5180.71,"Section 5180.71 | O
 OH,https://codes.ohio.gov/ohio-revised-code/section-5701.11,"Section 5701.11 | References to Internal Revenue Code - election of taxable year (Effective March 5, 2026; SB 9, 136th GA)",true,2026-11-27 to 2026-11-28
 OH,https://codes.ohio.gov/ohio-revised-code/section-5747.01,"Section 5747.01 | Income tax definitions (Effective March 5, 2026)",true,2026-11-27 to 2026-11-28
 OH,https://codes.ohio.gov/ohio-revised-code/section-5747.02,"Section 5747.02 | Tax rates (Effective September 30, 2025; HB 96)",true,2026-11-27 to 2026-11-28
+OH,https://codes.ohio.gov/ohio-revised-code/section-5747.054,"Section 5747.054 | Tax credit based on federal dependent care credit (Effective October 17, 2019)",true,2026-12-22 to 2026-12-22
 OH,https://codes.ohio.gov/ohio-revised-code/section-5747.73,Section 5747.73 | Credit for donations to scholarship organizations,true,2026-11-27 to 2026-11-28
 OH,https://codes.ohio.gov/ohio-revised-code/section-5747.98,"Section 5747.98 | Order for claiming credits (Effective September 30, 2025)",true,2026-11-27 to 2026-11-28
 OH,https://dam.assets.ohio.gov/image/upload/tax.ohio.gov/forms/DRAFTS/2026/it1040-booklet-draft.pdf,"Ohio Department of Taxation, Tax Year 2026 IT 1040 / SD 100 Instructions (draft, accurate as of Nov 10, 2026)",true,2026-11-27 to 2026-11-28
@@ -741,6 +747,8 @@ OH,https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/legislation/s
 OH,https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/legislation/sb9,"Ohio LIS bill record, S.B. 9 (136th GA)",true,2026-11-27 to 2026-11-28
 OH,https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/legislation/sb9/06_EN/attachments/fiscal_notes,"S.B. 9 Final Fiscal Note & Local Impact Statement (LSC, March 11, 2026)",true,2026-11-27 to 2026-11-28
 OH,https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/legislation/sb9/06_EN/pdf/,"Sub. S.B. No. 9, 136th G.A., As Enrolled",true,2026-11-27 to 2026-11-28
+OH,https://www.irs.gov/pub/irs-dft/f2441--dft.pdf,"IRS, 2026 Form 2441 (draft), Child and Dependent Care Expenses",true,2026-12-22 to 2026-12-22
+OH,https://www.law.cornell.edu/uscode/text/26/26,"26 U.S.C. 26, limitation based on tax liability",true,2026-12-22 to 2026-12-22
 OH,https://www.law.cornell.edu/uscode/text/26/408,"26 U.S.C. 408, qualified charitable distributions at (d)(8)",true,2026-12-22 to 2026-12-22
 OK,http://www.oklegislature.gov/BillInfo.aspx?Bill=HB3704&Session=2600,Bill Information for HB 3704 (2026),true,2026-11-27 to 2026-11-28
 OK,http://www.oklegislature.gov/BillInfo.aspx?Bill=HB4432&Session=2600,Bill Information for HB 4432 (2026),true,2026-11-27 to 2026-11-28
@@ -833,7 +841,7 @@ SC,https://www.scstatehouse.gov/sess126_2025-2026/bills/5167.htm,"H.5167 (2025-2
 SC,https://www.scstatehouse.gov/sess126_2025-2026/bills/5178.htm,"H.5178 (2025-2026), Internal Revenue Code conformity",true,2026-11-27 to 2026-11-27
 SC,https://www.scstatehouse.gov/sess126_2025-2026/fiscalimpactstatements/H3368%202026-03-10%20amended.pdf,"RFA Statement of Estimated Fiscal Impact, H.3368 (impact date Mar 31, 2026)",true,2026-11-27 to 2026-11-27
 UT,https://files.tax.utah.gov/tax/forms/current/tc-40inst.pdf,2025 Utah TC-40 Forms and Instructions,true,2026-11-27 to 2026-11-28
-UT,https://files.tax.utah.gov/tax/forms/drafts/tc-40inst.pdf,"2026 Utah TC-40 Instructions (draft, 11/17/26)",true,2026-11-27 to 2026-11-28
+UT,https://files.tax.utah.gov/tax/forms/drafts/tc-40inst.pdf,"2026 Utah TC-40 Instructions (draft, 12/21/26)",true,2026-12-22 to 2026-12-22
 UT,https://le.utah.gov/Session/2026/bills/enrolled/HB0077.pdf,"H.B. 77 Tax Modifications, 2026 General Session, Enrolled Copy",true,2026-11-27 to 2026-11-28
 UT,https://le.utah.gov/Session/2026/bills/enrolled/SB0060.pdf,"S.B. 60 Income Tax Rate Amendments, 2026 General Session, Enrolled Copy",true,2026-11-27 to 2026-11-28
 UT,https://le.utah.gov/data/2026GS/HB0077.json,"Utah Legislature bill data, HB 77 (2026 GS)",true,2026-11-27 to 2026-11-28
@@ -936,6 +944,8 @@ WV,https://tax.wv.gov/Documents/TaxForms/2021/dsv1.pdf,"WV Tax Division, Schedul
 WV,https://tax.wv.gov/Individuals/Pages/PersonalIncomeTaxReductionBill.aspx,"WV Tax Division, 2026 Income Tax Rate Cut",true,2026-11-27 to 2026-11-28
 WV,https://tax.wv.gov/TaxProfessionals/AdministrativeNotices/Pages/AdministrativeNotices2026.aspx,"WV Tax Division, Administrative Notices 2026",true,2026-11-27 to 2026-11-28
 WV,https://www.irs.gov/pub/irs-drop/n-25-67.pdf,"IRS Notice 2025-67, 2026 limit on qualified charitable distributions",true,2026-12-22 to 2026-12-22
+WV,https://www.law.cornell.edu/cfr/text/26/1.170A-1,"26 CFR 1.170A-1, state and local tax credits at (h)(3)",true,2026-12-22 to 2026-12-22
+WV,https://code.wvlegislature.gov/11-13FF-1/,"W. Va. Code 11-13FF-1, vehicle donation credit definitions",true,2026-12-22 to 2026-12-22
 WV,https://www.law.cornell.edu/uscode/text/26/408,"26 U.S.C. 408, qualified charitable distributions at (d)(8)",true,2026-12-22 to 2026-12-22
 WV,https://www.wvlegislature.gov/Bill_Text_HTML/2026_SESSIONS/RS/bills/hb5364%20sub1%20enr.pdf,2026 RS Enrolled Com. Sub. HB5364 (11-21-12i; read via Wayback 2026 copy),true,2026-11-27 to 2026-11-28
 WV,https://www.wvlegislature.gov/Bill_Text_HTML/2026_SESSIONS/RS/bills/sb392%20sub1%20enr.pdf,2026 RS Enrolled Com. Sub. SB392 (read via Wayback 2026 copy),true,2026-11-27 to 2026-11-28

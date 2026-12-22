@@ -2,7 +2,7 @@
 
 ## Summary
 
-Utah taxes income at a flat 4.45% in 2026 and starts from federal adjusted gross income, so a gift of a filer's own cash does not lower Utah taxable income. Gifts to certified sheltered workshops and to the Carson Smith Opportunity Scholarship Program earn their own credits. Any other gift, apart from gifts sent straight from an IRA (26 U.S.C. 408(d)(8); see the README), lowers Utah tax only through the nonrefundable taxpayer tax credit. That credit gives a federal itemizer 6% of allowed itemized deductions less state or local income tax, but it phases out by 1.3 cents per dollar of state taxable income above a base amount ($18,696 for a single filer on the draft 2026 form).
+Utah taxes income at a flat 4.45% in 2026 and starts from federal adjusted gross income, so a gift of a filer's own cash does not lower Utah taxable income. Gifts to certified sheltered workshops and to the Carson Smith Opportunity Scholarship Program earn their own credits. Any other gift, apart from gifts sent straight from an IRA (26 U.S.C. 408(d)(8); see the README), lowers Utah tax only through the nonrefundable taxpayer tax credit. That credit gives a federal itemizer 6% of allowed itemized deductions less state or local income tax, but it phases out by 1.3 cents per dollar of state taxable income above a base amount ($18,696 for a single filer on the 2026 form).
 
 ## Starting point and federal conformity
 
@@ -26,17 +26,17 @@ Utah allows no itemized deduction from income. Instead, 59-10-1018 gives a nonre
 - A filer who takes the federal standard deduction counts the federal standard deduction as allowed.
 - A filer who itemizes federally counts the Utah itemized deduction. Section 59-10-1018(1)(f) defines it as the amount the claimant deducts "as allowed as an itemized deduction" on the federal return, minus state or local income tax, and without the qualified business income deduction.
 
-The Utah personal exemption is $1,750 per qualifying dependent in the statute, indexed for inflation; the 2026 draft Form TC-40 uses $2,167.
+The Utah personal exemption is $1,750 per qualifying dependent in the statute, indexed for inflation; the 2026 Form TC-40 uses $2,167.
 
-The credit falls by $0.013 for each dollar of state taxable income above a base amount. The statute sets base amounts of $15,095 (single), $22,643 (head of household) and $30,190 (joint), indexed for inflation. The 2026 draft Form TC-40 uses $18,696 (single or married filing separately), $28,045 (head of household) and $37,392 (married filing jointly or qualifying surviving spouse). The credit cannot be carried forward or back.
+The credit falls by $0.013 for each dollar of state taxable income above a base amount. The statute sets base amounts of $15,095 (single), $22,643 (head of household) and $30,190 (joint), indexed for inflation. The 2026 Form TC-40 uses $18,696 (single or married filing separately), $28,045 (head of household) and $37,392 (married filing jointly or qualifying surviving spouse). The credit cannot be carried forward or back.
 
-On the 2026 draft TC-40, line 10 takes the federal standard or itemized deduction from federal Form 1040 line 12e. Line 12 subtracts state income tax: Schedule A line 5e minus lines 5b and 5c, excluding any state income tax lost to the federal phase-down of the state and local tax deduction.
+On the 2026 TC-40, line 10 takes the federal standard or itemized deduction from federal Form 1040 line 12e. Line 12 subtracts state income tax: Schedule A line 5e minus lines 5b and 5c, excluding any state income tax lost to the federal phase-down of the state and local tax deduction.
 
-A filer must itemize federally to have gifts count toward the taxpayer tax credit. A gift adds 6% of the added allowed federal itemized deduction to the credit. Because a gift does not change state taxable income, it does not change the phase-out reduction. The gift therefore lowers Utah tax only while the credit stays above zero and below the tax. The credit stays above zero only when the deduction amount plus the personal exemption exceeds about 21.7% (1.3/6) of state taxable income above the base amount. A gift that makes a filer switch to federal itemizing also switches the Utah base from the standard deduction to itemized deductions less state income tax, which can lower the credit.
+A filer must itemize federally to have gifts count toward the taxpayer tax credit. A gift adds 6% of the added allowed federal itemized deduction to the credit. Because a gift of a filer's own cash does not change state taxable income, it does not change the phase-out reduction. A gift sent straight from an IRA can lower both, to the extent the gift stays out of federal adjusted gross income (26 U.S.C. 408(d)(8)). A gift of a filer's own cash therefore lowers Utah tax through this credit only while the credit stays above zero and below the tax. The credit stays above zero only when the deduction amount plus the personal exemption exceeds about 21.7% (1.3/6) of state taxable income above the base amount. A gift that makes a filer switch to federal itemizing also switches the Utah base from the standard deduction to itemized deductions less state income tax, which can lower the credit.
 
 ## The three federal changes for 2026
 
-**Deduction for non-itemizers (26 U.S.C. 170(p)).** This change does not reach Utah's general credit. Section 170(p) is a deduction taken after adjusted gross income, so it is not in Utah's starting point. The taxpayer tax credit counts only the federal standard deduction or federal itemized deductions. The 2026 draft Form 1040 puts the new deduction on its own line 12f, "Charitable contribution deduction for non-itemizers," apart from line 12e, which the draft TC-40 uses. A non-itemizer's gift therefore does not change Utah tax through the taxpayer tax credit. By its terms, the Carson Smith credit's bar on gifts deducted federally covers a 170(p) deduction (see below).
+**Deduction for non-itemizers (26 U.S.C. 170(p)).** This change does not reach Utah's general credit. Section 170(p) is a deduction taken after adjusted gross income, so it is not in Utah's starting point. The taxpayer tax credit counts only the federal standard deduction or federal itemized deductions. The 2026 draft Form 1040 puts the new deduction on its own line 12f, "Charitable contribution deduction for non-itemizers," apart from line 12e, which the TC-40 uses. A non-itemizer's gift therefore does not change Utah tax through the taxpayer tax credit. By its terms, the Carson Smith credit's bar on gifts deducted federally covers a 170(p) deduction (see below).
 
 **0.5% floor (170(b)(1)(I)).** This change reaches Utah. The credit counts federal itemized deductions as allowed, and the floor cuts the allowed charitable deduction. Each dollar the floor removes lowers the credit by 6 cents while the credit stays above zero. When the phase-out has already removed the credit, the floor has no Utah effect.
 
@@ -63,8 +63,8 @@ A filer with $1,000,000 of income, whose only other itemized deduction is $10,00
 
 ## Not confirmed
 
-1. **Draft forms.** The Tax Commission's 2026 Form TC-40 and its instructions are drafts dated November 17, 2026, and the instructions state they may change until marked final. The IRS 2026 Form 1040 and Schedule A are also drafts. The line references on this page (Utah line 10 from federal line 12e, with the non-itemizer deduction on line 12f) come from those drafts. No Tax Commission notice on 170(p), the floor or section 68 was found beyond them.
-2. **Section 68 and the state income tax subtraction.** As amended by House Bill 77, 59-10-1018(1)(e) caps the subtraction at the state income tax included and allowed as a federal itemized deduction, which could mean only the share that survives section 68. The draft TC-40 line 12 instead takes Schedule A line 5e "less lines 5b and 5c," with no adjustment for section 68. The gap is at most 2/37 of $10,000, or $540.54 of base and $32.43 of credit a year; in the $700,000 example, prorating would raise the credit by $6.29.
+1. **Draft forms.** The Tax Commission marked its 2026 Form TC-40 final on December 1, 2026. Its instructions are still a draft, dated December 21, 2026, and state they may change until marked final. The IRS 2026 Form 1040 and Schedule A are also drafts. The line references on this page (Utah line 10 from federal line 12e, with the non-itemizer deduction on line 12f) come from that form and those drafts. No Tax Commission notice on 170(p), the floor or section 68 was found beyond them.
+2. **Section 68 and the state income tax subtraction.** As amended by House Bill 77, 59-10-1018(1)(e) caps the subtraction at the state income tax included and allowed as a federal itemized deduction, which could mean only the share that survives section 68. The TC-40 line 12 instead takes Schedule A line 5e "less lines 5b and 5c," with no adjustment for section 68. The gap is at most 2/37 of $10,000, or $540.54 of base and $32.43 of credit a year; in the $700,000 example, prorating would raise the credit by $6.29.
 3. **Carson Smith credit and the non-itemizer deduction.** The statute bars the credit to the extent the donation is a federal deduction or credit, which by its terms covers a 170(p) deduction. The draft instructions still describe the bar only in terms of a federal itemized deduction. How the Tax Commission will treat a donation deducted under 170(p) is not confirmed.
 4. **Sheltered workshop credit and the non-itemizer deduction.** Section 59-10-1004 bars claiming the credited amount "as a charitable deduction in determining net taxable income," without naming federal or state law. The draft instructions apply the bar to gifts claimed on federal Schedule A. Whether it also covers a gift deducted under 170(p) is not confirmed.
 5. **2026 Carson Smith statewide cap.** The statute sets the cap for 2021 and a growth rule for later years. The 2026 figure was not found.
@@ -102,8 +102,8 @@ Utah session laws and legislative records
 
 Utah State Tax Commission
 
-- 2026 Form TC-40, draft: https://files.tax.utah.gov/tax/forms/drafts/tc-40.pdf
-- 2026 Form TC-40 instructions, draft dated November 17, 2026 (line 10 takes the deduction from "line 12e of your federal return"): https://files.tax.utah.gov/tax/forms/drafts/tc-40inst.pdf
+- 2026 Form TC-40, final dated December 1, 2026: https://files.tax.utah.gov/tax/forms/drafts/tc-40.pdf
+- 2026 Form TC-40 instructions, draft dated December 21, 2026 (line 10 takes the deduction from "line 12e of your federal return"): https://files.tax.utah.gov/tax/forms/drafts/tc-40inst.pdf
 - 2025 Form TC-40 instructions: https://files.tax.utah.gov/tax/forms/current/tc-40inst.pdf
 
 Internal Revenue Service
@@ -121,4 +121,4 @@ Federal law
 
 - 26 U.S.C. 408(d)(8), gifts made straight from an IRA: https://www.law.cornell.edu/uscode/text/26/408
 
-Sources read between November 27 and November 28, 2026. 26 U.S.C. 408(d)(8) was read on December 22, 2026.
+Sources read between November 27 and November 28, 2026. The 2026 Form TC-40, its draft instructions and 26 U.S.C. 408(d)(8) were read on December 22, 2026.

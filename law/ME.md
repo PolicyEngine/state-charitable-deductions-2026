@@ -2,7 +2,7 @@
 
 ## Summary
 
-Maine's income tax starts from federal adjusted gross income (AGI), so in 2026 a gift of a filer's own cash lowers Maine tax only for a resident who itemizes on the federal return. That resident may deduct federal itemized deductions, gifts included, after state adjustments, a state cap and an income phase-out that removes all itemized deductions at higher incomes. Maine follows the Internal Revenue Code as of December 31, 2025. The federal 0.5% floor and the section 68 limit therefore carry into that deduction. The federal $1,000/$2,000 deduction for non-itemizers does not reach Maine. Maine has no charitable credit or subtraction of its own.
+Maine's income tax starts from federal adjusted gross income (AGI), so in 2026 a gift of a filer's own cash lowers Maine tax only for a filer who itemizes on the federal return. That filer may deduct federal itemized deductions, gifts included, after state adjustments, a state cap and an income phase-out that removes all itemized deductions at higher incomes. Maine follows the Internal Revenue Code as of December 31, 2025. The federal 0.5% floor and the section 68 limit therefore carry into that deduction. The federal $1,000/$2,000 deduction for non-itemizers does not reach Maine. Maine has no charitable credit or subtraction of its own.
 
 ## Starting point and federal conformity
 
@@ -14,7 +14,7 @@ Maine's income tax starts from federal adjusted gross income (AGI), so in 2026 a
 
 ## Itemized deductions
 
-**Allowed, for residents who itemize federally.** 36 MRSA 5125(1) lets an individual who "has claimed itemized deductions from federal adjusted gross income" in computing federal taxable income claim itemized deductions in Maine. A resident who takes the federal standard deduction cannot itemize in Maine.
+**Allowed, for filers who itemize federally.** 36 MRSA 5125(1) lets an individual who "has claimed itemized deductions from federal adjusted gross income" in computing federal taxable income claim itemized deductions in Maine. A filer who takes the federal standard deduction cannot itemize in Maine. A nonresident's tax is computed as if the filer were a resident, itemized deductions included, then multiplied by the ratio of Maine-source income to total income (36 MRSA 5111(4)). A gift therefore saves a nonresident that share of what it would save a resident with the same income and deductions.
 
 **Basis.** The Maine amount starts from the federal itemized deductions. Under 5125(3), Maine then:
 
@@ -34,7 +34,7 @@ None of these adjustments concerns charitable gifts, so the Maine gift amount eq
 
 **Deduction for non-itemizers (26 U.S.C. 170(p)).** This deduction does not reach Maine. Federal law takes it after AGI, in computing taxable income, so it leaves federal AGI, Maine's starting point, unchanged. Maine's 2026 standard deduction is a fixed state amount plus only the section 63(c)(3) additional amount, so it does not pick up the federal charitable deduction either. 36 MRSA 5122 has no subtraction for it. The Governor's supplemental budget as submitted proposed a subtraction equal to 50% of the federal 170(p) deduction for 2027 and 100% from 2028, with nothing for 2026. The enacted law, PL 2025, c. 650, left that subtraction out. The paragraph the proposal would have used, 5122(2)(CCC), now holds a section 168(n) depreciation recovery subtraction.
 
-**0.5% floor (26 U.S.C. 170(b)(1)(I)).** The floor reaches Maine for residents who itemize. Maine itemized deductions start from the federal itemized deductions claimed under the Code as of December 31, 2025, which includes the floor, and 5125(3) adds nothing back. The floor therefore lowers the Maine deduction by the same dollar amount that it lowers the federal charitable deduction, before the Maine cap and phase-out apply. The Commissioner's February 2026 testimony scores the floor in its conformity fiscal table as a revenue gain of $200,000 a year in fiscal years 2027 through 2029. How the 2026 Maine Schedule 2 will show the floor is not confirmed, because the 2026 form was not available.
+**0.5% floor (26 U.S.C. 170(b)(1)(I)).** The floor reaches Maine for filers who itemize. Maine itemized deductions start from the federal itemized deductions claimed under the Code as of December 31, 2025, which includes the floor, and 5125(3) adds nothing back. The floor therefore lowers the Maine deduction by the same dollar amount that it lowers the federal charitable deduction, before the Maine cap and phase-out apply. The Commissioner's February 2026 testimony scores the floor in its conformity fiscal table as a revenue gain of $200,000 a year in fiscal years 2027 through 2029. How the 2026 Maine Schedule 2 will show the floor is not confirmed, because the 2026 form was not available.
 
 **2/37 limit (26 U.S.C. 68).** The limit reaches Maine for itemizers by the same route. The federal itemized deductions a Maine itemizer starts from are the amounts after the section 68 reduction, and 5125 makes no adjustment for it. The Commissioner's testimony lists the new limit on the tax benefit of itemized deductions among several provisions in a combined miscellaneous row of its conformity fiscal table, with no separate estimate. The limit applies only to taxpayers whose income reaches the 37% federal bracket. Maine's phase-out removes all itemized deductions at a far lower Maine AGI. So the limit can change Maine tax only when Maine AGI sits far below federal income, for example because of large Maine subtractions (an inference from the statutes, not a stated rule). How the 2026 Maine Schedule 2 will show the limit is not confirmed.
 
@@ -43,13 +43,13 @@ None of these adjustments concerns charitable gifts, so the Maine gift amount eq
 Maine has no credit and no subtraction for charitable gifts. Gifts, apart from gifts sent straight from an IRA (26 U.S.C. 408(d)(8); see the README), lower Maine tax only through the Maine itemized deduction. Maine subtracts retirement income, IRA withdrawals included, up to a limit (36 MRSA 5122(2)(M-2)), so a gift from an IRA may save no Maine tax either.
 
 - **Maine itemized deduction** (36 MRSA 5125).
-  - Gives: a deduction of federal itemized deductions, including charitable gifts, after the 5125(3) adjustments, for residents who itemized on the federal return.
+  - Gives: a deduction of federal itemized deductions, including charitable gifts, after the 5125(3) adjustments, for filers who itemized on the federal return.
   - Cap: $37,100 in 2026 for all itemized deductions other than medical and dental expenses (5125(4), indexed under 36 MRSA 5403(3)).
   - Phase-out: in 2026, falls to zero as Maine AGI rises from $102,250 to $177,250 (single), $153,400 to $265,900 (head of household) or $204,550 to $354,550 (joint) (5125(7)).
 - **No charitable credit.** Chapter 822 of Title 36 lists the income tax credits. Its one credit for gifts, for contributions to family development account reserve funds (former 36 MRSA 5216-C), was repealed by PL 2015, c. 267, Part DD, section 21. The other credits in chapter 822 cover investment, business, employment, care costs, housing and similar items. The quality child care investment credit (36 MRSA 5219-Q) rewards certified investments in child care services, not gifts.
 - **No charitable subtraction.** 36 MRSA 5122 contains no charitable addition or subtraction. A former subsection of 5125 on charitable contributions (5125(5)) was repealed by PL 2015, c. 267, Part DD, section 18. Today only medical and dental expenses fall outside the cap.
 
-One other 2026 rule affects the tax rate but not the value of a gift. From 2026, 36 MRSA 5111(7) adds a 2% surcharge on Maine taxable income above $1,000,000 (single), $750,000 (married filing separately) and $1,500,000 (head of household and joint), so the top rate rises from 7.15% to 9.15%. A gift cannot lower surcharged income, because Maine taxable income above any of these thresholds means Maine AGI far past the end of the itemized phase-out.
+One other 2026 rule affects the tax rate but not the value of a gift of a filer's own cash. From 2026, 36 MRSA 5111(7) adds a 2% surcharge on Maine taxable income above $1,000,000 (single), $750,000 (married filing separately) and $1,500,000 (head of household and joint), so the top rate rises from 7.15% to 9.15%. Such a gift cannot lower surcharged income, because Maine taxable income above any of these thresholds means Maine AGI far past the end of the itemized phase-out. A gift sent straight from an IRA can lower it, to the extent the gift stays out of federal AGI (26 U.S.C. 408(d)(8)).
 
 ## Worked examples (2026)
 
@@ -82,7 +82,7 @@ Each example is a single Maine resident with wage income. The Maine saving equal
 - 36 MRSA 5124-C, standard deduction: https://legislature.maine.gov/statutes/36/title36sec5124-C.html
 - 36 MRSA 5125, itemized deductions: https://legislature.maine.gov/statutes/36/title36sec5125.html ("has claimed itemized deductions from federal adjusted gross income")
 - 36 MRSA 5403, annual cost-of-living adjustments: https://legislature.maine.gov/statutes/36/title36sec5403.html
-- 36 MRSA 5111, imposition and rate of tax (including the 2026 surcharge): https://legislature.maine.gov/statutes/36/title36sec5111.html
+- 36 MRSA 5111, imposition and rate of tax (including the 2026 surcharge and the tax on nonresidents): https://legislature.maine.gov/statutes/36/title36sec5111.html
 - 36 MRSA chapter 822, income tax credits (contents): https://legislature.maine.gov/statutes/36/title36ch822sec0.html
 - 36 MRSA 5216-C, contributions to family development account reserve funds (repealed): https://legislature.maine.gov/statutes/36/title36sec5216-C.html
 - 36 MRSA 5219-Q, quality child care investment credit: https://legislature.maine.gov/statutes/36/title36sec5219-Q.html
