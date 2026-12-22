@@ -1,5 +1,7 @@
 # District of Columbia: charitable gifts and 2026 income tax
 
+This page covers gifts a filer makes with their own cash or property. Gifts sent straight from an IRA follow a separate federal rule, described in the [README](../README.md#layout).
+
 ## Summary
 
 In 2026, a cash gift lowers District of Columbia income tax only for filers who itemize on their federal return, because DC requires the same choice and gives standard-deduction filers no deduction for gifts. DC allows itemized deductions to the same extent as the federal return, so under the statute's text the new federal 0.5% floor and, at top incomes, the 2/37 limit carry into DC; DC then cuts itemized deductions by 5% of DC adjusted gross income over $200,000. DC does not allow the new federal $1,000/$2,000 deduction for non-itemizers and offers no tax credit for gifts.

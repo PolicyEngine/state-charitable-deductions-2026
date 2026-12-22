@@ -1,5 +1,7 @@
 # New Jersey: charitable gifts and the 2026 income tax
 
+This page covers gifts a filer makes with their own cash or property. Gifts sent straight from an IRA follow a separate federal rule, described in the [README](../README.md#layout).
+
 ## Summary
 
 New Jersey's gross income tax applies to the state's own list of income categories, not to federal adjusted gross income (AGI), and it allows no itemized, standard or charitable deduction. An ordinary cash gift therefore does not lower New Jersey income tax in 2026, and none of the three 2026 federal charitable changes enters New Jersey income or taxable income for a cash gift. Two narrow state provisions can apply: a deduction for donating an interest in New Jersey land for conservation, which equals the federal deduction allowed, and a credit of up to 100% for cash that a business owner gives to an approved neighborhood revitalization project.

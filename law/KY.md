@@ -1,5 +1,7 @@
 # Kentucky: how 2026 state income tax treats charitable gifts
 
+This page covers gifts a filer makes with their own cash or property. Gifts sent straight from an IRA follow a separate federal rule, described in the [README](../README.md#layout).
+
 ## Summary
 
 Kentucky taxes net income at a flat 3.5% in 2026, so a deductible dollar of gifts saves at most 3.5 cents. Apart from the Endow Kentucky credit, a cash gift lowers Kentucky tax only when the filer itemizes on Kentucky Schedule A, which Kentucky allows without federal itemizing. Kentucky adopts the Internal Revenue Code as of December 31, 2025, so the new 0.5% floor and the 2/37 limit on itemized deductions carry into Kentucky itemized deductions under the statute's terms, while the $1,000/$2,000 deduction for non-itemizers does not. Separately, the Endow Kentucky credit gives a nonrefundable credit of 20% of a qualifying endowment gift to a community foundation, up to $10,000 of credit.

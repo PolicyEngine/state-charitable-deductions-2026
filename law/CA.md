@@ -1,5 +1,7 @@
 # California: 2026 income tax treatment of charitable gifts
 
+This page covers gifts a filer makes with their own cash or property. Gifts sent straight from an IRA follow a separate federal rule, described in the [README](../README.md#layout).
+
 ## Summary
 
 California adopts none of the three federal charitable changes for 2026, so a cash gift to a charity is deductible only for a filer who itemizes on the California return, which does not require itemizing federally. The deduction follows federal law as of January 1, 2025, with California's own 50%-of-AGI ceiling and its own high-income limit on itemized deductions. Separate credits cover gifts to the College Access Tax Credit Fund and certain gifts of land and farm products.

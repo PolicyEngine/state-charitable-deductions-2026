@@ -1,5 +1,7 @@
 # Ohio: how 2026 state income tax treats charitable gifts
 
+This page covers gifts a filer makes with their own cash or property. Gifts sent straight from an IRA follow a separate federal rule, described in the [README](../README.md#layout).
+
 ## Summary
 
 Ohio starts from federal adjusted gross income and allows no standard or itemized deduction, so a cash gift to a typical charity does not change Ohio's tax base in 2026. It can raise Ohio tax through one credit: a gift can shrink the federal dependent care credit, and with it Ohio's credit (R.C. 5747.054; see the next section). None of the three 2026 federal charitable changes reaches Ohio's base. Gifts, apart from gifts sent straight from an IRA (26 U.S.C. 408(d)(8); see the README), lower Ohio tax only through two Ohio provisions: a deduction of up to $750 per taxpayer for gifts to a qualifying pregnancy resource center, and a credit of up to $750 per taxpayer for gifts to a certified scholarship granting organization.
@@ -12,7 +14,7 @@ Ohio conforms to the federal Code as of a fixed date. R.C. 5701.11 reads referen
 
 P.L. 119-21 became law on July 4, 2025, before March 5, 2026, so the Code Ohio adopts for 2026 includes its charitable changes. All three changes, however, work after federal adjusted gross income. Ohio's starting point sits above them, so they do not change Ohio's tax base for ordinary gifts.
 
-Ohio allows no deduction for federal income tax. R.C. 5747.01(A)(41) instead adds back certain income taxes deducted in computing adjusted gross income. A gift's federal tax saving therefore reaches Ohio tax through one credit only, the child care and dependent care credit (R.C. 5747.054). For modified adjusted gross income of at least $20,000 but less than $40,000, the 2026 draft worksheet sets that credit at 25% of the federal credit left after the federal tax limit (26 U.S.C. 26(a); Form 2441, line 11). When that limit binds, a gift that cuts federal tax before credits by $100 also cuts the Ohio credit by $25, so Ohio tax can rise by up to $25. Below $20,000, the worksheet uses the federal credit before the limit, so a gift does not change the Ohio credit. The statute's text disregards the federal limit; see Not confirmed.
+Ohio allows no deduction for federal income tax. R.C. 5747.01(A)(41) instead adds back certain income taxes deducted in computing adjusted gross income. A gift's federal tax saving therefore reaches Ohio tax through one credit only, the child care and dependent care credit (R.C. 5747.054). For modified adjusted gross income of at least $20,000 but less than $40,000, the 2026 draft worksheet sets that credit at 25% of the federal credit left after the federal tax limit (26 U.S.C. 26(a); Form 2441, line 11). When that limit binds, a gift that cuts federal tax before credits by $100 also cuts the Ohio credit by $25, so Ohio tax can rise by up to $25. Below $20,000, the worksheet uses the federal credit before the limit, so a gift does not change the Ohio credit. The statute can be read to disregard the federal limit at every income level; see Not confirmed.
 
 ## Itemized deductions
 
@@ -22,11 +24,11 @@ Apart from the dependent care credit above, whether a person itemizes on the fed
 
 ## The three federal changes for 2026
 
-**Deduction for non-itemizers (26 U.S.C. 170(p)).** From 2026, federal law lets people who take the standard deduction deduct up to $1,000 of cash gifts ($2,000 on a joint return). Section 63(b) subtracts this amount from adjusted gross income in computing taxable income. Ohio starts from federal adjusted gross income, so the deduction does not reach Ohio. Ohio has no counterpart to it.
+**Deduction for non-itemizers (26 U.S.C. 170(p)).** From 2026, federal law lets people who take the standard deduction deduct up to $1,000 of cash gifts ($2,000 on a joint return). Section 63(b) subtracts this amount from adjusted gross income in computing taxable income. Ohio starts from federal adjusted gross income, so the deduction does not reach Ohio's tax base. Ohio has no counterpart to it.
 
-**The 0.5% floor (26 U.S.C. 170(b)(1)(I)).** From 2026, federal law reduces itemized charitable deductions by 0.5% of the contribution base. Ohio has no itemized deductions, so the floor does not reach Ohio. Neither Ohio gift provision refers to the federal deduction amount. By the statutes' text, the floor does not change them either; see Not confirmed.
+**The 0.5% floor (26 U.S.C. 170(b)(1)(I)).** From 2026, federal law reduces itemized charitable deductions by 0.5% of the contribution base. Ohio has no itemized deductions, so the floor does not reach Ohio's tax base. Neither Ohio gift provision refers to the federal deduction amount. By the statutes' text, the floor does not change them either; see Not confirmed.
 
-**The 2/37 limit (26 U.S.C. 68).** From 2026, federal law reduces the value of itemized deductions for taxpayers in the 37% bracket. The limit works on itemized deductions, after adjusted gross income. Ohio has no itemized deductions, and its top 2026 rate on nonbusiness income is 2.75%, so the limit does not reach Ohio.
+**The 2/37 limit (26 U.S.C. 68).** From 2026, federal law reduces the value of itemized deductions for taxpayers in the 37% bracket. The limit works on itemized deductions, after adjusted gross income. Ohio has no itemized deductions, and its top 2026 rate on nonbusiness income is 2.75%, so the limit does not reach Ohio's tax base.
 
 ## Ohio's own credits and deductions for gifts
 
@@ -65,7 +67,7 @@ These cases show the law's arithmetic for 2026. Each gift is cash.
 - **Per-spouse cap on the pregnancy resource center deduction.** The statute caps the deduction at $750 of contributions made by the taxpayer. The $1,500 joint figure comes from the Department's instructions, not the statute's text.
 - **Pass-through cap on the scholarship donation credit.** R.C. 5747.73 limits the share claimed by all investors in a pass-through entity to $750 in total. The Department's 2025 and 2026 draft instructions describe the limit as $750 per investor.
 - **Joint filing credit.** The joint filing credit (R.C. 5747.05(E)) is a percentage of tax, so for eligible joint filers it would trim what the pregnancy resource center deduction saves. This follows from the credit's structure; the size of the effect was not checked.
-- **Dependent care credit and the federal tax limit.** R.C. 5747.054 bases the credit on the federal credit for which the taxpayer is "eligible", "in any case without regard to any limitation imposed by section 26". On that text, a gift would not change the Ohio credit. The Department's 2025 and 2026 draft worksheets instead take 25% of the federal credit after that limit when modified adjusted gross income is at least $20,000 but less than $40,000. No Department statement on the difference was found.
+- **Dependent care credit and the federal tax limit.** R.C. 5747.054 ends with "in any case without regard to any limitation imposed by section 26". Those words follow the rule for modified adjusted gross income below $20,000. If they also cover the 25% credit above it, a gift would not change the Ohio credit. The Department's 2025 and 2026 draft worksheets apply them only below $20,000. No Department statement on the question was found.
 - **Pending bills.** HB 444, SB 261 and SB 40 could still advance. The point that the 0.5% floor would carry into the church-gift deduction is a reading of the introduced text.
 
 ## Sources
@@ -92,7 +94,7 @@ These cases show the law's arithmetic for 2026. Each gift is cash.
 - 26 U.S.C. 170, charitable contributions, including subsections (b)(1)(I) and (p): https://www.law.cornell.edu/uscode/text/26/170 . "contribution base for the taxable year"
 - 26 U.S.C. 68, overall limitation on itemized deductions: https://www.law.cornell.edu/uscode/text/26/68 . "the amount of the itemized deductions otherwise allowable"
 - 26 U.S.C. 26, limitation based on tax liability: https://www.law.cornell.edu/uscode/text/26/26
-- IRS, 2026 Form 2441, draft: https://www.irs.gov/pub/irs-dft/f2441--dft.pdf . "Enter the smaller of line 9c or line 10"
+- IRS, 2026 Form 2441: https://www.irs.gov/pub/irs-pdf/f2441.pdf . "Enter the smaller of line 9c or line 10"
 - 26 U.S.C. 408(d)(8), gifts made straight from an IRA: https://www.law.cornell.edu/uscode/text/26/408
 
-Sources read between November 27 and November 28, 2026. R.C. 5747.054, 26 U.S.C. 26, 26 U.S.C. 408(d)(8) and the draft Form 2441 were read on December 22, 2026.
+Sources read between November 27 and November 28, 2026. R.C. 5747.054, 26 U.S.C. 26, 26 U.S.C. 408(d)(8) and Form 2441 were read on December 22, 2026.

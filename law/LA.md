@@ -1,8 +1,10 @@
 # Louisiana: charitable gifts and the 2026 income tax
 
+This page covers gifts a filer makes with their own cash or property. Gifts sent straight from an IRA follow a separate federal rule, described in the [README](../README.md#layout).
+
 ## Summary
 
-Louisiana gives no deduction for a cash gift to charity in 2026. Louisiana taxes federal adjusted gross income (AGI) at a flat 3% after its own standard deduction, and since 2022 its only itemized deduction covers medical expenses, so none of the 2026 federal charitable changes reach it. State credits lower the tax only for specific gifts: to school tuition organizations, to public schools graded "D" or "F", to qualifying foster care charities, to maternal wellness centers and to qualified playgrounds.
+Louisiana gives no deduction for a cash gift to charity in 2026. Louisiana taxes federal adjusted gross income (AGI) at a flat 3% after its own standard deduction, and since 2022 its only itemized deduction covers medical expenses, so none of the 2026 federal charitable changes reach its tax base. A gift can raise Louisiana tax by shrinking the federal child care credit, and with it Louisiana's child care credits (R.S. 47:297.4 and 47:6104; see the next section). State credits lower the tax only for specific gifts: to school tuition organizations, to public schools graded "D" or "F", to qualifying foster care charities, to maternal wellness centers and to qualified playgrounds.
 
 ## Starting point and federal conformity
 
@@ -10,9 +12,9 @@ Louisiana starts from federal AGI. The law defines adjusted gross income as the 
 
 Louisiana conforms on a rolling basis. It reads the AGI on the current year's federal return, and R.S. 47:290 states the intent to conform Louisiana law to the Internal Revenue Code with no fixed Code date. Neither the 2025 nor the 2026 regular session passed a conformity act. The 2025 First Extraordinary Session passed only two election acts, and the legislature's session list shows no 2026 extraordinary session. The Department of Revenue has issued no 2026 bulletin on P.L. 119-21.
 
-P.L. 119-21 therefore reaches Louisiana for 2026 through federal AGI and through the federal amounts the medical deduction uses. The three charitable changes sit below federal AGI, so they do not reach Louisiana.
+P.L. 119-21 therefore reaches Louisiana for 2026 through federal AGI and through the federal amounts the medical deduction uses. The three charitable changes sit below federal AGI, so they do not reach Louisiana's tax base.
 
-Louisiana also allows no deduction for federal income tax paid. Act 395 of 2021 repealed it for tax years beginning on or after January 1, 2022. A lower federal tax bill from a gift has no effect on Louisiana tax.
+Louisiana also allows no deduction for federal income tax paid. Act 395 of 2021 repealed it for tax years beginning on or after January 1, 2022. A lower federal tax bill from a gift therefore reaches Louisiana tax only through the child care credits. For federal AGI above $25,000, the main credit is a share of the federal credit claimed: 30% up to $35,000, 10% up to $60,000, and the lesser of $25 or 10% above that (R.S. 47:297.4). Federal tax limits that federal credit (26 U.S.C. 26(a)). When the limit binds, a gift that cuts federal tax by $100 can cut this Louisiana credit by up to $30. The school readiness credit adds 50% to 200% of the main credit for care of a child under six at a rated facility, so it shrinks too (R.S. 47:6104). At or below $25,000, Louisiana uses the federal credit before the limit, so a gift does not change either credit.
 
 ## Itemized deductions
 
@@ -22,7 +24,7 @@ Charitable gifts left the Louisiana itemized deduction in 2022. Act 395 of 2021 
 
 On the 2025 Form IT-540, line 9B takes the medical deduction from federal Schedule A, line 4, and line 9C takes the federal standard deduction ($15,750 single, $31,500 joint, $23,625 head of household). Line 9D is the excess of 9B over 9C. Every filer also subtracts the Louisiana standard deduction on line 8. For 2026 that deduction is $12,838 for single and married-separate filers and $25,676 for joint, head-of-household and qualifying surviving spouse filers (Revenue Information Bulletin 26-019).
 
-A gift never enters the Louisiana deduction. Because the medical amount counts only when used on the federal return, a gift could affect Louisiana tax only if it changed whether a filer itemizes federally.
+A gift never enters the Louisiana deduction. Because the medical amount counts only when used on the federal return, a gift could affect this deduction only if it changed whether a filer itemizes federally.
 
 ## The three federal changes for 2026
 
@@ -80,6 +82,10 @@ By contrast, a $1,000 gift to a qualifying "D" or "F" public school, with statew
 - La. R.S. 47:290, purpose ("except as otherwise expressly provided"): https://legis.la.gov/Legis/Law.aspx?d=101754
 - La. R.S. 47:293, definitions ("reportable on the individual's federal income tax return"): https://legis.la.gov/Legis/Law.aspx?d=101760
 - La. R.S. 47:294, standard deduction: https://legis.la.gov/Legis/Law.aspx?d=101761
+- La. R.S. 47:297.4, child care credit ("claimed on the resident individual's federal tax return"): https://legis.la.gov/Legis/Law.aspx?d=101769
+- La. R.S. 47:6104, school readiness child care credit: https://legis.la.gov/Legis/Law.aspx?d=453233
+- 26 U.S.C. 26, limitation based on tax liability: https://www.law.cornell.edu/uscode/text/26/26
+- IRS, 2026 Form 2441: https://www.irs.gov/pub/irs-pdf/f2441.pdf
 - La. R.S. 47:32, rate of tax: https://legis.la.gov/Legis/Law.aspx?d=101946
 - La. R.S. 47:6301, school tuition organization credit: https://legis.la.gov/Legis/Law.aspx?d=815686
 - La. R.S. 47:6302, donations to public schools ("ninety-five percent of the taxpayer's donation"): https://legis.la.gov/Legis/Law.aspx?d=1430357
@@ -123,4 +129,4 @@ By contrast, a $1,000 gift to a qualifying "D" or "F" public school, with statew
 - LAC 61:I.1925, foster care charitable organization credit rule: https://dam.ldr.la.gov/lawspolicies/Current%20Regulation%20(LAC%2061.I.1925).pdf
 - P.L. 119-21 ("applied after the application of any other limitation"): https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm
 
-Sources read between November 27 and November 28, 2026.
+Sources read between November 27 and November 28, 2026. R.S. 47:297.4 and 47:6104, 26 U.S.C. 26 and Form 2441 were read on December 22, 2026.

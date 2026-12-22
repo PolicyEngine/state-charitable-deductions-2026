@@ -1,5 +1,7 @@
 # Idaho: charitable gifts and the 2026 state income tax
 
+This page covers gifts a filer makes with their own cash or property. Gifts sent straight from an IRA follow a separate federal rule, described in the [README](../README.md#layout).
+
 ## Summary
 
 Idaho taxes income at a flat 5.3% and builds its base on federal taxable income under the Internal Revenue Code as of January 1, 2026, so the federal charitable changes in P.L. 119-21 reach Idaho for 2026. A cash gift lowers Idaho tax by 5.3% of the deduction it produces, either as an itemized deduction after the 0.5% floor and the 2/37 limit or through the new $1,000/$2,000 deduction for non-itemizers. Gifts to listed Idaho educational, cultural, youth and rehabilitation organizations can also earn nonrefundable credits of up to $500 and $100 per taxpayer.

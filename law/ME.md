@@ -1,8 +1,10 @@
 # Maine: charitable gifts and the 2026 income tax
 
+This page covers gifts a filer makes with their own cash or property. Gifts sent straight from an IRA follow a separate federal rule, described in the [README](../README.md#layout).
+
 ## Summary
 
-Maine's income tax starts from federal adjusted gross income (AGI), so in 2026 a gift of a filer's own cash lowers Maine tax only for a filer who itemizes on the federal return. That filer may deduct federal itemized deductions, gifts included, after state adjustments, a state cap and an income phase-out that removes all itemized deductions at higher incomes. Maine follows the Internal Revenue Code as of December 31, 2025. The federal 0.5% floor and the section 68 limit therefore carry into that deduction. The federal $1,000/$2,000 deduction for non-itemizers does not reach Maine. Maine has no charitable credit or subtraction of its own.
+Maine's income tax starts from federal adjusted gross income (AGI), so in 2026 a gift of a filer's own cash lowers Maine tax only for a filer who itemizes on the federal return. That filer may deduct federal itemized deductions, gifts included, after state adjustments, a state cap and an income phase-out that removes all itemized deductions at higher incomes. Maine follows the Internal Revenue Code as of December 31, 2025. The federal 0.5% floor and the section 68 limit therefore carry into that deduction. The federal $1,000/$2,000 deduction for non-itemizers does not reach Maine's tax base. A gift can also raise Maine tax: by cutting federal tax, it can shrink the federal child and dependent care credit, and Maine's credit is 25% of the federal one, or 50% for quality-certified care (36 MRSA 5218). Maine has no charitable credit or subtraction of its own.
 
 ## Starting point and federal conformity
 
@@ -32,7 +34,7 @@ None of these adjustments concerns charitable gifts, so the Maine gift amount eq
 
 ## The three federal changes for 2026
 
-**Deduction for non-itemizers (26 U.S.C. 170(p)).** This deduction does not reach Maine. Federal law takes it after AGI, in computing taxable income, so it leaves federal AGI, Maine's starting point, unchanged. Maine's 2026 standard deduction is a fixed state amount plus only the section 63(c)(3) additional amount, so it does not pick up the federal charitable deduction either. 36 MRSA 5122 has no subtraction for it. The Governor's supplemental budget as submitted proposed a subtraction equal to 50% of the federal 170(p) deduction for 2027 and 100% from 2028, with nothing for 2026. The enacted law, PL 2025, c. 650, left that subtraction out. The paragraph the proposal would have used, 5122(2)(CCC), now holds a section 168(n) depreciation recovery subtraction.
+**Deduction for non-itemizers (26 U.S.C. 170(p)).** This deduction does not reach Maine's tax base. Federal law takes it after AGI, in computing taxable income, so it leaves federal AGI, Maine's starting point, unchanged. Maine's 2026 standard deduction is a fixed state amount plus only the section 63(c)(3) additional amount, so it does not pick up the federal charitable deduction either. 36 MRSA 5122 has no subtraction for it. The Governor's supplemental budget as submitted proposed a subtraction equal to 50% of the federal 170(p) deduction for 2027 and 100% from 2028, with nothing for 2026. The enacted law, PL 2025, c. 650, left that subtraction out. The paragraph the proposal would have used, 5122(2)(CCC), now holds a section 168(n) depreciation recovery subtraction.
 
 **0.5% floor (26 U.S.C. 170(b)(1)(I)).** The floor reaches Maine for filers who itemize. Maine itemized deductions start from the federal itemized deductions claimed under the Code as of December 31, 2025, which includes the floor, and 5125(3) adds nothing back. The floor therefore lowers the Maine deduction by the same dollar amount that it lowers the federal charitable deduction, before the Maine cap and phase-out apply. The Commissioner's February 2026 testimony scores the floor in its conformity fiscal table as a revenue gain of $200,000 a year in fiscal years 2027 through 2029. How the 2026 Maine Schedule 2 will show the floor is not confirmed, because the 2026 form was not available.
 
@@ -85,6 +87,8 @@ Each example is a single Maine resident with wage income. The Maine saving equal
 - 36 MRSA 5111, imposition and rate of tax (including the 2026 surcharge and the tax on nonresidents): https://legislature.maine.gov/statutes/36/title36sec5111.html
 - 36 MRSA chapter 822, income tax credits (contents): https://legislature.maine.gov/statutes/36/title36ch822sec0.html
 - 36 MRSA 5216-C, contributions to family development account reserve funds (repealed): https://legislature.maine.gov/statutes/36/title36sec5216-C.html
+- 36 MRSA 5218, child care credit: https://legislature.maine.gov/statutes/36/title36sec5218.html ("25% of the federal tax credit allowable for child and dependent care expenses")
+- Maine Revenue Services, 2025 Child Care Credit Worksheet, line 2 (starts from the federal credit on Schedule 3, line 2; read in an archived copy): https://web.archive.org/web/20260216014916/https://www.maine.gov/revenue/sites/maine.gov.revenue/files/inline-files/25_child_care_tx_cr_fillable.pdf
 - 36 MRSA 5219-Q, quality child care investment credit: https://legislature.maine.gov/statutes/36/title36sec5219-Q.html
 - PL 2025, c. 650 (LD 2212, HP 1491), chaptered law, Parts K and DDDD: https://legislature.maine.gov/legis/bills/getPDF.asp?paper=HP1491&item=37&snum=132
 - LD 2212, bill status: https://legislature.maine.gov/legis/bills/display_ps.asp?ld=2212&snum=132
@@ -101,4 +105,4 @@ Each example is a single Maine resident with wage income. The Maine saving equal
 - Maine Revenue Services, Office of Tax Policy, Consolidated Report on Maine Tax Conformity and the Provisions of Federal Public Law No. 119-21, February 26, 2026 (archived copy; cited only under "Not confirmed"): http://web.archive.org/web/20260413121324/https://www.maine.gov/revenue/sites/maine.gov.revenue/files/inline-files/Consolidated%20Report%20on%20Maine%20Tax%20Conformity%20and%20the%20Provisions%20of%20Federal%20Public%20Law%20No.%20119-21.pdf
 - 26 U.S.C. 408(d)(8), gifts made straight from an IRA: https://www.law.cornell.edu/uscode/text/26/408
 
-Sources read between November 27 and November 28, 2026. The 2026 phase-out worksheet and 26 U.S.C. 408(d)(8) were read on December 22, 2026.
+Sources read between November 27 and November 28, 2026. The 2026 phase-out worksheet, 36 MRSA 5218, the 2025 Child Care Credit Worksheet and 26 U.S.C. 408(d)(8) were read on December 22, 2026.

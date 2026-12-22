@@ -1,5 +1,7 @@
 # North Carolina: charitable gifts and 2026 state income tax
 
+This page covers gifts a filer makes with their own cash or property. Gifts sent straight from an IRA follow a separate federal rule, described in the [README](../README.md#layout).
+
 ## Summary
 
 North Carolina taxes 2026 income at a flat 3.99% and starts from federal adjusted gross income. A cash gift lowers North Carolina tax only when the filer itemizes on the North Carolina return, which the filer may do without itemizing federally: the deduction is the gift as allowed under section 170 of the federal Code, which for federal itemizers now reflects the new 0.5% floor, and North Carolina does not apply the 2/37 limit. The new federal deduction for non-itemizers does not reach filers who take the North Carolina standard deduction, and the state's only credit for gifts covers donated interests in land, not cash.

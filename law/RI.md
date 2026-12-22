@@ -1,5 +1,7 @@
 # Rhode Island: charitable gifts and the 2026 income tax
 
+This page covers gifts a filer makes with their own cash or property. Gifts sent straight from an IRA follow a separate federal rule, described in the [README](../README.md#layout).
+
 ## Summary
 
 Rhode Island's income tax starts from federal adjusted gross income (AGI) and allows only its own standard deduction, with no itemized or charitable deduction, so a cash gift by an individual does not lower Rhode Island taxable income in 2026. The three federal charitable changes for 2026 all work below federal AGI, so none of them changes Rhode Island taxable income. Two narrow routes by which a gift might still change Rhode Island tax, an older alternative minimum tax provision and the state child and dependent care credit, are not confirmed (see "Not confirmed"). The one personal income tax credit for gifts, for contributions to scholarship organizations, goes to business entities, not to individuals giving in their own name.
@@ -15,7 +17,7 @@ Rhode Island's income tax starts from federal adjusted gross income (AGI) and al
 
 Rhode Island allows no itemized deductions for 2011 and later years. R.I. Gen. Laws 44-30-2.6(c)(3)(B)(I) provides that "Only the Rhode Island standard deduction shall be allowed." The statute sets base amounts of $7,500 for single filers and married people filing separately, $15,000 for joint filers and qualifying widow(er)s, and $11,250 for heads of household, indexed from 2000. The 2025 amounts were $10,900 (single) and $21,800 (joint). The deduction phases out by 20 percentage points for each $5,000 of modified AGI over $175,000, both amounts indexed. The 2025 instructions send filers with modified federal AGI above $254,250 to a worksheet for the reduced amounts. The 2025 RI-1040 instructions state that the state "does not allow the use of federal itemized deductions."
 
-The modifications in 44-30-12 include no charitable addition or subtraction. Rhode Island also allows no deduction for federal income tax. Federal itemizing therefore does not change Rhode Island tax. The rules for itemized deductions in 44-30-2.6(c)(2) applied only to the 2007-2010 regime that (c)(3) replaced.
+The modifications in 44-30-12 include no charitable addition or subtraction. Rhode Island also allows no deduction for federal income tax. Federal itemizing therefore does not change Rhode Island taxable income. It might still change Rhode Island tax through the two routes listed under "Not confirmed." The rules for itemized deductions in 44-30-2.6(c)(2) applied only to the 2007-2010 regime that (c)(3) replaced.
 
 ## The three federal changes for 2026
 

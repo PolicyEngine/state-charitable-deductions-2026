@@ -1,5 +1,7 @@
 # Wisconsin: how 2026 state income tax treats charitable gifts
 
+This page covers gifts a filer makes with their own cash or property. Gifts sent straight from an IRA follow a separate federal rule, described in the [README](../README.md#layout).
+
 ## Summary
 
 Wisconsin starts from federal adjusted gross income (AGI) and allows no itemized deductions, so a gift does not lower Wisconsin taxable income. Instead, a gift can raise the nonrefundable itemized deductions credit, which equals 5 percent of qualifying itemized deductions, gifts included, above the Wisconsin standard deduction, whether or not the filer itemizes on the federal return. Wisconsin follows the Internal Revenue Code as of December 31, 2022, so none of the three 2026 federal charitable changes reaches it; for 2026, that Code instead limits cash gifts in the credit to 50 percent of the contribution base and brings back the overall limit on itemized deductions that applied before 2018.

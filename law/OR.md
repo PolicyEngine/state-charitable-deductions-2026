@@ -1,5 +1,7 @@
 # Oregon: how 2026 state income tax treats charitable gifts
 
+This page covers gifts a filer makes with their own cash or property. Gifts sent straight from an IRA follow a separate federal rule, described in the [README](../README.md#layout).
+
 ## Summary
 
 Oregon taxes federal taxable income with state changes, and it follows federal changes to the definition of taxable income each year, so the 2026 federal charitable changes reach the state. A filer who takes the standard deduction on both returns keeps the new federal deduction of up to $1,000 ($2,000 on a joint return) for non-itemizers, because Oregon does not add it back; Oregon itemized deductions start from federal itemized deductions, so gifts deducted on Schedule OR-A face the new 0.5 percent floor and, in the top federal bracket, the 2/37 limit, and Oregon does not require federal itemizing. Oregon also lets filers subtract federal income tax up to a cap, so a gift that lowers federal tax can shrink that subtraction and give back part of the state saving; separate state credits apply to gifts to the Oregon Cultural Trust, individual development accounts and university venture funds.

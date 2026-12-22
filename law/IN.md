@@ -1,5 +1,7 @@
 # Indiana: how 2026 state income tax treats charitable gifts
 
+This page covers gifts a filer makes with their own cash or property. Gifts sent straight from an IRA follow a separate federal rule, described in the [README](../README.md#layout).
+
 ## Summary
 
 Indiana starts from federal adjusted gross income, adjusts it, and taxes the result at a flat 2.95% rate in 2026. It allows no itemized deductions. A cash gift to a typical charity does not change federal adjusted gross income, so it does not change Indiana's tax base. It can change Indiana tax through one credit: a gift can shrink the federal adoption credit a filer can use this year, and with it Indiana's credit (IC 6-3-3-13; see the next section). Gifts, apart from gifts sent straight from an IRA (26 U.S.C. 408(d)(8); see the README), lower Indiana tax only through six credits for gifts to specific kinds of recipients and one deduction for gifts to a regional development authority infrastructure fund.
@@ -24,11 +26,11 @@ One narrow exception exists: the infrastructure fund gift deduction (IC 6-3-2-26
 
 ## The three federal changes for 2026
 
-**Deduction for non-itemizers (26 U.S.C. 170(p)).** From 2026, federal law lets people who take the standard deduction deduct up to $1,000 of cash gifts ($2,000 on a joint return). Federal law subtracts this amount after adjusted gross income. Indiana starts from adjusted gross income, so the deduction does not reach Indiana. Senate Enrolled Act 243 created 2026-only Indiana deductions equal to three other federal deductions that sit below adjusted gross income (tips, overtime and car loan interest). It created no Indiana counterpart for the 170(p) deduction. The Department of Revenue's guidance for the 2026 filing year lists no charitable deduction or add-back.
+**Deduction for non-itemizers (26 U.S.C. 170(p)).** From 2026, federal law lets people who take the standard deduction deduct up to $1,000 of cash gifts ($2,000 on a joint return). Federal law subtracts this amount after adjusted gross income. Indiana starts from adjusted gross income, so the deduction does not reach Indiana's tax base. Senate Enrolled Act 243 created 2026-only Indiana deductions equal to three other federal deductions that sit below adjusted gross income (tips, overtime and car loan interest). It created no Indiana counterpart for the 170(p) deduction. The Department of Revenue's guidance for the 2026 filing year lists no charitable deduction or add-back.
 
 **The 0.5% floor (26 U.S.C. 170(b)(1)(I)).** From 2026, federal law reduces itemized charitable deductions by 0.5% of the contribution base. Indiana has no itemized deductions, so the floor does not reach Indiana's tax base for ordinary gifts. The infrastructure fund gift deduction equals the federal deduction allowable under Section 170. Whether the floor reduces that amount is not confirmed. No Department of Revenue guidance found addresses it.
 
-**The 2/37 limit (26 U.S.C. 68).** From 2026, federal law reduces the value of itemized deductions for taxpayers in the 37% bracket. The limit works on itemized deductions, after adjusted gross income. Indiana has no itemized deductions and a single flat rate, so the limit does not reach Indiana.
+**The 2/37 limit (26 U.S.C. 68).** From 2026, federal law reduces the value of itemized deductions for taxpayers in the 37% bracket. The limit works on itemized deductions, after adjusted gross income. Indiana has no itemized deductions and a single flat rate, so the limit does not reach Indiana's tax base.
 
 ## Indiana's own credits and deductions for gifts
 
@@ -60,7 +62,7 @@ These cases show the law's arithmetic for 2026. Each gift is cash.
 - **Floor and the infrastructure fund gift deduction.** IC 6-3-2-26 ties the deduction to the federal Section 170 deduction allowable. Whether the 0.5% floor reduces that amount for 2026 is not confirmed. No Department of Revenue guidance found addresses it.
 - **2026 forms.** The Department of Revenue had not posted the 2026 IT-40 booklet or schedules. Form details on this page, including the combined limitation, come from the 2025 booklet and the department's guidance for the 2026 filing year (last revised October 2026).
 - **Foster care credit statute.** The statute citation and the credit cap come from an unofficial online copy of IC 6-3.1-35.8-3 and a Department of Child Services form. The Department of Revenue's pages and Form FCD-A confirm the credit's terms. The sections that set the $2 million statewide cap were not read.
-- **Official statute text.** The legislature's website did not return readable text. Senate Enrolled Act 243 was read from a mirror of the legislature's enrolled PDF, and Indiana Code sections from an unofficial online code marked current as of January 1, 2026.
+- **Official statute text.** The legislature's website did not return readable text in November 2026. Senate Enrolled Act 243 was read from a mirror of the legislature's enrolled PDF, and Indiana Code sections from an unofficial online code marked current as of January 1, 2026. IC 6-3-3-13 was read in the legislature's own 2026 code on December 22, 2026.
 - **Public law numbers.** The public law numbers for Senate Enrolled Act 212 and House Enrolled Act 1266 were not found.
 
 ## Sources
@@ -97,7 +99,7 @@ These cases show the law's arithmetic for 2026. Each gift is cash.
 - Indiana Department of Revenue, Income Tax Information Bulletin #113: https://www.in.gov/dor/files/ib113.pdf . "even if the taxpayer does not actually claim the deduction"
 - 26 U.S.C. 23, adoption expenses, including subsections (a)(4) and (c): https://www.law.cornell.edu/uscode/text/26/23
 - 26 U.S.C. 26, limitation based on tax liability: https://www.law.cornell.edu/uscode/text/26/26
-- IRS, 2026 Instructions for Form 8839, draft: https://www.irs.gov/pub/irs-dft/i8839--dft.pdf . "Up to $5,120 of the adoption credit is refundable"
+- IRS, 2026 Instructions for Form 8839: https://www.irs.gov/pub/irs-pdf/i8839.pdf . "Up to $5,120 of the adoption credit is refundable"
 - 26 U.S.C. 408(d)(8), gifts made straight from an IRA: https://www.law.cornell.edu/uscode/text/26/408
 
-Sources read between November 27 and November 28, 2026. IC 6-3-3-13, Bulletin #111, 26 U.S.C. 23, 26 and 408(d)(8), and the draft Form 8839 instructions were read on December 22, 2026.
+Sources read between November 27 and November 28, 2026. IC 6-3-3-13, Bulletin #111, 26 U.S.C. 23, 26 and 408(d)(8), and the Form 8839 instructions were read on December 22, 2026.

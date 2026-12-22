@@ -1,5 +1,7 @@
 # Connecticut: charitable gifts and the 2026 income tax
 
+This page covers gifts a filer makes with their own cash or property. Gifts sent straight from an IRA follow a separate federal rule, described in the [README](../README.md#layout).
+
 ## Summary
 
 Connecticut's income tax starts from federal adjusted gross income (AGI) and allows no itemized, standard or charitable deduction, so a cash gift does not lower the regular Connecticut income tax in 2026. Connecticut tax can still fall in two narrow ways. The first is the Connecticut minimum tax, which applies only to residents who owe the federal alternative minimum tax (AMT); for them, an itemized gift can lower it. The second is a pair of state credits for specific payments: payments to the University of Connecticut under a written agreement, and cash contributions to workforce housing developers. Whether these payments count as gifts is not confirmed.

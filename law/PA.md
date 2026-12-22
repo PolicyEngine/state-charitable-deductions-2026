@@ -1,5 +1,7 @@
 # Pennsylvania: charitable gifts and the 2026 income tax
 
+This page covers gifts a filer makes with their own cash or property. Gifts sent straight from an IRA follow a separate federal rule, described in the [README](../README.md#layout).
+
 ## Summary
 
 A cash gift to a charity does not lower Pennsylvania personal income tax in 2026. Pennsylvania taxes eight classes of income at a flat 3.07% and allows no itemized, standard or charitable deduction, so none of the 2026 federal charitable changes reach it. Four restricted credits can lower the tax for approved contributions made by business firms, including pass-through entities that individuals join to make contributions: the Educational Improvement and Opportunity Scholarship tax credits, the Neighborhood Assistance Program credit and the Waterfront Development credit.

@@ -1,5 +1,7 @@
 # Montana: charitable gifts and the 2026 state income tax
 
+This page covers gifts a filer makes with their own cash or property. Gifts sent straight from an IRA follow a separate federal rule, described in the [README](../README.md#layout).
+
 ## Summary
 
 Montana starts from federal taxable income and follows the Internal Revenue Code as amended, so the federal charitable changes in P.L. 119-21 reach Montana for 2026. In most cases a cash gift lowers Montana tax by 4.7% or 5.65% of the amount it cuts from federal taxable income, whether through the new $1,000/$2,000 deduction for non-itemizers or as an itemized deduction after the 0.5% floor and the 2/37 limit; some filers with long-term capital gains save up to 5.8%. Montana also gives a 40% credit for planned gifts to qualified endowments and 100% credits for gifts to student scholarship organizations and school innovative educational programs, but the 2026 statewide amounts for the last two were fully claimed by November 28, 2026.

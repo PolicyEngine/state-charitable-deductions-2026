@@ -1,5 +1,7 @@
 # South Carolina: charitable gifts and 2026 state income tax
 
+This page covers gifts a filer makes with their own cash or property. Gifts sent straight from an IRA follow a separate federal rule, described in the [README](../README.md#layout).
+
 ## Summary
 
 South Carolina taxes 2026 income at 1.99% of taxable income under $30,000 and, at $30,000 or more, 5.21% of taxable income minus $966. From 2026, South Carolina taxable income starts from federal adjusted gross income (AGI) less a new deduction that depends only on filing status and income, and the state allows no itemized deductions, so a cash gift to an ordinary charity does not lower South Carolina income tax. Gifts to a few designated funds and organizations can instead earn a nonrefundable South Carolina credit, within caps.

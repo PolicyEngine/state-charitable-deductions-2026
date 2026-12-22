@@ -1,8 +1,10 @@
 # Arkansas: charitable gifts and 2026 state income tax
 
+This page covers gifts a filer makes with their own cash or property. Gifts sent straight from an IRA follow a separate federal rule, described in the [README](../README.md#layout).
+
 ## Summary
 
-In 2026 Arkansas lets a filer deduct cash gifts to charity only as an itemized deduction, under the federal charitable rules as they stood on January 1, 2019. None of the charitable changes in P.L. 119-21 reach Arkansas, so an itemizer deducts the full gift, up to the percentage ceilings, with no 0.5% floor and no 2/37 limit, and each $1 given lowers tax by 3.7 cents in the top bracket. Arkansas also offers a credit for 100% of gifts to scholarship-granting organizations, within a statewide cap, and several smaller credits for specific gifts.
+In 2026 Arkansas lets a filer deduct cash gifts to charity only as an itemized deduction, under the federal charitable rules as they stood on January 1, 2019. None of the charitable changes in P.L. 119-21 reach Arkansas's own deductions, so an itemizer deducts the full gift, up to the percentage ceilings, with no 0.5% floor and no 2/37 limit, and each $1 given lowers tax by 3.7 cents in the top bracket. Arkansas also offers a credit for 100% of gifts to scholarship-granting organizations, within a statewide cap, and several smaller credits for specific gifts.
 
 ## Starting point and federal conformity
 
@@ -14,7 +16,7 @@ Arkansas adopts the Internal Revenue Code section by section, each at a fixed da
 - Ark. Code 26-51-436(4) adopts 26 U.S.C. 68, the overall limit on itemized deductions, as in effect on January 1, 2011.
 - Other sections carry their own dates. For example, Act 614 of 2025 keeps section 162 at January 1, 2019 and section 213 at January 1, 2011.
 
-Both dates that matter for gifts fall before P.L. 119-21 became law on July 4, 2025. The legislature's lists of code sections amended show that no act of the 2025 regular session, the 2026 fiscal session or the 2026 First Extraordinary Session changed 26-51-419, 26-51-430 (standard deduction) or 26-51-436. Acts 1 and 2 of the 2026 First Extraordinary Session changed only tax rates. No act adopting P.L. 119-21 passed. The P.L. 119-21 charitable changes therefore do not reach Arkansas for 2026.
+Both dates that matter for gifts fall before P.L. 119-21 became law on July 4, 2025. The legislature's lists of code sections amended show that no act of the 2025 regular session, the 2026 fiscal session or the 2026 First Extraordinary Session changed 26-51-419, 26-51-430 (standard deduction) or 26-51-436. Acts 1 and 2 of the 2026 First Extraordinary Session changed only tax rates. No act adopting P.L. 119-21 passed. The P.L. 119-21 charitable changes therefore do not reach Arkansas's own deductions for 2026. By changing federal tax, they can still change one Arkansas credit, the adoption credit. DFA's 2025 instructions set it at 20% of the amount allowed on the federal return.
 
 ## Itemized deductions
 
@@ -115,7 +117,7 @@ Rules, forms and guidance
 - 6 CAR 600-101, scholarship credit rule: https://codeofarrules.arkansas.gov/Rules/Rule?levelType=section&titleID=6&chapterID=110&subChapterID=142&partID=499&subPartID=4568&sectionID=28741
 - 26 CAR 64-101, equipment donation credit rule: https://codeofarrules.arkansas.gov/Rules/Rule?levelType=section&titleID=26&chapterID=33&subChapterID=263&partID=960&subPartID=6162&sectionID=39974
 - DFA 2025 AR1000F and AR1000NR instructions, listing "Federal income taxes" among taxes not deductible: https://www.dfa.arkansas.gov/wp-content/uploads/2025_AR1000F_and_AR1000NR_Instructions.pdf
-- DFA 2025 AR1000TC instructions (political contribution credit): https://www.dfa.arkansas.gov/wp-content/uploads/2025_AR1000TC_Instructions.pdf
+- DFA 2025 AR1000TC instructions (political contribution credit; adoption credit, line 3): https://www.dfa.arkansas.gov/wp-content/uploads/2025_AR1000TC_Instructions.pdf
 - DFA 2025 Form AR3, itemized deductions: https://www.dfa.arkansas.gov/wp-content/uploads/2025_AR3_ItemizedDeduction.pdf
 - DFA 2025 Form AR1000F: https://www.dfa.arkansas.gov/wp-content/uploads/2025_AR1000F_FullYearResidentIndividualIncomeTaxReturn_1.pdf
 - DFA 2026 Form AR1000ES, "standard deduction of $2,470 per taxpayer": https://www.dfa.arkansas.gov/wp-content/uploads/2026_Final_AR1000ES_2.pdf
@@ -127,4 +129,4 @@ Rules, forms and guidance
 - DFA business incentives and credits page, "first-come, first-served basis up to $6,000,000 per calendar year": https://www.dfa.arkansas.gov/office/taxes/tax-credits-special-refunds/business-incentives-and-credits/
 - DFA business incentives and tax credits program costs through December 31, 2025 (October 2026): https://www.dfa.arkansas.gov/wp-content/uploads/BusinessIncentivesandTaxCreditsCostreport_10022026.pdf
 
-Sources read between November 27 and November 28, 2026.
+Sources read between November 27 and November 28, 2026. The adoption credit instructions were read on December 22, 2026.

@@ -1,5 +1,7 @@
 # Kansas: how 2026 state income tax treats charitable gifts
 
+This page covers gifts a filer makes with their own cash or property. Gifts sent straight from an IRA follow a separate federal rule, described in the [README](../README.md#layout).
+
 ## Summary
 
 In 2026, a gift lowers Kansas income tax mainly through the Kansas itemized deduction. That deduction allows 100% of gifts that qualify under federal section 170, which by statute now brings in the new 0.5% floor, and a filer may itemize for Kansas without itemizing federally. Kansas also gives credits worth up to 50% to 75% of gifts to certain listed organizations, and a gift that earns a Kansas credit generally cannot also be deducted.
