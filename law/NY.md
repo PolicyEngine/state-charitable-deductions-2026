@@ -1,5 +1,7 @@
 # New York: charitable gifts and the 2026 income tax
 
+This page covers gifts a filer makes with their own cash or property. Gifts sent straight from an IRA follow a separate federal rule, described in the [README](../README.md#layout).
+
 ## Summary
 
 A cash gift lowers New York income tax in 2026 mainly through the New York itemized deduction, which a resident may claim even after taking the federal standard deduction. New York takes the gift amount from current federal law, so the new 0.5% floor carries over by statute, and then applies its own limits instead of the new 2/37 limit, down to 25% of the gift above $10 million of New York adjusted gross income (AGI). The federal $1,000/$2,000 deduction for non-itemizers does not change New York AGI, and a separate 85% credit applies to gifts to a few named state funds and research foundations.
@@ -30,7 +32,7 @@ A cash gift lowers New York income tax in 2026 mainly through the New York itemi
 
 ## The three federal changes for 2026
 
-**Deduction for non-itemizers (26 U.S.C. 170(p)).** Federal law lets a filer who does not itemize deduct up to $1,000 of cash gifts ($2,000 for joint filers). The deduction comes after AGI, so it does not change New York AGI under Tax Law 612(a). The New York standard deduction is a fixed amount under Tax Law 614 with no charitable add-on, and section 612 has no subtraction for gifts. So a federal non-itemizer who takes the New York standard deduction gets no New York benefit from a gift. Chapter 59 of 2026 did add a New York subtraction for the new federal tips deduction, which also comes after AGI, but gave no counterpart for 170(p). A federal non-itemizer can still itemize for New York and deduct gifts there. One open question is whether 170(p) then caps that New York deduction at $1,000/$2,000 (see "Not confirmed").
+**Deduction for non-itemizers (26 U.S.C. 170(p)).** Federal law lets a filer who does not itemize deduct up to $1,000 of cash gifts ($2,000 for joint filers). The deduction comes after AGI, so it does not change New York AGI under Tax Law 612(a). The New York standard deduction is a fixed amount under Tax Law 614 with no charitable add-on, and section 612 has no subtraction for gifts. So a federal non-itemizer who takes the New York standard deduction gets no New York deduction for a gift. Chapter 59 of 2026 did add a New York subtraction for the new federal tips deduction, which also comes after AGI, but gave no counterpart for 170(p). A federal non-itemizer can still itemize for New York and deduct gifts there. One open question is whether 170(p) then caps that New York deduction at $1,000/$2,000 (see "Not confirmed").
 
 **0.5% floor (26 U.S.C. 170(b)(1)(I)).** The floor reaches New York by statute. Tax Law 615(g) adopts "the amount allowed under section one hundred seventy," and Tax Law 607(a) reads the Code as currently amended, floor included. So the first 0.5% of AGI in gifts gives no New York deduction for a filer who itemizes for New York. For a single filer with $200,000 of AGI, that is the first $1,000. DTF had not posted the 2026 Form IT-196 or its instructions when these sources were read, so how the 2026 form applies the floor is not confirmed.
 

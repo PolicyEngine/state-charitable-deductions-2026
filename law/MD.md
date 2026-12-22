@@ -1,5 +1,7 @@
 # Maryland: charitable gifts and 2026 state income tax
 
+This page covers gifts a filer makes with their own cash or property. Gifts sent straight from an IRA follow a separate federal rule, described in the [README](../README.md#layout).
+
 ## Summary
 
 Maryland starts from federal adjusted gross income and lets a resident itemize only if the resident itemizes on the federal return. A cash gift lowers Maryland state and county income tax mainly through those itemized deductions, so in 2026 it carries the federal 0.5% floor and, for filers in the top federal bracket, the 2/37 limit, but not the federal $1,000/$2,000 deduction for non-itemizers. Maryland also cuts itemized deductions by 7.5% of federal adjusted gross income over $200,000, and it offers capped credits and small subtractions for certain gifts.

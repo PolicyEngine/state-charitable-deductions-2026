@@ -27,7 +27,7 @@ AR,https://arkleg.state.ar.us/Home/FTPDocument?path=%2FACTS%2F2021R%2FPublic%2FA
 AR,https://arkleg.state.ar.us/Home/FTPDocument?path=%2FACTS%2F2023R%2FPublic%2FACT237.pdf,"Act 237 of 2023 (LEARNS Act), sec. 41 amending 6-18-2304(c)",true,2026-11-27 to 2026-11-28
 AR,https://arkleg.state.ar.us/Home/FTPDocument?path=%2FACTS%2F2023R%2FPublic%2FACT881.pdf,"Act 881 of 2023 (SB478), waterways investment tax credit",true,2026-11-27 to 2026-11-28
 AR,https://arkleg.state.ar.us/Home/FTPDocument?path=%2FACTS%2F2025R%2FPublic%2FACT614.pdf,Act 614 of 2025 (SB412),true,2026-11-27 to 2026-11-28
-AR,https://arkleg.state.ar.us/Home/FTPDocument?path=%2FACTS%2F2026S1%2FPublic%2FACT1.pdf,Act 1 of 2026 First Extraordinary Session (HB1001),true,2026-11-27 to 2026-11-28
+AR,https://arkleg.state.ar.us/Home/FTPDocument?path=%2FACTS%2F2026S1%2FPublic%2FACT1.pdf,Act 1 of 2026 First Extraordinary Session (HB1001),true,2026-11-27 to 2026-12-22
 AR,https://codeofarrules.arkansas.gov/Rules/Rule?levelType=section&titleID=26&chapterID=33&subChapterID=261&partID=941&subPartID=6195&sectionID=40238,"26 CAR 100-131, Deductions - Charitable contributions (Code of Arkansas Rules)",true,2026-11-27 to 2026-11-28
 AR,https://codeofarrules.arkansas.gov/Rules/Rule?levelType=section&titleID=26&chapterID=33&subChapterID=263&partID=960&subPartID=6162&sectionID=39974,"26 CAR 64-101, Credit for donations or sales below cost to educational institutions",true,2026-11-27 to 2026-11-28
 AR,https://codeofarrules.arkansas.gov/Rules/Rule?levelType=section&titleID=6&chapterID=110&subChapterID=142&partID=499&subPartID=4568&sectionID=28741,"6 CAR 600-101, PIAK Program definitions",true,2026-11-27 to 2026-11-28
@@ -40,7 +40,7 @@ AR,https://wlj.com/wp-content/uploads/2025/07/kr-and-wright-arkansas-tax-legisla
 AR,https://www.dfa.arkansas.gov/news/standard-mileage-rates-announced-for-state-income-tax-purposes/,"DFA news: Standard mileage rates announced for state income tax purposes (Jan 22, 2026)",true,2026-11-27 to 2026-11-28
 AR,https://www.dfa.arkansas.gov/office/taxes/tax-credits-special-refunds/business-incentives-and-credits/,DFA Business Incentives and Credits,true,2026-11-27 to 2026-11-28
 AR,https://www.dfa.arkansas.gov/wp-content/uploads/2025_AR1000F_and_AR1000NR_Instructions.pdf,DFA 2025 AR1000F and AR1000NR Instructions,true,2026-11-27 to 2026-11-28
-AR,https://www.dfa.arkansas.gov/wp-content/uploads/2025_AR1000TC_Instructions.pdf,DFA 2025 AR1000TC Instructions,true,2026-11-27 to 2026-11-28
+AR,https://www.dfa.arkansas.gov/wp-content/uploads/2025_AR1000TC_Instructions.pdf,DFA 2025 AR1000TC Instructions,true,2026-11-27 to 2026-12-22
 AR,https://www.dfa.arkansas.gov/wp-content/uploads/2025_AR3_ItemizedDeduction.pdf,DFA 2025 Form AR3 Itemized Deductions,true,2026-11-27 to 2026-11-28
 AR,https://www.dfa.arkansas.gov/wp-content/uploads/2026_Final_AR1000ES_2.pdf,DFA 2026 AR1000ES Estimated Tax Vouchers and Worksheet,true,2026-11-27 to 2026-11-28
 AR,https://www.dfa.arkansas.gov/wp-content/uploads/400-ShouldYouItemize.pdf,DFA FAQ Subject 400 - Should You Itemize,true,2026-11-27 to 2026-11-28
@@ -154,7 +154,7 @@ DC,https://otr.cfo.dc.gov/sites/default/files/dc/sites/otr/publication/attachmen
 DC,https://www.govinfo.gov/content/pkg/PLAW-119publ78/html/PLAW-119publ78.htm,"P.L. 119-78 (H.J.Res. 142), disapproval of D.C. Act 26-217",true,2026-11-27 to 2026-11-28
 DC,https://www.irs.gov/pub/irs-dft/f1040sa--dft.pdf,IRS 2026 draft Schedule A (Form 1040),true,2026-11-27 to 2026-11-28
 DE,https://delcode.delaware.gov/title30/c011/sc01/index.html,"Delaware Code, Title 30, Chapter 11, Subchapter I (1101-1104)",true,2026-11-27 to 2026-11-28
-DE,https://delcode.delaware.gov/title30/c011/sc02/index.html,"Delaware Code, Title 30, Chapter 11, Subchapter II (1105-1109, resident individuals)",true,2026-11-27 to 2026-11-28
+DE,https://delcode.delaware.gov/title30/c011/sc02/index.html,"Delaware Code, Title 30, Chapter 11, Subchapter II (1105-1109, resident individuals)",true,2026-11-27 to 2026-12-22
 DE,https://delcode.delaware.gov/title30/c011/sc03/index.html,"Delaware Code, Title 30, Chapter 11, Subchapter III",true,2026-11-27 to 2026-11-28
 DE,https://delcode.delaware.gov/title30/c011/sc09/index.html,"Delaware Code, Title 30, Chapter 11, Subchapter IX (refund designations)",true,2026-11-27 to 2026-11-28
 DE,https://delcode.delaware.gov/title30/c018/sc01/index.html,"Delaware Code, Title 30, Chapter 18, Subchapter I (Land and Historic Resources)",true,2026-11-27 to 2026-11-28
@@ -276,9 +276,11 @@ IN,https://billtexts.s3.amazonaws.com/_data/in/https-iga-in-gov-pdf-documents-12
 IN,https://codes.findlaw.com/in/title-6-taxation/in-code-sect-6-3-1-18-10/,"IC 6-3.1-18-10 (FindLaw copy, current as of Jan 1, 2026)",false,2026-11-27 to 2026-11-28
 IN,https://codes.findlaw.com/in/title-6-taxation/in-code-sect-6-3-1-35-8-3/,"IC 6-3.1-35.8-3 (FindLaw copy, current as of Jan 1, 2026)",false,2026-11-27 to 2026-11-28
 IN,https://codes.findlaw.com/in/title-6-taxation/in-code-sect-6-3-3-5/,"IC 6-3-3-5 (FindLaw copy, current as of Jan 1, 2026)",false,2026-11-27 to 2026-11-28
+IN,https://iga.in.gov/ic/2026/Title_6.pdf,"Indiana Code 2026, Title 6, IC 6-3-3-13 (adoption credit)",true,2026-12-22 to 2026-12-22
 IN,https://secure.in.gov/dor/files/TB-February_2026.pdf,"Indiana DOR Tax Bulletin, February 2026",true,2026-11-27 to 2026-11-28
 IN,https://www.in.gov/dcs/files/Foster-Care-Tax-Credit.pdf,"Indiana DCS State Form 57167, Foster Care Support Tax Credit application",true,2026-11-27 to 2026-11-28
 IN,https://www.in.gov/dor/files/ib108.pdf,"Indiana DOR Income Tax Information Bulletin #108, School Scholarship Tax Credit (Dec 2023)",true,2026-11-27 to 2026-11-28
+IN,https://www.in.gov/dor/files/ib111.pdf,"Indiana DOR Income Tax Information Bulletin #111, Income Tax Credit for Eligible Adoptions (May 2026)",true,2026-12-22 to 2026-12-22
 IN,https://www.in.gov/dor/files/ib59.pdf,"Indiana DOR Income Tax Information Bulletin #59, Summary of Tax Credits (Jan 2024)",true,2026-11-27 to 2026-11-28
 IN,https://www.in.gov/dor/files/legislative-session-2026-news-release.pdf,"Indiana DOR highlights details from the 2026 Legislative Session (Apr 15, 2026)",true,2026-11-27 to 2026-11-28
 IN,https://www.in.gov/dor/files/legislative-synopsis-2026.pdf,"Indiana DOR, Legislative Synopsis 2026",true,2026-11-27 to 2026-11-28
@@ -293,6 +295,10 @@ IN,https://www.in.gov/dor/tax-forms/other-forms/foster-credit/,"Indiana DOR, Fos
 IN,https://www.in.gov/ihcda/files/2026-NAP-Manual.pdf,IHCDA 2026 Neighborhood Assistance Program Manual (updated June 2026),true,2026-11-27 to 2026-11-28
 IN,https://www.in.gov/ihcda/files/IDA-Tax-Credit-Manual-Updated-2026.pdf,IHCDA IDA Tax Credit Program Manual (updated 2026),true,2026-11-27 to 2026-11-28
 IN,https://www.in.gov/sba/files/2026-Post-Session-Report.pdf,"Indiana State Budget Agency, Post Session Report - 2026 Regular Session (Apr 9, 2026)",true,2026-11-27 to 2026-11-28
+IN,https://www.law.cornell.edu/uscode/text/26/23,"26 U.S.C. 23, adoption expenses",true,2026-12-22 to 2026-12-22
+IN,https://www.law.cornell.edu/uscode/text/26/26,"26 U.S.C. 26, limitation based on tax liability",true,2026-12-22 to 2026-12-22
+IN,https://www.law.cornell.edu/uscode/text/26/408,"26 U.S.C. 408, qualified charitable distributions at (d)(8)",true,2026-12-22 to 2026-12-22
+IN,https://www.in.gov/dor/files/ib113.pdf,"Income Tax Information Bulletin #113, regional development authority infrastructure fund deduction",true,2026-11-27 to 2026-12-22
 KS,https://budget.kansas.gov/wp-content/uploads/CRE_long_memo-11.21.2025.pdf,"Consensus revenue estimates memo (KLRD and Division of the Budget), 2025-11-21",true,2026-11-27 to 2026-11-28
 KS,https://www.kansas.gov/kdor/webfile/help/modal-itemized-deduct.html,KDOR WebFile help: Itemized deductions,true,2026-11-27 to 2026-11-28
 KS,https://www.kslegislature.gov/li/api/v13/rev-1/bill_status/,"Kansas Legislature bill status API, 2025-26 biennium",true,2026-11-27 to 2026-11-28
@@ -311,7 +317,9 @@ KS,https://www.kslegislature.gov/li/b2025_26/statute/079_000_0000_chapter/079_03
 KS,https://www.ksrevenue.gov/pdf/2026LegChanges.pdf,"2026 Kansas Tax Legislation and Related Guidance Documents (KDOR, revised 08.14.26)",true,2026-11-27 to 2026-11-28
 KS,https://www.ksrevenue.gov/pdf/2026LegChangesPresentation.pdf,"2026 Kansas Legislative Update presentation (KDOR Office of Policy and Research, updated 8/14/2026)",true,2026-11-27 to 2026-11-28
 KS,https://www.ksrevenue.gov/pdf/ip25.pdf,2025 Kansas Individual Income Tax booklet,true,2026-11-27 to 2026-11-28
+KS,https://www.ksrevenue.gov/pdf/ip26.pdf,Kansas 2026 individual income tax booklet (IP26),true,2026-12-22 to 2026-12-22
 KS,https://www.ksrevenue.gov/pdf/scha25.pdf,"Kansas Schedule A 2025, Kansas Itemized Deductions Schedule",true,2026-11-27 to 2026-11-28
+KS,https://www.ksrevenue.gov/pdf/scha26.pdf,"Kansas Schedule A 2026, Kansas Itemized Deductions Schedule",true,2026-12-22 to 2026-12-22
 KS,https://www.ksrevenue.gov/taxnotices/notice25-06.pdf,KDOR Notice 25-06,true,2026-11-27 to 2026-11-28
 KS,https://www.ksrevenue.gov/taxnotices/notice26-10.pdf,KDOR Notice 26-10,true,2026-11-27 to 2026-11-28
 KS,https://www.ksrevenue.gov/taxnotices/notice26-11.pdf,KDOR Notice 26-11,true,2026-11-27 to 2026-11-28
@@ -360,6 +368,10 @@ LA,https://revenue.louisiana.gov/tax-education-and-faqs/faqs/individual-income-t
 LA,https://revenue.louisiana.gov/tax-education-and-faqs/faqs/individual-income-tax/why-isn-t-the-deduction-for-federal-income-taxes-paid-available-for-2022/,LDR FAQ: federal income tax deduction not available for 2022,true,2026-11-27 to 2026-11-28
 LA,https://revenue.louisiana.gov/tax-education-and-faqs/faqs/tuition-donation-credit-program/how-does-an-individual-income-taxpayer-add-back-in-order-to-avoid-a-double-benefit-on-the-donation-to-a-school-tuition-organization/,LDR Tuition Donation Credit FAQ: individual add-back,true,2026-11-27 to 2026-11-28
 LA,https://revenue.louisiana.gov/tax-policy/general-resources/tax-reform/,LDR 2024-2025 Tax Reform resources page,true,2026-11-27 to 2026-11-28
+LA,https://legis.la.gov/Legis/Law.aspx?d=101769,"La. R.S. 47:297.4, child care credit",true,2026-12-22 to 2026-12-22
+LA,https://legis.la.gov/Legis/Law.aspx?d=453233,"La. R.S. 47:6104, school readiness child care credit",true,2026-12-22 to 2026-12-22
+LA,https://www.law.cornell.edu/uscode/text/26/26,"26 U.S.C. 26, limitation based on tax liability",true,2026-12-22 to 2026-12-22
+LA,https://www.irs.gov/pub/irs-pdf/f2441.pdf,"IRS, 2026 Form 2441, Child and Dependent Care Expenses",true,2026-12-22 to 2026-12-22
 MA,https://budget.digital.mass.gov/govbudget/fy27/tax-expenditure-budget/personal-income-tax/deductions-from-adjusted-gross-income/1-415/,FY27 Tax Expenditure Budget 1.415: Charitable Contributions and Gifts,true,2026-11-27 to 2026-11-27
 MA,https://web.archive.org/web/20260331170215/https://malegislature.gov/Laws/GeneralLaws/PartI/TitleIX/Chapter62/Section6,"G.L. c. 62, s. 6 (Credits), via Wayback snapshot 2026-03-31",true,2026-11-27 to 2026-11-27
 MA,https://web.archive.org/web/20260723223838/https://malegislature.gov/Laws/GeneralLaws/PartI/TitleIX/Chapter62/Section2,"G.L. c. 62, s. 2 (Gross income defined), malegislature.gov via Wayback snapshot 2026-07-23",true,2026-11-27 to 2026-11-27
@@ -431,6 +443,10 @@ ME,https://legislature.maine.gov/statutes/36/title36sec5403.html,"36 MRSA 5403, 
 ME,https://taxsim.nber.org/historical_state_tax_forms/ME/2017/17_1040me_sch2_d.pdf,MRS 2017 Form 1040ME Schedule 2 (TAXSIM archive copy),true,2026-11-27 to 2026-11-28
 ME,https://taxsim.nber.org/historical_state_tax_forms/ME/2025/25_1040me_gen_instr_w_cover_pg.pdf,MRS 2025 Form 1040ME General Instructions (TAXSIM archive copy),true,2026-11-27 to 2026-11-28
 ME,https://taxsim.nber.org/historical_state_tax_forms/ME/2025/25_item_stand_%20ded_phaseout_wksht.pdf,MRS 2025 Itemized/Standard Deduction Phaseout Worksheet (TAXSIM archive copy),true,2026-11-27 to 2026-11-28
+ME,https://web.archive.org/web/2026/https://www.maine.gov/revenue/sites/maine.gov.revenue/files/inline-files/26_item_stand_%20ded_phaseout_wksht_0.pdf,"MRS, 2026 estimated tax worksheet, phaseout of itemized and standard deductions, Wayback copy",true,2026-12-22 to 2026-12-22
+ME,https://legislature.maine.gov/statutes/36/title36sec5218.html,"36 MRSA 5218, Income tax credit for child care expenses",true,2026-12-22 to 2026-12-22
+ME,https://web.archive.org/web/20260216014916/https://www.maine.gov/revenue/sites/maine.gov.revenue/files/inline-files/25_child_care_tx_cr_fillable.pdf,"MRS, 2025 Child Care Credit Worksheet, Wayback copy",true,2026-12-22 to 2026-12-22
+ME,https://www.law.cornell.edu/uscode/text/26/408,"26 U.S.C. 408, qualified charitable distributions at (d)(8)",true,2026-12-22 to 2026-12-22
 MI,http://web.archive.org/web/20260521093648/https://www.michigan.gov/treasury/reference/taxpayer-notices/2026/02/25/decoupling-michigan-income-taxes-from-certain-internal-revenue-code-provisions,"Treasury: Decoupling Michigan Income Taxes from Certain IRC Provisions (Feb. 25, 2026), Wayback copy",true,2026-11-27 to 2026-11-28
 MI,http://web.archive.org/web/20261028225245/https://www.michigan.gov/treasury/reference/taxpayer-notices/2026/01/06/new-deductions-for-qualified-overtime-compensation-and-qualified-tips,"Treasury: New Deductions for Qualified Overtime Compensation and Qualified Tips (Jan. 6, 2026), Wayback copy",true,2026-11-27 to 2026-11-28
 MI,https://content.govdelivery.com/attachments/MITREAS/2026/04/15/file_attachments/3619120/FY%202026%20Income%20Tax%20Rate%20Letter.pdf,"Calculation under MCL 206.51(1)(c) for Tax Year 2026 (Apr. 15, 2026)",true,2026-11-27 to 2026-11-28
@@ -441,7 +457,7 @@ MI,https://www.legislature.mi.gov/Bills/Bill?ObjectName=2025-HB-4754,"House Bill
 MI,https://www.legislature.mi.gov/Bills/Bill?ObjectName=2025-HB-4961,"House Bill 4961 of 2025 (Public Act 24 of 2025), bill history",true,2026-11-27 to 2026-11-28
 MI,https://www.legislature.mi.gov/Bills/Bill?ObjectName=2025-HB-5166,"House Bill 5166 of 2025, bill history",true,2026-11-27 to 2026-11-28
 MI,https://www.legislature.mi.gov/Bills/Bill?ObjectName=2025-SB-0132,"Senate Bill 132 of 2025, bill history",true,2026-11-27 to 2026-11-28
-MI,https://www.legislature.mi.gov/Laws/MCL?objectName=MCL-206-30,"MCL 206.30, ""Taxable income"" defined (Income Tax Act of 1967)",true,2026-11-27 to 2026-11-28
+MI,https://www.legislature.mi.gov/Laws/MCL?objectName=MCL-206-30,"MCL 206.30, ""Taxable income"" defined (Income Tax Act of 1967)",true,2026-11-27 to 2026-12-22
 MI,https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-206-12,"MCL 206.12, definitions (Internal revenue code)",true,2026-11-27 to 2026-11-28
 MI,https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-206-279,"MCL 206.279, paid organ donation leave credit",true,2026-11-27 to 2026-11-28
 MI,https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-206-281,"MCL 206.281, housing opportunity tax credit",true,2026-11-27 to 2026-11-28
@@ -449,6 +465,7 @@ MI,https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-206-51,"MCL 206.51, ta
 MI,https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-281-1967-1-5,"Income Tax Act of 1967, Chapter 5 (credits) index",true,2026-11-27 to 2026-11-28
 MI,https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-Article-IX-7,"Michigan Constitution of 1963, art. IX, sec. 7 (income tax)",true,2026-11-27 to 2026-11-28
 MI,https://www.legislature.mi.gov/documents/2025-2026/billanalysis/Senate/pdf/2025-SFA-0132-U.pdf,Senate Fiscal Agency analysis of SB 132 as passed by the Senate (7-1-25),true,2026-11-27 to 2026-11-28
+MI,https://www.michigan.gov/treasury/reference/taxpayer-notices/2022/01/13/new-tax-treatment-of-wagering-losses-for-casual-gamblers-under-the-michigan-income-tax-act,"Michigan Treasury, notice on wagering losses for casual gamblers, January 13, 2022",true,2026-12-22 to 2026-12-22
 MN,https://www.house.mn.gov/hrd/as/94/as128.pdf,"Minnesota House Research Act Summary, Laws 2026 ch. 128",false,2026-11-27 to 2026-11-28
 MN,https://www.revenue.state.mn.us/minnesota-standard-deduction,"Minnesota DOR, Minnesota Standard Deduction",true,2026-12-09 to 2026-12-09
 MN,https://www.revenue.state.mn.us/sites/default/files/2025-12/federal-update-pl-119-21-5.pdf,DOR Federal Update: Public Law 119-21,true,2026-11-27 to 2026-11-28
@@ -545,6 +562,8 @@ MS,https://www.dor.ms.gov/forms-resources/notices-technical-bulletins?division=8
 MS,https://www.dor.ms.gov/sites/default/files/tax-forms/individual/80100251%202.pdf,DOR 2025 Form 80-100 Individual Income Tax Instructions,true,2026-11-27 to 2026-11-28
 MS,https://www.dor.ms.gov/sites/default/files/tax-forms/individual/80108258%201.pdf,DOR 2025 Form 80-108 Itemized Deductions Schedule,true,2026-11-27 to 2026-11-28
 MS,https://www.dor.ms.gov/sites/default/files/tax-forms/individual/80401258%201.pdf,DOR 2025 Form 80-401 Tax Credit Summary Schedule,true,2026-11-27 to 2026-11-28
+MS,https://billstatus.ls.state.ms.us/documents/2023/html/HB/1600-1699/HB1671SG.htm,"Mississippi 2023 HB 1671, section 5, dependent care credit",true,2026-12-22 to 2026-12-22
+MS,https://billstatus.ls.state.ms.us/documents/2024/html/HB/1900-1999/HB1985CS.htm,Miss. Code 27-7-22.49 as reprinted in 2024 HB 1985,true,2026-12-22 to 2026-12-22
 MT,https://archive.legmt.gov/content/Committees/Interim/2025-2026/RIC/Meetings/July_11_2025/2.12.Updated-HR1-Impacts-to-Montana-Revenue.pdf,"LFD memo: Updated HR1 Impacts to Montana Revenue (July 11, 2025)",true,2026-11-27 to 2026-11-28
 MT,https://archive.legmt.gov/content/Committees/Interim/2025-2026/RIC/Meetings/July_11_2025/3.3.tax-legislation-2025.pdf,"Revenue Interim Committee: Summary of Enacted Tax Legislation, 2025 session (July 2025)",true,2026-11-27 to 2026-11-28
 MT,https://archive.legmt.gov/content/Committees/Interim/2025-2026/RIC/Meetings/November_12_13_2025/HR1-Tax-Provision-Distributional-Impacts.pdf,"HR 1 Tax Provisions: Distributional Impacts in Montana (Revenue Interim Committee, Nov 13, 2025)",true,2026-11-27 to 2026-11-28
@@ -596,6 +615,9 @@ ND,https://ndlegis.gov/cencode/t57c38.pdf,N.D. Century Code ch. 57-38 Income Tax
 ND,https://www.tax.nd.gov/income-tax-exemptions-credits,ND Office of State Tax Commissioner: Income Tax Exemptions and Credits,true,2026-11-27 to 2026-11-28
 ND,https://www.tax.nd.gov/sites/www/files/documents/forms/individual/2025-iit/2025-individual-income-tax-booklet.pdf,2025 North Dakota Individual Income Tax booklet (OBBBA box; line 1b instructions),true,2026-11-27 to 2026-11-28
 ND,https://www.tax.nd.gov/sites/www/files/documents/forms/individual/2025-iit/28708-schedule-nd-1qec-2025.pdf,2025 Schedule ND-1QEC: Qualified endowment fund tax credit,true,2026-11-27 to 2026-11-28
+ND,https://www.law.cornell.edu/uscode/text/26/408,"26 U.S.C. 408, qualified charitable distributions at (d)(8)",true,2026-12-22 to 2026-12-22
+ND,https://www.law.cornell.edu/cfr/text/26/1.170A-1,"26 CFR 1.170A-1, state and local tax credits at (h)(3)",true,2026-12-22 to 2026-12-22
+ND,https://www.tax.nd.gov/sites/www/files/documents/forms/individual/2025-iit/28709-form-nd-1es-2026.pdf,"2026 Form ND-1ES, with the 2026 tax rate schedules",true,2026-12-22 to 2026-12-22
 ND,https://www.tax.nd.gov/sites/www/files/documents/forms/individual/2025-iit/28740-contribution-adjustment-worksheet-2025.pdf,2025 Contribution Adjustment Worksheet (SFN 28740),true,2026-11-27 to 2026-11-28
 ND,https://www.tax.nd.gov/sites/www/files/documents/forms/individual/2025-iit/28741-schedule-nd-1psc-2025.pdf,2025 Schedule ND-1PSC: Nonprofit private school tax credits for individuals,true,2026-11-27 to 2026-11-28
 ND,https://www.tax.nd.gov/sites/www/files/documents/forms/individual/2025-iit/28748-schedule-mcp-2025.pdf,"2025 Schedule MCP: Contributions to a maternity home, child placing agency, or pregnancy help center",true,2026-11-27 to 2026-11-28
@@ -664,6 +686,9 @@ NM,http://web.archive.org/web/20261028032437/https://www.nmlegis.gov/Sessions/26
 NM,https://governor.state.nm.us/newsroom/release-governor-signs-special-session-emergency-relief-package-100002299,"Governor signs special session emergency relief package (Oct 3, 2025)",true,2026-11-27 to 2026-11-28
 NM,https://realfile.tax.newmexico.gov/2025pit-1-ins.pdf,TRD Instructions for 2025 PIT-1,true,2026-11-27 to 2026-11-28
 NM,https://realfile.tax.newmexico.gov/2025pit-adj.pdf,TRD 2025 Schedule PIT-ADJ,true,2026-11-27 to 2026-11-28
+NM,https://codes.findlaw.com/nm/chapter-7-taxation/nm-st-sect-7-2-18-1/,"NMSA 7-2-18.1, child day care credit (unofficial copy)",false,2026-12-22 to 2026-12-22
+NM,https://realfile.tax.newmexico.gov/2025pit-rc-ins.pdf,TRD 2025 PIT-RC instructions,true,2026-12-22 to 2026-12-22
+NM,https://www.law.cornell.edu/uscode/text/26/26,"26 U.S.C. 26, limitation based on tax liability",true,2026-12-22 to 2026-12-22
 NM,https://realfile.tax.newmexico.gov/2025pit-cr-ins.pdf,TRD 2025 PIT-CR instructions,true,2026-11-27 to 2026-11-28
 NM,https://realfile.tax.newmexico.gov/2025pit-cr.pdf,TRD 2025 Schedule PIT-CR (credit list),true,2026-11-27 to 2026-11-28
 NM,https://realfile.tax.newmexico.gov/2025trt.pdf,TRD 2025 Tax Rate Table,true,2026-11-27 to 2026-11-28
@@ -723,6 +748,8 @@ OH,https://codes.ohio.gov/ohio-revised-code/section-5180.71,"Section 5180.71 | O
 OH,https://codes.ohio.gov/ohio-revised-code/section-5701.11,"Section 5701.11 | References to Internal Revenue Code - election of taxable year (Effective March 5, 2026; SB 9, 136th GA)",true,2026-11-27 to 2026-11-28
 OH,https://codes.ohio.gov/ohio-revised-code/section-5747.01,"Section 5747.01 | Income tax definitions (Effective March 5, 2026)",true,2026-11-27 to 2026-11-28
 OH,https://codes.ohio.gov/ohio-revised-code/section-5747.02,"Section 5747.02 | Tax rates (Effective September 30, 2025; HB 96)",true,2026-11-27 to 2026-11-28
+OH,https://codes.ohio.gov/ohio-revised-code/section-5747.05,"Section 5747.05 | Tax credits, joint filing credit in (E)",true,2026-12-22 to 2026-12-22
+OH,https://codes.ohio.gov/ohio-revised-code/section-5747.054,"Section 5747.054 | Tax credit based on federal dependent care credit (Effective October 17, 2019)",true,2026-12-22 to 2026-12-22
 OH,https://codes.ohio.gov/ohio-revised-code/section-5747.73,Section 5747.73 | Credit for donations to scholarship organizations,true,2026-11-27 to 2026-11-28
 OH,https://codes.ohio.gov/ohio-revised-code/section-5747.98,"Section 5747.98 | Order for claiming credits (Effective September 30, 2025)",true,2026-11-27 to 2026-11-28
 OH,https://dam.assets.ohio.gov/image/upload/tax.ohio.gov/forms/DRAFTS/2026/it1040-booklet-draft.pdf,"Ohio Department of Taxation, Tax Year 2026 IT 1040 / SD 100 Instructions (draft, accurate as of Nov 10, 2026)",true,2026-11-27 to 2026-11-28
@@ -735,6 +762,9 @@ OH,https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/legislation/s
 OH,https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/legislation/sb9,"Ohio LIS bill record, S.B. 9 (136th GA)",true,2026-11-27 to 2026-11-28
 OH,https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/legislation/sb9/06_EN/attachments/fiscal_notes,"S.B. 9 Final Fiscal Note & Local Impact Statement (LSC, March 11, 2026)",true,2026-11-27 to 2026-11-28
 OH,https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/legislation/sb9/06_EN/pdf/,"Sub. S.B. No. 9, 136th G.A., As Enrolled",true,2026-11-27 to 2026-11-28
+OH,https://www.irs.gov/pub/irs-pdf/f2441.pdf,"IRS, 2026 Form 2441, Child and Dependent Care Expenses",true,2026-12-22 to 2026-12-22
+OH,https://www.law.cornell.edu/uscode/text/26/26,"26 U.S.C. 26, limitation based on tax liability",true,2026-12-22 to 2026-12-22
+OH,https://www.law.cornell.edu/uscode/text/26/408,"26 U.S.C. 408, qualified charitable distributions at (d)(8)",true,2026-12-22 to 2026-12-22
 OK,http://www.oklegislature.gov/BillInfo.aspx?Bill=HB3704&Session=2600,Bill Information for HB 3704 (2026),true,2026-11-27 to 2026-11-28
 OK,http://www.oklegislature.gov/BillInfo.aspx?Bill=HB4432&Session=2600,Bill Information for HB 4432 (2026),true,2026-11-27 to 2026-11-28
 OK,http://www.oklegislature.gov/BillInfo.aspx?Bill=SB1996&Session=2600,Bill Information for SB 1996 (2026),true,2026-11-27 to 2026-11-28
@@ -812,6 +842,7 @@ RI,https://www.rilegislature.gov/Special/rcc/REC202511/RI%20DOR%20HR%201%20Repor
 RI,https://www.rilegislature.gov/senators/SenateComDocs/2026%20Finance/S2817%20Division%20of%20Taxation.pdf,"Division of Taxation letter on Senate Bill 2817, May 19, 2026",true,2026-11-27 to 2026-11-28
 SC,https://dor.sc.gov/news/scdor-statement-income-tax-conformity-april-15-filing-deadline-extended-sc-returns,"SCDOR statement on Income Tax conformity (Mar 26, 2026)",true,2026-11-27 to 2026-11-27
 SC,https://dor.sc.gov/sites/dor/files/forms/SC1040ES_2026.pdf,2026 SC1040ES (Rev. 10/13/25),true,2026-11-27 to 2026-11-27
+SC,https://dor.sc.gov/sites/dor/files/forms/SC1040Instr_2025.pdf,"2025 SC1040 instructions, state tax addback worksheet",true,2026-12-22 to 2026-12-22
 SC,https://dor.sc.gov/sites/dor/files/policies/IL26-14.pdf,"SC Information Letter #26-14, Pregnancy Resource Tax Credit (June 9, 2026)",true,2026-11-27 to 2026-11-27
 SC,https://dor.sc.gov/sites/dor/files/policies/IL26-20.pdf,"SC Information Letter #26-20, Individual Income Tax Reform (Aug 31, 2026)",true,2026-11-27 to 2026-11-27
 SC,https://dor.sc.gov/sites/dor/files/policies/IL26-23.pdf,"SC Information Letter #26-23, Tax Legislative Update for 2026 (Oct 1, 2026)",true,2026-11-27 to 2026-11-27
@@ -825,7 +856,8 @@ SC,https://www.scstatehouse.gov/sess126_2025-2026/bills/5167.htm,"H.5167 (2025-2
 SC,https://www.scstatehouse.gov/sess126_2025-2026/bills/5178.htm,"H.5178 (2025-2026), Internal Revenue Code conformity",true,2026-11-27 to 2026-11-27
 SC,https://www.scstatehouse.gov/sess126_2025-2026/fiscalimpactstatements/H3368%202026-03-10%20amended.pdf,"RFA Statement of Estimated Fiscal Impact, H.3368 (impact date Mar 31, 2026)",true,2026-11-27 to 2026-11-27
 UT,https://files.tax.utah.gov/tax/forms/current/tc-40inst.pdf,2025 Utah TC-40 Forms and Instructions,true,2026-11-27 to 2026-11-28
-UT,https://files.tax.utah.gov/tax/forms/drafts/tc-40inst.pdf,"2026 Utah TC-40 Instructions (draft, 11/17/26)",true,2026-11-27 to 2026-11-28
+UT,https://files.tax.utah.gov/tax/forms/drafts/tc-40.pdf,"2026 Utah Form TC-40 (final, 12/1/26)",true,2026-12-22 to 2026-12-22
+UT,https://files.tax.utah.gov/tax/forms/drafts/tc-40inst.pdf,"2026 Utah TC-40 Instructions (draft, 12/21/26)",true,2026-12-22 to 2026-12-22
 UT,https://le.utah.gov/Session/2026/bills/enrolled/HB0077.pdf,"H.B. 77 Tax Modifications, 2026 General Session, Enrolled Copy",true,2026-11-27 to 2026-11-28
 UT,https://le.utah.gov/Session/2026/bills/enrolled/SB0060.pdf,"S.B. 60 Income Tax Rate Amendments, 2026 General Session, Enrolled Copy",true,2026-11-27 to 2026-11-28
 UT,https://le.utah.gov/data/2026GS/HB0077.json,"Utah Legislature bill data, HB 77 (2026 GS)",true,2026-11-27 to 2026-11-28
@@ -842,8 +874,9 @@ UT,https://le.utah.gov/xcode/Title59/Chapter10/C59-10-S103_2025050720250507.html
 UT,https://le.utah.gov/xcode/Title59/Chapter10/C59-10-S1041_2026050620260506.html,Utah Code 59-10-1041 Nonrefundable tax credit for a donation to the Carson Smith Opportunity Scholarship Program,true,2026-11-27 to 2026-11-28
 UT,https://le.utah.gov/xcode/Title59/Chapter10/C59-10-S104_2026050620260506.html,Utah Code 59-10-104 Tax basis -- Tax rate (Effective 1/1/2026),true,2026-11-27 to 2026-11-28
 UT,https://le.utah.gov/xcode/Title59/Chapter10/C59-10-S114_2025101420251206.html,Utah Code 59-10-114 Additions to and subtractions from adjusted gross income,true,2026-11-27 to 2026-11-28
-UT,https://www.irs.gov/pub/irs-dft/f1040--dft.pdf,IRS 2026 Form 1040 draft (created 8/19/26),true,2026-11-27 to 2026-11-28
+UT,https://www.irs.gov/pub/irs-pdf/f1040.pdf,IRS 2026 Form 1040,true,2026-12-22 to 2026-12-22
 UT,https://www.irs.gov/pub/irs-dft/f1040sa--dft.pdf,IRS 2026 Schedule A (Form 1040) draft (created 5/12/26),true,2026-11-27 to 2026-11-28
+UT,https://www.law.cornell.edu/uscode/text/26/408,"26 U.S.C. 408, qualified charitable distributions at (d)(8)",true,2026-12-22 to 2026-12-22
 VA,https://law.lis.virginia.gov/vacode/title58.1/chapter3/,"Code of Virginia, Title 58.1, Chapter 3 table of contents",true,2026-11-27 to 2026-11-28
 VA,https://law.lis.virginia.gov/vacode/title58.1/chapter3/section58.1-301/,"Va. Code 58.1-301, Conformity to Internal Revenue Code",true,2026-11-27 to 2026-11-28
 VA,https://law.lis.virginia.gov/vacode/title58.1/chapter3/section58.1-320/,"Va. Code 58.1-320, Imposition of tax",true,2026-11-27 to 2026-11-28
@@ -874,12 +907,16 @@ VT,https://legislature.vermont.gov/bill/status/2026/H.933,"H.933 bill status, Ve
 VT,https://legislature.vermont.gov/bill/status/2026/S.282,S.282 bill status (taxes on higher income earners),true,2026-11-27 to 2026-11-28
 VT,https://legislature.vermont.gov/statutes/chapter/32/151,32 V.S.A. chapter 151 section list,true,2026-11-27 to 2026-11-28
 VT,https://legislature.vermont.gov/statutes/section/32/151/05811,32 V.S.A. § 5811. Definitions (Vermont Statutes Online),true,2026-11-27 to 2026-11-28
-VT,https://legislature.vermont.gov/statutes/section/32/151/05822,"32 V.S.A. § 5822. Tax on income of individuals, estates, and trusts",true,2026-11-27 to 2026-11-28
+VT,https://legislature.vermont.gov/statutes/section/32/151/05822,"32 V.S.A. § 5822. Tax on income of individuals, estates, and trusts",true,2026-11-27 to 2026-12-22
 VT,https://legislature.vermont.gov/statutes/section/32/151/05824,32 V.S.A. § 5824. Adoption of federal income tax laws,true,2026-11-27 to 2026-11-28
+VT,https://legislature.vermont.gov/statutes/section/32/151/05828c,32 V.S.A. § 5828c. Child and dependent care credit,true,2026-12-22 to 2026-12-22
 VT,https://legislature.vermont.gov/statutes/section/32/151/05830c,32 V.S.A. § 5830c. Tax credits; charitable investments in housing,true,2026-11-27 to 2026-11-28
 VT,https://legislature.vermont.gov/statutes/section/32/151/05930u,32 V.S.A. § 5930u. Tax credit for affordable housing,true,2026-11-27 to 2026-11-28
+VT,https://tax.vermont.gov/sites/tax/files/documents/IN-112-2025.pdf,"Vermont Department of Taxes, 2025 Schedule IN-112",true,2026-12-22 to 2026-12-22
 VT,https://taxsim.nber.org/historical_state_tax_forms/VT/2025/Income-Booklet-2025.pdf,"Vermont Department of Taxes, 2025 Income Tax Return Booklet (NBER-hosted copy)",true,2026-11-27 to 2026-11-28
 VT,https://www.law.cornell.edu/uscode/text/26/170,26 U.S.C. § 170 (LII copy of the U.S. Code),true,2026-11-27 to 2026-11-28
+VT,https://www.law.cornell.edu/uscode/text/26/38,"26 U.S.C. 38, limitation on general business credit",true,2026-12-22 to 2026-12-22
+VT,https://www.law.cornell.edu/uscode/text/26/26,"26 U.S.C. 26, limitation based on tax liability",true,2026-12-22 to 2026-12-22
 WI,https://docs.legis.wisconsin.gov/2025/proposals/ab602,2025 Assembly Bill 602 history (federal SGO credit participation),true,2026-11-27 to 2026-11-28
 WI,https://docs.legis.wisconsin.gov/2025/proposals/ab665,2025 Assembly Bill 665 history,true,2026-11-27 to 2026-11-28
 WI,https://docs.legis.wisconsin.gov/2025/proposals/ab870,2025 Assembly Bill 870 history,true,2026-11-27 to 2026-11-28
@@ -918,7 +955,7 @@ WV,http://web.archive.org/web/20261102093724/https://www.wvlegislature.gov/Bill_
 WV,http://web.archive.org/web/20261102121342/https://www.wvlegislature.gov/Bill_Text_HTML/2026_SESSIONS/RS/bills/hb5382%20enr.pdf,2026 RS Enrolled HB5382 (NIP extension),true,2026-11-27 to 2026-11-28
 WV,https://governor.wv.gov/article/governor-morrisey-announces-applications-education-freedom-tax-credit,"Governor Morrisey Announces Applications for Education Freedom Tax Credit (Nov 19, 2026)",true,2026-11-27 to 2026-11-28
 WV,https://governor.wv.gov/article/governor-morrisey-applauds-passage-trump-tax-cut-conformity-west-virginia-code,"Governor Morrisey Applauds Passage of Trump Tax Cut Conformity into West Virginia Code (Mar 2, 2026)",true,2026-11-27 to 2026-11-28
-WV,https://tax.wv.gov/Documents/PIT/2025/it140.PersonalIncomeTaxFormsAndInstructions.2025.pdf,"WV Tax Division, 2025 IT-140 Personal Income Tax Forms and Instructions",true,2026-11-27 to 2026-11-28
+WV,https://tax.wv.gov/Documents/PIT/2025/it140.PersonalIncomeTaxFormsAndInstructions.2025.pdf,"WV Tax Division, 2025 IT-140 Personal Income Tax Forms and Instructions",true,2026-11-27 to 2026-12-22
 WV,https://tax.wv.gov/Documents/PIT/2025/it140.RECAP.2025.pdf,"WV Tax Division, 2025 Tax Credit Recap Schedule",true,2026-11-27 to 2026-11-28
 WV,https://tax.wv.gov/Documents/TaxExpenditureStudy/CorporationNetIncomeTaxPersonalIncomeTaxAndFiduciaryIncomeTaxExpenditures.January.2026.pdf,"WV Tax Division, Tax Expenditure Study, January 2026",true,2026-11-27 to 2026-11-28
 WV,https://tax.wv.gov/Documents/TaxForms/2015/nipa2.instructions.pdf,"WV Tax Division, NIPA-2 instructions (Rev. 6/2022)",true,2026-11-27 to 2026-11-28
@@ -926,6 +963,13 @@ WV,https://tax.wv.gov/Documents/TaxForms/2015/nipa2.pdf,"WV Tax Division, Schedu
 WV,https://tax.wv.gov/Documents/TaxForms/2021/dsv1.pdf,"WV Tax Division, Schedule DSV-1",true,2026-11-27 to 2026-11-28
 WV,https://tax.wv.gov/Individuals/Pages/PersonalIncomeTaxReductionBill.aspx,"WV Tax Division, 2026 Income Tax Rate Cut",true,2026-11-27 to 2026-11-28
 WV,https://tax.wv.gov/TaxProfessionals/AdministrativeNotices/Pages/AdministrativeNotices2026.aspx,"WV Tax Division, Administrative Notices 2026",true,2026-11-27 to 2026-11-28
+WV,https://www.irs.gov/pub/irs-drop/n-25-67.pdf,"IRS Notice 2025-67, 2026 limit on qualified charitable distributions",true,2026-12-22 to 2026-12-22
+WV,https://www.law.cornell.edu/cfr/text/26/1.170A-1,"26 CFR 1.170A-1, state and local tax credits at (h)(3)",true,2026-12-22 to 2026-12-22
+WV,https://code.wvlegislature.gov/11-21-12n/,"W. Va. Code 11-21-12n, gaming and gambling losses",true,2026-12-22 to 2026-12-22
+WV,https://code.wvlegislature.gov/11-13FF-2/,"W. Va. Code 11-13FF-2, vehicle donation credit",true,2026-12-22 to 2026-12-22
+WV,https://code.wvlegislature.gov/11-13FF-1/,"W. Va. Code 11-13FF-1, vehicle donation credit definitions",true,2026-12-22 to 2026-12-22
+WV,https://www.law.cornell.edu/uscode/text/26/408,"26 U.S.C. 408, qualified charitable distributions at (d)(8)",true,2026-12-22 to 2026-12-22
 WV,https://www.wvlegislature.gov/Bill_Text_HTML/2026_SESSIONS/RS/bills/hb5364%20sub1%20enr.pdf,2026 RS Enrolled Com. Sub. HB5364 (11-21-12i; read via Wayback 2026 copy),true,2026-11-27 to 2026-11-28
 WV,https://www.wvlegislature.gov/Bill_Text_HTML/2026_SESSIONS/RS/bills/sb392%20sub1%20enr.pdf,2026 RS Enrolled Com. Sub. SB392 (read via Wayback 2026 copy),true,2026-11-27 to 2026-11-28
 WV,https://www.wvscpa.org/storage/assets/2026%20Guidebook%20to%20WV%20Taxes/2026%20-%20GBWVT%20Chapter%2004%20(Non-Corp%20Income)%20(FINAL)%20-%204903-5029-2866.1.docx,"WVSCPA 2026 Guidebook to WV Taxes, Chapter 4 (pre-session edition)",false,2026-11-27 to 2026-11-28
+WV,https://code.wvlegislature.gov/11-13J-3/,"W. Va. Code 11-13J-3, NIP definitions and eligible contributions",true,2026-11-27 to 2026-12-22

@@ -1,5 +1,7 @@
 # Mississippi: charitable gifts and 2026 state income tax
 
+This page covers gifts a filer makes with their own cash or property. Gifts sent straight from an IRA follow a separate federal rule, described in the [README](../README.md#layout).
+
 ## Summary
 
 In 2026, Mississippi taxes taxable income above $10,000 at a flat 4%, and a cash gift lowers that tax mainly through the state's itemized deductions. Those deductions equal the federal allowable amount with a few exceptions, do not require federal itemizing, and appear to include the new federal 0.5% floor and 2/37 limit, though the Mississippi Department of Revenue (DOR) has not yet said so. Separate state credits give dollar-for-dollar relief for certified gifts to several kinds of charities, and most of them bar a deduction for the same gift.
@@ -72,7 +74,7 @@ Most of the credits below cover only voluntary cash gifts. Most also require the
 
 ## Worked examples
 
-Each example uses a single filer with only wage income in 2026. Each gift is cash to a public charity that earns no state credit. Mississippi taxable income exceeds $10,000 in each case, so each dollar of Mississippi deduction saves 4 cents. Because Mississippi allows no deduction for federal income tax, federal savings do not feed back into Mississippi tax.
+Each example uses a single filer with only wage income in 2026. Each gift is cash to a public charity that earns no state credit. Mississippi taxable income exceeds $10,000 in each case, so each dollar of Mississippi deduction saves 4 cents. Mississippi allows no deduction for federal income tax, and these filers earn too much for its dependent care credit, so federal savings do not feed back into their Mississippi tax. That credit is a share of the federal credit claimed, for filers with federal AGI of $50,000 or less (Miss. Code 27-7-22.49). For them, a gift that lowers federal tax can shrink both credits.
 
 **$75,000 of wages, $1,000 gift, no other deductible costs.**
 - The floor is 0.5% x $75,000 = $375, so the federal allowable gift is $625.
@@ -119,6 +121,8 @@ Each example uses a single filer with only wage income in 2026. Each gift is cas
 - 2025 HB 1 history: https://billstatus.ls.state.ms.us/2025/pdf/history/HB/HB0001.xml
 - 35 Miss. Admin. Code Pt. III (income and franchise tax), including rules 2.11.100 and 2.11.103: https://www.sos.ms.gov/adminsearch/ACCode/00000158c.pdf
 - DOR, 2025 Form 80-100 instructions: https://www.dor.ms.gov/sites/default/files/tax-forms/individual/80100251%202.pdf
+- 2023 HB 1671, as sent to the Governor, section 5, dependent care credit ("twenty-five percent (25%) of the amount of the federal income tax credit lawfully claimed"): https://billstatus.ls.state.ms.us/documents/2023/html/HB/1600-1699/HB1671SG.htm
+- Miss. Code 27-7-22.49 as reprinted in 2024 HB 1985, committee substitute: https://billstatus.ls.state.ms.us/documents/2024/html/HB/1900-1999/HB1985CS.htm
 - DOR, 2025 Form 80-108 (Schedule A): https://www.dor.ms.gov/sites/default/files/tax-forms/individual/80108258%201.pdf
 - DOR, 2025 Form 80-401 (tax credit summary): https://www.dor.ms.gov/sites/default/files/tax-forms/individual/80401258%201.pdf
 - DOR, individual form search: https://www.dor.ms.gov/forms-resources/form-search?division=individual_forms
@@ -153,4 +157,4 @@ Each example uses a single filer with only wage income in 2026. Each gift is cas
 - 2023 HB 261 history: https://billstatus.ls.state.ms.us/2023/pdf/history/HB/HB0261.xml
 - Miss. Code 27-7-207 (copy current as of January 1, 2025): https://codes.findlaw.com/ms/title-27-taxation-and-finance/ms-code-sect-27-7-207/
 
-Sources read between November 27 and November 28, 2026.
+Sources read between November 27 and November 28, 2026. 2023 HB 1671 and the reprint of 27-7-22.49 were read on December 22, 2026.

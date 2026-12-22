@@ -1,5 +1,7 @@
 # North Dakota: how 2026 state income tax treats charitable gifts
 
+This page covers gifts a filer makes with their own cash or property. Gifts sent straight from an IRA follow a separate federal rule, described in the [README](../README.md#layout).
+
 ## Summary
 
 In 2026, a gift lowers North Dakota income tax mainly by lowering federal taxable income, which is where the North Dakota computation starts. A gift lowers federal taxable income through the federal itemized deduction, now after the 0.5% floor and the 2/37 limit, or through the new federal deduction of up to $1,000 ($2,000 joint) for filers who do not itemize. North Dakota also gives its own credits for gifts to private schools and colleges, qualified endowments, planned gifts, and maternity homes, child-placing agencies and pregnancy help centers.
@@ -18,7 +20,7 @@ As a result, the charitable changes in P.L. 119-21 reach North Dakota for 2026 t
 
 The next regular session meets in 2027.
 
-North Dakota has no deduction for federal income tax. Section 57-38-30.3(1) allows only the adjustments and credits that section lists, and none covers federal income tax. The old optional method in § 57-38-29 was repealed in 2009, and the surtax in § 57-38-30.2 was repealed in 1975. The 2026 rates are 0%, 1.95% and 2.50%. In the statute's base amounts, 2.50% applies above $225,975 of taxable income for a single filer ($275,100 joint), and 0% applies up to $44,725 ($74,750 joint). The statute indexes these amounts for inflation each year (§ 57-38-30.3(1)(g)).
+North Dakota has no deduction for federal income tax. Section 57-38-30.3(1) allows only the adjustments and credits that section lists, and none covers federal income tax. The old optional method in § 57-38-29 was repealed in 2009, and the surtax in § 57-38-30.2 was repealed in 1975. The 2026 rates are 0%, 1.95% and 2.50%. The statute indexes the brackets for inflation each year (§ 57-38-30.3(1)(g)). For 2026, Form ND-1ES sets the 0% bracket at up to $49,575 of taxable income for single filers, $66,400 for heads of household and $82,800 for joint filers. The 2.50% rate applies above $250,400, $277,600 and $304,850. For married people filing separately, the amounts are $41,400 and $152,425. A gift saves no North Dakota tax for a filer whose taxable income is already in the 0% bracket.
 
 ## Itemized deductions
 
@@ -52,7 +54,7 @@ The limit reaches North Dakota for the same reason. It reduces federal itemized 
 North Dakota has no state deduction for gifts. Gifts lower the state starting point only through federal taxable income, as described above. These credits apply to individuals' gifts in 2026:
 
 - **Nonprofit private school and college contribution credits** (Schedule ND-1PSC). Gives 50% of gifts in each of three categories: North Dakota nonprofit private colleges or the North Dakota Independent College Fund, North Dakota nonprofit private high schools (grades 9 to 12), and North Dakota nonprofit private primary schools (grades K to 8). The gift must qualify as a charitable contribution under section 170. Cap: in each category, the smaller of 50% of North Dakota tax or $2,500. The credit is nonrefundable, and excess credit "is not allowed in any other tax year". A gift made by the return's due date, including extensions, may be treated as made in the prior year. No addback applies, so a gift deducted federally also earns the credit. Statute: N.D.C.C. § 57-38-01.7(1) to (3) and (6). The individual credit list in § 57-38-30.3(7)(n) describes this credit as one for passthrough entity contributions. Sections 57-38-01.7(1) to (3) themselves name the individual income tax, and the Tax Commissioner's schedule applies the credit to gifts individuals make directly.
-- **Qualified endowment fund credit** (Schedule ND-1QEC). Gives 40% of outright gifts to a qualified endowment fund. The gifts to one endowment must total $5,000 or more in the year. Cap: eligible gifts of $25,000 ($50,000 joint) on the schedule, a credit of $10,000 ($20,000 joint), and the filer's tax liability. Unused credit carries forward for up to three years. The gift is added back to North Dakota taxable income to the extent it reduced federal taxable income, up to the credit-eligible amount. A transfer from an IRA to an endowment under section 408(d)(8) also earns the credit and is added back, even for a standard-deduction filer. Statute: N.D.C.C. § 57-38-01.21(2)(b), (6) and (7), and § 57-38-30.3(2)(j). The Tax Commissioner's web page for this credit gives only the $10,000 figure.
+- **Qualified endowment fund credit** (Schedule ND-1QEC). Gives 40% of outright gifts to a qualified endowment fund. The gifts to one endowment must total $5,000 or more in the year. Cap: eligible gifts of $25,000 ($50,000 joint) on the schedule, a credit of $10,000 ($20,000 joint), and the filer's tax liability. Unused credit carries forward for up to three years. The gift is added back to North Dakota taxable income to the extent it reduced federal taxable income, up to the credit-eligible amount. The 2025 schedule also gives the credit for a transfer from an IRA under section 408(d)(8) and adds the transfer back, even for a standard-deduction filer. In most cases, though, a gift cannot both earn this credit and stay out of federal adjusted gross income. The exclusion requires the whole gift to be deductible (26 U.S.C. 408(d)(8)(C)), and a state credit worth more than 15% of a gift reduces the deduction (26 CFR 1.170A-1(h)(3)). For a single filer, the $10,000 cap holds the credit to 15% only on gifts of about $66,667 or more. Statute: N.D.C.C. § 57-38-01.21(2)(b), (6) and (7), and § 57-38-30.3(2)(j). The Tax Commissioner's web page for this credit gives only the $10,000 figure.
 - **Planned gift credit** (Schedule ND-1PG). Gives 40% of the present value of the charitable part of a planned gift to a qualified North Dakota nonprofit organization or qualified endowment. Planned gifts include charitable remainder unitrusts and annuity trusts, pooled income funds, charitable lead unitrusts and annuity trusts, charitable gift annuities, deferred gift annuities, life estates and paid-up life insurance. Cap: eligible gifts of $25,000 ($50,000 joint) on the schedule, a credit of $10,000 ($20,000 joint), and the filer's tax liability. Unused credit carries forward for up to three years. The same addback applies. A gift that earns this credit or the endowment credit may not earn another North Dakota credit. Statute: N.D.C.C. § 57-38-01.21(2)(a), (6), (7) and (9), and § 57-38-30.3(2)(j).
 - **Maternity home, child-placing agency and pregnancy help center credit** (Schedule MCP). Gives 100% of gifts to a maternity home, a child-placing agency or a pregnancy help center. Cap: the smaller of 50% of tax before credits or $2,500. The credit cannot be carried back or forward. No addback applies. The statute defines a maternity home as a nonprofit facility. The Tax Commissioner's schedule describes a nonprofit maternity home located in North Dakota, a child placing agency licensed by North Dakota Health and Human Services, and a pregnancy help center recognized by that department. Statute: N.D.C.C. § 57-38-01.39.
 
@@ -91,15 +93,14 @@ A joint filer with $150,000 of income and a $2,000 gift works the same way. Fede
 - The filer is in the 2.50% bracket.
 - North Dakota tax saved by the extra $10,000: $9,459.46 × 2.50% = $236.49. In 2025, with no floor and no section 68 limit, it saved $250.00.
 
-The brackets above use the statute's base amounts, since the 2026 indexed amounts were not checked. The smallest margin belongs to the $75,000 single filer, whose income after the gift sits about 29% above the top of the base 0% bracket. Indexing would have to raise that edge by more than 29% to change any saving shown here.
+The brackets above are the 2026 amounts on Form ND-1ES. Every household here has taxable income above the 0% bracket with and without its gift.
 
 ## Not confirmed
 
 1. **The endowment and planned gift addback in 2026.** The 2026 Schedules ND-1QEC and ND-1PG and the 2026 Contribution Adjustment Worksheet were not posted as of November 28, 2026. The 2025 worksheet tells standard-deduction filers to skip the addback (except for IRA gifts). In 2026, a non-itemizer's cash gift to an endowment can lower federal taxable income through section 170(p), which the statute would add back to the extent it reduced federal taxable income. How the 2026 forms will handle that gift, or the part of an itemized gift cut by the 0.5% floor or section 68, is not confirmed.
 2. **2026 instructions on the three federal changes.** The Tax Commissioner had not posted 2026 individual return forms or instructions as of November 28, 2026. The 2025 booklet's statement on federal changes does not name section 170(p), the 0.5% floor or section 68. The treatment on this page rests on the statute and that general statement.
 3. **Proposals for the 2027 session.** The legislature's page of agency prefiled bills returned an access-denied message, so whether the Tax Commissioner has proposed any change to these rules is not confirmed.
-4. **Indexed 2026 bracket amounts.** The 2026 inflation-indexed bracket amounts under § 57-38-30.3(1)(g) were not checked against a primary source. This page gives the statute's base amounts.
-5. **Maternity homes outside North Dakota.** The statute defines a maternity home only as a nonprofit facility, while the Tax Commissioner's schedule describes one located in North Dakota. No source read here reconciles the two, so whether a gift to a maternity home outside the state qualifies is not confirmed.
+4. **Maternity homes outside North Dakota.** The statute defines a maternity home only as a nonprofit facility, while the Tax Commissioner's schedule describes one located in North Dakota. No source read here reconciles the two, so whether a gift to a maternity home outside the state qualifies is not confirmed.
 
 ## Sources
 
@@ -111,6 +112,7 @@ The brackets above use the statute's base amounts, since the 2026 indexed amount
 - Schedule ND-1QEC (qualified endowment credit), 2025: https://www.tax.nd.gov/sites/www/files/documents/forms/individual/2025-iit/28708-schedule-nd-1qec-2025.pdf
 - Schedule ND-1PSC (nonprofit private school credits), 2025: https://www.tax.nd.gov/sites/www/files/documents/forms/individual/2025-iit/28741-schedule-nd-1psc-2025.pdf ("is not allowed in any other tax year")
 - Schedule MCP (maternity home, child-placing agency and pregnancy help center credit), 2025: https://www.tax.nd.gov/sites/www/files/documents/forms/individual/2025-iit/28748-schedule-mcp-2025.pdf ("a nonprofit maternity home located in North Dakota")
+- Office of State Tax Commissioner, 2026 Form ND-1ES, page 2, 2026 tax rate schedules: https://www.tax.nd.gov/sites/www/files/documents/forms/individual/2025-iit/28709-form-nd-1es-2026.pdf
 - Office of State Tax Commissioner, income tax exemptions and credits: https://www.tax.nd.gov/income-tax-exemptions-credits ("Corporate Income Tax filers only")
 - Office of State Tax Commissioner, rural leadership North Dakota program contributions credit: https://www.tax.nd.gov/rural-leadership-north-dakota-program-contributions-tax-credit
 - Office of State Tax Commissioner, endowment fund contribution credit: https://www.tax.nd.gov/endowment-fund-contribution-tax-credit
@@ -126,8 +128,10 @@ The brackets above use the statute's base amounts, since the 2026 indexed amount
 - 70th Legislative Assembly, 2027 regular session: https://ndlegis.gov/assembly/70-2027/regular
 - North Dakota Legislative Council, agency prefile documents (access denied when read): https://ndlegis.gov/agency-prefile-documents
 - 26 U.S.C. 170, charitable contributions: https://www.law.cornell.edu/uscode/text/26/170
+- 26 U.S.C. 408(d)(8), gifts made straight from an IRA: https://www.law.cornell.edu/uscode/text/26/408
+- 26 CFR 1.170A-1(h)(3), state credits and the federal deduction: https://www.law.cornell.edu/cfr/text/26/1.170A-1
 - 26 U.S.C. 68, overall limitation on itemized deductions: https://www.law.cornell.edu/uscode/text/26/68
 - 26 U.S.C. 164, limit on the state and local tax deduction: https://www.law.cornell.edu/uscode/text/26/164
 - IRS Rev. Proc. 2025-32, 2026 inflation adjustments: https://www.irs.gov/pub/irs-drop/rp-25-32.pdf
 
-Sources read between November 27 and November 28, 2026.
+Sources read between November 27 and November 28, 2026. The 2026 Form ND-1ES, 26 U.S.C. 408(d)(8) and 26 CFR 1.170A-1(h)(3) were read on December 22, 2026.

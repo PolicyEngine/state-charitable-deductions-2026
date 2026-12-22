@@ -1,5 +1,7 @@
 # Missouri: how 2026 state income tax treats charitable gifts
 
+This page covers gifts a filer makes with their own cash or property. Gifts sent straight from an IRA follow a separate federal rule, described in the [README](../README.md#layout).
+
 ## Summary
 
 In 2026, a gift lowers Missouri income tax mainly through the Missouri itemized deduction. That deduction starts from the federal itemized total, so it carries the federal 0.5% floor and the 2/37 limit, and only filers who itemize on their federal return can claim it. The federal $1,000/$2,000 deduction for non-itemizers does not enter the Missouri return, though by cutting federal tax it can slightly raise Missouri tax for some filers. Missouri also offers more than 15 credits for gifts to listed organizations or state funds, each with its own caps. Their top rates for cash gifts range from 50% to 100%. Two credits give 30% for gifts of property or artifacts.

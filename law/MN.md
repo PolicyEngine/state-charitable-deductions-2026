@@ -1,5 +1,7 @@
 # Minnesota: how 2026 state income tax treats charitable gifts
 
+This page covers gifts a filer makes with their own cash or property. Gifts sent straight from an IRA follow a separate federal rule, described in the [README](../README.md#layout).
+
 ## Summary
 
 Minnesota starts from federal adjusted gross income (AGI) and builds its own itemized deductions, so a gift lowers Minnesota tax only through state rules. For 2026, Minnesota lets itemizers deduct gifts above 1 percent of their contribution base, in place of the federal 0.5 percent floor, and gives filers who do not itemize a subtraction of half of their gifts above that 1 percent floor plus $500. The federal deduction of up to $1,000 ($2,000 joint) for non-itemizers and the federal 2/37 limit do not reach Minnesota; instead, Minnesota applies its own limit on itemized deductions at high incomes, and a separate 85 percent credit covers contributions to a state housing account.

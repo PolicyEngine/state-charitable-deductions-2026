@@ -1,5 +1,7 @@
 # Oklahoma: how 2026 state income tax treats charitable gifts
 
+This page covers gifts a filer makes with their own cash or property. Gifts sent straight from an IRA follow a separate federal rule, described in the [README](../README.md#layout).
+
 ## Summary
 
 In 2026, a gift lowers Oklahoma income tax through the Oklahoma itemized deduction, open only to filers who itemize federally, and through five state credits for gifts to certain kinds of organizations. That deduction starts from the federal Schedule A, so the new 0.5% floor carries in, and so does the 2/37 limit unless the state's $17,000 cap on itemized deductions binds. The federal $1,000/$2,000 deduction for non-itemizers does not reach Oklahoma.

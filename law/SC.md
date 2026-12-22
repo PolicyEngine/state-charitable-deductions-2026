@@ -1,5 +1,7 @@
 # South Carolina: charitable gifts and 2026 state income tax
 
+This page covers gifts a filer makes with their own cash or property. Gifts sent straight from an IRA follow a separate federal rule, described in the [README](../README.md#layout).
+
 ## Summary
 
 South Carolina taxes 2026 income at 1.99% of taxable income under $30,000 and, at $30,000 or more, 5.21% of taxable income minus $966. From 2026, South Carolina taxable income starts from federal adjusted gross income (AGI) less a new deduction that depends only on filing status and income, and the state allows no itemized deductions, so a cash gift to an ordinary charity does not lower South Carolina income tax. Gifts to a few designated funds and organizations can instead earn a nonrefundable South Carolina credit, within caps.
@@ -39,7 +41,7 @@ DOR's October 2026 legislative update lists May 30, 2026, as the effective date 
 
 **Federal itemizing required.** Not applicable. Whether a filer itemizes on the federal return has no effect on the 2026 South Carolina return.
 
-**Before 2026.** Through 2025, South Carolina started from federal taxable income. A federal itemizer's charitable deduction therefore flowed into the state return. South Carolina added back the state and local income taxes deducted federally (section 12-6-1130(2)).
+**Before 2026.** Through 2025, South Carolina started from federal taxable income. A federal itemizer's charitable deduction therefore flowed into the state return. South Carolina added back the state and local income taxes deducted federally, or the general sales taxes a filer deducted instead, up to the amount by which itemized deductions exceed the standard deduction (section 12-6-1130(2)). For 2025, DOR's worksheet adds back the smallest of three amounts: that excess, the income or sales tax on federal Schedule A, and the federal cap on state and local taxes less property taxes, or zero if property taxes exceed the cap. While the excess is the smallest, each extra dollar of gifts raises the add-back by a dollar and saves no South Carolina tax. DOR's worksheet sets the standard deduction at zero for married people filing separately, so their add-back does not grow with their gifts. For 2025, filers must also adjust for provisions of P.L. 119-21 that South Carolina has not adopted (Information Letter #26-4). Those include the larger standard deduction ($750 more for a single filer) and the $40,000 cap on state and local tax deductions, up from $10,000. DOR has not published the calculation for the cap. Because state income or sales tax is already added back, this page reads the cap as mattering only for property tax above $10,000 ($5,000 for married people filing separately).
 
 ## The three federal changes for 2026
 
@@ -80,7 +82,7 @@ These examples use cash gifts to ordinary charities that do not earn a South Car
 
 **Single filer, $200,000 income, itemizes, $1,000 or $10,000 gift.** The filer has $20,000 of mortgage interest and $8,000 of real estate tax, so itemizes federally.
 
-- In 2025, the gift lowers federal taxable income dollar for dollar, and South Carolina taxable income sits in the 6% bracket. South Carolina's add-back of state income taxes does not change with the gift. A $1,000 gift saves $1,000 × 6% = $60, and a $10,000 gift saves $10,000 × 6% = $600.
+- In 2025, the gift lowers federal taxable income dollar for dollar, and South Carolina taxable income sits in the 6% bracket. Itemized deductions exceed the standard deduction by more than the state income tax deducted, so the add-back of state income taxes does not change with the gift. State income tax is already added back and the $8,000 of property tax is under the earlier $10,000 cap, so on this page's reading nothing else is added back. Any further add-back would not change with the gift. A $1,000 gift saves $1,000 × 6% = $60, and a $10,000 gift saves $10,000 × 6% = $600.
 - In 2026, the SCIAD is $0 because AGI exceeds $95,000. South Carolina taxable income is federal AGI of $200,000, and the tax is 5.21% × $200,000 − $966 = $9,454, with or without the gift. The saving is $0 for either gift. The federal 0.5% floor and itemized deduction have no effect on the state return.
 
 **Single filer, $1,000,000 income, itemizes, gift raised from $100,000 to $110,000.**
@@ -115,6 +117,7 @@ These examples use cash gifts to ordinary charities that do not earn a South Car
 - South Carolina DOR, Pregnancy Resource Tax Credit: https://dor.sc.gov/tax-credits/pregnancy-resource-tax-credit
 - South Carolina DOR, Exceptional SC (ECENC) program credits: https://dor.sc.gov/tax-credits/ecenc-program-credits ("dollar-for-dollar tax credit")
 - South Carolina DOR, 2025 SC1040: https://dor.sc.gov/sites/dor/files/forms/SC1040_2025.pdf ("Enter federal taxable income from your federal form")
+- South Carolina DOR, 2025 SC1040 instructions, state tax addback worksheet: https://dor.sc.gov/sites/dor/files/forms/SC1040Instr_2025.pdf ("Worksheet for state tax addback")
 - South Carolina DOR, 2026 SC1040ES estimated tax form (Rev. 10/13/25): https://dor.sc.gov/sites/dor/files/forms/SC1040ES_2026.pdf
 
-Sources read between November 27 and November 28, 2026.
+Sources read between November 27 and November 28, 2026. The 2025 SC1040 instructions were read on December 22, 2026.

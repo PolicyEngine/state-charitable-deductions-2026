@@ -1,5 +1,7 @@
 # Illinois: charitable gifts and the 2026 income tax
 
+This page covers gifts a filer makes with their own cash or property. Gifts sent straight from an IRA follow a separate federal rule, described in the [README](../README.md#layout).
+
 ## Summary
 
 A cash gift to a charity does not by itself lower Illinois income tax in 2026. Illinois taxes federal adjusted gross income (AGI) at a flat 4.95%, less a personal exemption, and allows no itemized, standard or general charitable deduction, so none of the 2026 federal charitable changes reach it. Two state credits can lower the tax for specific gifts: the Illinois Gives credit, 25% of an approved endowment gift to a qualified community foundation, and a 50% credit for certified affordable-housing donations. A separate subtraction covers contributions to job training projects set up under the Tax Increment Allocation Redevelopment Act.
@@ -21,7 +23,7 @@ Neither act changes how Illinois treats Code section 170 or section 68. P.A. 104
 
 ## Itemized deductions
 
-Illinois allows no itemized deductions and no standard deduction. Net income equals base income allocable to Illinois "less the standard exemption" and the net loss deduction (35 ILCS 5/202). Whether a filer itemizes on the federal return does not matter for Illinois.
+Illinois allows no itemized deductions and no standard deduction. Net income equals base income allocable to Illinois "less the standard exemption" and the net loss deduction (35 ILCS 5/202). Whether a filer itemizes on the federal return matters for Illinois in only one rare case: Illinois subtracts a federal itemized deduction for repaying income held under a claim of right (35 ILCS 5/203(a)(2)(P)).
 
 The exemption is $2,925 per person for 2026, according to the Department of Revenue. Illinois denies it when federal AGI exceeds $250,000, or $500,000 on a joint return (35 ILCS 5/204(g)). A cash gift to a charity does not change federal AGI, so it does not change whether the exemption applies.
 

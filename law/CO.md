@@ -1,5 +1,7 @@
 # Colorado: how 2026 state income tax treats charitable gifts
 
+This page covers gifts a filer makes with their own cash or property. Gifts sent straight from an IRA follow a separate federal rule, described in the [README](../README.md#layout).
+
 ## Summary
 
 Colorado taxes federal taxable income at a flat rate, so a gift that lowers federal taxable income also lowers Colorado taxable income, and the 2026 federal charitable changes carry into the state base. Filers who take the federal standard deduction also get a state subtraction for gifts above $500, figured after the new 0.5 percent floor, on top of the new federal deduction of up to $1,000 ($2,000 on a joint return). For filers with federal adjusted gross income (AGI) of $300,000 or more, a new 2026 addback caps the itemized or standard deduction at $1,000 ($2,000 joint), so an added itemized gift no longer lowers Colorado tax once itemized deductions pass that cap; separate state credits cover gifts for child care, homelessness programs, enterprise zones and conservation easements.
@@ -32,7 +34,7 @@ This deduction reaches Colorado. Section 63(b)(4) subtracts it in figuring feder
 
 ### 0.5 percent floor (26 U.S.C. 170(b)(1)(I))
 
-The floor reaches Colorado in two ways. For federal itemizers, the federal charitable deduction after the floor flows into federal taxable income, and no state addback restores the amount the floor removes. For the state charitable subtraction, DOR applies the floor for 2026 and later before the $500 threshold. In DOR's example, a filer with AGI of $500,000 and $12,500 of net gifts loses a $2,500 floor, leaving $10,000, and then subtracts $9,500 after the $500 threshold. For federal itemizers with AGI of $300,000 or more, the (3)(p.7) addback already adds back every itemized dollar above $1,000 ($2,000 joint), so the floor does not change their Colorado tax unless it brings their itemized deductions below that amount.
+The floor reaches Colorado in two ways. For federal itemizers, the federal charitable deduction after the floor flows into federal taxable income, and no state addback restores the amount the floor removes. For the state charitable subtraction, DOR applies the floor for 2026 and later before the $500 threshold. In DOR's example, a filer with AGI of $500,000 and $12,500 of net gifts loses a $2,500 floor, leaving $10,000, and then subtracts $9,500 after the $500 threshold. For federal itemizers with AGI of $300,000 or more, the (3)(p.7) addback already adds back every itemized dollar above $1,000 ($2,000 joint), so the floor does not change their Colorado taxable income unless it brings their itemized deductions below that amount.
 
 ### 2/37 limit on itemized deductions (26 U.S.C. 68)
 

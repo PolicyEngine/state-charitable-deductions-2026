@@ -1,5 +1,7 @@
 # States with no wage income tax: charitable gifts and 2026 state taxes
 
+This page covers gifts a filer makes with their own cash or property. Gifts sent straight from an IRA follow a separate federal rule, described in the [README](../README.md#layout).
+
 This page covers Alaska, Florida, Nevada, New Hampshire, South Dakota, Tennessee, Texas, Washington and Wyoming.
 
 ## Summary

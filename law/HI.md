@@ -1,5 +1,7 @@
 # Hawaii: charitable gifts and state income tax in 2026
 
+This page covers gifts a filer makes with their own cash or property. Gifts sent straight from an IRA follow a separate federal rule, described in the [README](../README.md#layout).
+
 ## Summary
 
 For 2026, Hawaii conforms to the Internal Revenue Code as amended through December 31, 2025. It therefore adopts the new federal deduction of up to $1,000 ($2,000 for joint filers) for cash gifts by people who do not itemize, and the new 0.5% floor on itemized gifts. Filers may itemize on the Hawaii return whether or not they itemize federally. Hawaii keeps its own overall limit on itemized deductions in place of the federal 2/37 limit. Hawaii has no credit or deduction of its own for cash gifts.

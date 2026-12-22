@@ -1,5 +1,7 @@
 # Kansas: how 2026 state income tax treats charitable gifts
 
+This page covers gifts a filer makes with their own cash or property. Gifts sent straight from an IRA follow a separate federal rule, described in the [README](../README.md#layout).
+
 ## Summary
 
 In 2026, a gift lowers Kansas income tax mainly through the Kansas itemized deduction. That deduction allows 100% of gifts that qualify under federal section 170, which by statute now brings in the new 0.5% floor, and a filer may itemize for Kansas without itemizing federally. Kansas also gives credits worth up to 50% to 75% of gifts to certain listed organizations, and a gift that earns a Kansas credit generally cannot also be deducted.
@@ -35,7 +37,7 @@ Federal itemizing is not required. Since tax year 2021, a filer may itemize for 
 
 A filer itemizes when the itemized total exceeds the Kansas standard deduction. For 2024 and later, that deduction is $3,605 for single filers, $8,240 for married couples filing jointly and $6,180 for heads of household, plus additional amounts. It has no charitable add-on.
 
-KDOR's 2025 Schedule A reports cash gifts, noncash gifts and carryovers under "Gifts to Charity (I.R.C. § 170)". The instructions tell filers to enter cash gifts "unless a limit on deducting gifts applies to you". That means the federal section 170 limits apply on the Kansas schedule.
+KDOR's 2026 Schedule A, like the 2025 one, reports cash gifts, noncash gifts and carryovers under "Gifts to Charity (I.R.C. § 170)". The instructions tell filers to enter cash gifts "unless a limit on deducting gifts applies to you". That means the federal section 170 limits apply on the Kansas schedule.
 
 The value of a deduction depends on the Kansas rate. For 2026, Kansas taxes income at 5.2% and 5.58%. The 5.58% rate applies above $23,000 of taxable income ($46,000 for joint filers). KDOR Notice 25-06 confirms there will be "no rate reduction for tax year 2026" under the state's revenue trigger. Kansas has no deduction for federal income tax, no surtax on individuals and no phaseout of itemized deductions.
 
@@ -51,7 +53,7 @@ One case remains open. Some filers take the federal standard deduction but itemi
 
 By statute, the floor carries into the Kansas itemized deduction. The floor sits inside section 170. Kansas allows gifts to the extent they are allowable under section 170, and it follows the Code as in effect for the taxable year. KDOR already applies the section 170 limits and carryover rules on the Kansas schedule. KDOR does not apply the federal cap on state and local tax deductions, which sits outside section 164(a), the provision Kansas cites. The charity reference, by contrast, cites section 170 as a whole, and the new floor sits inside it.
 
-KDOR had not posted its 2026 forms or instructions as of November 28, 2026. No KDOR notice addresses the federal charitable changes. How KDOR will show the floor on the 2026 Kansas Schedule A, and which AGI it will use as the contribution base, is not confirmed.
+KDOR's 2026 booklet and Schedule A do not mention the floor, and the schedule has no line for it. The booklet says Kansas allows 100% of the gifts "that qualify as deductions in section 170" and sends filers to IRS Publication 526 for the limits. No KDOR notice addresses the federal charitable changes. Whether KDOR expects filers to apply the floor, and to which AGI, is not confirmed.
 
 ### The 2/37 limit (section 68)
 
@@ -113,7 +115,7 @@ The same holds under the open reading that would cap the charity amount at $1,00
 
 ## Not confirmed
 
-1. **The floor on the 2026 Kansas forms.** The statute brings the 0.5% floor into the Kansas charity amount. KDOR had not posted its 2026 forms or instructions as of November 28, 2026, so its application of the floor is not confirmed.
+1. **The floor on the 2026 Kansas forms.** The statute brings the 0.5% floor into the Kansas charity amount. KDOR's 2026 booklet and Schedule A do not mention it, so its application of the floor is not confirmed.
 2. **The floor's contribution base.** KDOR has not said whether it will measure the 0.5% floor against federal AGI or Kansas AGI. The two are equal for households with no Kansas modifications.
 3. **Section 170(p) for Kansas itemizers who take the federal standard deduction.** A literal reading could cap their Kansas charity amount at $1,000 ($2,000 joint). KDOR has published no guidance, so this is not confirmed either way.
 4. **The regional foundation credit in 2026.** K.S.A. 74-50,154 remains in force; a 2026 repeal bill (HB 2757) died. Its total credit limits run only through fiscal year 2012, and KDOR lists no schedule for it, so 2026 availability is not confirmed.
@@ -132,7 +134,8 @@ The same holds under the open reading that would cap the charity amount at $1,00
 - KDOR 2025 Kansas individual income tax booklet (IP25), including Schedule A instructions and the credit list: https://www.ksrevenue.gov/pdf/ip25.pdf ("unless a limit on deducting gifts applies to you")
 - KDOR 2025 Schedule A, Kansas itemized deductions: https://www.ksrevenue.gov/pdf/scha25.pdf ("Gifts to Charity (I.R.C. § 170)")
 - KDOR 2016 Kansas individual income tax booklet (IP16): https://www.ksrevenue.gov/pdf/ip16.pdf
-- KDOR 2026 booklet address, not yet posted as of November 28, 2026: https://www.ksrevenue.gov/pdf/ip26.pdf
+- KDOR 2026 Kansas individual income tax booklet (IP26), including Schedule A instructions: https://www.ksrevenue.gov/pdf/ip26.pdf ("that qualify as deductions in section 170")
+- KDOR 2026 Schedule A, Kansas itemized deductions: https://www.ksrevenue.gov/pdf/scha26.pdf
 - KDOR tax notices, current and prior: https://www.ksrevenue.gov/prnewtaxnotices.html and https://www.ksrevenue.gov/prpriortaxnotices.html
 - Kansas Legislative Research Department and Division of the Budget, revenue estimates memo (November 21, 2025): https://klrd.gov/wp-content/uploads/2025/11/memo_lccgov_klrddob_november25_cre_long_memo.pdf
 - 26 U.S.C. 170: https://www.law.cornell.edu/uscode/text/26/170
@@ -160,4 +163,4 @@ The same holds under the open reading that would cap the charity amount at $1,00
 - HB 2757 (2026) history: https://www.kslegislature.gov/b2025_26/bills/HB2757/history/
 - HB 2208 (2026) history: https://www.kslegislature.gov/b2025_26/bills/HB2208/history/
 
-Sources read between November 27 and November 28, 2026.
+Sources read between November 27 and November 28, 2026. The 2026 booklet and Schedule A were read on December 22, 2026.

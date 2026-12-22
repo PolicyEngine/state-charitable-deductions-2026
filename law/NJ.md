@@ -1,5 +1,7 @@
 # New Jersey: charitable gifts and the 2026 income tax
 
+This page covers gifts a filer makes with their own cash or property. Gifts sent straight from an IRA follow a separate federal rule, described in the [README](../README.md#layout).
+
 ## Summary
 
 New Jersey's gross income tax applies to the state's own list of income categories, not to federal adjusted gross income (AGI), and it allows no itemized, standard or charitable deduction. An ordinary cash gift therefore does not lower New Jersey income tax in 2026, and none of the three 2026 federal charitable changes enters New Jersey income or taxable income for a cash gift. Two narrow state provisions can apply: a deduction for donating an interest in New Jersey land for conservation, which equals the federal deduction allowed, and a credit of up to 100% for cash that a business owner gives to an approved neighborhood revitalization project.
@@ -19,7 +21,7 @@ New Jersey allows no itemized deductions and no standard deduction. N.J.S.A. 54A
 
 None of these deductions covers a cash gift. Federal itemizing does not change New Jersey tax, except through the conservation deduction described below and the dependent care credit described in the summary. Some of the state's own deductions have income limits: the NJBEST, NJCLASS and tuition deductions apply only at gross income of $200,000 or less. None of these concerns gifts.
 
-New Jersey allows no deduction for federal income tax. N.J.S.A. 54A:5-1(b) computes business net profits without deducting taxes based on income, and the deduction list includes none for federal tax. The federal tax saved on a gift therefore reaches New Jersey tax only through the dependent care credit described in the summary.
+New Jersey allows no deduction for federal income tax. N.J.S.A. 54A:5-1(b) computes business net profits without deducting taxes based on income, and the deduction list includes none for federal tax. The federal tax saved on a gift can still reach New Jersey tax through the dependent care credit described in the summary.
 
 ## The three federal changes for 2026
 

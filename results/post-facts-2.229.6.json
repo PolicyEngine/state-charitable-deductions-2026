@@ -5226,7 +5226,7 @@
     "standard_filers": "Nothing",
     "starts_from": "Federal AGI",
     "top_income_limit": "Federal 2/37 limit + own limit",
-    "unsettled": "Indexed 2026 phase-out thresholds for itemized deductions"
+    "unsettled": null
    },
    "next_dollar_federal_cents": 10.176,
    "next_dollar_federal_share_positive": 0.6366,

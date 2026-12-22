@@ -1,8 +1,10 @@
 # Michigan: charitable gifts and the 2026 income tax
 
+This page covers gifts a filer makes with their own cash or property. Gifts sent straight from an IRA follow a separate federal rule, described in the [README](../README.md#layout).
+
 ## Summary
 
-A cash gift to an ordinary charity does not lower Michigan income tax in 2026. Michigan taxes federal adjusted gross income (AGI), with state additions and subtractions, less a personal exemption, at a flat 4.25%. It allows no itemized deductions and no credits for charitable gifts, so none of the 2026 federal charitable changes reach it. MCL 206.30 contains one exception: Michigan subtracts a gift to the Michigan Education Trust's advance tuition payment fund from income. For a filer with enough taxable income, that lowers state tax by 4.25% of the gift.
+A cash gift to an ordinary charity does not by itself lower Michigan income tax in 2026. Michigan taxes federal adjusted gross income (AGI), with state additions and subtractions, less a personal exemption, at a flat 4.25%. It allows no itemized deductions and no credits for charitable gifts, so none of the 2026 federal charitable changes reach it. MCL 206.30 contains one exception: Michigan subtracts a gift to the Michigan Education Trust's advance tuition payment fund from income. For a filer with enough taxable income, that lowers state tax by 4.25% of the gift.
 
 ## Starting point and federal conformity
 
@@ -18,9 +20,9 @@ The P.L. 119-21 charitable changes therefore do not reach Michigan for 2026. Und
 
 ## Itemized deductions
 
-Michigan allows no itemized deductions. MCL 206.30 contains no itemized deduction and does not refer to Code section 170. Michigan instead subtracts a personal exemption for each taxpayer and dependent: $3,700 in the statute, adjusted each year for inflation, plus $600, rounded to the nearest $100 (MCL 206.30(2) and (7)). Michigan's treatment of a charitable gift does not depend on whether the filer itemizes on the federal return.
+Michigan allows no itemized deductions. MCL 206.30 contains no itemized deduction and does not refer to Code section 170. Michigan instead subtracts a personal exemption for each taxpayer and dependent: $3,700 in the statute, adjusted each year for inflation, plus $600, rounded to the nearest $100 (MCL 206.30(2) and (7)). Apart from the wagering loss subtraction below, whether a filer itemizes on the federal return does not affect Michigan tax on a charitable gift.
 
-Michigan does pick some federal deductions taken below AGI by name, such as wagering losses under section 165(d) and the tips and overtime deductions. Charitable gifts are not among them. The only charitable item in MCL 206.30 is the subtraction for gifts to the Michigan Education Trust fund described below.
+Michigan does pick some federal deductions taken below AGI by name, such as wagering losses under section 165(d) and the tips and overtime deductions. Charitable gifts are not among them. A casual gambler can subtract wagering losses only after itemizing them on the federal return (MCL 206.30(1)(bb)), so a gift that makes such a filer itemize can lower Michigan tax. The only charitable item in MCL 206.30 is the subtraction for gifts to the Michigan Education Trust fund described below.
 
 Michigan allows no deduction for federal income tax. MCL 206.30(1)(b) adds back income taxes to the extent they were deducted in arriving at AGI. A lower federal tax bill from a gift therefore has no effect on Michigan tax.
 
@@ -87,6 +89,7 @@ By contrast, a $1,000 gift to the Michigan Education Trust's advance tuition pay
 - MCL 206.278, qualified business investment credit: https://legislature.mi.gov/Laws/MCL?objectName=mcl-206-278
 - MCL 206.279, paid organ donation leave credit: https://legislature.mi.gov/Laws/MCL?objectName=mcl-206-279
 - MCL 206.281, housing opportunity credit: https://legislature.mi.gov/Laws/MCL?objectName=mcl-206-281
+- Department of Treasury, notice on wagering losses for casual gamblers, January 13, 2022: https://www.michigan.gov/treasury/reference/taxpayer-notices/2022/01/13/new-tax-treatment-of-wagering-losses-for-casual-gamblers-under-the-michigan-income-tax-act
 - Michigan Constitution, art. IX, sec. 7 ("No income tax graduated as to rate or base shall be imposed"): https://legislature.mi.gov/Laws/MCL?objectName=mcl-Article-IX-7
 - 2025 PA 24: https://legislature.mi.gov/documents/2025-2026/publicact/htm/2025-PA-0024.htm
 - HB 4961 of 2025 (2025 PA 24), bill history: https://legislature.mi.gov/Bills/Bill?ObjectName=2025-HB-4961
@@ -112,4 +115,4 @@ By contrast, a $1,000 gift to the Michigan Education Trust's advance tuition pay
 - HB 5440 of 2025, bill history: https://legislature.mi.gov/Bills/Bill?ObjectName=2025-HB-5440
 - P.L. 119-21: https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm
 
-Sources read between November 27 and November 28, 2026.
+Sources read between November 27 and November 28, 2026. The wagering loss notice was read, and MCL 206.30 read again, on December 22, 2026.

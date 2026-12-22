@@ -1,5 +1,7 @@
 # Massachusetts: charitable gifts and the 2026 income tax
 
+This page covers gifts a filer makes with their own cash or property. Gifts sent straight from an IRA follow a separate federal rule, described in the [README](../README.md#layout).
+
 ## Summary
 
 A cash gift to a charity lowers Massachusetts income tax in 2026 through a state charitable deduction that any filer can take, whether or not they itemize on the federal return. The deduction follows federal section 170 as it stood on January 1, 2024, so the 2026 federal non-itemizer cap and 0.5% floor do not apply to it. A DOR rule keeps the federal section 68 limit, including the new 2/37 limit, off it. The deduction reduces Part B income, which includes wages and which Massachusetts taxes at 5.0%. Massachusetts also gives a refundable credit of 50% for cash gifts of at least $1,000 to community partners that hold a state credit allocation, and credits for donations of conservation land and of farm food.

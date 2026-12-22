@@ -1,5 +1,7 @@
 # Alabama: charitable gifts and 2026 state income tax
 
+This page covers gifts a filer makes with their own cash or property. Gifts sent straight from an IRA follow a separate federal rule, described in the [README](../README.md#layout).
+
 ## Summary
 
 In 2026, Alabama allows a charitable deduction only to filers who itemize on the Alabama return, whether or not they itemize federally. The deduction follows 26 U.S.C. 170, including the new 0.5% floor measured on Alabama adjusted gross income, but a gift that cuts federal tax also shrinks Alabama's deduction for federal income tax. State credits cover gifts to scholarship granting organizations, rural hospitals, approved economic development organizations and a dual enrollment program.

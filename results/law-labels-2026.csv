@@ -18,7 +18,7 @@ IA,Federal taxable income,"Federal $1,000/$2,000 deduction","Deduction, 0.5% flo
 KS,Federal AGI,Can itemize on state return,"Deduction, 0.5% floor",None,,Possible cap for federal standard filers who itemize in Kansas
 KY,Federal AGI,Can itemize on state return,"Deduction, 0.5% floor",Federal 2/37 limit,,Treatment of federal standard filers who itemize in Kentucky
 LA,Federal AGI,Nothing,No deduction,None,,
-ME,Federal AGI,Nothing,"Deduction, 0.5% floor",Federal 2/37 limit + own limit,,Indexed 2026 phase-out thresholds for itemized deductions
+ME,Federal AGI,Nothing,"Deduction, 0.5% floor",Federal 2/37 limit + own limit,,
 MD,Federal AGI,Nothing,"Deduction, 0.5% floor",Federal 2/37 limit + own limit,,
 MA,Own base,Own deduction,"Deduction, no floor",None,,
 MI,Federal AGI,Nothing,No deduction,None,,

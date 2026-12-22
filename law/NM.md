@@ -1,8 +1,10 @@
 # New Mexico: how 2026 state income tax treats charitable gifts
 
+This page covers gifts a filer makes with their own cash or property. Gifts sent straight from an IRA follow a separate federal rule, described in the [README](../README.md#layout).
+
 ## Summary
 
-New Mexico starts from federal adjusted gross income (AGI) and subtracts the federal standard deduction or the federal itemized deductions, so a cash gift lowers New Mexico tax only for a filer who itemizes on the federal return. For those filers, the federal charitable deduction carries over as allowed after the new 2026 federal 0.5 percent floor and 2/37 limit, while the federal deduction of up to $1,000 ($2,000 on a joint return) for non-itemizers, which applies from 2026, does not reach the state. New Mexico has no charitable deduction or general charitable credit of its own; two credits cover investments in approved affordable housing projects and donations of land for conservation.
+New Mexico starts from federal adjusted gross income (AGI) and subtracts the federal standard deduction or the federal itemized deductions, so a gift of a filer's own cash lowers New Mexico taxable income only for a filer who itemizes on the federal return. A gift can also lower New Mexico tax by raising the child day care credit (see the next section). For filers who itemize, the federal charitable deduction carries over as allowed after the new 2026 federal 0.5 percent floor and 2/37 limit, while the federal deduction of up to $1,000 ($2,000 on a joint return) for non-itemizers, which applies from 2026, does not reach the state. New Mexico has no charitable deduction or general charitable credit of its own; two credits cover investments in approved affordable housing projects and donations of land for conservation.
 
 ## Starting point and federal conformity
 
@@ -15,14 +17,14 @@ New Mexico starts from federal adjusted gross income (AGI) and subtracts the fed
   - HB 291 (Laws 2026, chapter 31), signed by March 6, 2026, makes administrative changes. It does not amend 7-2-2 or touch charitable gifts.
   - HB 93, which would have set the state standard deduction at 205 percent of the federal amount, did not become law. Neither did HB 264, which would have created state deductions for tips, overtime and Social Security to match new federal deductions.
 - TRD's summary of 2025 legislation lists no conformity act. HB 218 (Laws 2025, chapter 130) revised language in many credit statutes and repealed obsolete sections. It did not amend the land conservation credit, and TRD's summary lists no charitable change in it; whether it changed the affordable housing credit is not confirmed (see "Not confirmed"). The October 2025 special session enacted no tax changes.
-- New Mexico allows no deduction for federal income tax. The state uses federal itemized deductions, and 26 U.S.C. 275(a)(1) bars a federal deduction for federal income taxes. The PIT-ADJ schedule lists no such deduction.
+- New Mexico allows no deduction for federal income tax. The state uses federal itemized deductions, and 26 U.S.C. 275(a)(1) bars a federal deduction for federal income taxes. The PIT-ADJ schedule lists no such deduction. A gift's federal tax saving can still reach New Mexico tax through the child day care credit for lower-income filers (NMSA 7-2-18.1). New Mexico subtracts the federal dependent care credit a filer uses from its own credit. Federal tax limits the federal credit (26 U.S.C. 26(a)), so a gift that lowers federal tax can shrink the federal credit and raise New Mexico's. TRD has not posted the 2026 form for this credit.
 
 ## Itemized deductions
 
 - New Mexico allows itemized deductions. NMSA 7-2-2(N)(2) subtracts the itemized deductions defined in section 63 of the Code and allowed the taxpayer for the year, less the standard deduction subtracted under (N)(1) and less the state and local income and sales taxes included in the itemized deductions.
 - A filer must itemize on the federal return to itemize for New Mexico. The 2025 PIT-1 instructions tell a filer who did not itemize federally to enter the federal standard deduction. A filer who itemized enters the federal itemized deductions from Form 1040, line 12, and marks box 12a. The state offers no separate election.
 - Two state adjustments apply to the federal amount:
-  - Line 10 of the PIT-1 adds back all or part of the state and local taxes on federal Schedule A. A worksheet prorates the add-back for the federal cap on those taxes. The add-back cannot exceed the amount by which itemized deductions exceed the federal standard deduction. A filer whose add-back hits that limit in effect gets the standard deduction, so a gift lowers New Mexico tax only once itemized deductions exceed the standard deduction by more than the taxes subject to the add-back.
+  - Line 10 of the PIT-1 adds back all or part of the state and local taxes on federal Schedule A. A worksheet prorates the add-back for the federal cap on those taxes. The add-back cannot exceed the amount by which itemized deductions exceed the federal standard deduction. A filer whose add-back hits that limit in effect gets the standard deduction, so a gift adds to the New Mexico deduction only once itemized deductions exceed the standard deduction by more than the taxes subject to the add-back.
   - NMSA 7-2-18.10(J) reduces New Mexico itemized deductions by the federal charitable deduction for any gift claimed for the land conservation incentives credit. Filers report it on line 4 of the PIT-ADJ schedule.
 - New Mexico sets no income-based cap of its own on itemized deductions and levies no surtax. The top rate is 5.9 percent, on taxable income over $210,000 for a single filer and over $315,000 on a joint return.
 
@@ -93,6 +95,7 @@ In 2025, with no floor and no section 68 limit, New Mexico taxable income fell b
 ## Sources
 
 - NMSA 7-2-2, in TRD's compilation of the Income Tax Act (revised May 20, 2026): https://www.tax.newmexico.gov/all-nm-taxes/statutes-with-regulations/; unofficial copy: https://codes.findlaw.com/nm/chapter-7-taxation/nm-st-sect-7-2-2/ ("the United States Internal Revenue Code of 1986, as amended")
+- NMSA 7-2-18.1, child day care credit (unofficial copy): https://codes.findlaw.com/nm/chapter-7-taxation/nm-st-sect-7-2-18-1/
 - NMSA 7-2-18.10 (unofficial copy): https://codes.findlaw.com/nm/chapter-7-taxation/nm-st-sect-7-2-18-10/ ("carried over for a maximum of twenty consecutive taxable years")
 - NMSA 7-9I-3 (unofficial copy): https://codes.findlaw.com/nm/chapter-7-taxation/nm-st-sect-7-9i-3/ ("fifty percent of the amount of cash invested"); TRD's compilation of the Affordable Housing Tax Credit Act (revised July 1, 2015): https://www.tax.newmexico.gov/all-nm-taxes/statutes-with-regulations/
 - NMSA 7-9I-5 (unofficial copy): https://codes.findlaw.com/nm/chapter-7-taxation/nm-st-sect-7-9i-5/ ("carried forward for up to five years")
@@ -108,9 +111,11 @@ In 2025, with no floor and no section 68 limit, New Mexico taxable income fell b
 - TRD, 2025 PIT-1 instructions: https://realfile.tax.newmexico.gov/2025pit-1-ins.pdf ("Enter the allowable federal itemized deductions")
 - TRD, 2025 PIT-ADJ schedule and instructions: https://realfile.tax.newmexico.gov/2025pit-adj.pdf; https://realfile.tax.newmexico.gov/2025pit-adj-ins.pdf
 - TRD, 2025 PIT-CR schedule and instructions: https://realfile.tax.newmexico.gov/2025pit-cr.pdf; https://realfile.tax.newmexico.gov/2025pit-cr-ins.pdf ("The vouchers are good for up to 50% of the investment")
+- TRD, 2025 PIT-RC instructions: https://realfile.tax.newmexico.gov/2025pit-rc-ins.pdf ("subtract line 21 from line 19")
 - TRD, 2025 tax rate table: https://realfile.tax.newmexico.gov/2025trt.pdf
 - TRD, personal income tax forms page: https://www.tax.newmexico.gov/individuals/online-services-overview/personal-income-tax-forms/
 - TRD, "OBBBA - New Mexico Tax Implications," presentation of July 31, 2025 (archived copy; see "Not confirmed"): http://web.archive.org/web/20251211021623/https://www.nmlegis.gov/handouts/ZFFSS%20073125%20Item%203%20OBBBA%20Tax%20Presentation.pdf
+- 26 U.S.C. 26, limitation based on tax liability: https://www.law.cornell.edu/uscode/text/26/26
 - 26 U.S.C. 63: https://www.law.cornell.edu/uscode/text/26/63 ("the deduction provided in section 170(p)")
 - 26 U.S.C. 68: https://www.law.cornell.edu/uscode/text/26/68 ("reduced by 2/37 of the lesser of")
 - 26 U.S.C. 170: https://www.law.cornell.edu/uscode/text/26/170 ("exceeds 0.5 percent of the taxpayer's contribution base")
@@ -119,4 +124,4 @@ In 2025, with no floor and no section 68 limit, New Mexico taxable income fell b
 - IRS, draft 2026 Schedule A: https://www.irs.gov/pub/irs-dft/f1040sa--dft.pdf
 - IRS, Revenue Procedure 2025-32 (2026 brackets and standard deduction): https://www.irs.gov/pub/irs-drop/rp-25-32.pdf
 
-Sources read between November 27 and November 28, 2026.
+Sources read between November 27 and November 28, 2026. NMSA 7-2-18.1, the 2025 PIT-RC instructions and 26 U.S.C. 26 were read on December 22, 2026.

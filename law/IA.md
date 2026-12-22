@@ -1,5 +1,7 @@
 # Iowa: how 2026 state income tax treats charitable gifts
 
+This page covers gifts a filer makes with their own cash or property. Gifts sent straight from an IRA follow a separate federal rule, described in the [README](../README.md#layout).
+
 ## Summary
 
 Iowa starts from federal taxable income and taxes it at a flat 3.8% in 2026, so for most filers a deductible gift lowers state tax by 3.8% of whatever it removes from federal taxable income. Iowa follows the Internal Revenue Code as amended, so the new $1,000/$2,000 deduction for non-itemizers, the 0.5% floor and the 2/37 limit all carry into the Iowa base for 2026. Iowa also gives credits for some gifts, chiefly 25% for Endow Iowa endowment gifts and 75% for gifts to school tuition organizations, and a gift claimed for a credit cannot also be deducted for Iowa.

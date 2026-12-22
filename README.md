@@ -4,7 +4,7 @@ Reproducible analysis of how each state's income tax treats a charitable cash gi
 
 It has three parts:
 
-1. **Law.** For each state and the District of Columbia: where its income tax starts (federal adjusted gross income, federal taxable income, or its own base), how and as of when it conforms to the Internal Revenue Code, whether it follows, decouples from, or replaces each of the three federal changes for 2026, and its own credits and deductions for gifts. Every statement cites a primary source (statute, session law, or the revenue department's forms and instructions), read between November 27 and November 28, 2026; six sources added on December 9, 2026 are dated in `sources/sources.csv`.
+1. **Law.** For each state and the District of Columbia: where its income tax starts (federal adjusted gross income, federal taxable income, or its own base), how and as of when it conforms to the Internal Revenue Code, whether it follows, decouples from, or replaces each of the three federal changes for 2026, and its own credits and deductions for gifts. Every statement cites a primary source (statute, session law, or the revenue department's forms and instructions), read between November 27 and November 28, 2026; sources added or read again on December 9 and 22, 2026 are dated in `sources/sources.csv`.
 2. **Households.** What PolicyEngine US computes for four hypothetical households in every state, beside the saving the law gives for the same gifts.
 3. **Population.** The tax saving on charitable gifts across the whole Microcosm population of US tax units: by income and itemizing status, by provision, and with every household placed in each state in turn, so that states compare on policy alone.
 
@@ -14,7 +14,10 @@ AI research agents drafted each state's summary from primary sources. A second a
 
 ## Layout
 
-- `law/`: one page per state and DC, plus `no-wage-income-tax.md` for the nine states without a wage income tax. Each page covers the starting point, conformity, the three federal changes, itemized deductions and the state's own gift provisions, with open questions marked as not confirmed.
+- `law/`: one page per state and DC, plus `no-wage-income-tax.md` for the nine states without a wage income tax. Each page covers the starting point, conformity, the three federal changes, itemized deductions and the state's own gift provisions, with open questions marked as not confirmed. The pages cover gifts a filer makes with their own cash or property, and they trace each gift's direct effect on state income tax. Unless a page says otherwise, they do not trace:
+  - **Gifts sent straight from an IRA (26 U.S.C. 408(d)(8)).** An owner aged 70½ or older can keep these gifts out of federal adjusted gross income, up to $111,000 in 2026 (IRS Notice 2025-67). Section 408(d)(8) limits which accounts and charities qualify, and IRA contributions deducted since the owner reached 70½ reduce what can be excluded. A gift that earns a large state credit may not qualify. A qualifying gift can lower state tax when it replaces a withdrawal the state would have taxed.
+  - **State credits set as a share of a federal credit that the filer's federal tax limits.** A gift that lowers federal tax can shrink both credits, which usually raises state tax. A page that names such a credit does not work out its amount.
+  - **Other items that change because a gift makes a filer start itemizing.** One example is a state subtraction open only to filers who itemize on the federal return.
 - `results/law-2026.csv`: one row per page, summarizing the same points.
 - `scripts/`: the household sweep (`sweep.py`, `analyze.py`, and `sweep_baseline.py` for unreleased builds) and the comparison with the law (`law_vs_model.py`).
 - `results/`: outputs, one file per run.

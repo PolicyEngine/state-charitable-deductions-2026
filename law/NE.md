@@ -1,5 +1,7 @@
 # Nebraska: how 2026 state income tax treats charitable gifts
 
+This page covers gifts a filer makes with their own cash or property. Gifts sent straight from an IRA follow a separate federal rule, described in the [README](../README.md#layout).
+
 ## Summary
 
 In 2026, a gift lowers Nebraska income tax mainly through itemized deductions, which only filers who itemize on their federal return can claim. Nebraska starts from the federal itemized total, so the new 0.5% floor and the 2/37 limit carry into the state deduction, while the federal $1,000/$2,000 deduction for non-itemizers does not. Nebraska also gives credits for gifts to certain community development, child care and pregnancy help programs, and it lets filers subtract gifts to two state funds.

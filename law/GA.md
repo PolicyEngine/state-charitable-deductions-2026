@@ -1,5 +1,7 @@
 # Georgia: charitable gifts and 2026 state income tax
 
+This page covers gifts a filer makes with their own cash or property. Gifts sent straight from an IRA follow a separate federal rule, described in the [README](../README.md#layout).
+
 ## Summary
 
 Georgia taxes 2026 income at a flat 4.99% and starts from federal adjusted gross income. A cash gift to a charity that earns no Georgia credit lowers Georgia tax only when the taxpayer itemizes on the federal return. Georgia allows the federal itemized deduction for the gift and does not adopt the new federal deduction for non-itemizers. Read by its text, Georgia law also carries the new federal 0.5% floor and, for top-bracket filers, the 2/37 limit into the Georgia deduction; the Georgia Department of Revenue (DOR) has issued no 2026 guidance on either. Gifts to certain state-approved organizations can instead earn a dollar-for-dollar Georgia credit within caps, and Georgia then adds back any federal deduction taken for the credited gift.
@@ -14,7 +16,7 @@ Georgia taxes 2026 income at a flat 4.99% and starts from federal adjusted gross
 
 HB 1199 treats a list of Code sections as not in effect, among them sections 63(b)(7), 163(h)(4), 168(k), 168(n), 174A, 224 and 225. It treats section 170(p) as it read "before the 2025 enactment of federal Public Law 119-21." The exception list does not include section 68 or section 170(b)(1)(I).
 
-**Result for 2026.** The non-itemizer deduction does not reach Georgia. Read by the statute's text, the other two P.L. 119-21 charitable changes do: the 0.5% floor and the 2/37 limit.
+**Result for 2026.** The non-itemizer deduction does not reach Georgia's tax base. By cutting federal tax, it can still shrink Georgia's child and dependent care credit, a share of the federal credit "claimed and allowed" (O.C.G.A. 48-7-29.10). Read by the statute's text, the other two P.L. 119-21 charitable changes do: the 0.5% floor and the 2/37 limit.
 
 ## Itemized deductions
 
@@ -24,7 +26,7 @@ HB 1199 treats a list of Code sections as not in effect, among them sections 63(
 
 **Federal itemizing required.** Yes. The 2025 instructions tie the Georgia choice to the federal one. A taxpayer who takes the federal standard deduction must take the Georgia standard deduction. A taxpayer who itemizes federally must itemize for Georgia, as must a married-filing-separately filer whose spouse itemizes. The 2026 instructions are not yet published.
 
-**Eligible itemizer credit.** Georgia's 2024 and 2025 instructions offer residents who itemize a nonrefundable credit of up to $300 per taxpayer, capped at tax liability, with no carryforward. The credit does not depend on the size of any gift. Its statute and its availability for 2026 are not confirmed (see "Not confirmed").
+**Eligible itemizer credit.** Georgia's 2024 and 2025 instructions offer residents who itemize a nonrefundable credit of up to $300 per taxpayer, capped at tax liability, with no carryforward. The credit does not grow with a gift, but a gift that makes a filer start itemizing can bring it. Its statute and its availability for 2026 are not confirmed (see "Not confirmed").
 
 ## The three federal changes for 2026
 

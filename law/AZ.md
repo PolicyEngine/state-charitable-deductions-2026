@@ -1,5 +1,7 @@
 # Arizona: charitable gifts and 2026 state income tax
 
+This page covers gifts a filer makes with their own cash or property. Gifts sent straight from an IRA follow a separate federal rule, described in the [README](../README.md#layout).
+
 ## Summary
 
 Arizona starts from federal adjusted gross income and taxes income at 2.5%, so a gift lowers state tax through Arizona's deductions and credits, not through the starting point. For 2026, a filer who takes the standard deduction adds charitable contributions to it, up to $1,000 ($2,000 on a joint return), while a filer who itemizes deducts gifts under the federal rules in effect on January 1, 2026, including the 0.5% floor and the section 68 limit. Separate Arizona credits cut tax by the amount given, up to set caps, for cash gifts to qualifying charities, foster care charities, school tuition organizations, public schools and the military family relief fund.

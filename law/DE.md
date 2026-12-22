@@ -1,5 +1,7 @@
 # Delaware: charitable gifts and 2026 state income tax
 
+This page covers gifts a filer makes with their own cash or property. Gifts sent straight from an IRA follow a separate federal rule, described in the [README](../README.md#layout).
+
 ## Summary
 
 Delaware starts from federal adjusted gross income and lets residents subtract either the Delaware standard deduction or their federal itemized deductions, less Delaware income tax. A cash gift lowers Delaware tax mainly through those itemized deductions, so in 2026 it carries the federal 0.5% floor and, for filers whose income reaches the federal 37% bracket, the 2/37 limit, but not the federal $1,000/$2,000 deduction for non-itemizers. Delaware also gives a 50% credit for gifts to neighborhood organizations when the Delaware State Housing Authority approves the proposal.
@@ -11,7 +13,7 @@ Delaware starts from federal adjusted gross income and lets residents subtract e
 - **Decoupling.** 85 Del. Laws c. 231 (House Bill 255, 153rd General Assembly, signed November 19, 2025) added 30 Del. C. 1106(d). For personal income tax, effective January 1, 2026, it decouples only from P.L. 119-21 section 70301 (bonus expensing) and section 70307 (qualified production property). The act contains no charitable, section 63, section 68 or section 170 change.
 - **Division of Revenue guidance.** Technical Information Memorandum 2025-2 (December 23, 2025; the Division's web pages call it TIM 2025-02) states that Delaware generally conforms to federal law absent legislative action. It covers only research expensing, bonus depreciation and qualified production property. The Division's 2025-2026 tax season page states that Delaware conforms to federal adjusted gross income and to the federal definition of itemized deductions. The Division already applies the P.L. 119-21 $40,000 cap on state and local tax deductions to tax year 2025 Delaware itemized deductions.
 - **No other change found.** 85 Del. Laws c. 426 (Senate Bill 219, signed August 17, 2026) raises the military pension exclusion from tax year 2027 and does not touch charitable gifts. House Substitute 2 for House Bill 13 (new rates above $150,000 and lower rates up to $60,000 from 2026) and House Substitute 1 for House Bill 386 (a tip subtraction) were not enacted before the 153rd General Assembly ended. The top rate stays 6.6% of taxable income over $60,000 (30 Del. C. 1102(a)(14)).
-- **Result for 2026.** The P.L. 119-21 charitable changes reach Delaware wherever they work through federal adjusted gross income or federal itemized deductions. The 0.5% floor and the 2/37 limit do. The non-itemizer deduction does not, because it works through neither.
+- **Result for 2026.** The P.L. 119-21 charitable changes reach Delaware wherever they work through federal adjusted gross income or federal itemized deductions. The 0.5% floor and the 2/37 limit do. The non-itemizer deduction does not reach Delaware's tax base, because it works through neither. By cutting federal tax, it can still shrink Delaware's child care credit, a share of the federal credit allowable (30 Del. C. 1114).
 
 ## Itemized deductions
 
@@ -63,7 +65,7 @@ All three examples use tax year 2026 rules, a single filer, cash gifts to public
 ## Sources
 
 - 30 Del. C. ch. 11, subch. I (sections 1101-1102), https://delcode.delaware.gov/title30/c011/sc01/index.html: "as the same may have been or shall become effective, for any taxable year"
-- 30 Del. C. ch. 11, subch. II (sections 1105-1109), https://delcode.delaware.gov/title30/c011/sc02/index.html: "in determining the federal taxable income"
+- 30 Del. C. ch. 11, subch. II (sections 1105-1109 and 1114), https://delcode.delaware.gov/title30/c011/sc02/index.html: "in determining the federal taxable income"
 - 30 Del. C. ch. 11, subch. III (section 1127), https://delcode.delaware.gov/title30/c011/sc03/index.html: "Deduction for federal income taxes [Repealed]"
 - 30 Del. C. ch. 11, subch. IX (sections 1180 and following), https://delcode.delaware.gov/title30/c011/sc09/index.html: "No more than 21 charitable organizations or funds"
 - 30 Del. C. ch. 18, subch. I (sections 1801-1807), https://delcode.delaware.gov/title30/c018/sc01/index.html: "unconditional donation in perpetuity"
@@ -88,4 +90,4 @@ All three examples use tax year 2026 rules, a single filer, cash gifts to public
 - 26 U.S.C. 170, https://www.law.cornell.edu/uscode/text/26/170: "0.5 percent of the taxpayer's contribution base"
 - Internal Revenue Service, Revenue Procedure 2025-32, https://www.irs.gov/pub/irs-drop/rp-25-32.pdf
 
-Sources read between November 27 and November 28, 2026.
+Sources read between November 27 and November 28, 2026. 30 Del. C. 1114 was read on December 22, 2026.

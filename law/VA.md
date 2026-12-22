@@ -1,5 +1,7 @@
 # Virginia: charitable gifts and 2026 state income tax
 
+This page covers gifts a filer makes with their own cash or property. Gifts sent straight from an IRA follow a separate federal rule, described in the [README](../README.md#layout).
+
 ## Summary
 
 Virginia starts from federal adjusted gross income and lets a resident itemize only if the resident itemizes on the federal return. A cash gift lowers Virginia income tax mainly through those itemized deductions. In 2026 those deductions carry the federal 0.5% floor. Virginia does not follow the federal $1,000/$2,000 deduction for non-itemizers or the federal 2/37 limit, and it applies its older Pease limit instead. Virginia also offers 65% credits for gifts to approved neighborhood programs and scholarship foundations, and a deduction for gifts to one state school construction fund.
