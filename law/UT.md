@@ -28,7 +28,7 @@ Utah allows no itemized deduction from income. Instead, 59-10-1018 gives a nonre
 - A filer who takes the federal standard deduction counts the federal standard deduction as allowed.
 - A filer who itemizes federally counts the Utah itemized deduction. Section 59-10-1018(1)(f) defines it as the amount the claimant deducts "as allowed as an itemized deduction" on the federal return, minus state or local income tax, and without the qualified business income deduction.
 
-The Utah personal exemption is $1,750 per qualifying dependent in the statute, indexed for inflation; the 2026 Form TC-40 uses $2,167.
+The Utah personal exemption is $1,750 per qualifying dependent in the statute, indexed for inflation; the 2026 Form TC-40 uses $2,167. A child born in 2026 counts twice (line 1c).
 
 The credit falls by $0.013 for each dollar of state taxable income above a base amount. The statute sets base amounts of $15,095 (single), $22,643 (head of household) and $30,190 (joint), indexed for inflation. The 2026 Form TC-40 uses $18,696 (single or married filing separately), $28,045 (head of household) and $37,392 (married filing jointly or qualifying surviving spouse). The credit cannot be carried forward or back.
 
