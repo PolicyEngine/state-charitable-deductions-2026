@@ -29,7 +29,7 @@ GIFT = 5_000
 FEATURED = 100_000
 FILERS = {"homeowner": "Homeowner", "renter": "Renter"}
 SOURCE = f"Source: PolicyEngine US {VERSION}"
-BINS = [{"below": 0.05, "label": "nothing"}, {"below": 2, "label": "under 2¢"}, {"below": 4, "label": "2¢ to 3.9¢"},
+BINS = [{"below": 0.05, "label": "Nothing"}, {"below": 2, "label": "Under 2¢"}, {"below": 4, "label": "2¢ to 3.9¢"},
         {"below": 5, "label": "4¢ to 4.9¢"}, {"below": 6, "label": "5¢ to 5.9¢"}, {"label": "6¢ and up"}]
 CENTS = {"decimals": 1, "suffix": "¢"}
 NAMES = json.loads((ROOT / "filers" / "state-names.json").read_text())

@@ -59,7 +59,7 @@ The agents who worked out the law's saving for each case saw the model's figure 
 
 `filers/law/` works out the same taxes from each state's law. AI research agents wrote these functions from statutes, forms and agency notices, with the source beside each amount, before seeing any model result for these filers. `filers/compare.py` sets the two side by side in `results/filers-law-vs-model.csv`: 2,104 of the 2,142 savings agree within $1. Most of the rest come from two causes, which `filers/test_filers.py` lists. Where a state's tax takes in federal tax or the deduction for state tax withheld, the model and the functions estimate withholding differently. And Arkansas hasn't published its 2026 tax table and standard deduction: the model indexes them, and the function uses the latest published amounts unless told otherwise.
 
-Seven functions take a second reading of an unsettled rule as an argument (`floor`, `cap_170p`, `both` and so on); the comments beside them say what is open.
+Several functions take a second reading of an unsettled rule as an argument (`floor`, `cap_170p`, `both` and so on); the comments beside them say what is open.
 
 ```
 python -I filers/run.py       # results/filers-2.239.23.csv; needs filers/requirements-2.239.23.txt

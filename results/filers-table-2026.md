@@ -11,7 +11,7 @@
 | Virginia | 5.2¢ | 0.0¢ | Nothing: only federal itemizers can deduct |
 | Montana | 5.1¢ | 1.1¢ | Federal deduction, up to $1,000 |
 | Kansas[^open] | 5.0¢ | 1.0¢ | Itemizes on the state return |
-| Massachusetts | 5.0¢ | 5.0¢ | State deduction for the whole gift |
+| Massachusetts[^open] | 5.0¢ | 5.0¢ | State deduction for the whole gift |
 | Vermont[^open] | 5.0¢ | 5.0¢ | State credit, 5% of the gift |
 | Wisconsin | 5.0¢ | 0.7¢ | State credit, 5% of part of the gift |
 | New York | 4.9¢ | 0.0¢ | Nothing: the gift is below the $8,000 state standard deduction |
