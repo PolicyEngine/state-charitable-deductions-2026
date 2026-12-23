@@ -2,11 +2,12 @@
 
 Reproducible analysis of how each state's income tax treats a charitable cash gift in 2026, after Public Law 119-21 changed three federal rules: the $1,000 ($2,000 joint) deduction for filers who don't itemize (26 U.S.C. 170(p)), the 0.5% floor for itemizers (170(b)(1)(I)), and the 2/37 limit on itemized deductions (26 U.S.C. 68). Work in progress, started November 27, 2026.
 
-It has three parts:
+It has four parts:
 
 1. **Law.** For each state and the District of Columbia: where its income tax starts (federal adjusted gross income, federal taxable income, or its own base), how and as of when it conforms to the Internal Revenue Code, whether it follows, decouples from, or replaces each of the three federal changes for 2026, and its own credits and deductions for gifts. Every statement cites a primary source (statute, session law, or the revenue department's forms and instructions), read between November 27 and November 28, 2026; sources added or read again on December 9 and 22, 2026 are dated in `sources/sources.csv`.
 2. **Households.** What PolicyEngine US computes for four hypothetical households in every state, beside the saving the law gives for the same gifts.
 3. **Population.** The tax saving on charitable gifts across the whole Microcosm population of US tax units: by income and itemizing status, by provision, and with every household placed in each state in turn, so that states compare on policy alone.
+4. **Two filers.** What the same $5,000 gift saves a homeowner who itemizes and a renter who doesn't, identical in every state, at earnings from $50,000 to $150,000 (`filers/`).
 
 ## How the law was read
 
@@ -51,6 +52,23 @@ Oregon sets its kicker credit as a share of the prior year's tax. When that inpu
 The households live in a state with no county or city set, so the sweep has no local income tax (Maryland's county taxes, New York City's and others). In 2.2.2, New York City and Maryland county income tax count as state income tax, so its New York and Maryland rows compare a different quantity.
 
 The agents who worked out the law's saving for each case saw the model's figure (`law-cases.csv` keeps it in its `audit_model_*` columns), so agreement checks both sides and doesn't validate the model independently.
+
+## Two filers
+
+`filers/run.py` puts two single filers in every state and DC. Both are 45, have no dependents and insurance through a job, and earn only wages, from $50,000 to $150,000 in steps of $5,000. The homeowner pays $15,000 of mortgage interest and $8,000 of property tax and itemizes on the federal return; the renter pays neither and takes the federal standard deduction. Each runs with no gift and with a $5,000 cash gift. The saving is the state income tax without the gift minus the tax with it.
+
+`filers/law/` works out the same taxes from each state's law. AI research agents wrote these functions from statutes, forms and agency notices, with the source beside each amount, before seeing any model result for these filers. `filers/compare.py` sets the two side by side in `results/filers-law-vs-model.csv`: 2,104 of the 2,142 savings agree within $1. Most of the rest come from two causes, which `filers/test_filers.py` lists. Where a state's tax takes in federal tax or the deduction for state tax withheld, the model and the functions estimate withholding differently. And Arkansas hasn't published its 2026 tax table and standard deduction: the model indexes them, and the function uses the latest published amounts unless told otherwise.
+
+Seven functions take a second reading of an unsettled rule as an argument (`floor`, `cap_170p`, `both` and so on); the comments beside them say what is open.
+
+```
+python -I filers/run.py       # results/filers-2.239.23.csv; needs filers/requirements-2.239.23.txt
+python -I filers/compare.py   # results/filers-law-vs-model.csv
+python -I filers/post.py      # the table, map, line chart and cover
+python -I filers/test_filers.py
+```
+
+GitHub reruns the model and checks that the published results reproduce (`.github/workflows/filers.yml`).
 
 ## Population (Microcosm)
 
