@@ -26,7 +26,9 @@ WITHHOLDING = {("AL", "homeowner"): 9, ("HI", "homeowner"): 6, ("HI", "renter"):
 # Arkansas indexes its tax table and standard deduction each year and hasn't published the 2026
 # amounts. The model indexes them; the calculator uses the amounts in Act 1 of 2026 by default.
 ARKANSAS = "AR"
-ARKANSAS_APART = set()
+# At these two incomes the gift brings the homeowner's low-income credit into play. The calculator's
+# estimate indexes the credit's income limits, and the model keeps them at the 2025 amounts.
+ARKANSAS_APART = {(50_000, "homeowner"), (55_000, "homeowner")}
 
 
 def rows(name):
@@ -78,8 +80,8 @@ class Law(unittest.TestCase):
                 self.assertLessEqual(abs(r["model_minus_law"]), 1, r)
 
     def test_arkansas_indexed(self):
-        # With the calculator's own estimate of the indexed amounts, the two sides agree within $5 except
-        # where the gift crosses the top of Arkansas's lower rate table, whose place each side estimates.
+        # With the calculator's own estimate of the indexed amounts, the two sides agree within $5,
+        # spikes included, except where the low-income credit applies.
         law, saved = compare.calculators()[ARKANSAS], post.load()
         apart = set()
         for wages in run.WAGES:
