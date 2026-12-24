@@ -4,6 +4,7 @@ Run: python -I filers/test_filers.py
 """
 
 import csv
+import inspect
 import json
 import sys
 import unittest
@@ -131,6 +132,22 @@ class Figures(unittest.TestCase):
             for r in v["data"]:
                 for f in post.FILERS:
                     self.assertEqual(Decimal(str(r[f])), shown(savings[v["key"], r["wages"], f]["state"]), (v["key"], r))
+
+    def test_cover_marks_states_where_another_reading_moves_the_homeowner(self):
+        # Each calculator's switch for whether the state applies the federal 0.5% floor to gifts.
+        moved = {}
+        for state, law in compare.calculators().items():
+            switch = inspect.signature(law).parameters.get("floor")
+            if switch:
+                other = {"floor": not switch.default}
+                saved = [law(post.FEATURED, "homeowner", 0, **k) - law(post.FEATURED, "homeowner", run.GIFT, **k)
+                         for k in ({}, other)]
+                if shown(saved[0]) != shown(saved[1]):
+                    moved[state] = abs(shown(saved[1]) - shown(saved[0]))
+        self.assertEqual(set(moved), post.OPEN_HOMEOWNER)
+        cover = (ROOT / "results/post-charts/filers-cover.svg").read_text()
+        self.assertIn(f"would move by up to {max(moved.values())} cents.", cover)
+        self.assertEqual({s for s in post.NAMES if f">{s}*<" in cover}, set(moved))
 
     def test_renter_labels_agree_with_the_savings(self):
         savings = post.load()
