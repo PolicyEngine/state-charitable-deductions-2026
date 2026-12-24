@@ -1,4 +1,4 @@
-| State | Homeowner saves | Renter saves | What the renter can claim |
+| State | Homeowner saves per $1 | Renter saves per $1 | What the renter can claim |
 | --- | --- | --- | --- |
 | California | 8.5¢ | 0.0¢ | None: $5,900 standard deduction is worth more |
 | Oregon[^open] | 7.9¢ | 2.8¢ | Itemized deduction |
@@ -20,7 +20,7 @@
 | New Mexico[^open] | 4.4¢ | 0.0¢ | None: must itemize federally |
 | Maryland | 4.3¢ | 0.0¢ | None: must itemize federally |
 | Nebraska | 4.1¢ | 0.0¢ | None: must itemize federally |
-| Missouri | 4.1¢ | 0.0¢ | None: must itemize federally |
+| Missouri | 4.1¢ | 0.0¢ | None: must itemize federally, and owes $1.55 more |
 | Oklahoma | 4.1¢ | 0.0¢ | None: must itemize federally |
 | Colorado | 4.0¢ | 4.4¢ | Deduction for the whole gift |
 | Arkansas[^open] | 3.6¢ | 1.8¢ | Itemized deduction |

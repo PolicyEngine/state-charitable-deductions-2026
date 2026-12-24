@@ -3,7 +3,8 @@
 The filers are the same in every state: single, 45, no dependents, insurance through a job, and all
 income from wages. They differ in one thing. The homeowner pays $15,000 of mortgage interest and
 $8,000 of property tax, and itemizes on the federal return. The renter pays neither, and takes the
-federal standard deduction. Wages run from $50,000 to $150,000 in steps of $5,000.
+federal standard deduction. Wages run from $50,000 to $150,000 in steps of $2,500. Neither takes
+Alaska's Permanent Fund dividend, which the model otherwise adds to an Alaska resident's income.
 
 Writes results/filers-<policyengine-us version>.csv: one row per state, wage and filer, with each
 tax in dollars without and with the gift.
@@ -19,7 +20,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 YEAR = 2026
 GIFT = 5_000
-WAGES = range(50_000, 150_001, 5_000)
+WAGES = range(50_000, 150_001, 2_500)
 FILERS = {"homeowner": (15_000, 8_000), "renter": (0, 0)}  # mortgage interest, property tax
 STATES = """AL AK AZ AR CA CO CT DE DC FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY
 NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY""".split()
@@ -39,6 +40,7 @@ def situation(states, gifts, oregon_prior=None):
                         "age": {YEAR: 45},
                         "employment_income": {YEAR: wages},
                         "has_esi": {YEAR: True},
+                        "takes_up_ak_permanent_fund_dividend_if_eligible": {YEAR: False},
                         "charitable_cash_donations": {YEAR: gift},
                         "home_mortgage_interest": {YEAR: interest},
                         "real_estate_taxes": {YEAR: property_tax},

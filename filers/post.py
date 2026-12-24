@@ -118,7 +118,7 @@ def table(savings):
     """One row per state with a saving, largest homeowner saving first; the rest share two rows."""
     rule = rules()
     assert set(rule) == set(NAMES), set(rule) ^ set(NAMES)
-    lines = ["| State | Homeowner saves | Renter saves | What the renter can claim |", "| --- | --- | --- | --- |"]
+    lines = ["| State | Homeowner saves per $1 | Renter saves per $1 | What the renter can claim |", "| --- | --- | --- | --- |"]
     shown = [s for s in NAMES if rule[s]["group"] == "saves"]
     for s in sorted(shown, key=lambda s: (-cents(savings[s, FEATURED, "homeowner"]["state"], 2), NAMES[s])):
         home, rent = (cents(savings[s, FEATURED, f]["state"]) for f in FILERS)
