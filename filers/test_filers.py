@@ -26,6 +26,7 @@ WITHHOLDING = {("AL", "homeowner"): 9, ("HI", "homeowner"): 6, ("HI", "renter"):
 # Arkansas indexes its tax table and standard deduction each year and hasn't published the 2026
 # amounts. The model indexes them; the calculator uses the amounts in Act 1 of 2026 by default.
 ARKANSAS = "AR"
+ARKANSAS_APART = set()
 
 
 def rows(name):
@@ -54,11 +55,10 @@ class Filers(unittest.TestCase):
 
     def test_federal_saving_at_100k(self):
         # 22% of $1,000 for the renter, and of $4,500 (the gift above 0.5% of income) for the homeowner.
-        # Alaska's homeowner also has a Permanent Fund dividend in income, which raises the floor.
         for (state, wages, filer), saved in post.load().items():
             if wages == post.FEATURED:
                 expected = 220 if filer == "renter" else 990
-                self.assertAlmostEqual(saved["federal"], expected, delta=1.5 if state == "AK" else 0.01)
+                self.assertAlmostEqual(saved["federal"], expected, delta=0.01, msg=state)
 
 
 class Law(unittest.TestCase):
@@ -78,10 +78,21 @@ class Law(unittest.TestCase):
                 self.assertLessEqual(abs(r["model_minus_law"]), 1, r)
 
     def test_arkansas_indexed(self):
+        # With the calculator's own estimate of the indexed amounts, the two sides agree within $5 except
+        # where the gift crosses the top of Arkansas's lower rate table, whose place each side estimates.
         law, saved = compare.calculators()[ARKANSAS], post.load()
-        for filer in run.FILERS:
-            by_law = law(post.FEATURED, filer, 0, indexed=True) - law(post.FEATURED, filer, run.GIFT, indexed=True)
-            self.assertAlmostEqual(saved[ARKANSAS, post.FEATURED, filer]["state"], by_law, delta=5)
+        apart = set()
+        for wages in run.WAGES:
+            for filer in run.FILERS:
+                by_law = law(wages, filer, 0, indexed=True) - law(wages, filer, run.GIFT, indexed=True)
+                if abs(saved[ARKANSAS, wages, filer]["state"] - by_law) > 5:
+                    apart.add((wages, filer))
+        self.assertEqual(apart, ARKANSAS_APART)
+
+    def test_missouri_renter_owes_more(self):
+        # The gift lowers the renter's federal tax, and Missouri deducts part of federal tax.
+        self.assertAlmostEqual(post.load()["MO", post.FEATURED, "renter"]["state"], -1.55, delta=0.005)
+        self.assertIn("owes $1.55 more", post.rules()["MO"]["renter"])
 
     def test_calculators_cover_every_state_that_gives_something(self):
         group = {s: r["group"] for s, r in post.rules().items()}
@@ -103,6 +114,11 @@ class Figures(unittest.TestCase):
         listed = {v["key"] for v in lines["views"]}
         self.assertEqual(listed, set(compare.calculators()))
         self.assertIn(f"the {len(set(post.NAMES) - listed)} states not listed", lines["subtitle"])
+        for v in lines["views"]:
+            self.assertEqual([r["wages"] for r in v["data"]], list(run.WAGES))
+            for r in v["data"]:
+                for f in post.FILERS:
+                    self.assertAlmostEqual(r[f], savings[v["key"], r["wages"], f]["state"] / 50, delta=0.0501)
 
     def test_renter_labels_agree_with_the_savings(self):
         savings = post.load()
