@@ -8,6 +8,7 @@ import json
 import sys
 import unittest
 from collections import defaultdict
+from decimal import ROUND_HALF_UP, Decimal
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -28,7 +29,13 @@ WITHHOLDING = {("AL", "homeowner"): 9, ("HI", "homeowner"): 6, ("HI", "renter"):
 ARKANSAS = "AR"
 # At these two incomes the gift brings the homeowner's low-income credit into play. The calculator's
 # estimate indexes the credit's income limits, and the model keeps them at the 2025 amounts.
-ARKANSAS_APART = {(50_000, "homeowner"), (55_000, "homeowner")}
+# Each entry is the model's saving minus the calculator's, in dollars.
+ARKANSAS_APART = {(50_000, "homeowner"): 25.0, (55_000, "homeowner"): -25.4}
+
+
+def shown(dollars):
+    """The cents per $1 a chart should show: the saving to the cent, over $5,000, rounded half up."""
+    return (Decimal(f"{dollars:.2f}") / 50).quantize(Decimal("0.1"), ROUND_HALF_UP)
 
 
 def rows(name):
@@ -83,13 +90,16 @@ class Law(unittest.TestCase):
         # With the calculator's own estimate of the indexed amounts, the two sides agree within $5,
         # spikes included, except where the low-income credit applies.
         law, saved = compare.calculators()[ARKANSAS], post.load()
-        apart = set()
+        apart = {}
         for wages in run.WAGES:
             for filer in run.FILERS:
                 by_law = law(wages, filer, 0, indexed=True) - law(wages, filer, run.GIFT, indexed=True)
-                if abs(saved[ARKANSAS, wages, filer]["state"] - by_law) > 5:
-                    apart.add((wages, filer))
-        self.assertEqual(apart, ARKANSAS_APART)
+                gap = saved[ARKANSAS, wages, filer]["state"] - by_law
+                if abs(gap) > 5:
+                    apart[wages, filer] = gap
+        self.assertEqual(set(apart), set(ARKANSAS_APART))
+        for case, gap in apart.items():
+            self.assertAlmostEqual(gap, ARKANSAS_APART[case], delta=1, msg=case)
 
     def test_missouri_renter_owes_more(self):
         # The gift lowers the renter's federal tax, and Missouri deducts part of federal tax.
@@ -111,7 +121,7 @@ class Figures(unittest.TestCase):
         self.assertEqual(len(chart["data"]), 51)
         for r in chart["data"]:
             for f in post.FILERS:
-                self.assertAlmostEqual(r[f], savings[r["state"], post.FEATURED, f]["state"] / 50, delta=0.0501)
+                self.assertEqual(Decimal(str(r[f])), shown(savings[r["state"], post.FEATURED, f]["state"]), r)
         lines = json.loads((ROOT / "results/post-charts/filers-by-income.json").read_text())
         listed = {v["key"] for v in lines["views"]}
         self.assertEqual(listed, set(compare.calculators()))
@@ -120,7 +130,7 @@ class Figures(unittest.TestCase):
             self.assertEqual([r["wages"] for r in v["data"]], list(run.WAGES))
             for r in v["data"]:
                 for f in post.FILERS:
-                    self.assertAlmostEqual(r[f], savings[v["key"], r["wages"], f]["state"] / 50, delta=0.0501)
+                    self.assertEqual(Decimal(str(r[f])), shown(savings[v["key"], r["wages"], f]["state"]), (v["key"], r))
 
     def test_renter_labels_agree_with_the_savings(self):
         savings = post.load()
