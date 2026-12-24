@@ -100,14 +100,16 @@ class Figures(unittest.TestCase):
             for f in post.FILERS:
                 self.assertAlmostEqual(r[f], savings[r["state"], post.FEATURED, f]["state"] / 50, delta=0.0501)
         lines = json.loads((ROOT / "results/post-charts/filers-by-income.json").read_text())
-        self.assertEqual({v["key"] for v in lines["views"]}, set(compare.calculators()))
+        listed = {v["key"] for v in lines["views"]}
+        self.assertEqual(listed, set(compare.calculators()))
+        self.assertIn(f"the {len(set(post.NAMES) - listed)} states not listed", lines["subtitle"])
 
     def test_renter_labels_agree_with_the_savings(self):
         savings = post.load()
         for s, r in post.rules().items():
             if r["group"] == "saves":
                 saves = savings[s, post.FEATURED, "renter"]["state"] > 1
-                self.assertEqual(saves, not r["renter"].startswith("Nothing"), s)
+                self.assertEqual(saves, not r["renter"].startswith("None"), s)
 
 
 if __name__ == "__main__":
