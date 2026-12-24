@@ -93,7 +93,7 @@ def income_spec(savings):
     return {
         "type": "line",
         "title": "State income tax saved per $1 given, by earnings, 2026",
-        "subtitle": "Single filer who gives $5,000 in cash",
+        "subtitle": "Single filer who gives $5,000 in cash. Neither filer saves anything in the 20 states not listed.",
         "xKey": "wages",
         "xLabel": "Earnings",
         "select": {"label": "State", "default": "CA"},
@@ -118,12 +118,12 @@ def table(savings):
     """One row per state with a saving, largest homeowner saving first; the rest share two rows."""
     rule = rules()
     assert set(rule) == set(NAMES), set(rule) ^ set(NAMES)
-    lines = ["| State | Homeowner | Renter | What the renter can use |", "| --- | --- | --- | --- |"]
+    lines = ["| State | Homeowner saves | Renter saves | What the renter can claim |", "| --- | --- | --- | --- |"]
     shown = [s for s in NAMES if rule[s]["group"] == "saves"]
     for s in sorted(shown, key=lambda s: (-cents(savings[s, FEATURED, "homeowner"]["state"], 2), NAMES[s])):
         home, rent = (cents(savings[s, FEATURED, f]["state"]) for f in FILERS)
         lines.append(f"| {NAMES[s]}{rule[s]['mark']} | {home:.1f}¢ | {rent:.1f}¢ | {rule[s]['renter']} |")
-    for group, label in (("no provision", "No deduction or credit for gifts"),
+    for group, label in (("no provision", "No general deduction or credit for gifts"),
                          ("no tax", "No income tax on wages")):
         states = [s for s in sorted(NAMES, key=NAMES.get) if rule[s]["group"] == group]
         assert all(cents(savings[s, FEATURED, f]["state"]) == 0 for s in states for f in FILERS), group

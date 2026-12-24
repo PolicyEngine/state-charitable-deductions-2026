@@ -1,52 +1,52 @@
 state,group,renter,mark
 AK,no tax,,
-AL,saves,Itemizes on the state return,
-AR,saves,Itemizes on the state return,[^open]
-AZ,saves,"State deduction, up to $1,000",
-CA,saves,"Nothing: the gift is below the $5,900 state standard deduction",
-CO,saves,"Federal deduction, up to $1,000, and a state deduction",
+AL,saves,Itemized deduction,
+AR,saves,Itemized deduction,[^open]
+AZ,saves,"Deduction for up to $1,000",
+CA,saves,"None: $5,900 standard deduction is worth more",
+CO,saves,Deduction for the whole gift,
 CT,no provision,,
-DC,saves,Nothing: only federal itemizers can deduct,
-DE,saves,Itemizes on the state return,[^open]
+DC,saves,None: must itemize federally,
+DE,saves,Itemized deduction,[^open]
 FL,no tax,,
-GA,saves,Nothing: only federal itemizers can deduct,
-HI,saves,"Federal deduction, up to $1,000",
-IA,saves,"Federal deduction, up to $1,000",
-ID,saves,"Federal deduction, up to $1,000",
+GA,saves,None: must itemize federally,
+HI,saves,"Deduction for up to $1,000",
+IA,saves,"Deduction for up to $1,000",
+ID,saves,"Deduction for up to $1,000",
 IL,no provision,,
 IN,no provision,,
-KS,saves,Itemizes on the state return,[^open]
-KY,saves,Itemizes on the state return,[^open]
+KS,saves,Itemized deduction,[^open]
+KY,saves,Itemized deduction,[^open]
 LA,no provision,,
-MA,saves,State deduction for the whole gift,[^open]
-MD,saves,Nothing: only federal itemizers can deduct,
-ME,saves,Nothing: only federal itemizers can deduct,
+MA,saves,Deduction for the whole gift,[^open]
+MD,saves,None: must itemize federally,
+ME,saves,None: must itemize federally,
 MI,no provision,,
-MN,saves,State deduction for part of the gift,
-MO,saves,Nothing: only federal itemizers can deduct,
-MS,saves,Itemizes on the state return,
-MT,saves,"Federal deduction, up to $1,000",
-NC,saves,"Nothing: the gift is below the $12,750 state standard deduction",
-ND,saves,"Federal deduction, up to $1,000",
-NE,saves,Nothing: only federal itemizers can deduct,
+MN,saves,Deduction for part of the gift,
+MO,saves,None: must itemize federally,
+MS,saves,Itemized deduction,[^open]
+MT,saves,"Deduction for up to $1,000",
+NC,saves,"None: $12,750 standard deduction is worth more",
+ND,saves,"Deduction for up to $1,000",
+NE,saves,None: must itemize federally,
 NH,no tax,,
 NJ,no provision,,
-NM,saves,Nothing: only federal itemizers can deduct,
+NM,saves,None: must itemize federally,[^open]
 NV,no tax,,
-NY,saves,"Nothing: the gift is below the $8,000 state standard deduction",
+NY,saves,"None: $8,000 standard deduction is worth more",
 OH,no provision,,
-OK,saves,Nothing: only federal itemizers can deduct,
-OR,saves,Itemizes on the state return,[^open]
+OK,saves,None: must itemize federally,
+OR,saves,Itemized deduction,[^open]
 PA,no provision,,
 RI,no provision,,
 SC,no provision,,
 SD,no tax,,
 TN,no tax,,
 TX,no tax,,
-UT,saves,Nothing: only federal itemizers get the credit,
-VA,saves,Nothing: only federal itemizers can deduct,
-VT,saves,"State credit, 5% of the gift",[^open]
+UT,saves,None: must itemize federally,
+VA,saves,None: must itemize federally,
+VT,saves,5% credit for the whole gift,[^open]
 WA,no tax,,
-WI,saves,"State credit, 5% of part of the gift",
+WI,saves,5% credit for part of the gift,
 WV,no provision,,
 WY,no tax,,
