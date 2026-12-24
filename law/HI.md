@@ -16,8 +16,8 @@ For 2026, Hawaii conforms to the Internal Revenue Code as amended through Decemb
 ## Itemized deductions
 
 - **Allowed.** Hawaii uses the Code's itemized deductions as it adopts them, with its own changes, and computes them on its own worksheets.
-- **Federal itemizing not required.** A filer may itemize on the Hawaii return whether or not they itemize federally. The 2025 instructions require itemizing only for a married person filing separately whose spouse itemizes, or for a short-period return under section 443(a)(1).
-- **Hawaii AGI as the base in 2025.** The 2025 worksheets apply the charitable percentage limits to Hawaii AGI, and the 2025 instructions say Hawaii adopted the 60% limit on cash gifts measured against Hawaii AGI. P.L. 119-21 made the 60% limit permanent, and Act 35 adopts section 170 as so amended. The 2026 instructions are not yet posted, so the 2026 base is not confirmed (see Not confirmed).
+- **Federal itemizing not required.** A filer may itemize on the Hawaii return whether or not they itemize federally. The 2026 instructions require itemizing only for a married person filing separately whose spouse itemizes, or for a short-period return under section 443(a)(1).
+- **Hawaii AGI as the base.** The 2026 Form N-11 instructions measure the 0.5% floor against Hawaii AGI (Worksheet A-4, lines 19 and 20). They also measure large gifts against Hawaii AGI when they send filers to IRS Publication 526 for the percentage limits, and they say Act 35 permanently adopts the 60% limit on cash gifts. The 2025 instructions measured the 60% limit against Hawaii AGI.
 - **Hawaii changes that bear on gifts:**
   - State and local taxes have no cap. State income tax is deductible only if federal AGI is under $100,000 (single or married filing separately), $150,000 (head of household) or $200,000 (joint or surviving spouse) (HRS 235-2.4(j), as amended by Act 35).
   - Section 68 applies in its December 31, 2024 form, with 2009 thresholds (see below).
@@ -28,11 +28,11 @@ For 2026, Hawaii conforms to the Internal Revenue Code as amended through Decemb
 
 ## The three federal changes for 2026
 
-**Deduction for non-itemizers (26 U.S.C. 170(p)): follows.** Federal AGI does not include this deduction, because the federal deduction comes after AGI, in computing taxable income (section 63(b)(4)). Hawaii reaches it through its own conformity instead. Act 35 adopts sections 63 and 170 as amended through December 31, 2025. It makes inoperative only the parts of section 63 on federal standard deduction amounts (subsections (c)(1)(B), (c)(4), (c)(7) and (f)), not section 63(b)(4) or 170(p). The Hawaii Department of Taxation's Announcement 2026-06 lists conformity to section 170, which "reinstates the charitable deduction for individuals who do not itemize deductions." A Hawaii filer who takes the Hawaii standard deduction can also deduct up to $1,000 ($2,000 joint) of cash gifts to public charities.
+**Deduction for non-itemizers (26 U.S.C. 170(p)): follows.** Federal AGI does not include this deduction, because the federal deduction comes after AGI, in computing taxable income (section 63(b)(4)). Hawaii reaches it through its own conformity instead. Act 35 adopts sections 63 and 170 as amended through December 31, 2025. It makes inoperative only the parts of section 63 on federal standard deduction amounts (subsections (c)(1)(B), (c)(4), (c)(7) and (f)), not section 63(b)(4) or 170(p). The Hawaii Department of Taxation's Announcement 2026-06 lists conformity to section 170, which "reinstates the charitable deduction for individuals who do not itemize deductions." A Hawaii filer who takes the Hawaii standard deduction can also deduct up to $1,000 ($2,000 joint) of cash gifts to public charities. The 2026 Form N-11 instructions confirm this: they list the $1,000 and $2,000 maximums, and a worksheet for line 23 adds the gifts to the standard deduction.
 
-**0.5% floor (26 U.S.C. 170(b)(1)(I)): follows.** Act 35 does not decouple from the floor, and the department's announcement says the conformed section 170 imposes a charitable deduction floor for individuals. Hawaii itemizers deduct only the part of their gifts above 0.5% of their contribution base. Hawaii had no floor in 2025, when its Code date was December 31, 2024. Hawaii measured its charitable percentage limits against Hawaii AGI in 2025, which suggests the floor uses Hawaii AGI, but no 2026 Hawaii form or guidance says so.
+**0.5% floor (26 U.S.C. 170(b)(1)(I)): follows.** Act 35 does not decouple from the floor, and the department's announcement says the conformed section 170 imposes a charitable deduction floor for individuals. Hawaii itemizers deduct only the part of their gifts above 0.5% of their contribution base. Hawaii had no floor in 2025, when its Code date was December 31, 2024. Worksheet A-4 in the 2026 Form N-11 instructions sets the floor at 0.5% of Hawaii AGI and subtracts it from the year's gifts and carryovers. Gifts under the floor carry forward only from a year when gifts exceed the floor.
 
-**2/37 limit (26 U.S.C. 68): own rule.** Act 35 amends HRS 235-2.4(b) to make section 68 operative "in the form that it existed as of December 31, 2024," with the thresholds that applied for federal tax year 2009. Hawaii therefore keeps the older federal overall limit and does not apply the 2/37 rule. On the 2025 Hawaii worksheet, the reduction equals the smaller of two amounts: 80% of itemized deductions other than medical expenses, investment interest, casualty and theft losses, and gambling losses; or 3% of Hawaii AGI above $166,800 ($83,400 married filing separately). Hawaii also applied this limit in 2018 through 2025, when the federal limit was suspended. Where the 3% amount sets the reduction, as in the examples below, a larger gift does not change the reduction.
+**2/37 limit (26 U.S.C. 68): own rule.** Act 35 amends HRS 235-2.4(b) to make section 68 operative "in the form that it existed as of December 31, 2024," with the thresholds that applied for federal tax year 2009. Hawaii therefore keeps the older federal overall limit and does not apply the 2/37 rule. On the 2026 Hawaii worksheet, the reduction equals the smaller of two amounts: 80% of itemized deductions other than medical expenses, investment interest, casualty and theft losses, and the other itemized deductions on Worksheet A-6, such as gambling losses; or 3% of Hawaii AGI above $166,800 ($83,400 married filing separately). Hawaii also applied this limit in 2018 through 2025, when the federal limit was suspended. Where the 3% amount sets the reduction, as in the examples below, a larger gift does not change the reduction.
 
 ## Hawaii's own credits and deductions for gifts
 
@@ -40,15 +40,15 @@ For 2026, Hawaii conforms to the Internal Revenue Code as amended through Decemb
   - What it gives: a credit of 10% of the certified value of in-kind services contributed to repair and maintain public schools. Only taxpayers licensed under HRS chapter 444 (contractors), 460J (pest control operators) or 464 (engineers, architects, surveyors and landscape architects) qualify. The credit offsets income tax, and any excess carries forward until used.
   - Cap: $40,000 of contributed value per taxpayer, so at most $4,000 of credit; $250,000 of credits statewide.
   - Scope: services only, not cash.
-- **No credit or deduction for cash gifts.** Hawaii has no credit or deduction of its own for cash gifts to charities, scholarship organizations or other funds. The 2025 Schedule CR and the chapter 235 contents list none, and the department's announcements on the 2025 and 2026 sessions name no new one.
+- **No credit or deduction for cash gifts.** Hawaii has no credit or deduction of its own for cash gifts to charities, scholarship organizations or other funds. The 2026 Schedule CR and the chapter 235 contents list none, and the department's announcements on the 2025 and 2026 sessions name no new one.
 
 ## Worked examples
 
 Each example uses 2026 law: the Hawaii rate schedule for taxable years beginning after December 31, 2024 (HRS 235-51), the $1,144 exemption and the $8,000 single standard deduction. Hawaii AGI equals federal AGI in each case.
 
 **1. Single filer, $75,000 AGI, $1,000 gift.**
-- The filer's only other itemized deduction is about $3,983 of Hawaii income tax withheld, which is deductible because federal AGI is under $100,000.
-- With the gift, itemized deductions would total about $4,608 ($3,983 plus the $1,000 gift less the $375 floor). That is below the $8,000 standard deduction, so the filer takes the standard deduction.
+- The filer's only other itemized deduction is about $4,087 of Hawaii income tax withheld, which is deductible because federal AGI is under $100,000. That is the department's annualized 2026 withholding formula with two allowances, one personal and one for a single filer with one job.
+- With the gift, itemized deductions would total about $4,712 ($4,087 plus the $1,000 gift less the $375 floor). That is below the $8,000 standard deduction, so the filer takes the standard deduction.
 - Under section 170(p), the filer deducts the full $1,000 gift on top of the standard deduction.
 - Taxable income falls from $65,856 ($75,000 minus $8,000 minus $1,144) to $64,856. Both amounts fall in the 7.6% bracket ($48,000 to $125,000).
 - Tax saving: $1,000 × 7.6% = $76.
@@ -69,9 +69,7 @@ Each example uses 2026 law: the Hawaii rate schedule for taxable years beginning
 
 ## Not confirmed
 
-1. **How the 2026 return shows the non-itemizer deduction and the floor.** The department has not posted the 2026 Form N-11 or its instructions, so the lines and worksheets are not confirmed.
-2. **The base for the floor and the 60% limit in 2026.** Hawaii AGI is the base on the 2025 forms, and HRS 235-1 ties AGI to the Code as Hawaii adopts it. No 2026 form or guidance yet states that the floor uses Hawaii AGI, so that point rests on inference.
-3. **The 2026 overall-limit worksheet.** The statute fixes the 2009 federal thresholds, and the 2025 worksheet uses $166,800 ($83,400 married filing separately). The 2026 worksheet is not posted to confirm the amounts and the excluded deductions.
+No open points. The 2026 Form N-11 and its instructions show the line for the non-itemizer deduction, the base for the 0.5% floor, and the thresholds and excluded deductions for the overall limit.
 
 ## Sources
 
@@ -91,10 +89,14 @@ Each example uses 2026 law: the Hawaii rate schedule for taxable years beginning
 - Department of Taxation, Announcement No. 2026-06, Tax Law Changes from the 2026 Regular Legislative Session (July 31, 2026): https://files.hawaii.gov/tax/news/announce/ann26-06.pdf
 - Department of Taxation, Announcement No. 2025-04 (July 28, 2025): https://files.hawaii.gov/tax/news/announce/ann25-04.pdf
 - Department of Taxation, testimony on H.B. 2329, House Finance Committee (February 25, 2026): https://data.capitol.hawaii.gov/sessions/session2026/Testimony/HB2329_TESTIMONY_FIN_02-25-26_.PDF
+- 2026 Form N-11: https://files.hawaii.gov/tax/forms/2026/n11_i.pdf
+- 2026 Form N-11 instructions: https://files.hawaii.gov/tax/forms/2026/n11ins.pdf ("This is your 0.5% floor.")
+- 2026 Schedule CR: https://files.hawaii.gov/tax/forms/2026/schcr_f.pdf
+- Booklet A, Employer's Tax Guide (withholding formula for 2026): https://files.hawaii.gov/tax/news/pubs/25BkltA.pdf
 - 2025 Form N-11: https://files.hawaii.gov/tax/forms/2025/n11_f.pdf
 - 2025 Form N-11 instructions: https://files.hawaii.gov/tax/forms/2025/n11ins.pdf
 - 2025 Schedule CR: https://files.hawaii.gov/tax/forms/2025/schcr_f.pdf
 - 2025 Schedule CR instructions: https://files.hawaii.gov/tax/forms/2025/schcr_i.pdf
 - 2025 Form N-330 instructions: https://files.hawaii.gov/tax/forms/2025/n330ins.pdf
 
-Sources read between November 27 and November 28, 2026.
+Sources read between November 27 and November 28, 2026; the 2026 Form N-11, its instructions, the 2026 Schedule CR and Booklet A on December 23, 2026.

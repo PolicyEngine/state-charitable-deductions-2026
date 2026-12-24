@@ -26,7 +26,7 @@ Minnesota starts from federal adjusted gross income (AGI) and builds its own ite
 - Subd. 2 limits itemized deductions at high incomes. The statute sets base amounts that DOR indexes each year. The 2026 Schedule M1SA applies them as follows:
   - Above AGI of $244,400 ($122,200 married filing separately), itemized deductions fall by the lesser of 80 percent of the deductions, or 3 percent of AGI above $244,400 up to $337,800 ($168,900 married filing separately) plus 10 percent of AGI above $337,800.
   - Above AGI of $1,107,750, itemized deductions fall by 80 percent. The statute halves only the lower thresholds for married filing separately, and the form applies $1,107,750 to every filing status.
-  - The limitation does not reduce medical expenses, investment interest or casualty and theft losses. The statute also leaves out wagering losses, but the draft form does not (see "Not confirmed").
+  - The limitation does not reduce medical expenses, investment interest or casualty and theft losses. The statute also leaves out wagering losses, but the 2026 form does not (see "Not confirmed").
 - The limitation changes what a gift is worth. When the 3 percent and 10 percent amount sets the reduction, the reduction does not depend on the gift, so an added gift above the floor is deducted in full. When the 80 percent cap sets it, including for every filer above $1,107,750, each added dollar of gifts raises the deduction by 20 cents. DOR's 2026 Form M1 instructions say a filer above $1,107,750 is "limited to 20% of your itemized deductions."
 - Minn. Stat. 290.0123, subd. 5, cuts the standard deduction by the same formula. At high incomes both deductions shrink, so a filer compares the reduced amounts when choosing between them.
 - That comparison includes the subtraction for gifts under 290.0132, subd. 7, which goes to filers who don't file Schedule M1SA. The subd. 2 limitation doesn't reduce it, though from 2026 the 1 percent floor does; when DOR's Tax Law Changes page says "This limitation also applies to the subtraction," it means that floor. At high incomes, the standard deduction plus that subtraction can beat the limited itemized deductions, and a filer who itemizes federally may still choose it: DOR says "You may claim the Minnesota standard deduction even if you itemized deductions on your federal income tax return."
@@ -39,7 +39,7 @@ This deduction does not reach Minnesota. The federal return subtracts it in figu
 
 ### 0.5 percent floor (26 U.S.C. 170(b)(1)(I))
 
-This floor reaches Minnesota only in a modified form. Because subd. 4 starts from the section 170 deduction, conformity alone would have carried the 0.5 percent floor into Minnesota for 2026, and DOR's chart, issued before chapter 128, marked it as affecting Minnesota from 2026. Chapter 128, article 1, section 4, then amended subd. 4 so that, "notwithstanding section 170(b)(1)(I)," the deduction counts only contributions above 1 percent of the contribution base, for tax years beginning after December 31, 2025. Minnesota therefore applies a 1 percent floor in place of the federal 0.5 percent floor. The non-itemizer subtraction in Minn. Stat. 290.0132, subd. 7, counts only gifts allowable under subd. 4, so the 1 percent floor applies there too; DOR says the same. DOR's draft 2026 forms compute the floor as 1 percent of federal AGI, and its instructions say the contribution base equals AGI for most taxpayers.
+This floor reaches Minnesota only in a modified form. Because subd. 4 starts from the section 170 deduction, conformity alone would have carried the 0.5 percent floor into Minnesota for 2026, and DOR's chart, issued before chapter 128, marked it as affecting Minnesota from 2026. Chapter 128, article 1, section 4, then amended subd. 4 so that, "notwithstanding section 170(b)(1)(I)," the deduction counts only contributions above 1 percent of the contribution base, for tax years beginning after December 31, 2025. Minnesota therefore applies a 1 percent floor in place of the federal 0.5 percent floor. The non-itemizer subtraction in Minn. Stat. 290.0132, subd. 7, counts only gifts allowable under subd. 4, so the 1 percent floor applies there too; DOR says the same. DOR's 2026 forms compute the floor as 1 percent of federal AGI, and its instructions say the contribution base equals AGI for most taxpayers.
 
 ### 2/37 limit on itemized deductions (26 U.S.C. 68)
 
@@ -56,13 +56,13 @@ Minnesota's political contribution refund (Minn. Stat. 290.06, subd. 23) covers 
 Two other taxes interact with gifts:
 
 - **Net investment income tax.** Minn. Stat. 290.033 imposes a 1 percent tax on net investment income above $1,000,000. The 2026 Schedule NIIT draws on federal Form 8960, and its section for individuals has no line for charitable gifts, so on the form a gift does not change an individual's tax.
-- **Alternative minimum tax.** Under Minn. Stat. 290.091, a filer owes Minnesota's alternative minimum tax when 6.75 percent of alternative minimum taxable income, after an exemption, exceeds the regular tax. The non-itemizer subtraction also reduces that income. The statute and DOR's draft 2026 form use different charitable amounts (see "Not confirmed").
+- **Alternative minimum tax.** Under Minn. Stat. 290.091, a filer owes Minnesota's alternative minimum tax when 6.75 percent of alternative minimum taxable income, after an exemption, exceeds the regular tax. The non-itemizer subtraction also reduces that income. The statute and DOR's 2026 form use different charitable amounts (see "Not confirmed").
 
 Minnesota's 2026 rate schedule in Minn. Stat. 290.06, subd. 2c, has four brackets, from 5.35 percent to 9.85 percent, and no surtax on high incomes.
 
 ## Worked examples
 
-All examples are for cash gifts to a public charity in 2026. They use the 2026 rate schedules and dollar amounts in DOR's draft 2026 forms and instructions. The saving is the drop in Minnesota income tax from the gift. Minnesota allows no deduction for federal income tax, so no federal change feeds back into the state figure. Minnesota's alternative minimum tax does not apply in these examples, because the regular tax is higher.
+All examples are for cash gifts to a public charity in 2026. They use the 2026 rate schedules and dollar amounts in DOR's 2026 forms and instructions. The saving is the drop in Minnesota income tax from the gift. Minnesota allows no deduction for federal income tax, so no federal change feeds back into the state figure. Minnesota's alternative minimum tax does not apply in these examples, because the regular tax is higher.
 
 ### Single filer, $75,000 AGI, standard deduction, $1,000 gift
 
@@ -93,13 +93,12 @@ In 2025, with no floor, the standard deduction of $2,990 plus a subtraction of $
 
 ## Not confirmed
 
-1. **The charitable amount in the alternative minimum tax.** Minn. Stat. 290.091, subd. 2(a), starts from federal alternative minimum taxable income and adds back federal itemized deductions except "the charitable contribution deduction under section 170," which reads as keeping the federal amount, after the federal 0.5 percent floor. DOR's draft 2026 Schedule M1MT instead starts from federal AGI and subtracts "Charitable contributions (from line 21 of Schedule M1SA)," the Minnesota amount after the 1 percent floor. Which amount governs for 2026 is not confirmed. The difference matters only for filers whose alternative minimum tax could exceed their regular tax.
-2. **Draft 2026 forms.** The 2026 Schedule M1SA (final draft dated November 4, 2026), Schedule M1M (final draft dated November 20, 2026), Schedule M1MT (final draft dated November 13, 2026), Schedule NIIT (final draft dated October 1, 2026) and Form M1 instructions (draft dated November 2, 2026) are not final. The 2026 thresholds, standard deduction amounts and brackets on this page come from these drafts and could change.
-3. **Contribution base and AGI.** The statute measures the 1 percent floor against the contribution base, while DOR's draft forms use federal AGI. DOR says the two match for most taxpayers. How DOR treats a filer whose contribution base differs from AGI is not confirmed.
-4. **Losses left out of the limitation.** Minn. Stat. 290.0122, subd. 2, leaves all losses under subd. 8 out of the amount the limitation reduces, including wagering losses. The draft 2026 Schedule M1SA worksheets leave out only casualty and theft losses. Which rule governs is not confirmed.
-5. **Large gifts and carryovers for non-itemizers.** Whether the Schedule M1M worksheet treats gifts above the 60 percent of AGI limit, or carryovers from earlier years, in any special way was not examined.
-6. **The federal non-itemizer deduction and the state alternative minimum tax.** Whether the federal 170(p) deduction affects Minnesota's alternative minimum tax through the federal figures it uses was not examined.
-7. **Credits outside chapter 290.** A full-text search of Minnesota Statutes chapter 290 found the housing tax credit as the only credit for contributions. Other chapters were not searched.
+1. **The charitable amount in the alternative minimum tax.** Minn. Stat. 290.091, subd. 2(a), starts from federal alternative minimum taxable income and adds back federal itemized deductions except "the charitable contribution deduction under section 170," which reads as keeping the federal amount, after the federal 0.5 percent floor. DOR's 2026 Schedule M1MT instead starts from federal AGI and subtracts "Charitable contributions (from line 21 of Schedule M1SA)," the Minnesota amount after the 1 percent floor. Which amount governs for 2026 is not confirmed. The difference matters only for filers whose alternative minimum tax could exceed their regular tax.
+2. **Contribution base and AGI.** The statute measures the 1 percent floor against the contribution base, while DOR's 2026 forms use federal AGI. DOR says the two match for most taxpayers. How DOR treats a filer whose contribution base differs from AGI is not confirmed.
+3. **Losses left out of the limitation.** Minn. Stat. 290.0122, subd. 2, leaves all losses under subd. 8 out of the amount the limitation reduces, including wagering losses. The 2026 Schedule M1SA worksheets leave out only casualty and theft losses. Which rule governs is not confirmed.
+4. **Large gifts and carryovers for non-itemizers.** Whether the Schedule M1M worksheet treats gifts above the 60 percent of AGI limit, or carryovers from earlier years, in any special way was not examined.
+5. **The federal non-itemizer deduction and the state alternative minimum tax.** Whether the federal 170(p) deduction affects Minnesota's alternative minimum tax through the federal figures it uses was not examined.
+6. **Credits outside chapter 290.** A full-text search of Minnesota Statutes chapter 290 found the housing tax credit as the only credit for contributions. Other chapters were not searched.
 
 ## Sources
 
@@ -121,11 +120,11 @@ In 2025, with no floor, the standard deduction of $2,990 plus a subtraction of $
 - Minnesota DOR, Revised Analysis of Session Laws 2026, Chapter 128 (August 27, 2026): https://www.revenue.state.mn.us/sites/default/files/2026-08/hf2438sf2082-enacted-otb-3.pdf ("The bill increases the floor to 1% of the contribution base")
 - Minnesota DOR, Federal Update: Public Law 119-21 (December 2025): https://www.revenue.state.mn.us/sites/default/files/2025-12/federal-update-pl-119-21-5.pdf
 - Minnesota DOR, Minnesota Tax Impacts Resulting from the 2025 Federal Tax Budget and Reconciliation Bill (H.R. 1): https://www.revenue.state.mn.us/sites/default/files/2026-02/2025-nonconformity-chart.pdf
-- Minnesota DOR, 2026 Schedule M1SA, Minnesota Itemized Deductions (final draft): https://www.revenue.state.mn.us/sites/default/files/2026-11/m1sa-26.pdf ("even if you did not file federal Schedule A")
-- Minnesota DOR, 2026 Schedule M1M, Income Additions and Subtractions (final draft): https://www.revenue.state.mn.us/sites/default/files/2026-11/m1m-26.pdf
-- Minnesota DOR, 2026 Schedule M1MT, Alternative Minimum Tax (final draft): https://www.revenue.state.mn.us/sites/default/files/2026-11/m1mt-26.pdf ("Charitable contributions (from line 21 of Schedule M1SA)")
-- Minnesota DOR, 2026 Form M1 instructions (draft): https://www.revenue.state.mn.us/sites/default/files/2026-11/m1-inst-26.pdf ("limited to 20% of your itemized deductions")
-- Minnesota DOR, 2026 Schedule NIIT (final draft): https://www.revenue.state.mn.us/sites/default/files/2026-10/niit-26.pdf
+- Minnesota DOR, 2026 Schedule M1SA, Minnesota Itemized Deductions: https://www.revenue.state.mn.us/sites/default/files/2026-12/m1sa-26.pdf ("even if you did not file federal Schedule A")
+- Minnesota DOR, 2026 Schedule M1M, Income Additions and Subtractions: https://www.revenue.state.mn.us/sites/default/files/2026-12/m1m-26.pdf
+- Minnesota DOR, 2026 Schedule M1MT, Alternative Minimum Tax: https://www.revenue.state.mn.us/sites/default/files/2026-12/m1mt-26.pdf ("Charitable contributions (from line 21 of Schedule M1SA)")
+- Minnesota DOR, 2026 Form M1 instructions (last updated December 1, 2026): https://www.revenue.state.mn.us/sites/default/files/2026-12/m1-inst-26.pdf ("limited to 20% of your itemized deductions")
+- Minnesota DOR, 2026 Schedule NIIT: https://www.revenue.state.mn.us/sites/default/files/2026-12/niit-26.pdf
 - Minnesota DOR, 2026 Summary of Annual Forms Changes: https://www.revenue.state.mn.us/sites/default/files/2026-11/2026-tax-form-changes-summary-11-20-26.pdf
 
-Sources read between November 27 and November 28, 2026; the standard deduction page on December 9, 2026.
+Sources read between November 27 and November 28, 2026; the standard deduction page on December 9, 2026; the December 2026 versions of the 2026 forms and instructions on December 23, 2026.

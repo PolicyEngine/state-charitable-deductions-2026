@@ -18,7 +18,7 @@ No Montana law changes that result. The 2025 Legislature enacted no bill that ch
 
 Montana allows no deduction for federal income tax. Chapter 503, Laws of 2021, repealed MCA 15-30-2131, the old Montana itemized deduction list that included it, and MCA 15-30-2132, the old Montana standard deduction. The department's 2024 instructions provide for the recovery of federal income tax deducted on 2023 Montana returns.
 
-**Rates for 2026.** House Bill 337 (Chapter 227, Laws of 2025), signed April 28, 2025, sets two rates for 2026. Ordinary income is taxed at 4.7% up to $47,500 for single filers and married people filing separately, $71,250 for heads of household and $95,000 for joint filers and surviving spouses, and at 5.65% above those amounts. Net long-term capital gains are taxed at 3.0% up to the same threshold "less nonqualified taxable income," and at 4.1% above it (MCA 15-30-2103). This version of the rates ends December 31, 2026; the top rate falls to 5.4% in 2027.
+**Rates for 2026.** House Bill 337 (Chapter 227, Laws of 2025), signed April 28, 2025, sets two rates for 2026. Ordinary income is taxed at 4.7% up to $47,500 for single filers and married people filing separately, $71,250 for heads of household and $95,000 for joint filers and surviving spouses, and at 5.65% above those amounts. Net long-term capital gains are taxed at 3.0% up to the same threshold "less nonqualified taxable income," and at 4.1% above it (MCA 15-30-2103, as House Bill 337, section 1, sets it for 2026). This version of the rates ends December 31, 2026; the top rate falls to 5.4% in 2027. The state's online code now shows only the 2027 version of MCA 15-30-2103. The department's Publication 1 for 2026 lists the 2026 rates and thresholds.
 
 The capital gains rule changes the saving for some filers. A deduction that lowers ordinary income below the threshold also widens the 3.0% band by the same amount. For a filer whose ordinary income sits below the threshold and whose gains cross it, each deducted dollar cuts 4.7 cents of tax on ordinary income and moves a dollar of gain from 4.1% to 3.0%, for a total of 5.8 cents. Montana has no surtax.
 
@@ -71,7 +71,7 @@ Each example assumes a 2026 cash gift to a public charity that qualifies for the
 Montana Code Annotated (2025)
 
 - MCA 15-30-2101 (definitions; Internal Revenue Code, federal taxable income, Montana taxable income): https://mca.legmt.gov/bills/mca/title_0150/chapter_0300/part_0210/section_0010/0150-0300-0210-0010.html
-- MCA 15-30-2103 (rates): https://mca.legmt.gov/bills/mca/title_0150/chapter_0300/part_0210/section_0030/0150-0300-0210-0030.html
+- MCA 15-30-2103 (rates; the page shows only the version that takes effect January 1, 2027): https://mca.legmt.gov/bills/mca/title_0150/chapter_0300/part_0210/section_0030/0150-0300-0210-0030.html
 - MCA 15-30-2120 (adjustments to federal taxable income): https://mca.legmt.gov/bills/mca/title_0150/chapter_0300/part_0210/section_0200/0150-0300-0210-0200.html
 - MCA 15-30-2131 (repealed itemized deductions): https://mca.legmt.gov/bills/mca/title_0150/chapter_0300/part_0210/section_0310/0150-0300-0210-0310.html
 - MCA 15-30-2132 (repealed standard deduction): https://mca.legmt.gov/bills/mca/title_0150/chapter_0300/part_0210/section_0320/0150-0300-0210-0320.html
@@ -84,7 +84,7 @@ Montana Code Annotated (2025)
 Montana Legislature
 
 - Legislative sessions list: https://api.legmt.gov/legislators/v1/sessions
-- House Bill 337 (2025), enrolled text: https://api.legmt.gov/docs/v1/documents/getBillText?legislatureOrdinal=69&sessionOrdinal=20251&billType=HB&billNumber=337
+- House Bill 337 (2025), enrolled text (section 1 sets the 2026 rates and ends December 31, 2026; section 2 sets the 2027 rates): https://api.legmt.gov/docs/v1/documents/getBillText?legislatureOrdinal=69&sessionOrdinal=20251&billType=HB&billNumber=337
 - Senate Bill 253 (2025), enrolled text: https://api.legmt.gov/docs/v1/documents/getBillText?legislatureOrdinal=69&sessionOrdinal=20251&billType=SB&billNumber=253
 - Revenue Interim Committee, summary of enacted tax legislation, 2025 session: https://archive.legmt.gov/content/Committees/Interim/2025-2026/RIC/Meetings/July_11_2025/3.3.tax-legislation-2025.pdf
 - Legislative Fiscal Division, H.R. 1 impacts to Montana revenue, July 11, 2025: https://archive.legmt.gov/content/Committees/Interim/2025-2026/RIC/Meetings/July_11_2025/2.12.Updated-HR1-Impacts-to-Montana-Revenue.pdf
@@ -103,7 +103,7 @@ Montana Department of Revenue
 - Form 2 instructions, 2024: https://revenue.mt.gov/files/forms/Montana-Individual-Income-Tax-Return-Form-2-Instructions/2024_Montana_Individual_Income_Tax_Return_Form_2_Instructions.pdf
 - Overview of changes to Form 2: https://revenue.mt.gov/files/Forms/Montana-Individual-Income-Tax-Return-Form-2/Form-2-Changes.pdf
 - Montana tax simplification resource hub: https://revenue.mt.gov/montana-tax-simplification-resource-hub
-- Publication 1, 2026 (withholding and estimated tax): https://revenuefiles.mt.gov/files/Forms/Publication-1/Publication-1-2026.pdf
+- Publication 1, 2026 (withholding and estimated tax; 2026 rates on page 15): https://revenuefiles.mt.gov/files/Forms/Publication-1/Publication-1-2026.pdf
 - News release on House Bill 337: https://revenue.mt.gov/news/recent-news/HB-337
 - Qualified endowment credit: https://revenue.mt.gov/taxes/tax-credits/qualified-endowment-credit
 - Student scholarship organization credit: https://revenue.mt.gov/taxes/tax-credits/student-scholarship-org-credit
@@ -118,4 +118,4 @@ Federal law
 - 26 U.S.C. 68 (overall limitation on itemized deductions): https://www.law.cornell.edu/uscode/text/26/68
 - Internal Revenue Service, tax year 2026 inflation adjustments (standard deduction): https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2026-including-amendments-from-the-one-big-beautiful-bill
 
-Sources read between November 27 and November 28, 2026.
+Sources read between November 27 and November 28, 2026. MCA 15-30-2103, House Bill 337 and Publication 1 were read again on December 23, 2026.

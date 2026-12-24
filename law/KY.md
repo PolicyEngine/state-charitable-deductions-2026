@@ -72,7 +72,7 @@ All three examples use 2026 law for a single filer with wage income only, so Ken
 2. **Base for the 0.5% floor.** The department's 2025 instructions measure the other section 170 limits on Kentucky AGI, so the department will likely measure the floor the same way. It has not said so. The question matters only when Kentucky AGI differs from federal AGI.
 3. **Section 68 computation.** The department has not said whether the 37% bracket test uses federal or Kentucky taxable income, or whether it recomputes the cut on Kentucky itemized deductions or carries over the federal reduction.
 4. **Section 170(p) for a filer who itemizes only for Kentucky.** KRS 141.019(2) adopts all Chapter 1 deductions, not only itemized ones, and does not except section 170(p). In principle, a filer who takes the federal standard deduction but itemizes for Kentucky could claim it. KRS 141.017(2) bars deducting the same item twice, and the gifts already appear on Kentucky Schedule A, so the likely answer is no. The department has not addressed the case.
-5. **Conflicting handbook sentence.** The 2026 e-file handbook says both that the conformity date moved to December 31, 2025 and, in a sentence carried word for word from the 2025 instructions, that recent federal changes do not apply to Kentucky returns. The statute controls the date. The department has not clarified the sentence.
+5. **Conflicting handbook sentence.** The 2026 e-file handbook says both that the conformity date moved to December 31, 2025 and, in a sentence carried word for word from the 2025 instructions, that recent federal changes do not apply to Kentucky returns. Read literally, that sentence would also keep the 0.5% floor and the 2/37 limit out of Kentucky. The statute controls the date. The department has not clarified the sentence.
 
 ## Sources
 
@@ -102,4 +102,4 @@ All three examples use 2026 law for a single filer with wage income only, so Ken
 - 26 U.S.C. 63: https://www.law.cornell.edu/uscode/text/26/63
 - Internal Revenue Service, 2026 inflation adjustments (Rev. Proc. 2025-32): https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2026-including-amendments-from-the-one-big-beautiful-bill
 
-Sources read between November 27 and November 28, 2026.
+Sources read between November 27 and November 28, 2026; the 2026 e-file handbook again on December 23, 2026.

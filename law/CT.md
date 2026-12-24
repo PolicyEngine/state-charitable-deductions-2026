@@ -16,7 +16,7 @@ Connecticut's income tax starts from federal adjusted gross income (AGI) and all
 
 ## Itemized deductions
 
-Connecticut allows no itemized deductions and no standard deduction. CGS 12-701(a)(8) reduces Connecticut AGI only by the personal exemption. Chapter 229, which holds the income tax, contains no charitable deduction, subtraction or credit, and the additions and subtractions in CGS 12-701(a)(20) include no charitable item. Federal itemizing does not change the regular Connecticut tax.
+Connecticut allows no itemized deductions and no standard deduction. CGS 12-701(a)(8) reduces Connecticut AGI only by the personal exemption. Chapter 229, which holds the income tax, contains no charitable deduction, subtraction or credit, and the additions and subtractions in CGS 12-701(a)(20) include no charitable item. Federal itemizing does not change the regular Connecticut tax. The 2026 Form CT-1040 shows this: it starts from federal AGI on line 1 and figures the tax on line 6 from Connecticut AGI on line 5.
 
 Federal itemizing does matter for one group: residents who owe the federal AMT. CGS 12-700a(a) requires every resident "subject to and required to pay the federal alternative minimum tax" to pay the net Connecticut minimum tax. The Connecticut minimum tax is the lesser of 19% of the adjusted federal tentative minimum tax or 5.5% of adjusted federal alternative minimum taxable income (AMTI). The net Connecticut minimum tax is the amount by which it exceeds the regular Connecticut income tax (CGS 12-701(a)(23)-(26)). The 2025 Form CT-6251 starts from federal AMTI, taken from federal Form 6251, line 4. Federal AMTI keeps the itemized charitable deduction: 26 U.S.C. 56(b)(1)(A) removes taxes and miscellaneous itemized deductions, not gifts. So for these residents, an itemized gift lowers federal AMTI and can lower the Connecticut minimum tax.
 
@@ -47,7 +47,7 @@ Connecticut has no deduction for gifts. Two income tax credits apply to specific
 
 Three other contribution credits apply only to business taxes, not to the personal income tax: the Neighborhood Assistance Act credit (CGS 12-631 and following), the housing program contribution credit (CGS 8-395) and the open space and educational land donation credit (CGS 12-217dd).
 
-Form CT-1040 also lets filers direct part of a refund to designated funds (2025 form, line 24a, from Schedule 5): AIDS research, organ transplant, endangered species and wildlife, breast cancer research, safety net services, military relief, the Connecticut Baby Bond Trust and the mental health community investment account (CGS 12-743 and 12-743a). Line 24 directs part of a refund to a CHET college savings account. These amounts come out of a refund. They are not a deduction or a credit.
+Form CT-1040 also lets filers direct part of a refund to designated funds (2026 form, line 24a, from Schedule 5): AIDS research, organ transplant, endangered species and wildlife, breast cancer research, safety net services, military relief, the Connecticut Baby Bond Trust and the mental health community investment account (CGS 12-743 and 12-743a). Line 24 directs part of a refund to a CHET college savings account. These amounts come out of a refund. They are not a deduction or a credit.
 
 ## Worked examples (2026)
 
@@ -64,7 +64,7 @@ The examples assume that none of these households owes the federal AMT. The Conn
 ## Not confirmed
 
 1. **Whether the 170(p) deduction reaches the Connecticut minimum tax.** In computing federal AMTI, 26 U.S.C. 56(b)(1)(D) disallows only the standard deduction, personal exemptions and the section 642(b) deduction. By that text, the 170(p) deduction stays in federal AMTI, and so could lower the Connecticut minimum tax for a non-itemizer who owes the federal AMT. No 2026 federal or Connecticut form or guidance confirms this reading.
-2. **2026 Connecticut forms and guidance.** The Department of Revenue Services had not posted the 2026 Form CT-1040, Form CT-6251 or their instructions when these sources were read. None of the department pages read for this page addresses the 2026 federal charitable changes for individuals. This page relies on the statutes, the 2025 forms and the 2026 withholding publication (IP 2026(7)).
+2. **2026 Connecticut forms and guidance.** The Department of Revenue Services has posted the 2026 Form CT-1040, its instructions and the 2026 tax tables, but its forms page listed the 2026 Form CT-6251 without a link on December 23, 2026. The 2026 instructions do not mention the 2026 federal charitable changes, and neither does any other department page read for this page. For the Connecticut minimum tax, this page relies on the statutes and the 2025 Form CT-6251.
 3. **Whether payments under the University of Connecticut program are gifts.** The statute describes payments under a written agreement to promote and publicly recognize the university. Whether these payments count as charitable contributions for federal purposes is not determined.
 4. **Whether workforce housing contributions are gifts.** Eligible developers include for-profit entities. Whether a given contribution counts as a charitable contribution for federal purposes is not determined.
 
@@ -84,6 +84,10 @@ The examples assume that none of these households owes the federal AMT. The Conn
 - 26 U.S.C. 56, adjustments in computing alternative minimum taxable income: https://www.law.cornell.edu/uscode/text/26/56 ("Section 68 shall not apply")
 - 26 U.S.C. 170, charitable contributions, including (b)(1)(I) and (p): https://www.law.cornell.edu/uscode/text/26/170 ("exceeds 0.5 percent")
 - 26 U.S.C. 63, taxable income defined: https://www.law.cornell.edu/uscode/text/26/63 ("the deduction provided in section 170(p)")
+- Department of Revenue Services, 2026 Form CT-1040 (Rev. 12/26): https://portal.ct.gov/-/media/drs/forms/2026/income/ct-1040_1226.pdf ("Total contributions of refund to designated charities")
+- Department of Revenue Services, 2026 Form CT-1040 instructions (Rev. 12/26): https://portal.ct.gov/-/media/drs/forms/2026/income/2026-ct-1040-instructions_1226.pdf
+- Department of Revenue Services, 2026 income tax tables: https://portal.ct.gov/-/media/drs/forms/2026/income/2026-income-tax-tables.pdf ("All exemptions and credits are included")
+- Department of Revenue Services, individual income tax forms: https://portal.ct.gov/drs/drs-forms/current-year-forms/individual-income-tax-forms
 - Department of Revenue Services, 2025 Form CT-1040: https://portal.ct.gov/-/media/drs/forms/2025/income/ct-1040_1225.pdf ("Total contributions of refund to designated charities")
 - Department of Revenue Services, 2025 Form CT-1040 instructions: https://portal.ct.gov/-/media/drs/forms/2025/income/2025-ct-1040-instructions_1225.pdf
 - Department of Revenue Services, 2025 Form CT-6251, Connecticut Alternative Minimum Tax Return - Individuals: https://portal.ct.gov/-/media/drs/forms/2025/income/ct-6251_1225.pdf ("Federal alternative minimum taxable income")
@@ -92,4 +96,4 @@ The examples assume that none of these households owes the federal AMT. The Conn
 - Office of Legislative Research, 2026 Acts Affecting Taxes (2026-R-0076): https://www.cga.ct.gov/olr/Documents/year/AA/2026AA-0076_2026%20Acts%20Affecting%20Taxes.pdf
 - Connecticut General Assembly, list of 2026 public and special acts: https://www.cga.ct.gov/asp/CGATodayFileCopies/CGAAllPA.asp
 
-Sources read between November 27 and November 28, 2026.
+Sources read between November 27 and November 28, 2026. The 2026 Form CT-1040, its instructions, the 2026 tax tables and the forms page were read on December 23, 2026.

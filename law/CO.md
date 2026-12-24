@@ -13,6 +13,8 @@ Colorado taxes federal taxable income at a flat rate, so a gift that lowers fede
 - The P.L. 119-21 charitable changes reach Colorado for 2026 through federal taxable income. DOR applies the new 0.5 percent floor to the state charitable subtraction for 2026 and later, citing federal law.
 - Colorado has decoupled from some other federal items. HB25-1296 adds back the federal overtime deduction from 2026. HB25B-1001 made permanent the addback of the qualified business income deduction for high-income filers, which had applied only to tax years before 2026. DOR lists no addback for the federal tips deduction. None of these touches charitable gifts.
 - None of the 2025 and 2026 session laws checked amends the conformity definition or the treatment of the federal charitable deduction (see "Not confirmed"). The 2026 acts that extend state contribution credits appear under "The state's own credits and deductions for gifts".
+- The rate for 2026 is 4.40 percent (C.R.S. 39-22-104(1.7)(c)). C.R.S. 39-22-627 can lower it for a year when the state must refund excess revenue. Legislative Council Staff's December 2026 forecast says revenue for the fiscal year that ended in June 2026 fell $173.5 million short of the cap, on preliminary figures, so the state owes no refunds for tax year 2026.
+- Voters approved Amendment 87 in November 2026. It replaces the flat rate with six graduated rates, from 3.7 percent to 8.4 percent, starting with tax year 2027. It does not change 2026.
 - Colorado allows no subtraction for federal income tax paid.
 
 ## Itemized deductions
@@ -52,7 +54,7 @@ The limit reaches Colorado in form, through federal taxable income. Section 68 c
 
 ## Worked examples
 
-All examples are for cash gifts to a public charity in 2026 and use the 4.40 percent rate in C.R.S. 39-22-104(1.7)(c), with no temporary reduction (see "Not confirmed"). The saving is the drop in Colorado income tax from the gift.
+All examples are for cash gifts to a public charity in 2026 and use the 4.40 percent rate in C.R.S. 39-22-104(1.7)(c), with no temporary reduction (see "Starting point and federal conformity"). The saving is the drop in Colorado income tax from the gift.
 
 ### Single filer, $75,000 AGI, federal standard deduction, $1,000 gift
 
@@ -83,18 +85,19 @@ In 2025, with no floor and at the same rate, the same gifts saved $440 and $44.
 1. **The 170(p) deduction and the high-income addback.** The conclusion that the (3)(p.7) addback does not reach the 170(p) deduction rests on the text of C.R.S. 39-22-104(3)(p.7) and 26 U.S.C. 63(d)(2). DOR has not addressed it.
 2. **The $300,000 threshold at exactly $300,000.** The statute applies the addback at federal AGI equal to or above $300,000. DOR's January 2026 guide says AGI that exceeds $300,000. The Proposition MM ballot title refers to federal tax income of $300,000 or more, while the statute uses federal AGI. How DOR treats AGI of exactly $300,000 is not confirmed.
 3. **Proposition MM's effective date.** HB25-1274 makes the addback take effect on the Governor's official declaration of the vote. The date of that declaration was not confirmed, because the Governor's office page could not be retrieved. DOR treats the addback as in effect for 2026.
-4. **The 2026 tax rate.** C.R.S. 39-22-104(1.7)(c) sets 4.40 percent, subject to a temporary reduction under C.R.S. 39-22-627 when state revenue exceeds the constitutional limit. Whether a reduction applies for 2026 was not checked. A lower rate would scale every saving in the worked examples down in proportion.
-5. **Section 68.** DOR has issued no guidance on how section 68 interacts with the (3)(p.7) addback. The result stated above follows from statute text only.
-6. **Official statute text.** The official online Colorado Revised Statutes could not be retrieved. Text of C.R.S. 39-22-103, 39-22-104 and 39-22-548 comes from unofficial copies current through 2025, checked against the 2025 and 2026 session laws and DOR guidance.
-7. **Completeness of the session-law check.** No full-text search of every 2025 and 2026 session law was possible. Apart from the credit extensions described above, the bills checked (listed in Sources) change neither the conformity definition nor the treatment of charitable gifts, but another act could.
-8. **The 2026 form.** DOR has not yet published the 2026 DR 0104AD. The line name and stacking rule come from DOR's November 2026 guidance.
-9. **Hunger-relief food contribution credit.** Whether this credit is available for 2026 is not confirmed. DOR's form page links only a 2014 form, and a reported repeal from 2025 was not checked against a primary source.
+4. **Section 68.** DOR has issued no guidance on how section 68 interacts with the (3)(p.7) addback. The result stated above follows from statute text only.
+5. **Official statute text.** The official online Colorado Revised Statutes could not be retrieved. Text of C.R.S. 39-22-103, 39-22-104, 39-22-548 and 39-22-627 comes from unofficial copies current through 2025, checked against the 2025 and 2026 session laws and DOR guidance.
+6. **Completeness of the session-law check.** No full-text search of every 2025 and 2026 session law was possible. Apart from the credit extensions described above, the bills checked (listed in Sources) change neither the conformity definition nor the treatment of charitable gifts, but another act could.
+7. **The 2026 form.** DOR has not yet published the 2026 DR 0104AD. The line name and stacking rule come from DOR's November 2026 guidance.
+8. **Hunger-relief food contribution credit.** Whether this credit is available for 2026 is not confirmed. DOR's form page links only a 2014 form, and a reported repeal from 2025 was not checked against a primary source.
 
 ## Sources
 
 - C.R.S. 39-22-103 (unofficial copy): https://colorado.public.law/statutes/crs_39-22-103 ("as the same may become effective at any time or from time to time")
 - C.R.S. 39-22-104 (unofficial copy): https://colorado.public.law/statutes/crs_39-22-104 ("imposed on the federal taxable income")
 - C.R.S. 39-22-548 (unofficial copy): https://colorado.public.law/statutes/crs_39-22-548 ("one hundred thousand dollars per taxpayer per tax year")
+- C.R.S. 39-22-627 (unofficial copy): https://colorado.public.law/statutes/crs_39-22-627 ("shall temporarily reduce the state income tax rate")
+- Legislative Council Staff, Economic & Revenue Forecast, December 2026: https://content.leg.colorado.gov/sites/default/files/2026-12/dec2026-forecast-for-web-accessible.pdf ("no refunds will be paid to taxpayers for tax year 2026")
 - HB25-1274, Session Laws 2025, ch. 402: https://leg.colorado.gov/laws/session-laws/HB25-1274/402/download; Final Act: https://leg.colorado.gov/bill_files/83879/download; bill page: https://leg.colorado.gov/bills/hb25-1274 ("EQUAL TO OR EXCEEDING THREE HUNDRED THOUSAND DOLLARS")
 - Colorado Secretary of State, 2025 Coordinated Election certified results: https://coloradosos.gov/pubs/elections/Results/2025/2025CoordinatedCertifiedResults.pdf; final results: https://www.coloradosos.gov/pubs/elections/Results/2025/2025CoordinatedElectionFinalResults.xlsx ("Proposition MM (STATUTORY)")
 - HB25-1296, Signed Act: https://leg.colorado.gov/bill_files/40626/download
@@ -119,4 +122,4 @@ In 2025, with no floor and at the same rate, the same gifts saved $440 and $44.
 - 26 U.S.C. 170: https://www.law.cornell.edu/uscode/text/26/170 ("determined without regard to subsections (b)(1)(G)(ii), (b)(1)(I), and (d)(1)")
 - 26 U.S.C. 68: https://www.law.cornell.edu/uscode/text/26/68 ("reduced by 2/37 of the lesser of")
 
-Sources read between November 27 and November 28, 2026.
+Sources read between November 27 and November 28, 2026. C.R.S. 39-22-627 and the December 2026 forecast were read on December 23, 2026.

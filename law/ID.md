@@ -55,7 +55,7 @@ Each example assumes a 2026 cash gift to a public charity that qualifies for the
 
 ## Not confirmed
 
-1. **Form line for the non-itemizer deduction.** The Tax Commission had not posted a 2026 Form 40 or instructions as of November 28, 2026; the newest forms cover 2025. Statute and past practice point to Idaho allowing the $1,000/$2,000 deduction, but the line that will carry it is not published.
+1. **Form line for the non-itemizer deduction.** The Tax Commission had not posted a 2026 Form 40 or instructions as of December 23, 2026; the newest forms cover 2025. Statute and past practice point to Idaho allowing the $1,000/$2,000 deduction, but the line that will carry it is not published.
 2. **Federal itemizers who take Idaho's standard deduction.** In 2021 Idaho let such filers add up to $300/$600 of cash gifts from Schedule A to the Idaho standard deduction. Whether the 2026 form gives them the $1,000/$2,000 deduction is not published.
 3. **Federal non-itemizers who itemize for Idaho.** The statute leaves the choice to the taxpayer, but Form 40 line 15 tells filers who do not use federal Schedule A to enter zero. The guidance does not say whether a filer who takes the federal standard deduction may complete Schedule A to itemize for Idaho.
 4. **Section 68 and the state and local tax subtraction.** Idaho subtracts the full state and local income or sales tax from a Schedule A total that section 68 has already cut. The 2026 instructions, which would say whether Idaho adjusts for this, are not published.
@@ -111,4 +111,4 @@ Federal law
 - 26 U.S.C. 170 (charitable contributions; 170(p) and 170(b)(1)(I)): https://www.law.cornell.edu/uscode/text/26/170
 - 26 U.S.C. 68 (overall limitation on itemized deductions): https://www.law.cornell.edu/uscode/text/26/68
 
-Sources read between November 27 and November 28, 2026.
+Sources read between November 27 and November 28, 2026; the individual income tax forms list again on December 23, 2026.

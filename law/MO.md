@@ -24,11 +24,11 @@ Other 2026 actions:
 - SB 994 would have extended the food pantry credit to December 31, 2032. Its last action, on May 15, 2026, left it in conference, and it did not pass.
 - Voters rejected Amendment 5 (HJR 173 & 174) on August 4, 2026, by 83.3% to 16.7%. It would have required the legislature to phase out the income tax. It has no effect on 2026.
 
-DOR's 2026 withholding formula applies a top rate of 4.7% to income above $9,436. RSMo 143.011 has no surtax. The Missouri standard deduction is "the allowable federal standard deduction" (RSMo 143.131.2). For 2026 that is $16,100 for single filers and $32,200 for joint filers.
+DOR's 2026 Form MO-1040 instructions apply a top rate of 4.7% to taxable income above $9,436, the same as its 2026 withholding formula. RSMo 143.011 has no surtax. The Missouri standard deduction is "the allowable federal standard deduction" (RSMo 143.131.2). For 2026 that is $16,100 for single filers and $32,200 for joint filers.
 
 ## Itemized deductions
 
-Missouri allows itemized deductions, but only for filers who itemize on their federal return. RSMo 143.141 lets a resident whose federal taxable income is figured by itemizing elect the Missouri itemized deduction instead of the Missouri standard deduction. DOR's draft 2026 Form MO-A limits its itemized section to filers who itemize on their federal return.
+Missouri allows itemized deductions, but only for filers who itemize on their federal return. RSMo 143.141 lets a resident whose federal taxable income is figured by itemizing elect the Missouri itemized deduction instead of the Missouri standard deduction. DOR's 2026 Form MO-A limits its itemized section to filers who itemize on their federal return.
 
 The basis is the federal itemized total. RSMo 143.141 defines the Missouri itemized deduction as the "allowable federal itemized deductions", with four changes:
 
@@ -37,9 +37,9 @@ The basis is the federal itemized total. RSMo 143.141 defines the Missouri itemi
 3. plus the fair market value of a literary, musical, scholarly or artistic composition that the taxpayer created and gave to a nonprofit, less the federal deduction for it;
 4. plus Social Security, Medicare, railroad retirement and self-employment taxes not otherwise deducted.
 
-The draft 2026 MO-A starts from "Total federal itemized deductions" on federal Form 1040 line 12e, the itemized deduction from federal Schedule A. It then adds the payroll and self-employment taxes. It subtracts net state income taxes, with a worksheet for filers whose state and local taxes exceed the federal $40,400 cap ($20,200 for married filing separately) or who had to use a federal worksheet to figure Schedule A line 5e. The final 2025 MO-A has the same structure.
+The 2026 MO-A starts from "Total federal itemized deductions" on federal Form 1040 line 12e, the itemized deduction from federal Schedule A. It then adds the payroll and self-employment taxes. It subtracts net state income taxes, with a worksheet for filers whose state and local taxes exceed the federal $40,400 cap ($20,200 for married filing separately) or who had to use a federal worksheet to figure Schedule A line 5e. The 2025 MO-A has the same structure.
 
-Missouri also allows a deduction for part of federal income tax (RSMo 143.171). It equals a share of federal income tax liability "after reduction for all credits thereon". The share depends on Missouri gross income:
+Missouri also allows a deduction for part of federal income tax (RSMo 143.171). It equals a share of federal income tax liability "after reduction for all credits thereon". The share depends on Missouri gross income, and the 2026 MO-1040 instructions use the same percentages:
 
 - 35% at $25,000 or less;
 - 25% from $25,001 to $50,000;
@@ -53,13 +53,13 @@ The deduction cannot exceed $5,000 on a single return or $10,000 on a combined r
 
 ### The $1,000/$2,000 deduction for non-itemizers (section 170(p))
 
-This deduction does not reach Missouri directly. It lowers federal taxable income, not federal AGI, so it does not enter Missouri AGI. The Missouri standard deduction equals the federal standard deduction and has no charitable add-on. Only federal itemizers can itemize for Missouri, and the federal deduction applies only to filers who do not itemize. The draft 2026 federal Form 1040 puts it on its own line, 12f ("Charitable contribution deduction for non-itemizers"). The draft 2026 MO-A draws only on line 12e.
+This deduction does not reach Missouri directly. It lowers federal taxable income, not federal AGI, so it does not enter Missouri AGI. The Missouri standard deduction equals the federal standard deduction and has no charitable add-on. Only federal itemizers can itemize for Missouri, and the federal deduction applies only to filers who do not itemize. The 2026 federal Form 1040 puts it on its own line, 12f ("Charitable contribution deduction for non-itemizers"). The 2026 MO-A draws only on line 12e.
 
 The deduction does reach Missouri indirectly. It lowers federal income tax, and so it lowers the Missouri deduction for federal income tax. For filers with Missouri gross income of $125,000 or less, a gift that earns the federal deduction therefore raises Missouri tax slightly. The first worked example shows an increase of $1.55.
 
 ### The 0.5% floor (section 170(b)(1)(I))
 
-The floor reaches Missouri. The Missouri itemized deduction starts from the federal itemized total, and Missouri follows the Code as in effect for the taxable year. On the draft 2026 federal Schedule A, line 13 takes the charitable amount from the Charitable Contribution Limitation Worksheet. Federal line 12e, and so the Missouri starting figure, therefore reflects the floor. Missouri adds nothing back. The IRS had not posted its 2026 Schedule A instructions, so the worksheet text was not read (see "Not confirmed").
+The floor reaches Missouri. The Missouri itemized deduction starts from the federal itemized total, and Missouri follows the Code as in effect for the taxable year. On the draft 2026 federal Schedule A, line 15 takes the charitable amount from the Charitable Contribution Limitation Worksheet. In the IRS draft instructions, that worksheet subtracts 0.5% of AGI from the year's gifts and carryovers. Federal line 12e, and so the Missouri starting figure, therefore reflects the floor. Missouri adds nothing back.
 
 ### The 2/37 limit (section 68)
 
@@ -67,9 +67,9 @@ The limit reaches Missouri the same way. The draft 2026 federal Schedule A sends
 
 ## Missouri credits and deductions for gifts
 
-Missouri has no separate deduction for cash gifts beyond the itemized deduction. It offers these credits for gifts in 2026. DOR's draft 2026 Form MO-TC lists them.
+Missouri has no separate deduction for cash gifts beyond the itemized deduction. It offers these credits for gifts in 2026. DOR's 2026 Form MO-TC lists them.
 
-- **Food pantry credit** (FPT). Gives 50% of cash or food donated to a local food pantry, soup kitchen or homeless shelter. Cap: $2,500 per taxpayer and $1.75 million in total per fiscal year; limited to tax liability, with a three-year carryforward. To claim the credit, the filer must add back to Missouri AGI any part of the gift deducted on the federal return (draft 2026 MO-A, Part 1, line 4). The credit "shall expire on December 31, 2026", so 2026 gifts still qualify. Statute: RSMo 135.647.
+- **Food pantry credit** (FPT). Gives 50% of cash or food donated to a local food pantry, soup kitchen or homeless shelter. Cap: $2,500 per taxpayer and $1.75 million in total per fiscal year; limited to tax liability, with a three-year carryforward. To claim the credit, the filer must add back to Missouri AGI any part of the gift deducted on the federal return (2026 MO-A, Part 1, line 4). The credit "shall expire on December 31, 2026", so 2026 gifts still qualify. Statute: RSMo 135.647.
 - **Champion for Children credit** (CFC). Gives up to 70% of a verified gift to a qualified agency: court-appointed special advocates, child advocacy centers and crisis care centers. Cap: $50,000 per taxpayer per tax year and $2.5 million in total per fiscal year; five-year carryforward. Expires December 31, 2031. Statute: RSMo 135.341.
 - **Youth opportunities credit** (YOC). Gives 70% of money and 30% of property given to youth programs authorized by the Department of Economic Development (DED). Cap: $200,000 per taxpayer per year; $6 million a year, set aside within the $32 million yearly limit in RSMo 32.115; five-year carryforward. Statute: RSMo 135.460.
 - **Diaper bank credit** (DBC). Gives 50% of gifts to a diaper bank. Gifts must total at least $100. Cap: $50,000 per tax year and $500,000 in total per fiscal year; one-year carryforward. The statute sets the sunset at December 31, 2031; DOR's page gives August 28, 2031. Statute: RSMo 135.621.
@@ -96,7 +96,7 @@ Not available for 2026 gifts: the credit for gifts that meet the unmet health, h
 
 ## Worked examples
 
-These examples follow Missouri law for 2026. Each household has wage income only, so federal AGI and Missouri AGI are the same. No household claims a Missouri credit for its gifts. Each uses the 4.7% top rate from DOR's 2026 withholding formula. The figures show only the change in Missouri income tax.
+These examples follow Missouri law for 2026. Each household has wage income only, so federal AGI and Missouri AGI are the same. No household claims a Missouri credit for its gifts. Each uses the 4.7% top rate from DOR's 2026 MO-1040 instructions. The figures show only the change in Missouri income tax.
 
 ### Single filer, $75,000 wages, standard deduction, $1,000 gift
 
@@ -121,14 +121,13 @@ A joint filer with $150,000 of wages and a $2,000 gift sees no change in Missour
 - The filer's federal state and local tax deduction is $10,000, all of it state income tax. The 60%-of-AGI ceiling on cash gifts does not bind.
 - The 0.5% floor is $5,000. The federal charitable deduction rises from $95,000 to $105,000. Total itemized deductions rise from $105,000 to $115,000.
 - The filer's income above the start of the 37% bracket exceeds total itemized deductions. Section 68 therefore cuts itemized deductions by 2/37 of their total. Line 12e rises from $99,324.32 to $108,783.78, an increase of $9,459.46.
-- The Missouri subtraction for state income tax stays at $10,000 on the draft 2026 MO-A.
+- The Missouri subtraction for state income tax stays at $10,000 on the 2026 MO-A.
 - Missouri tax saved by the extra $10,000: $9,459.46 × 4.7% = $444.59. In 2025, before the floor and the 2/37 limit, it saved $470.00.
 
 ## Not confirmed
 
-1. **Final 2026 forms.** DOR had posted only drafts of its 2026 MO-A and MO-TC, and the IRS only drafts of its 2026 Form 1040 and Schedule A. The IRS had not posted 2026 Schedule A instructions, so the text of the worksheet that applies the 0.5% floor was not read. The 4.7% rate comes from DOR's 2026 withholding formula, not a final 2026 tax table. Final forms could differ from the drafts.
-2. **Section 68 and the Missouri subtraction of state income taxes.** RSMo 143.141(1) and (2) reduce the federal itemized total by the proportional amount that represents state income taxes. When section 68 has already cut the federal total, one reading would subtract only the share of state income tax left after that cut. The draft 2026 MO-A subtracts the full state income tax amount, with no section 68 adjustment. The DOR forms and pages read for this page do not address the point. The answer does not change the third example's result, because the share is the same at both gift levels.
-3. **Gifts that also earn a Missouri credit.** Apart from the food pantry credit, the statutes read for this page do not say whether a gift that earns a Missouri credit must be added back or left out of the Missouri itemized deduction. The MO Scholars statute has no add-back text. Federal rules on gifts that earn state tax credits may reduce the federal deduction, and any reduction would flow through line 12e into the Missouri deduction. How those federal rules apply to each Missouri credit is not confirmed.
+1. **Section 68 and the Missouri subtraction of state income taxes.** RSMo 143.141(1) and (2) reduce the federal itemized total by the proportional amount that represents state income taxes. When section 68 has already cut the federal total, one reading would subtract only the share of state income tax left after that cut. The 2026 MO-A subtracts the full state income tax amount, with no section 68 adjustment. The DOR forms and pages read for this page do not address the point. The answer does not change the third example's result, because the share is the same at both gift levels.
+2. **Gifts that also earn a Missouri credit.** Apart from the food pantry credit, the statutes read for this page do not say whether a gift that earns a Missouri credit must be added back or left out of the Missouri itemized deduction. The MO Scholars statute has no add-back text. Federal rules on gifts that earn state tax credits may reduce the federal deduction, and any reduction would flow through line 12e into the Missouri deduction. How those federal rules apply to each Missouri credit is not confirmed.
 
 ## Sources
 
@@ -141,13 +140,15 @@ A joint filer with $150,000 of wages and a $2,000 gift sees no change in Missour
 - RSMo 143.011, income tax rates: https://revisor.mo.gov/main/OneSection.aspx?section=143.011
 - DOR, individual income tax year changes: https://dor.mo.gov/taxation/individual/tax-types/income/year-changes/ ("as Missouri statutes do not provide corresponding provisions")
 - DOR, 2026 tax legislative changes: https://dor.mo.gov/taxation/individual/tax-types/income/year-changes/documents/2026-Tax-Legislative-Changes.pdf
-- DOR, draft 2026 Form MO-A: https://dor.mo.gov/software-vendors/early-release-forms/documents/EarlyReleaseMO-A.pdf ("Total federal itemized deductions")
+- DOR, 2026 Form MO-A: https://dor.mo.gov/forms/MO-A_2026.pdf ("Total federal itemized deductions")
+- DOR, 2026 Form MO-1040 instructions: https://dor.mo.gov/forms/MO-1040%20Instructions_2026.pdf ("$263 plus 4.7% of the excess over $9,436")
 - DOR, 2025 Form MO-A: https://dor.mo.gov/forms/MO-A_2025.pdf
-- DOR, draft 2026 Form MO-TC: https://dor.mo.gov/software-vendors/early-release-forms/documents/EarlyReleaseMO-TC.pdf
+- DOR, 2026 Form MO-TC: https://dor.mo.gov/forms/MO-TC_2026.pdf
 - DOR, Form 4282, 2026 withholding tax formula: https://dor.mo.gov/forms/4282_2026.pdf
 - DOR, proposed amendment to 12 CSR 10-2.125 (cultural contributions): https://dor.mo.gov/resources/proposed-rules/documents/12_CSR_10-2_125_Cultural_Contributions.pdf
-- IRS, draft 2026 Form 1040: https://www.irs.gov/pub/irs-dft/f1040--dft.pdf ("Charitable contribution deduction for non-itemizers")
+- IRS, 2026 Form 1040: https://www.irs.gov/pub/irs-pdf/f1040.pdf ("Charitable contribution deduction for non-itemizers")
 - IRS, draft 2026 Schedule A: https://www.irs.gov/pub/irs-dft/f1040sa--dft.pdf
+- IRS, draft 2026 Schedule A instructions: https://www.irs.gov/pub/irs-dft/i1040sca--dft.pdf ("This is your 0.5% floor")
 - RSMo 135.647, food pantry credit: https://revisor.mo.gov/main/OneSection.aspx?section=135.647 ("shall expire on December 31, 2026")
 - RSMo 135.341, Champion for Children credit: https://revisor.mo.gov/main/OneSection.aspx?section=135.341
 - RSMo 135.460, youth opportunities credit: https://revisor.mo.gov/main/OneSection.aspx?section=135.460
@@ -181,4 +182,4 @@ A joint filer with $150,000 of wages and a $2,000 gift sees no change in Missour
 - HJR 173 & 174 (2026), bill page: https://house.mo.gov/BillContent.aspx?bill=HJR173&year=2026&code=R
 - Missouri Secretary of State, official returns, August 4, 2026 primary election: https://www.sos.mo.gov/CMSImages/ElectionResultsStatistics/2026PrimaryElection.pdf
 
-Sources read between November 27 and November 28, 2026.
+Sources read between November 27 and November 28, 2026; the 2026 Forms MO-A and MO-TC, the 2026 MO-1040 instructions, the 2026 federal Form 1040 and the IRS drafts of the 2026 Schedule A and its instructions on December 23, 2026.
