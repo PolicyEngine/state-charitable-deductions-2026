@@ -1,28 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" font-family="Inter">
 <rect width="1200" height="630" fill="#fff"/>
-<text x="72" y="82" font-size="32" font-weight="700" fill="#000" text-anchor="start">State income tax</text>
-<text x="72" y="121" font-size="32" font-weight="700" fill="#000" text-anchor="start">saved per $1 given</text>
-<text x="72" y="160" font-size="32" font-weight="700" fill="#000" text-anchor="start">to charity, 2026</text>
-<text x="72" y="194" font-size="18" font-weight="500" fill="#333" text-anchor="start">Cents, for a single homeowner</text>
-<text x="72" y="218" font-size="18" font-weight="500" fill="#333" text-anchor="start">who earns $100,000, itemizes</text>
-<text x="72" y="242" font-size="18" font-weight="500" fill="#333" text-anchor="start">and gives $5,000 in cash</text>
-<rect x="72" y="264" width="18" height="18" rx="3" fill="rgb(230,239,239)"/>
-<text x="100" y="279" font-size="16" font-weight="500" fill="#000" text-anchor="start">Nothing</text>
-<rect x="72" y="291" width="18" height="18" rx="3" fill="rgb(192,215,215)"/>
-<text x="100" y="306" font-size="16" font-weight="500" fill="#000" text-anchor="start">Under 2¢</text>
-<rect x="72" y="318" width="18" height="18" rx="3" fill="rgb(156,192,193)"/>
-<text x="100" y="333" font-size="16" font-weight="500" fill="#000" text-anchor="start">2¢ to 3.9¢</text>
-<rect x="72" y="345" width="18" height="18" rx="3" fill="rgb(118,169,169)"/>
-<text x="100" y="360" font-size="16" font-weight="500" fill="#000" text-anchor="start">4¢ to 4.9¢</text>
-<rect x="72" y="372" width="18" height="18" rx="3" fill="rgb(82,146,147)"/>
-<text x="100" y="387" font-size="16" font-weight="500" fill="#000" text-anchor="start">5¢ to 5.9¢</text>
-<rect x="72" y="399" width="18" height="18" rx="3" fill="rgb(44,122,123)"/>
-<text x="100" y="414" font-size="16" font-weight="500" fill="#000" text-anchor="start">6¢ and up</text>
-<text x="72" y="456" font-size="15" font-weight="500" fill="#333" text-anchor="start">* If these five states read their</text>
-<text x="72" y="476" font-size="15" font-weight="500" fill="#333" text-anchor="start">2026 rules another way, their figures</text>
-<text x="72" y="496" font-size="15" font-weight="500" fill="#333" text-anchor="start">would move by up to 0.6 cents.</text>
-<text x="72" y="526" font-size="15" font-weight="500" fill="#333" text-anchor="start">Source: PolicyEngine US 2.239.23</text>
-<g transform="translate(72,547) scale(0.14056)" fill="none"><path d="M1.52588e-05 88.0012V1.48316H36.523C43.8152 1.48316 49.6037 2.82213 53.8884 5.50008C58.1731 8.13682 61.2424 11.5357 63.0964 15.6968C64.9504 19.8168 65.8773 24.1221 65.8773 28.6128C65.8773 31.7439 65.3212 34.9162 64.2088 38.1297C63.1376 41.3021 61.4278 44.2272 59.0795 46.9051C56.7723 49.5419 53.7442 51.6842 49.9951 53.3322C46.2872 54.939 41.7965 55.7424 36.523 55.7424H16.0059V88.0012H1.52588e-05ZM16.0059 40.6635H37.2646C40.2309 40.6635 42.5999 40.0661 44.3714 38.8713C46.1842 37.6354 47.4819 36.0904 48.2647 34.2364C49.0475 32.3825 49.4389 30.5079 49.4389 28.6128C49.4389 26.8824 49.0681 25.0902 48.3265 23.2363C47.6261 21.3411 46.3902 19.755 44.6186 18.4778C42.8471 17.2006 40.3957 16.562 37.2646 16.562H16.0059V40.6635Z" fill="#2C7A7B"/>
+<text x="298" y="61" font-size="30" font-weight="700" fill="#000" text-anchor="start">State income tax a homeowner saves</text>
+<text x="298" y="95" font-size="30" font-weight="700" fill="#000" text-anchor="start">per $1 given to charity, 2026</text>
+<text x="218" y="126" font-size="17" font-weight="500" fill="#333" text-anchor="start">Cents, for a single homeowner who</text>
+<text x="218" y="147" font-size="17" font-weight="500" fill="#333" text-anchor="start">earns $100,000, itemizes and gives</text>
+<text x="218" y="168" font-size="17" font-weight="500" fill="#333" text-anchor="start">$5,000 in cash</text>
+<text x="218" y="469" font-size="13.5" font-weight="500" fill="#333" text-anchor="start">* If these five states read</text>
+<text x="218" y="486" font-size="13.5" font-weight="500" fill="#333" text-anchor="start">their 2026 rules another way,</text>
+<text x="218" y="503" font-size="13.5" font-weight="500" fill="#333" text-anchor="start">their figures would move</text>
+<text x="218" y="520" font-size="13.5" font-weight="500" fill="#333" text-anchor="start">by up to 0.6 cents.</text>
+<text x="778" y="530" font-size="13.5" font-weight="500" fill="#333" text-anchor="start">PolicyEngine US 2.239.23</text>
+<g transform="translate(778,550) scale(0.20482)" fill="none"><path d="M1.52588e-05 88.0012V1.48316H36.523C43.8152 1.48316 49.6037 2.82213 53.8884 5.50008C58.1731 8.13682 61.2424 11.5357 63.0964 15.6968C64.9504 19.8168 65.8773 24.1221 65.8773 28.6128C65.8773 31.7439 65.3212 34.9162 64.2088 38.1297C63.1376 41.3021 61.4278 44.2272 59.0795 46.9051C56.7723 49.5419 53.7442 51.6842 49.9951 53.3322C46.2872 54.939 41.7965 55.7424 36.523 55.7424H16.0059V88.0012H1.52588e-05ZM16.0059 40.6635H37.2646C40.2309 40.6635 42.5999 40.0661 44.3714 38.8713C46.1842 37.6354 47.4819 36.0904 48.2647 34.2364C49.0475 32.3825 49.4389 30.5079 49.4389 28.6128C49.4389 26.8824 49.0681 25.0902 48.3265 23.2363C47.6261 21.3411 46.3902 19.755 44.6186 18.4778C42.8471 17.2006 40.3957 16.562 37.2646 16.562H16.0059V40.6635Z" fill="#2C7A7B"/>
 <path d="M124.444 89.4844C117.522 89.4844 111.652 88.1866 106.831 85.5911C102.011 82.9543 98.1176 79.473 95.1513 75.1471C92.2262 70.78 90.0838 65.9597 88.7242 60.6862C87.3647 55.4128 86.6849 50.0981 86.6849 44.7422C86.6849 39.3863 87.3647 34.0716 88.7242 28.7981C90.0838 23.5247 92.2262 18.725 95.1513 14.3991C98.1176 10.032 102.011 6.55065 106.831 3.95511C111.652 1.31837 117.522 0 124.444 0C131.365 0 137.216 1.31837 141.995 3.95511C146.815 6.55065 150.688 10.032 153.613 14.3991C156.579 18.725 158.721 23.5247 160.04 28.7981C161.399 34.0716 162.079 39.3863 162.079 44.7422C162.079 50.0981 161.399 55.4128 160.04 60.6862C158.721 65.9597 156.579 70.78 153.613 75.1471C150.688 79.473 146.815 82.9543 141.995 85.5911C137.216 88.1866 131.365 89.4844 124.444 89.4844ZM124.444 74.0965C128.317 74.0965 131.592 73.1901 134.27 71.3774C136.989 69.5646 139.173 67.1957 140.82 64.2706C142.468 61.3454 143.663 58.1731 144.405 54.7536C145.146 51.2929 145.517 47.9557 145.517 44.7422C145.517 41.2815 145.146 37.8207 144.405 34.36C143.704 30.8581 142.53 27.6858 140.882 24.843C139.275 21.9591 137.113 19.652 134.393 17.9216C131.715 16.15 128.399 15.2643 124.444 15.2643C120.448 15.2643 117.09 16.1706 114.371 17.9834C111.693 19.7962 109.53 22.1857 107.882 25.152C106.275 28.0772 105.101 31.2701 104.359 34.7308C103.659 38.1503 103.309 41.4875 103.309 44.7422C103.309 48.1617 103.659 51.6018 104.359 55.0626C105.101 58.5233 106.296 61.6956 107.944 64.5796C109.633 67.4635 111.816 69.7706 114.494 71.501C117.213 73.2314 120.53 74.0965 124.444 74.0965Z" fill="#2C7A7B"/>
 <path d="M191.097 88.0012V1.48316H207.102V72.4898H248.94V88.0012H191.097Z" fill="#2C7A7B"/>
 <path d="M273.463 88.0012V1.48316H289.468V88.0012H273.463Z" fill="#2C7A7B"/>
@@ -39,157 +27,157 @@
 <path fill-rule="evenodd" clip-rule="evenodd" d="M482.13 134.35V205.419H466.681V134.35H482.13Z" fill="#2C7A7B" fill-opacity="0.3"/>
 <path fill-rule="evenodd" clip-rule="evenodd" d="M528.479 1.48317L528.805 72.5516H513.03V1.48317H528.479Z" fill="#2C7A7B" fill-opacity="0.3"/>
 <path d="M1.52588e-05 88.0012V1.48316H36.523C43.8152 1.48316 49.6037 2.82213 53.8884 5.50008C58.1731 8.13682 61.2424 11.5357 63.0964 15.6968C64.9504 19.8168 65.8773 24.1221 65.8773 28.6128C65.8773 31.7439 65.3212 34.9162 64.2088 38.1297C63.1376 41.3021 61.4278 44.2272 59.0795 46.9051C56.7723 49.5419 53.7442 51.6842 49.9951 53.3322C46.2872 54.939 41.7965 55.7424 36.523 55.7424H16.0059V88.0012H1.52588e-05ZM16.0059 40.6635H37.2646C40.2309 40.6635 42.5999 40.0661 44.3714 38.8713C46.1842 37.6354 47.4819 36.0904 48.2647 34.2364C49.0475 32.3825 49.4389 30.5079 49.4389 28.6128C49.4389 26.8824 49.0681 25.0902 48.3265 23.2363C47.6261 21.3411 46.3902 19.755 44.6186 18.4778C42.8471 17.2006 40.3957 16.562 37.2646 16.562H16.0059V40.6635Z" fill="#2C7A7B"/></g>
-<rect x="408" y="54" width="60" height="60" rx="4" fill="rgb(230,239,239)"/>
-<text x="438" y="81" font-size="16" font-weight="700" fill="#000" text-anchor="middle">AK</text>
-<text x="438" y="100" font-size="15" font-weight="500" fill="#000" text-anchor="middle">0.0</text>
-<rect x="804" y="450" width="60" height="60" rx="4" fill="rgb(156,192,193)"/>
-<text x="834" y="477" font-size="16" font-weight="700" fill="#000" text-anchor="middle">AL</text>
-<text x="834" y="496" font-size="15" font-weight="500" fill="#000" text-anchor="middle">3.5</text>
-<rect x="672" y="384" width="60" height="60" rx="4" fill="rgb(156,192,193)"/>
-<text x="702" y="411" font-size="16" font-weight="700" fill="#000" text-anchor="middle">AR</text>
-<text x="702" y="430" font-size="15" font-weight="500" fill="#000" text-anchor="middle">3.6</text>
-<rect x="474" y="384" width="60" height="60" rx="4" fill="rgb(156,192,193)"/>
-<text x="504" y="411" font-size="16" font-weight="700" fill="#000" text-anchor="middle">AZ</text>
-<text x="504" y="430" font-size="15" font-weight="500" fill="#000" text-anchor="middle">2.3</text>
-<rect x="408" y="318" width="60" height="60" rx="4" fill="rgb(44,122,123)"/>
-<text x="438" y="345" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">CA</text>
-<text x="438" y="364" font-size="15" font-weight="500" fill="#fff" text-anchor="middle">8.5</text>
-<rect x="540" y="318" width="60" height="60" rx="4" fill="rgb(118,169,169)"/>
-<text x="570" y="345" font-size="16" font-weight="700" fill="#000" text-anchor="middle">CO</text>
-<text x="570" y="364" font-size="15" font-weight="500" fill="#000" text-anchor="middle">4.0</text>
-<rect x="1002" y="252" width="60" height="60" rx="4" fill="rgb(230,239,239)"/>
-<text x="1032" y="279" font-size="16" font-weight="700" fill="#000" text-anchor="middle">CT</text>
-<text x="1032" y="298" font-size="15" font-weight="500" fill="#000" text-anchor="middle">0.0</text>
-<rect x="936" y="384" width="60" height="60" rx="4" fill="rgb(44,122,123)"/>
-<text x="966" y="411" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">DC</text>
-<text x="966" y="430" font-size="15" font-weight="500" fill="#fff" text-anchor="middle">7.7</text>
-<rect x="1002" y="318" width="60" height="60" rx="4" fill="rgb(82,146,147)"/>
-<text x="1032" y="345" font-size="16" font-weight="700" fill="#000" text-anchor="middle">DE</text>
-<text x="1032" y="364" font-size="15" font-weight="500" fill="#000" text-anchor="middle">5.9</text>
-<rect x="870" y="516" width="60" height="60" rx="4" fill="rgb(230,239,239)"/>
-<text x="900" y="543" font-size="16" font-weight="700" fill="#000" text-anchor="middle">FL</text>
-<text x="900" y="562" font-size="15" font-weight="500" fill="#000" text-anchor="middle">0.0</text>
-<rect x="870" y="450" width="60" height="60" rx="4" fill="rgb(118,169,169)"/>
-<text x="900" y="477" font-size="16" font-weight="700" fill="#000" text-anchor="middle">GA</text>
-<text x="900" y="496" font-size="15" font-weight="500" fill="#000" text-anchor="middle">4.5</text>
-<rect x="408" y="516" width="60" height="60" rx="4" fill="rgb(44,122,123)"/>
-<text x="438" y="543" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">HI</text>
-<text x="438" y="562" font-size="15" font-weight="500" fill="#fff" text-anchor="middle">6.8</text>
-<rect x="672" y="252" width="60" height="60" rx="4" fill="rgb(156,192,193)"/>
-<text x="702" y="279" font-size="16" font-weight="700" fill="#000" text-anchor="middle">IA</text>
-<text x="702" y="298" font-size="15" font-weight="500" fill="#000" text-anchor="middle">3.4</text>
-<rect x="474" y="186" width="60" height="60" rx="4" fill="rgb(118,169,169)"/>
-<text x="504" y="213" font-size="16" font-weight="700" fill="#000" text-anchor="middle">ID</text>
-<text x="504" y="232" font-size="15" font-weight="500" fill="#000" text-anchor="middle">4.8</text>
-<rect x="738" y="186" width="60" height="60" rx="4" fill="rgb(230,239,239)"/>
-<text x="768" y="213" font-size="16" font-weight="700" fill="#000" text-anchor="middle">IL</text>
-<text x="768" y="232" font-size="15" font-weight="500" fill="#000" text-anchor="middle">0.0</text>
-<rect x="738" y="252" width="60" height="60" rx="4" fill="rgb(230,239,239)"/>
-<text x="768" y="279" font-size="16" font-weight="700" fill="#000" text-anchor="middle">IN</text>
-<text x="768" y="298" font-size="15" font-weight="500" fill="#000" text-anchor="middle">0.0</text>
-<rect x="606" y="384" width="60" height="60" rx="4" fill="rgb(82,146,147)"/>
-<text x="636" y="411" font-size="16" font-weight="700" fill="#000" text-anchor="middle">KS*</text>
-<text x="636" y="430" font-size="15" font-weight="500" fill="#000" text-anchor="middle">5.0</text>
-<rect x="738" y="318" width="60" height="60" rx="4" fill="rgb(156,192,193)"/>
-<text x="768" y="345" font-size="16" font-weight="700" fill="#000" text-anchor="middle">KY*</text>
-<text x="768" y="364" font-size="15" font-weight="500" fill="#000" text-anchor="middle">3.2</text>
-<rect x="672" y="450" width="60" height="60" rx="4" fill="rgb(230,239,239)"/>
-<text x="702" y="477" font-size="16" font-weight="700" fill="#000" text-anchor="middle">LA</text>
-<text x="702" y="496" font-size="15" font-weight="500" fill="#000" text-anchor="middle">0.0</text>
-<rect x="1002" y="186" width="60" height="60" rx="4" fill="rgb(82,146,147)"/>
-<text x="1032" y="213" font-size="16" font-weight="700" fill="#000" text-anchor="middle">MA*</text>
-<text x="1032" y="232" font-size="15" font-weight="500" fill="#000" text-anchor="middle">5.0</text>
-<rect x="936" y="318" width="60" height="60" rx="4" fill="rgb(118,169,169)"/>
-<text x="966" y="345" font-size="16" font-weight="700" fill="#000" text-anchor="middle">MD</text>
-<text x="966" y="364" font-size="15" font-weight="500" fill="#000" text-anchor="middle">4.3</text>
-<rect x="1068" y="54" width="60" height="60" rx="4" fill="rgb(44,122,123)"/>
-<text x="1098" y="81" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">ME</text>
-<text x="1098" y="100" font-size="15" font-weight="500" fill="#fff" text-anchor="middle">6.4</text>
-<rect x="804" y="186" width="60" height="60" rx="4" fill="rgb(230,239,239)"/>
-<text x="834" y="213" font-size="16" font-weight="700" fill="#000" text-anchor="middle">MI</text>
-<text x="834" y="232" font-size="15" font-weight="500" fill="#000" text-anchor="middle">0.0</text>
-<rect x="672" y="186" width="60" height="60" rx="4" fill="rgb(82,146,147)"/>
-<text x="702" y="213" font-size="16" font-weight="700" fill="#000" text-anchor="middle">MN</text>
-<text x="702" y="232" font-size="15" font-weight="500" fill="#000" text-anchor="middle">5.4</text>
-<rect x="672" y="318" width="60" height="60" rx="4" fill="rgb(118,169,169)"/>
-<text x="702" y="345" font-size="16" font-weight="700" fill="#000" text-anchor="middle">MO</text>
-<text x="702" y="364" font-size="15" font-weight="500" fill="#000" text-anchor="middle">4.1</text>
-<rect x="738" y="450" width="60" height="60" rx="4" fill="rgb(156,192,193)"/>
-<text x="768" y="477" font-size="16" font-weight="700" fill="#000" text-anchor="middle">MS*</text>
-<text x="768" y="496" font-size="15" font-weight="500" fill="#000" text-anchor="middle">3.6</text>
-<rect x="540" y="186" width="60" height="60" rx="4" fill="rgb(82,146,147)"/>
-<text x="570" y="213" font-size="16" font-weight="700" fill="#000" text-anchor="middle">MT</text>
-<text x="570" y="232" font-size="15" font-weight="500" fill="#000" text-anchor="middle">5.1</text>
-<rect x="804" y="384" width="60" height="60" rx="4" fill="rgb(156,192,193)"/>
-<text x="834" y="411" font-size="16" font-weight="700" fill="#000" text-anchor="middle">NC</text>
-<text x="834" y="430" font-size="15" font-weight="500" fill="#000" text-anchor="middle">3.6</text>
-<rect x="606" y="186" width="60" height="60" rx="4" fill="rgb(192,215,215)"/>
-<text x="636" y="213" font-size="16" font-weight="700" fill="#000" text-anchor="middle">ND</text>
-<text x="636" y="232" font-size="15" font-weight="500" fill="#000" text-anchor="middle">1.8</text>
-<rect x="606" y="318" width="60" height="60" rx="4" fill="rgb(118,169,169)"/>
-<text x="636" y="345" font-size="16" font-weight="700" fill="#000" text-anchor="middle">NE</text>
-<text x="636" y="364" font-size="15" font-weight="500" fill="#000" text-anchor="middle">4.1</text>
-<rect x="1068" y="120" width="60" height="60" rx="4" fill="rgb(230,239,239)"/>
-<text x="1098" y="147" font-size="16" font-weight="700" fill="#000" text-anchor="middle">NH</text>
-<text x="1098" y="166" font-size="15" font-weight="500" fill="#000" text-anchor="middle">0.0</text>
-<rect x="936" y="252" width="60" height="60" rx="4" fill="rgb(230,239,239)"/>
-<text x="966" y="279" font-size="16" font-weight="700" fill="#000" text-anchor="middle">NJ</text>
-<text x="966" y="298" font-size="15" font-weight="500" fill="#000" text-anchor="middle">0.0</text>
-<rect x="540" y="384" width="60" height="60" rx="4" fill="rgb(118,169,169)"/>
-<text x="570" y="411" font-size="16" font-weight="700" fill="#000" text-anchor="middle">NM</text>
-<text x="570" y="430" font-size="15" font-weight="500" fill="#000" text-anchor="middle">4.4</text>
-<rect x="474" y="252" width="60" height="60" rx="4" fill="rgb(230,239,239)"/>
-<text x="504" y="279" font-size="16" font-weight="700" fill="#000" text-anchor="middle">NV</text>
-<text x="504" y="298" font-size="15" font-weight="500" fill="#000" text-anchor="middle">0.0</text>
-<rect x="936" y="186" width="60" height="60" rx="4" fill="rgb(118,169,169)"/>
-<text x="966" y="213" font-size="16" font-weight="700" fill="#000" text-anchor="middle">NY</text>
-<text x="966" y="232" font-size="15" font-weight="500" fill="#000" text-anchor="middle">4.9</text>
-<rect x="804" y="252" width="60" height="60" rx="4" fill="rgb(230,239,239)"/>
-<text x="834" y="279" font-size="16" font-weight="700" fill="#000" text-anchor="middle">OH</text>
-<text x="834" y="298" font-size="15" font-weight="500" fill="#000" text-anchor="middle">0.0</text>
-<rect x="606" y="450" width="60" height="60" rx="4" fill="rgb(118,169,169)"/>
-<text x="636" y="477" font-size="16" font-weight="700" fill="#000" text-anchor="middle">OK</text>
-<text x="636" y="496" font-size="15" font-weight="500" fill="#000" text-anchor="middle">4.1</text>
-<rect x="408" y="252" width="60" height="60" rx="4" fill="rgb(44,122,123)"/>
-<text x="438" y="279" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">OR</text>
-<text x="438" y="298" font-size="15" font-weight="500" fill="#fff" text-anchor="middle">7.9</text>
-<rect x="870" y="252" width="60" height="60" rx="4" fill="rgb(230,239,239)"/>
-<text x="900" y="279" font-size="16" font-weight="700" fill="#000" text-anchor="middle">PA</text>
-<text x="900" y="298" font-size="15" font-weight="500" fill="#000" text-anchor="middle">0.0</text>
-<rect x="1068" y="252" width="60" height="60" rx="4" fill="rgb(230,239,239)"/>
-<text x="1098" y="279" font-size="16" font-weight="700" fill="#000" text-anchor="middle">RI</text>
-<text x="1098" y="298" font-size="15" font-weight="500" fill="#000" text-anchor="middle">0.0</text>
-<rect x="870" y="384" width="60" height="60" rx="4" fill="rgb(230,239,239)"/>
-<text x="900" y="411" font-size="16" font-weight="700" fill="#000" text-anchor="middle">SC</text>
-<text x="900" y="430" font-size="15" font-weight="500" fill="#000" text-anchor="middle">0.0</text>
-<rect x="606" y="252" width="60" height="60" rx="4" fill="rgb(230,239,239)"/>
-<text x="636" y="279" font-size="16" font-weight="700" fill="#000" text-anchor="middle">SD</text>
-<text x="636" y="298" font-size="15" font-weight="500" fill="#000" text-anchor="middle">0.0</text>
-<rect x="738" y="384" width="60" height="60" rx="4" fill="rgb(230,239,239)"/>
-<text x="768" y="411" font-size="16" font-weight="700" fill="#000" text-anchor="middle">TN</text>
-<text x="768" y="430" font-size="15" font-weight="500" fill="#000" text-anchor="middle">0.0</text>
-<rect x="606" y="516" width="60" height="60" rx="4" fill="rgb(230,239,239)"/>
-<text x="636" y="543" font-size="16" font-weight="700" fill="#000" text-anchor="middle">TX</text>
-<text x="636" y="562" font-size="15" font-weight="500" fill="#000" text-anchor="middle">0.0</text>
-<rect x="474" y="318" width="60" height="60" rx="4" fill="rgb(82,146,147)"/>
-<text x="504" y="345" font-size="16" font-weight="700" fill="#000" text-anchor="middle">UT</text>
-<text x="504" y="364" font-size="15" font-weight="500" fill="#000" text-anchor="middle">5.4</text>
-<rect x="870" y="318" width="60" height="60" rx="4" fill="rgb(82,146,147)"/>
-<text x="900" y="345" font-size="16" font-weight="700" fill="#000" text-anchor="middle">VA</text>
-<text x="900" y="364" font-size="15" font-weight="500" fill="#000" text-anchor="middle">5.2</text>
-<rect x="1002" y="120" width="60" height="60" rx="4" fill="rgb(82,146,147)"/>
-<text x="1032" y="147" font-size="16" font-weight="700" fill="#000" text-anchor="middle">VT*</text>
-<text x="1032" y="166" font-size="15" font-weight="500" fill="#000" text-anchor="middle">5.0</text>
-<rect x="408" y="186" width="60" height="60" rx="4" fill="rgb(230,239,239)"/>
-<text x="438" y="213" font-size="16" font-weight="700" fill="#000" text-anchor="middle">WA</text>
-<text x="438" y="232" font-size="15" font-weight="500" fill="#000" text-anchor="middle">0.0</text>
-<rect x="738" y="120" width="60" height="60" rx="4" fill="rgb(82,146,147)"/>
-<text x="768" y="147" font-size="16" font-weight="700" fill="#000" text-anchor="middle">WI</text>
-<text x="768" y="166" font-size="15" font-weight="500" fill="#000" text-anchor="middle">5.0</text>
-<rect x="804" y="318" width="60" height="60" rx="4" fill="rgb(230,239,239)"/>
-<text x="834" y="345" font-size="16" font-weight="700" fill="#000" text-anchor="middle">WV</text>
-<text x="834" y="364" font-size="15" font-weight="500" fill="#000" text-anchor="middle">0.0</text>
-<rect x="540" y="252" width="60" height="60" rx="4" fill="rgb(230,239,239)"/>
-<text x="570" y="279" font-size="16" font-weight="700" fill="#000" text-anchor="middle">WY</text>
-<text x="570" y="298" font-size="15" font-weight="500" fill="#000" text-anchor="middle">0.0</text>
+<rect x="218" y="38" width="64" height="64" rx="4" fill="rgb(230,239,239)"/>
+<text x="250" y="66" font-size="18" font-weight="700" fill="#000" text-anchor="middle">AK</text>
+<text x="250" y="88" font-size="18" font-weight="500" fill="#000" text-anchor="middle">0.0</text>
+<rect x="638" y="458" width="64" height="64" rx="4" fill="rgb(156,192,193)"/>
+<text x="670" y="486" font-size="18" font-weight="700" fill="#000" text-anchor="middle">AL</text>
+<text x="670" y="508" font-size="18" font-weight="500" fill="#000" text-anchor="middle">3.5</text>
+<rect x="498" y="388" width="64" height="64" rx="4" fill="rgb(156,192,193)"/>
+<text x="530" y="416" font-size="18" font-weight="700" fill="#000" text-anchor="middle">AR</text>
+<text x="530" y="438" font-size="18" font-weight="500" fill="#000" text-anchor="middle">3.6</text>
+<rect x="288" y="388" width="64" height="64" rx="4" fill="rgb(156,192,193)"/>
+<text x="320" y="416" font-size="18" font-weight="700" fill="#000" text-anchor="middle">AZ</text>
+<text x="320" y="438" font-size="18" font-weight="500" fill="#000" text-anchor="middle">2.3</text>
+<rect x="218" y="318" width="64" height="64" rx="4" fill="rgb(44,122,123)"/>
+<text x="250" y="346" font-size="18" font-weight="700" fill="#fff" text-anchor="middle">CA</text>
+<text x="250" y="368" font-size="18" font-weight="500" fill="#fff" text-anchor="middle">8.5</text>
+<rect x="358" y="318" width="64" height="64" rx="4" fill="rgb(118,169,169)"/>
+<text x="390" y="346" font-size="18" font-weight="700" fill="#000" text-anchor="middle">CO</text>
+<text x="390" y="368" font-size="18" font-weight="500" fill="#000" text-anchor="middle">4.0</text>
+<rect x="848" y="248" width="64" height="64" rx="4" fill="rgb(230,239,239)"/>
+<text x="880" y="276" font-size="18" font-weight="700" fill="#000" text-anchor="middle">CT</text>
+<text x="880" y="298" font-size="18" font-weight="500" fill="#000" text-anchor="middle">0.0</text>
+<rect x="778" y="388" width="64" height="64" rx="4" fill="rgb(44,122,123)"/>
+<text x="810" y="416" font-size="18" font-weight="700" fill="#fff" text-anchor="middle">DC</text>
+<text x="810" y="438" font-size="18" font-weight="500" fill="#fff" text-anchor="middle">7.7</text>
+<rect x="848" y="318" width="64" height="64" rx="4" fill="rgb(82,146,147)"/>
+<text x="880" y="346" font-size="18" font-weight="700" fill="#000" text-anchor="middle">DE</text>
+<text x="880" y="368" font-size="18" font-weight="500" fill="#000" text-anchor="middle">5.9</text>
+<rect x="708" y="528" width="64" height="64" rx="4" fill="rgb(230,239,239)"/>
+<text x="740" y="556" font-size="18" font-weight="700" fill="#000" text-anchor="middle">FL</text>
+<text x="740" y="578" font-size="18" font-weight="500" fill="#000" text-anchor="middle">0.0</text>
+<rect x="708" y="458" width="64" height="64" rx="4" fill="rgb(118,169,169)"/>
+<text x="740" y="486" font-size="18" font-weight="700" fill="#000" text-anchor="middle">GA</text>
+<text x="740" y="508" font-size="18" font-weight="500" fill="#000" text-anchor="middle">4.5</text>
+<rect x="218" y="528" width="64" height="64" rx="4" fill="rgb(44,122,123)"/>
+<text x="250" y="556" font-size="18" font-weight="700" fill="#fff" text-anchor="middle">HI</text>
+<text x="250" y="578" font-size="18" font-weight="500" fill="#fff" text-anchor="middle">6.8</text>
+<rect x="498" y="248" width="64" height="64" rx="4" fill="rgb(156,192,193)"/>
+<text x="530" y="276" font-size="18" font-weight="700" fill="#000" text-anchor="middle">IA</text>
+<text x="530" y="298" font-size="18" font-weight="500" fill="#000" text-anchor="middle">3.4</text>
+<rect x="288" y="178" width="64" height="64" rx="4" fill="rgb(118,169,169)"/>
+<text x="320" y="206" font-size="18" font-weight="700" fill="#000" text-anchor="middle">ID</text>
+<text x="320" y="228" font-size="18" font-weight="500" fill="#000" text-anchor="middle">4.8</text>
+<rect x="568" y="178" width="64" height="64" rx="4" fill="rgb(230,239,239)"/>
+<text x="600" y="206" font-size="18" font-weight="700" fill="#000" text-anchor="middle">IL</text>
+<text x="600" y="228" font-size="18" font-weight="500" fill="#000" text-anchor="middle">0.0</text>
+<rect x="568" y="248" width="64" height="64" rx="4" fill="rgb(230,239,239)"/>
+<text x="600" y="276" font-size="18" font-weight="700" fill="#000" text-anchor="middle">IN</text>
+<text x="600" y="298" font-size="18" font-weight="500" fill="#000" text-anchor="middle">0.0</text>
+<rect x="428" y="388" width="64" height="64" rx="4" fill="rgb(82,146,147)"/>
+<text x="460" y="416" font-size="18" font-weight="700" fill="#000" text-anchor="middle">KS*</text>
+<text x="460" y="438" font-size="18" font-weight="500" fill="#000" text-anchor="middle">5.0</text>
+<rect x="568" y="318" width="64" height="64" rx="4" fill="rgb(156,192,193)"/>
+<text x="600" y="346" font-size="18" font-weight="700" fill="#000" text-anchor="middle">KY*</text>
+<text x="600" y="368" font-size="18" font-weight="500" fill="#000" text-anchor="middle">3.2</text>
+<rect x="498" y="458" width="64" height="64" rx="4" fill="rgb(230,239,239)"/>
+<text x="530" y="486" font-size="18" font-weight="700" fill="#000" text-anchor="middle">LA</text>
+<text x="530" y="508" font-size="18" font-weight="500" fill="#000" text-anchor="middle">0.0</text>
+<rect x="848" y="178" width="64" height="64" rx="4" fill="rgb(82,146,147)"/>
+<text x="880" y="206" font-size="18" font-weight="700" fill="#000" text-anchor="middle">MA*</text>
+<text x="880" y="228" font-size="18" font-weight="500" fill="#000" text-anchor="middle">5.0</text>
+<rect x="778" y="318" width="64" height="64" rx="4" fill="rgb(118,169,169)"/>
+<text x="810" y="346" font-size="18" font-weight="700" fill="#000" text-anchor="middle">MD</text>
+<text x="810" y="368" font-size="18" font-weight="500" fill="#000" text-anchor="middle">4.3</text>
+<rect x="918" y="38" width="64" height="64" rx="4" fill="rgb(44,122,123)"/>
+<text x="950" y="66" font-size="18" font-weight="700" fill="#fff" text-anchor="middle">ME</text>
+<text x="950" y="88" font-size="18" font-weight="500" fill="#fff" text-anchor="middle">6.4</text>
+<rect x="638" y="178" width="64" height="64" rx="4" fill="rgb(230,239,239)"/>
+<text x="670" y="206" font-size="18" font-weight="700" fill="#000" text-anchor="middle">MI</text>
+<text x="670" y="228" font-size="18" font-weight="500" fill="#000" text-anchor="middle">0.0</text>
+<rect x="498" y="178" width="64" height="64" rx="4" fill="rgb(82,146,147)"/>
+<text x="530" y="206" font-size="18" font-weight="700" fill="#000" text-anchor="middle">MN</text>
+<text x="530" y="228" font-size="18" font-weight="500" fill="#000" text-anchor="middle">5.4</text>
+<rect x="498" y="318" width="64" height="64" rx="4" fill="rgb(118,169,169)"/>
+<text x="530" y="346" font-size="18" font-weight="700" fill="#000" text-anchor="middle">MO</text>
+<text x="530" y="368" font-size="18" font-weight="500" fill="#000" text-anchor="middle">4.1</text>
+<rect x="568" y="458" width="64" height="64" rx="4" fill="rgb(156,192,193)"/>
+<text x="600" y="486" font-size="18" font-weight="700" fill="#000" text-anchor="middle">MS*</text>
+<text x="600" y="508" font-size="18" font-weight="500" fill="#000" text-anchor="middle">3.6</text>
+<rect x="358" y="178" width="64" height="64" rx="4" fill="rgb(82,146,147)"/>
+<text x="390" y="206" font-size="18" font-weight="700" fill="#000" text-anchor="middle">MT</text>
+<text x="390" y="228" font-size="18" font-weight="500" fill="#000" text-anchor="middle">5.1</text>
+<rect x="638" y="388" width="64" height="64" rx="4" fill="rgb(156,192,193)"/>
+<text x="670" y="416" font-size="18" font-weight="700" fill="#000" text-anchor="middle">NC</text>
+<text x="670" y="438" font-size="18" font-weight="500" fill="#000" text-anchor="middle">3.6</text>
+<rect x="428" y="178" width="64" height="64" rx="4" fill="rgb(192,215,215)"/>
+<text x="460" y="206" font-size="18" font-weight="700" fill="#000" text-anchor="middle">ND</text>
+<text x="460" y="228" font-size="18" font-weight="500" fill="#000" text-anchor="middle">1.8</text>
+<rect x="428" y="318" width="64" height="64" rx="4" fill="rgb(118,169,169)"/>
+<text x="460" y="346" font-size="18" font-weight="700" fill="#000" text-anchor="middle">NE</text>
+<text x="460" y="368" font-size="18" font-weight="500" fill="#000" text-anchor="middle">4.1</text>
+<rect x="918" y="108" width="64" height="64" rx="4" fill="rgb(230,239,239)"/>
+<text x="950" y="136" font-size="18" font-weight="700" fill="#000" text-anchor="middle">NH</text>
+<text x="950" y="158" font-size="18" font-weight="500" fill="#000" text-anchor="middle">0.0</text>
+<rect x="778" y="248" width="64" height="64" rx="4" fill="rgb(230,239,239)"/>
+<text x="810" y="276" font-size="18" font-weight="700" fill="#000" text-anchor="middle">NJ</text>
+<text x="810" y="298" font-size="18" font-weight="500" fill="#000" text-anchor="middle">0.0</text>
+<rect x="358" y="388" width="64" height="64" rx="4" fill="rgb(118,169,169)"/>
+<text x="390" y="416" font-size="18" font-weight="700" fill="#000" text-anchor="middle">NM</text>
+<text x="390" y="438" font-size="18" font-weight="500" fill="#000" text-anchor="middle">4.4</text>
+<rect x="288" y="248" width="64" height="64" rx="4" fill="rgb(230,239,239)"/>
+<text x="320" y="276" font-size="18" font-weight="700" fill="#000" text-anchor="middle">NV</text>
+<text x="320" y="298" font-size="18" font-weight="500" fill="#000" text-anchor="middle">0.0</text>
+<rect x="778" y="178" width="64" height="64" rx="4" fill="rgb(118,169,169)"/>
+<text x="810" y="206" font-size="18" font-weight="700" fill="#000" text-anchor="middle">NY</text>
+<text x="810" y="228" font-size="18" font-weight="500" fill="#000" text-anchor="middle">4.9</text>
+<rect x="638" y="248" width="64" height="64" rx="4" fill="rgb(230,239,239)"/>
+<text x="670" y="276" font-size="18" font-weight="700" fill="#000" text-anchor="middle">OH</text>
+<text x="670" y="298" font-size="18" font-weight="500" fill="#000" text-anchor="middle">0.0</text>
+<rect x="428" y="458" width="64" height="64" rx="4" fill="rgb(118,169,169)"/>
+<text x="460" y="486" font-size="18" font-weight="700" fill="#000" text-anchor="middle">OK</text>
+<text x="460" y="508" font-size="18" font-weight="500" fill="#000" text-anchor="middle">4.1</text>
+<rect x="218" y="248" width="64" height="64" rx="4" fill="rgb(44,122,123)"/>
+<text x="250" y="276" font-size="18" font-weight="700" fill="#fff" text-anchor="middle">OR</text>
+<text x="250" y="298" font-size="18" font-weight="500" fill="#fff" text-anchor="middle">7.9</text>
+<rect x="708" y="248" width="64" height="64" rx="4" fill="rgb(230,239,239)"/>
+<text x="740" y="276" font-size="18" font-weight="700" fill="#000" text-anchor="middle">PA</text>
+<text x="740" y="298" font-size="18" font-weight="500" fill="#000" text-anchor="middle">0.0</text>
+<rect x="918" y="248" width="64" height="64" rx="4" fill="rgb(230,239,239)"/>
+<text x="950" y="276" font-size="18" font-weight="700" fill="#000" text-anchor="middle">RI</text>
+<text x="950" y="298" font-size="18" font-weight="500" fill="#000" text-anchor="middle">0.0</text>
+<rect x="708" y="388" width="64" height="64" rx="4" fill="rgb(230,239,239)"/>
+<text x="740" y="416" font-size="18" font-weight="700" fill="#000" text-anchor="middle">SC</text>
+<text x="740" y="438" font-size="18" font-weight="500" fill="#000" text-anchor="middle">0.0</text>
+<rect x="428" y="248" width="64" height="64" rx="4" fill="rgb(230,239,239)"/>
+<text x="460" y="276" font-size="18" font-weight="700" fill="#000" text-anchor="middle">SD</text>
+<text x="460" y="298" font-size="18" font-weight="500" fill="#000" text-anchor="middle">0.0</text>
+<rect x="568" y="388" width="64" height="64" rx="4" fill="rgb(230,239,239)"/>
+<text x="600" y="416" font-size="18" font-weight="700" fill="#000" text-anchor="middle">TN</text>
+<text x="600" y="438" font-size="18" font-weight="500" fill="#000" text-anchor="middle">0.0</text>
+<rect x="428" y="528" width="64" height="64" rx="4" fill="rgb(230,239,239)"/>
+<text x="460" y="556" font-size="18" font-weight="700" fill="#000" text-anchor="middle">TX</text>
+<text x="460" y="578" font-size="18" font-weight="500" fill="#000" text-anchor="middle">0.0</text>
+<rect x="288" y="318" width="64" height="64" rx="4" fill="rgb(82,146,147)"/>
+<text x="320" y="346" font-size="18" font-weight="700" fill="#000" text-anchor="middle">UT</text>
+<text x="320" y="368" font-size="18" font-weight="500" fill="#000" text-anchor="middle">5.4</text>
+<rect x="708" y="318" width="64" height="64" rx="4" fill="rgb(82,146,147)"/>
+<text x="740" y="346" font-size="18" font-weight="700" fill="#000" text-anchor="middle">VA</text>
+<text x="740" y="368" font-size="18" font-weight="500" fill="#000" text-anchor="middle">5.2</text>
+<rect x="848" y="108" width="64" height="64" rx="4" fill="rgb(82,146,147)"/>
+<text x="880" y="136" font-size="18" font-weight="700" fill="#000" text-anchor="middle">VT*</text>
+<text x="880" y="158" font-size="18" font-weight="500" fill="#000" text-anchor="middle">5.0</text>
+<rect x="218" y="178" width="64" height="64" rx="4" fill="rgb(230,239,239)"/>
+<text x="250" y="206" font-size="18" font-weight="700" fill="#000" text-anchor="middle">WA</text>
+<text x="250" y="228" font-size="18" font-weight="500" fill="#000" text-anchor="middle">0.0</text>
+<rect x="568" y="108" width="64" height="64" rx="4" fill="rgb(82,146,147)"/>
+<text x="600" y="136" font-size="18" font-weight="700" fill="#000" text-anchor="middle">WI</text>
+<text x="600" y="158" font-size="18" font-weight="500" fill="#000" text-anchor="middle">5.0</text>
+<rect x="638" y="318" width="64" height="64" rx="4" fill="rgb(230,239,239)"/>
+<text x="670" y="346" font-size="18" font-weight="700" fill="#000" text-anchor="middle">WV</text>
+<text x="670" y="368" font-size="18" font-weight="500" fill="#000" text-anchor="middle">0.0</text>
+<rect x="358" y="248" width="64" height="64" rx="4" fill="rgb(230,239,239)"/>
+<text x="390" y="276" font-size="18" font-weight="700" fill="#000" text-anchor="middle">WY</text>
+<text x="390" y="298" font-size="18" font-weight="500" fill="#000" text-anchor="middle">0.0</text>
 </svg>

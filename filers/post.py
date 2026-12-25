@@ -137,37 +137,39 @@ def table(savings):
 
 
 def cover(spec):
-    """The article's 1200x630 preview image as SVG: the map's homeowner view, readable on its own."""
-    size, gap, margin, n = 60, 6, 72, len(spec["bins"])
+    """The article's 1200x630 preview image as SVG: the map's homeowner view, readable on its own.
+
+    The website's research cards crop it to about the middle 860 pixels, so the words and the
+    wordmark sit in the map's empty corners, inside that width.
+    """
+    size, pitch, n = 64, 70, len(spec["bins"])
     values = {r["state"]: r["homeowner"] for r in spec["data"]}
     assert set(values) == set(TILES) and OPEN_HOMEOWNER < set(values)
+    left, top = (1200 - (11 * pitch - 6)) // 2, (630 - (8 * pitch - 6)) // 2
     out = []
 
     def text(x, y, words, px, weight=500, fill="#000", anchor="start"):
         out.append(f'<text x="{x}" y="{y}" font-size="{px}" font-weight="{weight}" fill="{fill}" '
                    f'text-anchor="{anchor}">{words}</text>')
 
-    for i, line in enumerate(("State income tax", "saved per $1 given", "to charity, 2026")):
-        text(margin, 82 + 39 * i, line, 32, 700)
-    for i, line in enumerate(("Cents, for a single homeowner", "who earns $100,000, itemizes", "and gives $5,000 in cash")):
-        text(margin, 194 + 24 * i, line, 18, 500, "#333")
-    for i, b in enumerate(spec["bins"]):
-        out.append(f'<rect x="{margin}" y="{264 + 27 * i}" width="18" height="18" rx="3" fill="{shade(i, n)[0]}"/>')
-        text(margin + 28, 279 + 27 * i, b["label"], 16)
-    for i, line in enumerate(("* If these five states read their", "2026 rules another way, their figures",
-                              "would move by up to 0.6 cents.")):
-        text(margin, 456 + 20 * i, line, 15, 500, "#333")
-    text(margin, 526, spec["source"], 15, 500, "#333")
+    for i, line in enumerate(("State income tax a homeowner saves", "per $1 given to charity, 2026")):
+        text(left + pitch + 10, top + 23 + 34 * i, line, 30, 700)
+    for i, line in enumerate(("Cents, for a single homeowner who", "earns $100,000, itemizes and gives", "$5,000 in cash")):
+        text(left, top + pitch + 18 + 21 * i, line, 17, 500, "#333")
+    for i, line in enumerate(("* If these five states read", "their 2026 rules another way,", "their figures would move",
+                              "by up to 0.6 cents.")):
+        text(left, top + 6 * pitch + 11 + 17 * i, line, 13.5, 500, "#333")
+    text(left + 8 * pitch, top + 7 * pitch + 2, spec["source"].removeprefix("Source: "), 13.5, 500, "#333")
     wordmark = (ROOT / "filers" / "policyengine-wordmark.svg").read_text()
     inner = wordmark[wordmark.index(">", wordmark.index("<svg")) + 1:wordmark.rindex("</svg>")]
-    out.append(f'<g transform="translate({margin},547) scale({140 / 996:.5f})" fill="none">{inner.strip()}</g>')
-    left, top = 1200 - margin - (11 * (size + gap) - gap), (630 - (8 * (size + gap) - gap)) // 2
+    out.append(f'<g transform="translate({left + 8 * pitch},{top + 7 * pitch + 22}) scale({204 / 996:.5f})" '
+               f'fill="none">{inner.strip()}</g>')
     for state, (col, row) in TILES.items():
         fill, ink = shade(bin_index(values[state], spec["bins"]), n)
-        x, y = left + col * (size + gap), top + row * (size + gap)
+        x, y = left + col * pitch, top + row * pitch
         out.append(f'<rect x="{x}" y="{y}" width="{size}" height="{size}" rx="4" fill="{fill}"/>')
-        text(x + size // 2, y + 27, state + "*" * (state in OPEN_HOMEOWNER), 16, 700, ink, "middle")
-        text(x + size // 2, y + 46, f"{values[state]:.1f}", 15, 500, ink, "middle")
+        text(x + size // 2, y + 28, state + "*" * (state in OPEN_HOMEOWNER), 18, 700, ink, "middle")
+        text(x + size // 2, y + 50, f"{values[state]:.1f}", 18, 500, ink, "middle")
     return ('<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" '
             'font-family="Inter">\n<rect width="1200" height="630" fill="#fff"/>\n' + "\n".join(out) + "\n</svg>\n")
 
