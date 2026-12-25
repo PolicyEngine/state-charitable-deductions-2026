@@ -6,6 +6,7 @@ Run: python -I filers/test_filers.py
 import csv
 import inspect
 import json
+import re
 import sys
 import unittest
 from collections import defaultdict
@@ -146,7 +147,8 @@ class Figures(unittest.TestCase):
                     moved[state] = abs(shown(saved[1]) - shown(saved[0]))
         self.assertEqual(set(moved), post.OPEN_HOMEOWNER)
         cover = (ROOT / "results/post-charts/filers-cover.svg").read_text()
-        self.assertIn(f"would move by up to {max(moved.values())} cents.", cover)
+        words = " ".join(re.findall(r">([^<>]+)</text>", cover))
+        self.assertIn(f"would move by up to {max(moved.values())} cents.", words)
         self.assertEqual({s for s in post.NAMES if f">{s}*<" in cover}, set(moved))
 
     def test_renter_labels_agree_with_the_savings(self):
