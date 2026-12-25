@@ -1,0 +1,163 @@
+"""Check the two filers' results against the law and against the filers' definition. No model runs.
+
+Run: python -I filers/test_filers.py
+"""
+
+import csv
+import inspect
+import json
+import re
+import sys
+import unittest
+from collections import defaultdict
+from decimal import ROUND_HALF_UP, Decimal
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path[:0] = [str(ROOT / "filers"), str(ROOT / "filers" / "law")]
+import compare  # noqa: E402
+import post  # noqa: E402
+import run  # noqa: E402
+
+# Where the model and the law calculators differ by more than $1, the most they differ by, in dollars.
+# In all of these but Arkansas, the state tax takes in federal tax or the deduction for state tax
+# withheld, and the two sides estimate withholding differently: the model applies a withholding
+# formula, and the calculators withhold the year's own tax. The gap shows only where a bracket or a
+# cap falls between the two.
+WITHHOLDING = {("AL", "homeowner"): 9, ("HI", "homeowner"): 6, ("HI", "renter"): 7, ("ND", "homeowner"): 16,
+               ("OR", "homeowner"): 54}
+# Arkansas indexes its tax table and standard deduction each year and hasn't published the 2026
+# amounts. The model indexes them; the calculator uses the amounts in Act 1 of 2026 by default.
+ARKANSAS = "AR"
+# At these two incomes the gift brings the homeowner's low-income credit into play. The calculator's
+# estimate indexes the credit's income limits, and the model keeps them at the 2025 amounts.
+# Each entry is the model's saving minus the calculator's, in dollars.
+ARKANSAS_APART = {(50_000, "homeowner"): 25.0, (55_000, "homeowner"): -25.4}
+
+
+def shown(dollars):
+    """The cents per $1 a chart should show: the saving to the cent, over $5,000, rounded half up."""
+    return (Decimal(f"{dollars:.2f}") / 50).quantize(Decimal("0.1"), ROUND_HALF_UP)
+
+
+def rows(name):
+    with (ROOT / "results" / name).open() as f:
+        return list(csv.DictReader(f))
+
+
+class Filers(unittest.TestCase):
+    def test_only_the_state_differs(self):
+        sit = run.situation(["CA", "TX"], [0, run.GIFT])
+        for key, person in sit["people"].items():
+            if key.startswith("CA|"):
+                self.assertEqual(person, sit["people"][key.replace("CA|", "TX|")])
+        self.assertEqual(len(sit["people"]), 2 * len(run.WAGES) * 2 * 2)
+
+    def test_every_case_is_there_once(self):
+        cases = [(r["state"], int(r["wages"]), r["filer"]) for r in rows(f"filers-{post.VERSION}.csv")]
+        self.assertEqual(len(cases), len(set(cases)))
+        self.assertEqual(set(cases), {(s, w, f) for s in run.STATES for w in run.WAGES for f in run.FILERS})
+        self.assertEqual({r["policyengine_us"] for r in rows(f"filers-{post.VERSION}.csv")}, {post.VERSION})
+
+    def test_the_gift_never_changes_who_itemizes_federally(self):
+        for r in rows(f"filers-{post.VERSION}.csv"):
+            expected = "1" if r["filer"] == "homeowner" else "0"
+            self.assertEqual((r["itemizes_without_gift"], r["itemizes_with_gift"]), (expected, expected), r)
+
+    def test_federal_saving_at_100k(self):
+        # 22% of $1,000 for the renter, and of $4,500 (the gift above 0.5% of income) for the homeowner.
+        for (state, wages, filer), saved in post.load().items():
+            if wages == post.FEATURED:
+                expected = 220 if filer == "renter" else 990
+                self.assertAlmostEqual(saved["federal"], expected, delta=0.01, msg=state)
+
+
+class Law(unittest.TestCase):
+    def test_model_matches_the_law(self):
+        worst = defaultdict(float)
+        for r in compare.compare():
+            if r["state"] != ARKANSAS and abs(r["model_minus_law"]) > 1:
+                key = r["state"], r["filer"]
+                worst[key] = max(worst[key], abs(r["model_minus_law"]))
+        self.assertEqual(set(worst), set(WITHHOLDING))
+        for key, gap in worst.items():
+            self.assertLessEqual(gap, WITHHOLDING[key], key)
+
+    def test_model_matches_the_law_at_100k(self):
+        for r in compare.compare():
+            if r["wages"] == post.FEATURED and r["state"] != ARKANSAS:
+                self.assertLessEqual(abs(r["model_minus_law"]), 1, r)
+
+    def test_arkansas_indexed(self):
+        # With the calculator's own estimate of the indexed amounts, the two sides agree within $5,
+        # spikes included, except where the low-income credit applies.
+        law, saved = compare.calculators()[ARKANSAS], post.load()
+        apart = {}
+        for wages in run.WAGES:
+            for filer in run.FILERS:
+                by_law = law(wages, filer, 0, indexed=True) - law(wages, filer, run.GIFT, indexed=True)
+                gap = saved[ARKANSAS, wages, filer]["state"] - by_law
+                if abs(gap) > 5:
+                    apart[wages, filer] = gap
+        self.assertEqual(set(apart), set(ARKANSAS_APART))
+        for case, gap in apart.items():
+            self.assertAlmostEqual(gap, ARKANSAS_APART[case], delta=1, msg=case)
+
+    def test_missouri_renter_owes_more(self):
+        # The gift lowers the renter's federal tax, and Missouri deducts part of federal tax.
+        self.assertAlmostEqual(post.load()["MO", post.FEATURED, "renter"]["state"], -1.55, delta=0.005)
+        self.assertIn("owes $1.55 more", post.rules()["MO"]["renter"])
+
+    def test_calculators_cover_every_state_that_gives_something(self):
+        group = {s: r["group"] for s, r in post.rules().items()}
+        self.assertEqual(set(compare.calculators()), {s for s, g in group.items() if g == "saves"})
+        for (state, _, _), saved in post.load().items():
+            if group[state] != "saves":
+                self.assertEqual(round(saved["state"], 2), 0, state)
+
+
+class Figures(unittest.TestCase):
+    def test_charts_match_the_results(self):
+        savings = post.load()
+        chart = json.loads((ROOT / "results/post-charts/filers-map.json").read_text())
+        self.assertEqual(len(chart["data"]), 51)
+        for r in chart["data"]:
+            for f in post.FILERS:
+                self.assertEqual(Decimal(str(r[f])), shown(savings[r["state"], post.FEATURED, f]["state"]), r)
+        lines = json.loads((ROOT / "results/post-charts/filers-by-income.json").read_text())
+        listed = {v["key"] for v in lines["views"]}
+        self.assertEqual(listed, set(compare.calculators()))
+        self.assertIn(f"the {len(set(post.NAMES) - listed)} states not listed", lines["subtitle"])
+        for v in lines["views"]:
+            self.assertEqual([r["wages"] for r in v["data"]], list(run.WAGES))
+            for r in v["data"]:
+                for f in post.FILERS:
+                    self.assertEqual(Decimal(str(r[f])), shown(savings[v["key"], r["wages"], f]["state"]), (v["key"], r))
+
+    def test_cover_marks_states_where_another_reading_moves_the_homeowner(self):
+        # Each calculator's switch for whether the state applies the federal 0.5% floor to gifts.
+        moved = {}
+        for state, law in compare.calculators().items():
+            switch = inspect.signature(law).parameters.get("floor")
+            if switch:
+                other = {"floor": not switch.default}
+                saved = [law(post.FEATURED, "homeowner", 0, **k) - law(post.FEATURED, "homeowner", run.GIFT, **k)
+                         for k in ({}, other)]
+                if shown(saved[0]) != shown(saved[1]):
+                    moved[state] = abs(shown(saved[1]) - shown(saved[0]))
+        self.assertEqual(set(moved), post.OPEN_HOMEOWNER)
+        cover = (ROOT / "results/post-charts/filers-cover.svg").read_text()
+        words = " ".join(re.findall(r">([^<>]+)</text>", cover))
+        self.assertIn(f"would move by up to {max(moved.values())} cents.", words)
+        self.assertEqual({s for s in post.NAMES if f">{s}*<" in cover}, set(moved))
+
+    def test_renter_labels_agree_with_the_savings(self):
+        savings = post.load()
+        for s, r in post.rules().items():
+            if r["group"] == "saves":
+                saves = savings[s, post.FEATURED, "renter"]["state"] > 1
+                self.assertEqual(saves, not r["renter"].startswith("None"), s)
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)
