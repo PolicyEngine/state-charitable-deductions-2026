@@ -15,7 +15,7 @@ Nine states have a rule or an amount for 2026 gifts that wasn't settled when we 
 | [Mississippi](../law/MS.md) | Counts the whole gift, without the federal rule that leaves out gifts up to 0.5% of income | 3.6¢ | 4.0¢ | 1.8¢ | 2.2¢ |
 | [New Mexico](../law/NM.md) | Lets the renter take the federal deduction of up to $1,000 | 4.4¢ | 4.4¢ | 0.0¢ | 1.0¢ |
 | [Oregon](../law/OR.md) | Lets the renter also take the federal deduction of up to $1,000 | 7.9¢ | 7.9¢ | 2.8¢ | 4.5¢ |
-| [Vermont](../law/VT.md) | Leaves out gifts up to 0.5% of income, as the federal rule does | 5.0¢ | 4.5¢ | 5.0¢ | 4.5¢ |
+| [Vermont](../law/VT.md) | Leaves out the homeowner's gifts up to 0.5% of income, as the federal rule does | 5.0¢ | 4.5¢ | 5.0¢ | 5.0¢ |
 | [Vermont](../law/VT.md) | Counts at most $1,000 of the renter's gift | 5.0¢ | 5.0¢ | 5.0¢ | 1.0¢ |
 
 Arkansas's homeowner saves $185 by law whichever amounts apply, so that row repeats the post's figure, which comes from the model ($182).

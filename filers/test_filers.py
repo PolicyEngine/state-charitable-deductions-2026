@@ -49,7 +49,7 @@ OTHER_READINGS = [
     ("MS", ("floor",), 4.0, 2.2),
     ("NM", ("nonitemizer",), 4.4, 1.0),
     ("OR", ("both",), 7.9, 4.5),
-    ("VT", ("floor",), 4.5, 4.5),
+    ("VT", ("floor",), 4.5, 5.0),
     ("VT", ("cap",), 5.0, 1.0),
 ]
 
@@ -197,8 +197,8 @@ class Figures(unittest.TestCase):
         """Flip each switch in the law calculators. Any that moves a filer's cents must be in the table."""
         listed = {(s, tuple(k)) for s, k, _ in other_readings.READINGS}
         # Arkansas's row uses the calculator's default, and the post the indexed amounts. Wisconsin's switch works
-        # out the same deduction by formula instead of by table.
-        not_readings = {(ARKANSAS, "indexed"), ("WI", "formula")}
+        # out the same deduction by formula instead of by table. Alabama's is in a note under the table, tested below.
+        not_readings = {(ARKANSAS, "indexed"), ("WI", "formula"), ("AL", "federal_paid")}
         for state, law in compare.calculators().items():
             for name, switch in inspect.signature(law).parameters.items():
                 if not isinstance(switch.default, bool) or (state, name) in not_readings:
@@ -207,10 +207,26 @@ class Figures(unittest.TestCase):
                     usual, other = [law(post.FEATURED, filer, 0, **k) - law(post.FEATURED, filer, run.GIFT, **k)
                                     for k in ({}, {name: not switch.default})]
                     if shown(usual) != shown(other):
-                        if state == "AL":  # in the note under the table
-                            self.assertEqual((name, shown(other)), ("federal_paid", Decimal("4.5")), filer)
-                        else:
-                            self.assertIn((state, (name,)), listed, filer)
+                        self.assertIn((state, (name,)), listed, filer)
+
+    def test_notes_under_the_other_readings(self):
+        """The Arkansas and Alabama figures in the notes, from the law and from the post's own results."""
+        def saving(state, filer, **choice):
+            law = compare.calculators()[state]
+            return law(post.FEATURED, filer, 0, **choice) - law(post.FEATURED, filer, run.GIFT, **choice)
+
+        saved = post.load()
+        for indexed in (False, True):
+            self.assertAlmostEqual(saving(ARKANSAS, "homeowner", indexed=indexed), 185, delta=0.005)
+        self.assertAlmostEqual(saved[ARKANSAS, post.FEATURED, "homeowner"]["state"], 182, delta=0.5)
+        for filer, owed in (("homeowner", "3.5"), ("renter", "4.3")):
+            self.assertEqual(shown(saving("AL", filer)), Decimal(owed))
+            self.assertEqual(shown(saved["AL", post.FEATURED, filer]["state"]), Decimal(owed))
+            self.assertEqual(shown(saving("AL", filer, federal_paid=True)), Decimal("4.5"))
+        note = (ROOT / "results" / "filers-other-readings-2026.md").read_text()
+        for words in ("saves $185 by law", "from the model ($182)", "save 4.5¢ per $1 for 2026",
+                      "3.5¢ for the homeowner and 4.3¢ for the renter"):
+            self.assertIn(words, note)
 
 
 if __name__ == "__main__":

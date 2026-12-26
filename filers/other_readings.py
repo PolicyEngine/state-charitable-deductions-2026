@@ -31,7 +31,7 @@ READINGS = [
     ("MS", {"floor": False}, FLOOR),
     ("NM", {"nonitemizer": True}, BOTH.replace("also take", "take")),
     ("OR", {"both": True}, BOTH),
-    ("VT", {"floor": True}, FLOOR_IN),
+    ("VT", {"floor": True}, FLOOR_IN.replace("gifts", "the homeowner's gifts")),
     ("VT", {"cap": True}, CAP),
 ]
 
