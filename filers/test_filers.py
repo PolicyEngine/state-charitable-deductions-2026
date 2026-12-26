@@ -16,6 +16,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path[:0] = [str(ROOT / "filers"), str(ROOT / "filers" / "law")]
 import compare  # noqa: E402
+import other_readings  # noqa: E402
 import post  # noqa: E402
 import run  # noqa: E402
 
@@ -157,6 +158,19 @@ class Figures(unittest.TestCase):
             if r["group"] == "saves":
                 saves = savings[s, post.FEATURED, "renter"]["state"] > 1
                 self.assertEqual(saves, not r["renter"].startswith("None"), s)
+
+    def test_other_readings_match_the_note(self):
+        """The post's note: about 1 cent or less, except the renter's in Oregon, Vermont and Arkansas."""
+        published = (ROOT / "results" / "filers-other-readings-2026.md").read_text()
+        self.assertEqual(published, other_readings.table())
+        far = {}
+        for state, _, figures in other_readings.rows():
+            for filer, (used, other) in figures.items():
+                if round(abs(other - used), 1) > 1:
+                    far[state, filer] = other
+        self.assertEqual(far, {("AR", "renter"): 7.1, ("OR", "renter"): 4.5, ("VT", "renter"): 1.0})
+        moved = {s for s, _, f in other_readings.rows() if f["homeowner"][0] != f["homeowner"][1]}
+        self.assertEqual(moved, post.OPEN_HOMEOWNER)
 
 
 if __name__ == "__main__":

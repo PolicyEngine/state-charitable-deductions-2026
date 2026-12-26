@@ -59,12 +59,13 @@ The agents who worked out the law's saving for each case saw the model's figure 
 
 `filers/law/` works out the same taxes from each state's law. AI research agents wrote these functions from statutes, forms and agency notices, with the source beside each amount, before seeing any model result for these filers. They cover the 31 places where a gift can change the tax; in the other 20 states the law gives an ordinary gift nothing, so the comparison takes the saving as zero, and the model agrees. `filers/compare.py` sets the savings side by side in `results/filers-law-vs-model.csv`: in the 31 places, 2,468 of 2,542 agree within $1. It compares savings, not tax: the functions leave out credits that the gift doesn't change, such as Wisconsin's school property tax credit, and they use exact rate schedules, where the tax tables some states print for returns round by a few dollars. The larger differences in savings have two causes, which `filers/test_filers.py` lists. Where a state's tax takes in federal tax or the deduction for state tax withheld, the model and the functions estimate withholding differently. And Arkansas hasn't published its 2026 tax table and standard deduction: the model indexes them, and the function uses the latest published amounts unless told otherwise. With its own estimate of the indexed amounts, the function agrees with the model within $5 at all but two points: the homeowner earning $50,000 saves $170 rather than the model's $195, and at $55,000 $244 rather than $219, because the function also indexes Arkansas's low-income credit and the model doesn't.
 
-Several functions take a second reading of an unsettled rule as an argument (`floor`, `cap_170p`, `both` and so on); the comments beside them say what is open.
+Several functions take a second reading of an unsettled rule as an argument (`floor`, `cap_170p`, `both` and so on); the comments beside them say what is open. `results/filers-other-readings-2026.md` gives both filers' savings under each.
 
 ```
 python -I filers/run.py       # results/filers-2.239.23.csv; needs filers/requirements-2.239.23.txt
 python -I filers/compare.py   # results/filers-law-vs-model.csv
 python -I filers/post.py      # the table, map, line chart and cover
+python -I filers/other_readings.py  # results/filers-other-readings-2026.md
 python -I filers/test_filers.py
 ```
 
