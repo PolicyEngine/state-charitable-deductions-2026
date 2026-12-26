@@ -1,6 +1,6 @@
 # Other readings of states' 2026 rules
 
-Nine states have a rule or an amount for 2026 gifts that wasn't settled when we ran the post's figures, on December 23, 2026. The post uses the reading we think each state's law best supports. This table gives the state income tax each filer would save per $1 given under the others, at $100,000 of earnings. The pages in [`law/`](../law) give the sources and list other open points. `filers/other_readings.py` writes this file.
+Nine states have a rule or an amount for 2026 gifts that wasn't settled when we ran the post's figures, on December 23, 2026. The post uses the reading we think each state's law best supports. This table gives the state income tax each filer would save per $1 given under the others. Both filers are single, earn $100,000 and give $5,000 in cash; at another gift size, the savings per $1 would differ. The pages in [`law/`](../law) give the sources and list other open points. `filers/other_readings.py` writes this file.
 
 | State | What the state does under the other reading | Homeowner: post | Homeowner: other | Renter: post | Renter: other |
 | --- | --- | --- | --- | --- | --- |
@@ -17,3 +17,7 @@ Nine states have a rule or an amount for 2026 gifts that wasn't settled when we 
 | [Oregon](../law/OR.md) | Lets the renter also take the federal deduction of up to $1,000 | 7.9¢ | 7.9¢ | 2.8¢ | 4.5¢ |
 | [Vermont](../law/VT.md) | Leaves out gifts up to 0.5% of income, as the federal rule does | 5.0¢ | 4.5¢ | 5.0¢ | 4.5¢ |
 | [Vermont](../law/VT.md) | Counts at most $1,000 of the renter's gift | 5.0¢ | 5.0¢ | 5.0¢ | 1.0¢ |
+
+Arkansas's homeowner saves $185 by law whichever amounts apply, so that row repeats the post's figure, which comes from the model ($182).
+
+Alabama isn't in the table. The state's form deducts the federal tax a filer owes for the year, and its rule chooses that method, so the post does too. The same rule also describes a deduction for federal tax paid during the year. If a filer could still use it, each of these two would save 4.5¢ per $1 for 2026, instead of 3.5¢ for the homeowner and 4.3¢ for the renter, and a later federal refund could count as Alabama income. See [Alabama's page](../law/AL.md).

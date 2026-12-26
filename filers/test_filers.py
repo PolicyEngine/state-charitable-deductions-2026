@@ -35,6 +35,24 @@ ARKANSAS = "AR"
 # Each entry is the model's saving minus the calculator's, in dollars.
 ARKANSAS_APART = {(50_000, "homeowner"): 25.0, (55_000, "homeowner"): -25.4}
 
+# Cents per $1 at $100,000 under each other reading: (state, switches, homeowner, renter), worked out by hand
+# from the law pages. A 0.5% floor leaves out $500 of the $5,000.
+OTHER_READINGS = [
+    ("AR", (), 3.6, 7.1),
+    ("DE", ("floor",), 5.9, 2.3),
+    ("KS", ("floor",), 5.6, 1.6),
+    ("KS", ("cap_170p",), 5.0, 0.0),
+    ("KY", ("floor",), 3.5, 1.1),
+    ("KY", ("nonitemizer_deduction",), 3.2, 1.5),
+    ("KY", ("floor", "nonitemizer_deduction"), 3.5, 1.8),
+    ("MA", ("floor",), 4.5, 4.5),
+    ("MS", ("floor",), 4.0, 2.2),
+    ("NM", ("nonitemizer",), 4.4, 1.0),
+    ("OR", ("both",), 7.9, 4.5),
+    ("VT", ("floor",), 4.5, 4.5),
+    ("VT", ("cap",), 5.0, 1.0),
+]
+
 
 def shown(dollars):
     """The cents per $1 a chart should show: the saving to the cent, over $5,000, rounded half up."""
@@ -163,6 +181,9 @@ class Figures(unittest.TestCase):
         """The post's note: about 1 cent or less, except the renter's in Oregon, Vermont and Arkansas."""
         published = (ROOT / "results" / "filers-other-readings-2026.md").read_text()
         self.assertEqual(published, other_readings.table())
+        listed = [(s, tuple(k)) for s, k, _ in other_readings.READINGS]
+        got = [(*key, f["homeowner"][1], f["renter"][1]) for key, (_, _, f) in zip(listed, other_readings.rows())]
+        self.assertEqual(got, OTHER_READINGS)
         far = {}
         for state, _, figures in other_readings.rows():
             for filer, (used, other) in figures.items():
@@ -171,6 +192,25 @@ class Figures(unittest.TestCase):
         self.assertEqual(far, {("AR", "renter"): 7.1, ("OR", "renter"): 4.5, ("VT", "renter"): 1.0})
         moved = {s for s, _, f in other_readings.rows() if f["homeowner"][0] != f["homeowner"][1]}
         self.assertEqual(moved, post.OPEN_HOMEOWNER)
+
+    def test_every_reading_that_moves_a_saving_is_listed(self):
+        """Flip each switch in the law calculators. Any that moves a filer's cents must be in the table."""
+        listed = {(s, tuple(k)) for s, k, _ in other_readings.READINGS}
+        # Arkansas's row uses the calculator's default, and the post the indexed amounts. Wisconsin's switch works
+        # out the same deduction by formula instead of by table.
+        not_readings = {(ARKANSAS, "indexed"), ("WI", "formula")}
+        for state, law in compare.calculators().items():
+            for name, switch in inspect.signature(law).parameters.items():
+                if not isinstance(switch.default, bool) or (state, name) in not_readings:
+                    continue
+                for filer in post.FILERS:
+                    usual, other = [law(post.FEATURED, filer, 0, **k) - law(post.FEATURED, filer, run.GIFT, **k)
+                                    for k in ({}, {name: not switch.default})]
+                    if shown(usual) != shown(other):
+                        if state == "AL":  # in the note under the table
+                            self.assertEqual((name, shown(other)), ("federal_paid", Decimal("4.5")), filer)
+                        else:
+                            self.assertIn((state, (name,)), listed, filer)
 
 
 if __name__ == "__main__":

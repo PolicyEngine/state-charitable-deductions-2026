@@ -39,14 +39,18 @@ READINGS = [
 def rows():
     """[(state, reading, {filer: (cents in the post, cents under the reading)})]"""
     law, saved = calculators(), load()
+
+    def by_law(state, filer, **choice):
+        return law[state](FEATURED, filer, 0, **choice) - law[state](FEATURED, filer, GIFT, **choice)
+
     out = []
     for state, choice, reading in READINGS:
         figures = {}
         for filer in FILERS:
-            saving = law[state](FEATURED, filer, 0, **choice) - law[state](FEATURED, filer, GIFT, **choice)
-            if (state, filer) == ("AR", "homeowner"):
-                saving = saved[state, FEATURED, filer]["state"]  # $185 by law on both tables; the model rounds
-            figures[filer] = cents(saved[state, FEATURED, filer]["state"]), cents(saving)
+            used, saving = saved[state, FEATURED, filer]["state"], by_law(state, filer, **choice)
+            if state == "AR" and abs(saving - by_law(state, filer, indexed=True)) < 0.005:
+                saving = used  # the law gives the same saving on both tables, so this reading changes nothing
+            figures[filer] = cents(used), cents(saving)
         out.append((state, reading, figures))
     return out
 
@@ -57,7 +61,8 @@ def table():
         "",
         "Nine states have a rule or an amount for 2026 gifts that wasn't settled when we ran the post's figures, on "
         "December 23, 2026. The post uses the reading we think each state's law best supports. This table gives the "
-        "state income tax each filer would save per $1 given under the others, at $100,000 of earnings. The pages in "
+        "state income tax each filer would save per $1 given under the others. Both filers are single, earn $100,000 "
+        "and give $5,000 in cash; at another gift size, the savings per $1 would differ. The pages in "
         "[`law/`](../law) give the sources and list other open points. `filers/other_readings.py` writes this file.",
         "",
         "| State | What the state does under the other reading | Homeowner: post | Homeowner: other | "
@@ -67,6 +72,17 @@ def table():
     for state, reading, figures in rows():
         shown = [f"{c:.1f}¢" for filer in FILERS for c in figures[filer]]
         lines.append(f"| [{NAMES[state]}](../law/{state}.md) | {reading} | " + " | ".join(shown) + " |")
+    lines += [
+        "",
+        "Arkansas's homeowner saves $185 by law whichever amounts apply, so that row repeats the post's figure, which "
+        "comes from the model ($182).",
+        "",
+        "Alabama isn't in the table. The state's form deducts the federal tax a filer owes for the year, and its rule "
+        "chooses that method, so the post does too. The same rule also describes a deduction for federal tax paid "
+        "during the year. If a filer could still use it, each of these two would save 4.5¢ per $1 for 2026, instead "
+        "of 3.5¢ for the homeowner and 4.3¢ for the renter, and a later federal refund could count as Alabama income. "
+        "See [Alabama's page](../law/AL.md).",
+    ]
     return "\n".join(lines) + "\n"
 
 
