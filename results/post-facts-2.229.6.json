@@ -3846,7 +3846,7 @@
     "standard_filers": "Federal $1,000/$2,000 deduction + Can itemize on state return",
     "starts_from": "Federal AGI",
     "top_income_limit": "Own limit",
-    "unsettled": "Whether Hawaii AGI is the floor's contribution base"
+    "unsettled": null
    },
    "next_dollar_federal_cents": 10.0977,
    "next_dollar_federal_share_positive": 0.6341,
@@ -3984,7 +3984,7 @@
     "standard_filers": "Federal $1,000/$2,000 deduction",
     "starts_from": "Federal taxable income",
     "top_income_limit": "Federal 2/37 limit",
-    "unsettled": "Treatment of the non-itemizer deduction in low-income tests"
+    "unsettled": null
    },
    "next_dollar_federal_cents": 10.231,
    "next_dollar_federal_share_positive": 0.6372,
@@ -4950,7 +4950,7 @@
     "standard_filers": "Own deduction",
     "starts_from": "Own base",
     "top_income_limit": "None",
-    "unsettled": null
+    "unsettled": "Whether the final Form 1 instructions take gifts after the 0.5% floor"
    },
    "next_dollar_federal_cents": 10.2336,
    "next_dollar_federal_share_positive": 0.6382,
@@ -7020,7 +7020,7 @@
     "standard_filers": "Can itemize on state return",
     "starts_from": "Federal AGI",
     "top_income_limit": "Own limit",
-    "unsettled": "Possible cap for federal standard filers who itemize in New York"
+    "unsettled": null
    },
    "next_dollar_federal_cents": 10.2147,
    "next_dollar_federal_share_positive": 0.6376,

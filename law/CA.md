@@ -59,6 +59,8 @@ Own rule. California does not adopt the 2/37 limit; FTB lists it as not conformi
 
 California has no deduction for cash gifts by filers who take the standard deduction. The credits above are credits, not deductions, and the sources read do not tie them to itemizing.
 
+Voters approved Proposition 3 on November 3, 2026, by 7,939,714 votes to 5,102,664. The Legislative Analyst describes it as making the Proposition 30 income tax rates permanent instead of letting them expire in 2031. It does not change 2026 rates.
+
 Limits and surtaxes that change what a gift saves:
 
 - **Itemized deduction limitation.** Described above. Statute: RTC 17077.
@@ -93,13 +95,12 @@ Each example is a single filer making a cash gift to a public charity under 2026
 
 ## Not confirmed
 
-1. **2026 forms.** FTB has not published the 2026 Schedule CA (540) or its instructions. How the 2026 forms carry the differences from federal law, such as the 0.5% floor and the 60% ceiling, is not yet known. FTB's conformity summary is the only 2026 guidance found.
+1. **2026 forms.** FTB has not published the 2026 Schedule CA (540) or its instructions. How the 2026 forms carry the differences from federal law, such as the 0.5% floor and the 60% ceiling, is not yet known. FTB's conformity summary is the only 2026 guidance found on these differences. FTB has published the 2026 tax rate schedules and tax table, and their single-filer brackets match the ones used in the worked examples.
 2. **2026 itemized deduction limitation thresholds.** FTB's 2026 indexing announcement does not list them. The 2026 figures in Example 3 are estimates.
 3. **Natural Heritage Preservation Credit after June 30, 2026.** No bill extending it appears in FTB's 2025-26 bill analyses. Whether any law extended it is not confirmed.
 4. **Statute for the 30% conservation limit.** FTB's instructions state the 30% limit and the 5-year carryover. RTC 17250.1(c) applies IRC 170(b)(1)(E)(vi), the federal termination rule for the higher conservation limit, as it read on January 1, 2015. That subdivision is the likely source of the 30% limit, but the link is an inference.
 5. **College Access Tax Credit allocation.** FTB describes $500 million in allocations each year. Whether that amount is shared with the corporate tax versions of the credit (RTC 12207 and 23687) is not confirmed.
 6. **Official statute text.** The text of RTC 17024.5, 17043, 17039.4, 17072, 17073, 17073.5, 17077, 17201, 17250.1, 17250.2, 17053.12, 17053.30, 17053.87 and 17053.88.5 came from an unofficial copy of the code current as of January 1, 2026, because the Legislature's site could not be read. That copy does not reflect amendments enacted later in 2026, such as SB 1435's change to RTC 17077 and SB 881's change to RTC 17053.88.5. Three details rest only on that copy: RTC 17077's base thresholds before indexing ($100,000 single and married filing separately, $150,000 head of household, $200,000 joint and surviving spouse), its rule that federal subsections 68(f) and 68(g) do not apply, and the 1996 start date of the transportation credit.
-7. **Proposition 3.** The Legislative Analyst describes Proposition 3, on the November 3, 2026 ballot, as making the Proposition 30 income tax rates permanent instead of letting them expire in 2031. The Secretary of State certifies results on December 11, 2026, so its outcome is not confirmed. It does not change 2026 rates either way.
 
 ## Sources
 
@@ -126,7 +127,7 @@ Legislative records:
 - Senate Revenue and Taxation Committee, SB 711 appendix conformity chart, updated September 5, 2025: https://srev.senate.ca.gov/system/files/2025-09/sb-711-appendix-conformity-chart_9_5_25.pdf ("continues nonconformity to enhancements to federal charitable contributions")
 - California Senate, Senate Weekly History, October 1, 2026: https://www.senate.ca.gov/system/files/2026-10/swh-10-1-2026_0.pdf ("Chapter 236, Statutes of 2026")
 - Legislative Analyst's Office, Proposition 3 (2026): https://lao.ca.gov/BallotAnalysis/Proposition?number=3&year=2026 ("makes the higher income tax rates established by Proposition 30 permanent")
-- California Secretary of State, November 3, 2026 general election: https://www.sos.ca.gov/elections/upcoming-elections/general-election-november-3-2026 ("certify results on December 11, 2026")
+- California Secretary of State, official declaration of the vote results on state ballot measures, November 3, 2026 general election: https://elections.cdn.sos.ca.gov/statewide-elections/2026-general/sov/92-official-dec-vote-results-bm.pdf ("approved by voters")
 
 Franchise Tax Board guidance, forms and bill analyses:
 
@@ -135,6 +136,8 @@ Franchise Tax Board guidance, forms and bill analyses:
 - Tax News, November 2025: https://www.ftb.ca.gov/about-ftb/newsroom/tax-news/2025/11.html ("does not include federal tax law enacted after January 1, 2025")
 - Tax News, August 2026: https://www.ftb.ca.gov/about-ftb/newsroom/tax-news/2026/08.html ("the current fiscal year budget trailer bills")
 - Tax News, October 2026: https://www.ftb.ca.gov/about-ftb/newsroom/tax-news/2026/10.html ("12.30% of the amount over 768,213")
+- 2026 California Tax Rate Schedules: https://www.ftb.ca.gov/forms/2026/2026-540-tax-rate-schedules.pdf
+- 2026 California Tax Table: https://www.ftb.ca.gov/forms/2026/2026-540-taxtable.pdf
 - 2025 Instructions for Schedule CA (540), revised April 2026: https://www.ftb.ca.gov/forms/2025/2025-540-ca-instructions.html ("In general, California R&TC does not conform to the OBBBA")
 - 2025 Form 540 booklet: https://www.ftb.ca.gov/forms/2025/2025-540-booklet.html ("The California standard deduction amounts are less than the federal")
 - 2025 Publication 1001: https://www.ftb.ca.gov/forms/2025/2025-1001-publication.pdf
@@ -152,4 +155,4 @@ Franchise Tax Board guidance, forms and bill analyses:
 - Senate bill analyses, 2025-26: https://www.ftb.ca.gov/tax-pros/law/legislation/senate-bill-analyses.html
 - Assembly bill analyses, 2025-26: https://www.ftb.ca.gov/tax-pros/law/legislation/assembly-bill-analyses.html
 
-Sources read between November 27 and November 28, 2026.
+Sources read between November 27 and November 28, 2026. The 2026 tax rate schedules, the 2026 tax table and the declaration of vote results were read on December 23, 2026.

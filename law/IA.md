@@ -8,9 +8,9 @@ Iowa starts from federal taxable income and taxes it at a flat 3.8% in 2026, so 
 
 ## Starting point and federal conformity
 
-Iowa Code 422.7 defines net income as "the taxable income as properly computed for federal income tax purposes under section 63," with listed adjustments. The Iowa return starts from federal taxable income on federal Form 1040, line 15. The Iowa Department of Revenue states that federal taxable income has been the starting point for tax years beginning on or after January 1, 2023.
+Iowa Code 422.7 defines net income as "the taxable income as properly computed for federal income tax purposes under section 63," with listed adjustments. The Iowa return starts from federal taxable income on federal Form 1040, line 15, and the department's 2026 instructions keep that line. The Iowa Department of Revenue states that federal taxable income has been the starting point for tax years beginning on or after January 1, 2023.
 
-Iowa conforms on a rolling basis. Iowa Code 422.3(5)(b) defines the Internal Revenue Code, for tax years beginning on or after January 1, 2020, as the Code as amended. The department states that Iowa automatically conforms to changes in the Code unless state law provides otherwise.
+Iowa conforms on a rolling basis. Iowa Code 422.3(5)(b) defines the Internal Revenue Code, for tax years beginning on or after January 1, 2020, as the Code as amended. The department's 2026 instructions state that Iowa automatically conforms to changes in the Code unless state law provides otherwise.
 
 The P.L. 119-21 charitable changes reach Iowa for 2026. No subsection of 422.7 mentions section 170(p), section 170(b)(1)(I) or section 68. No 2026 regular-session or extra-session act decouples Iowa's individual income tax from those provisions:
 
@@ -18,7 +18,7 @@ The P.L. 119-21 charitable changes reach Iowa for 2026. No subsection of 422.7 m
 - 2026 Iowa Acts chapter 1098 (SF 2492) excludes certain foreign income from the corporate income tax base. The department states that this exclusion does not apply to individuals.
 - 2026 Iowa Acts chapter 1003, section 19, transfers $347,013,889 to cover revenue lost to federal changes adopted through 422.3(5)(b), naming tips, overtime and car-loan interest under P.L. 119-21. It does not name the charitable changes, but it treats P.L. 119-21 as flowing into Iowa through rolling conformity.
 
-Iowa Code 422.5(1)(a) sets a flat 3.8% rate, in effect since 2025. No 2026 act changed the rate. Iowa allows no deduction for federal income tax in 2026; the subtraction in 422.7(5)(a) applied only to tax years beginning in 2023.
+Iowa Code 422.5(1)(a) sets a flat 3.8% rate, in effect since 2025. No 2026 act changed the rate, and the department's 2026 instructions apply it. After computing the tax, Iowa subtracts a personal exemption credit of $40 for a single filer and $80 for a joint filer or head of household, plus $40 per dependent and $20 for each filer or spouse who is 65 or older or blind (Iowa Code 422.12(2)(a)). A gift does not change that credit. Iowa allows no deduction for federal income tax in 2026; the subtraction in 422.7(5)(a) applied only to tax years beginning in 2023.
 
 ## Itemized deductions
 
@@ -37,7 +37,7 @@ Iowa's low-income rules do not count itemized or standard deductions. Iowa Code 
 
 ### Deduction for non-itemizers (section 170(p))
 
-Iowa follows it. The $1,000 deduction ($2,000 for joint filers) for cash gifts by non-itemizers is part of federal taxable income under section 63(b)(4), and 422.7 does not add it back. Section 170(p) computes this deduction without regard to the 0.5% floor. A non-itemizer's qualifying gift lowers Iowa tax by 3.8% of the deduction. Whether Iowa adds this deduction back in its low-income income tests is not confirmed (see below).
+Iowa follows it. The $1,000 deduction ($2,000 for joint filers) for cash gifts by non-itemizers is part of federal taxable income under section 63(b)(4), and 422.7 does not add it back. Section 170(p) computes this deduction without regard to the 0.5% floor. A non-itemizer's qualifying gift lowers Iowa tax by 3.8% of the deduction. Iowa's low-income tests do not add this deduction back. The department's 2026 instructions and worksheets add back the itemized or standard deduction from federal Form 1040, line 12e, along with the senior deduction, the qualified business income deduction and a few other items. The section 170(p) deduction sits on federal line 12f, which they do not list. A non-itemizer's qualifying gift therefore also lowers the income those tests measure.
 
 ### 0.5% floor (section 170(b)(1)(I))
 
@@ -57,7 +57,7 @@ Iowa follows it. Federal taxable income is computed after the section 68 reducti
 - **Injured veterans grant program subtraction.** Payments to the Iowa Department of Veterans Affairs for the injured veterans grant program are subtracted from income to the extent not otherwise deducted federally, and are not counted as section 170 contributions. Cap: none stated in the subsection. Iowa Code 422.7(33).
 - **Education savings plan add-back.** Section 170 gifts to an organization for deposit in the Iowa education savings plan trust, designated for the giver's dependent or another single beneficiary, are added back to the extent deducted federally. Iowa Code 422.7(11).
 
-Local surtaxes scale all of these effects. School districts may levy an instructional support surtax, and counties may levy an emergency medical services surtax of up to 1%; the department's 2025 instructions list six counties with one. Both apply to state tax after nonrefundable credits (Iowa Code 257.21; 422D.2). Neither depends on income level. For a resident whose district and county surtaxes total rate r, a gift's Iowa saving is the state saving times (1 + r).
+Local surtaxes scale all of these effects. School districts may levy an instructional support surtax, and counties may levy an emergency medical services surtax of up to 1%; the department's 2026 instructions list six counties with one. Both apply to state tax after nonrefundable credits (Iowa Code 257.21; 422D.2). Neither depends on income level. For a resident whose district and county surtaxes total rate r, a gift's Iowa saving is the state saving times (1 + r).
 
 ## Worked examples
 
@@ -69,10 +69,9 @@ Each example compares Iowa tax with and without the gift, for 2026, and assumes 
 
 ## Not confirmed
 
-1. **Section 170(p) in the low-income tests.** Iowa Code 422.5(2) and (3), and the income test in 422.7(18)(b)(2) for the health coverage subtraction for filers 65 or older, add back any itemized or standard deduction, personal exemption deduction or qualified business income deduction allowed in computing federal taxable income. Section 63(d) excludes the 170(p) deduction from itemized deductions, and it is not the standard deduction, so a literal reading would not add it back. The Department of Revenue has not said how it will treat the deduction in these tests.
-2. **Credited gifts and the non-itemizer deduction.** The Schedule 1, code dd add-back for gifts claimed for Iowa credits is written in terms of itemized deductions. The department has not said how a filer adds back a credited gift that counted toward the 2026 section 170(p) deduction.
-3. **No 2026 Iowa forms or guidance on the charitable changes.** As of the read dates, the department had not published 2026 income tax instructions. Its published guidance on the 2025 federal law is silent on the charitable provisions. The treatment above rests on the statute and the 2025 instructions.
-4. **2026 surtax rates.** The list of counties with an emergency medical services surtax comes from the department's 2025 instructions. The 2026 school district and county surtax rates were not checked.
+1. **Credited gifts and the non-itemizer deduction.** The Schedule 1, code dd add-back for gifts claimed for Iowa credits is written in terms of itemized deductions. The department has not said how a filer adds back a credited gift that counted toward the 2026 section 170(p) deduction.
+2. **No Iowa guidance that names the charitable changes.** The department's 2026 instructions confirm rolling conformity, the federal line 15 starting point and the 3.8% rate, but the pages read here do not mention the federal charitable changes. The instruction pages for Schedule 1 and for other nonrefundable credits still showed 2025 text on December 23, 2026. The treatment above rests on the statute and on the federal line the Iowa return starts from.
+3. **2026 surtax rates.** The 2026 school district and county surtax rates were not checked.
 
 ## Sources
 
@@ -81,6 +80,7 @@ Each example compares Iowa tax with and without the gift, for 2026, and assumes 
 - Iowa Code 422.7 (Code 2026): https://www.legis.iowa.gov/docs/code/422.7.pdf
 - Iowa Code 422.9 (Code 2026): https://www.legis.iowa.gov/docs/code/422.9.pdf
 - Iowa Code chapter 422, table of contents (Code 2026): https://www.legis.iowa.gov/docs/code/422.pdf
+- Iowa Code 422.12 (Code 2026): https://www.legis.iowa.gov/docs/code/422.12.pdf ("A personal exemption credit in the following amounts")
 - Iowa Code 422.11S (Code 2026): https://www.legis.iowa.gov/docs/code/422.11S.pdf ("seventy-five percent of the amount of the voluntary cash or noncash contributions")
 - Iowa Code 422.11W (Code 2026): https://www.legis.iowa.gov/docs/code/422.11W.pdf ("The maximum amount of tax credit is one hundred thousand dollars")
 - Iowa Code 15E.305 (Code 2026): https://www.legis.iowa.gov/docs/code/15E.305.pdf ("three million five hundred thousand dollars annually")
@@ -100,11 +100,18 @@ Each example compares Iowa tax with and without the gift, for 2026, and assumes 
 - IRS Revenue Procedure 2025-32 (2026 inflation adjustments): https://www.irs.gov/pub/irs-drop/rp-25-32.pdf ("Over $640,600")
 - Iowa Department of Revenue, Impact of the One Big Beautiful Bill Act on employee withholding: https://revenue.iowa.gov/taxes/tax-guidance/withholding-tax/impact-one-big-beautiful-bill-act-employee-withholding ("Iowa has also adopted rolling conformity")
 - Iowa Department of Revenue, GILTI / NCTI and FDII / FDDEI: https://revenue.iowa.gov/taxes/tax-guidance/individual-income-tax/gilti-fdii ("This exclusion does not apply to individuals or fiduciaries")
-- IA 1040 expanded instructions (2025), conformity with the IRC: https://revenue.iowa.gov/taxes/tax-guidance/individual-income-tax/1040-expanded-instructions/conformity-irc
-- IA 1040 expanded instructions (2025), line 2, federal taxable income: https://revenue.iowa.gov/taxes/tax-guidance/individual-income-tax/1040-expanded-instructions/federal-taxable-income ("Enter your federal taxable income as reported on federal 1040, line 15.")
+- IA 1040 expanded instructions (2026), conformity with the IRC: https://revenue.iowa.gov/taxes/tax-guidance/individual-income-tax/1040-expanded-instructions/conformity-irc
+- IA 1040 expanded instructions (2026), line 1, federal total income: https://revenue.iowa.gov/taxes/tax-guidance/individual-income-tax/1040-expanded-instructions/federal-total-income ("as reported on federal 1040, line 12 e")
+- IA 1040 expanded instructions (2026), line 2, federal taxable income: https://revenue.iowa.gov/taxes/tax-guidance/individual-income-tax/1040-expanded-instructions/federal-taxable-income ("Enter your federal taxable income as reported on federal 1040, line 15.")
+- IA 1040 expanded instructions (2026), line 4, Iowa taxable income and the low-income tests: https://revenue.iowa.gov/taxes/tax-guidance/individual-income-tax/1040-expanded-instructions/iowa-taxable-income
+- IA 1040 expanded instructions (2026), line 5, Iowa tax and alternate tax: https://revenue.iowa.gov/taxes/tax-guidance/individual-income-tax/1040-expanded-instructions/iowa-tax ("Iowa now has a flat tax rate of 3.8%.")
+- IA 1040 expanded instructions (2026), exemption credits: https://revenue.iowa.gov/taxes/tax-guidance/individual-income-tax/1040-expanded-instructions/exemption-credits
+- 2026 Iowa Income Tax Reduction Worksheet (41-146): https://revenue.iowa.gov/media/4649/download?inline
+- 2026 Iowa Alternate Tax Worksheet (41-145): https://revenue.iowa.gov/media/4648/download?inline
+- 2026 federal Form 1040, lines 12e and 12f: https://www.irs.gov/pub/irs-pdf/f1040.pdf ("Charitable contribution deduction for non-itemizers")
 - IA 1040 expanded instructions (2025), Schedule 1: https://revenue.iowa.gov/taxes/tax-guidance/individual-income-tax/1040-expanded-instructions/ia-1040-schedule-1 ("Iowa Tax Credit Adjustments")
 - IA 1040 expanded instructions (2025), other nonrefundable Iowa credits: https://revenue.iowa.gov/taxes/tax-guidance/individual-income-tax/1040-expanded-instructions/other-nonrefundable-iowa-credits
-- IA 1040 expanded instructions (2025), school district surtax and EMS surtax: https://revenue.iowa.gov/taxes/tax-guidance/individual-income-tax/1040-expanded-instructions/school-district-surtaxemergency ("Multiply the amount on line 18 by the surtax rate")
-- IA 1040 expanded instructions (2025), what's new: https://revenue.iowa.gov/taxes/tax-guidance/individual-income-tax/1040-expanded-instructions/whats-new ("Iowa now has a flat tax rate of 3.8%.")
+- IA 1040 expanded instructions (2026), school district surtax and EMS surtax: https://revenue.iowa.gov/taxes/tax-guidance/individual-income-tax/1040-expanded-instructions/school-district-surtaxemergency ("Multiply the amount on line 18 by the surtax rate")
+- IA 1040 expanded instructions (2026), what's new: https://revenue.iowa.gov/taxes/tax-guidance/individual-income-tax/1040-expanded-instructions/whats-new
 
-Sources read between November 27 and November 28, 2026.
+Sources read between November 27 and November 28, 2026; Iowa Code 422.12, the 2026 expanded instructions, the two 2026 worksheets and the 2026 federal Form 1040 on December 23, 2026.

@@ -37,6 +37,8 @@ What a deduction is worth depends on the rate tables. Acts 1 and 2 of the 2026 F
 
 The top rate for 2025 was 3.9%.
 
+A second amount depends on net income. The additional tax credit for qualified individuals (Ark. Code 26-51-501(a)(6)) goes to filers with low net income who file on time, up to the tax they owe. For 2025 it was $60 per taxpayer at net income up to $26,500. It fell by $5 for each $100 step above that, to $0 above $27,600. A deduction that lowers net income through that range raises the credit by up to $60, on top of the saving from the rates. The state adjusts the credit table each year, and DFA has not published the 2026 one.
+
 ## The three federal changes for 2026
 
 **Deduction for non-itemizers (26 U.S.C. 170(p)).** This change does not reach Arkansas. Arkansas computes its own AGI and its own standard deduction, and it adopts section 170 as of January 1, 2019. In that version, section 170(p) holds only cross-references and gives no deduction to non-itemizers. DFA allows charitable gifts only as an itemized deduction. A filer who takes the Arkansas standard deduction gets no Arkansas deduction for gifts.
@@ -78,7 +80,7 @@ These examples assume Arkansas residents with wage income only, so Arkansas AGI 
 3. **Section 68 for 2026.** The section 68 text that Arkansas adopts (as of January 1, 2011) carries the 68(g) termination. A note in the 2010 U.S. Code says the 2001 law that added 68(g) does not apply to tax years beginning after December 31, 2012. Read literally, the frozen text could then revive the older limit. DFA's 2025 form applies no limit, but DFA has not said how it reads the 2011 text for 2026.
 4. **2026 statewide cap for the scholarship credit.** The statute sets $6,000,000 and adds 5% for a year after one in which at least 90% is awarded. DFA reports $5.74 million issued for 2023 (above 90%) and less in 2024 and 2025. DFA's certified 2026 cap was not found.
 5. **Statute for the art, literary and musical creations deduction.** DFA's instructions describe the deduction, but its statute was not identified. It is not in 26-51-419.
-6. **2026 standard deduction and bracket amounts.** Ark. Code 26-51-430(c) indexes the standard deduction each year to inflation, by no more than 3%. Acts 1 and 2 of 2026 also make the rate tables subject to annual adjustment. DFA's 2026 estimates and withholding use $2,470, but the final 2026 figures are not confirmed. The worked examples above do not depend on them.
+6. **2026 standard deduction, bracket and credit amounts.** Ark. Code 26-51-430(c) indexes the standard deduction each year to inflation, by no more than 3%. Acts 1 and 2 of 2026 also make the rate tables subject to annual adjustment, and the additional tax credit table follows the same method. DFA has raised amounts after setting them before: a 2024 act put the top of that year's main rate table at $89,600, and DFA's 2024 table used $92,300. DFA's 2025 estimated tax form used a $2,410 standard deduction, and the 2025 return used $2,470. DFA's 2026 estimates and withholding use $2,470, but the final 2026 figures are not confirmed. The worked examples above do not depend on them.
 
 ## Sources
 
@@ -93,6 +95,8 @@ Statutes and session laws
 - Act 614 of 2025 (sections 162 and 213 dates): https://arkleg.state.ar.us/Home/FTPDocument?path=%2FACTS%2F2025R%2FPublic%2FACT614.pdf
 - Act 1 of the 2026 First Extraordinary Session (rates), "For tax years beginning on or after January 1, 2026": https://arkleg.state.ar.us/Home/FTPDocument?path=%2FACTS%2F2026S1%2FPublic%2FACT1.pdf
 - Act 2 of the 2026 First Extraordinary Session (identical text): https://arkleg.state.ar.us/Home/FTPDocument?path=%2FACTS%2F2026S1%2FPublic%2FACT2.pdf
+- Act 1 of the 2021 Second Extraordinary Session, section 10 (additional tax credit, 26-51-501(a)(6)), "shall be adjusted annually": https://arkleg.state.ar.us/Home/FTPDocument?path=%2FACTS%2F2021S2%2FPublic%2FACT1.pdf
+- Act 1 of the 2024 Second Extraordinary Session (2024 rates as enacted): https://arkleg.state.ar.us/Home/FTPDocument?path=%2FACTS%2F2024S2%2FPublic%2FACT1.pdf
 - Bureau of Legislative Research, code sections amended, 2025 regular session: https://arkleg.state.ar.us/Acts/CodeSectionsAmended?ddBienniumSession=2025%2F2025R
 - Title 26 sections amended, 2025 regular session: https://arkleg.state.ar.us/Acts/CodeSection?section=26&ddBienniumSession=2025%2F2025R
 - Title 26 sections amended, 2026 fiscal session: https://arkleg.state.ar.us/Acts/CodeSection?section=26&ddBienniumSession=2025%2F2026F
@@ -121,6 +125,8 @@ Rules, forms and guidance
 - DFA 2025 Form AR3, itemized deductions: https://www.dfa.arkansas.gov/wp-content/uploads/2025_AR3_ItemizedDeduction.pdf
 - DFA 2025 Form AR1000F: https://www.dfa.arkansas.gov/wp-content/uploads/2025_AR1000F_FullYearResidentIndividualIncomeTaxReturn_1.pdf
 - DFA 2026 Form AR1000ES, "standard deduction of $2,470 per taxpayer": https://www.dfa.arkansas.gov/wp-content/uploads/2026_Final_AR1000ES_2.pdf
+- DFA 2025 Form AR1000ES, "standard deduction of $2,410 per taxpayer": https://www.dfa.arkansas.gov/wp-content/uploads/2025_Final_AR1000ES.pdf
+- DFA 2024 indexed tax brackets: https://www.dfa.arkansas.gov/wp-content/uploads/2024_TaxBrackets.pdf
 - DFA withholding tax formula, effective January 1, 2026: https://www.dfa.arkansas.gov/wp-content/uploads/Withholding-Tax-Formula.pdf
 - DFA individual income tax forms page: https://www.dfa.arkansas.gov/office/taxes/income-tax-administration/individual-income-tax/forms/
 - DFA FAQ 403, contributions, "may be claimed only as an itemized deduction": https://www.dfa.arkansas.gov/wp-content/uploads/403-Contributions.pdf
@@ -129,4 +135,4 @@ Rules, forms and guidance
 - DFA business incentives and credits page, "first-come, first-served basis up to $6,000,000 per calendar year": https://www.dfa.arkansas.gov/office/taxes/tax-credits-special-refunds/business-incentives-and-credits/
 - DFA business incentives and tax credits program costs through December 31, 2025 (October 2026): https://www.dfa.arkansas.gov/wp-content/uploads/BusinessIncentivesandTaxCreditsCostreport_10022026.pdf
 
-Sources read between November 27 and November 28, 2026. The adoption credit instructions were read, and Act 1 read again, on December 22, 2026.
+Sources read between November 27 and November 28, 2026. The adoption credit instructions were read, and Act 1 read again, on December 22, 2026. The 2021 and 2024 acts, the 2024 indexed brackets and the 2025 Form AR1000ES were read, and the 2025 AR1000F instructions (page 21, additional tax credit) read again, on December 23, 2026.
