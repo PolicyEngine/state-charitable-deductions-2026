@@ -164,6 +164,14 @@ class Figures(unittest.TestCase):
         fills = {state: fill for fill, state in re.findall(tile, cover)}
         self.assertEqual(set(fills), set(post.NAMES))
         self.assertEqual({s for s, f in fills.items() if f == post.GRAY}, nine)
+        # The other 11 states where the homeowner saves nothing keep the palest green.
+        palest = post.shade(0, len(chart["bins"]))[0]
+        zero = {r["state"] for r in chart["data"] if r["homeowner"] == 0}
+        self.assertEqual(len(zero), 20)
+        self.assertEqual({s for s, f in fills.items() if f == palest}, zero - nine)
+        # The cover's key: a gray square, then the map's label for these states over two lines.
+        key = re.search(r'<rect [^>]*width="17"[^>]*fill="([^"]+)"/>\n<text [^>]*>([^<]+)</text>\n<text [^>]*>([^<]+)<', cover)
+        self.assertEqual((key[1], f"{key[2]} {key[3]}"), (post.GRAY, chart["setApart"]["label"]))
 
     def test_cover_marks_states_where_another_reading_moves_the_homeowner(self):
         # Each calculator's switch for whether the state applies the federal 0.5% floor to gifts.
