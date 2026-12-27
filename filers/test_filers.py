@@ -153,6 +153,18 @@ class Figures(unittest.TestCase):
                 for f in post.FILERS:
                     self.assertEqual(Decimal(str(r[f])), shown(savings[v["key"], r["wages"], f]["state"]), (v["key"], r))
 
+    def test_map_and_cover_set_apart_the_states_that_do_not_tax_wages(self):
+        # The nine states law/no-wage-income-tax.md covers.
+        nine = {"AK", "FL", "NV", "NH", "SD", "TN", "TX", "WA", "WY"}
+        chart = json.loads((ROOT / "results/post-charts/filers-map.json").read_text())
+        self.assertEqual(set(chart["setApart"]["states"]), nine)
+        self.assertEqual({r[f] for r in chart["data"] if r["state"] in nine for f in post.FILERS}, {0})
+        cover = (ROOT / "results/post-charts/filers-cover.svg").read_text()
+        tile = r'<rect [^>]*fill="([^"]+)"/>\n<text [^>]*>([A-Z]{2})\*?</text>'
+        fills = {state: fill for fill, state in re.findall(tile, cover)}
+        self.assertEqual(set(fills), set(post.NAMES))
+        self.assertEqual({s for s, f in fills.items() if f == post.GRAY}, nine)
+
     def test_cover_marks_states_where_another_reading_moves_the_homeowner(self):
         # Each calculator's switch for whether the state applies the federal 0.5% floor to gifts.
         moved = {}

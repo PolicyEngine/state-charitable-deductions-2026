@@ -37,6 +37,9 @@ BINS = [{"below": 0.05, "label": "Nothing"}, {"below": 2, "label": "Under 2¢"},
 CENTS = {"decimals": 1, "suffix": "¢"}
 # States where the post's note gives the homeowner another figure under another reading of the 2026 rules.
 OPEN_HOMEOWNER = {"KS", "KY", "MA", "MS", "VT"}
+# The map shades states that don't tax wages gray, apart from states that do but save the filer nothing.
+NO_WAGE_TAX = "No income tax on wages"
+GRAY = "rgb(217,217,217)"  # the website's SET_APART: 15 percent black in white
 NAMES = json.loads((ROOT / "filers" / "state-names.json").read_text())
 
 
@@ -80,6 +83,7 @@ def map_spec(savings):
         "select": {"label": "Filer", "default": "homeowner"},
         "views": [{"key": k, "name": n} for k, n in FILERS.items()],
         "bins": BINS,
+        "setApart": {"label": NO_WAGE_TAX, "states": [s for s, r in sorted(rules().items()) if r["group"] == "no tax"]},
         "data": [{"state": s, **{f: cents(savings[s, FEATURED, f]["state"]) for f in FILERS}}
                  for s in sorted(NAMES, key=NAMES.get)],
         "format": CENTS,
@@ -129,7 +133,7 @@ def table(savings):
         home, rent = (cents(savings[s, FEATURED, f]["state"]) for f in FILERS)
         lines.append(f"| {NAMES[s]}{rule[s]['mark']} | {home:.1f}¢ | {rent:.1f}¢ | {rule[s]['renter']} |")
     for group, label in (("no provision", "No general deduction or credit for gifts"),
-                         ("no tax", "No income tax on wages")):
+                         ("no tax", NO_WAGE_TAX)):
         states = [s for s in sorted(NAMES, key=NAMES.get) if rule[s]["group"] == group]
         assert all(cents(savings[s, FEATURED, f]["state"]) == 0 for s in states for f in FILERS), group
         lines.append(f"| {', '.join(NAMES[s] for s in states)} | 0.0¢ | 0.0¢ | {label} |")
@@ -145,6 +149,7 @@ def cover(spec):
     size, pitch, n = 64, 70, len(spec["bins"])
     values = {r["state"]: r["homeowner"] for r in spec["data"]}
     assert set(values) == set(TILES) and OPEN_HOMEOWNER < set(values)
+    gray = set(spec["setApart"]["states"])
     left, top = (1200 - (11 * pitch - 6)) // 2, (630 - (8 * pitch - 6)) // 2
     out = []
 
@@ -156,6 +161,9 @@ def cover(spec):
         text(left + pitch + 10, top + 23 + 34 * i, line, 30, 700)
     for i, line in enumerate(("Cents, for a single homeowner who", "earns $100,000, itemizes and gives", "$5,000 in cash")):
         text(left, top + pitch + 18 + 21 * i, line, 17, 500, "#333")
+    out.append(f'<rect x="{left + 6 * pitch + 8}" y="{top + pitch + 4}" width="17" height="17" rx="3" fill="{GRAY}"/>')
+    for i, line in enumerate(("No income tax", "on wages")):
+        text(left + 6 * pitch + 33, top + pitch + 18 + 21 * i, line, 17, 500, "#333")
     for i, line in enumerate(("* If these five states read", "their 2026 rules another way,", "their figures would move",
                               "by up to 0.6 cents.")):
         text(left, top + 6 * pitch + 11 + 17 * i, line, 13.5, 500, "#333")
@@ -165,7 +173,7 @@ def cover(spec):
     out.append(f'<g transform="translate({left + 8 * pitch},{top + 7 * pitch + 22}) scale({204 / 996:.5f})" '
                f'fill="none">{inner.strip()}</g>')
     for state, (col, row) in TILES.items():
-        fill, ink = shade(bin_index(values[state], spec["bins"]), n)
+        fill, ink = (GRAY, "#000") if state in gray else shade(bin_index(values[state], spec["bins"]), n)
         x, y = left + col * pitch, top + row * pitch
         out.append(f'<rect x="{x}" y="{y}" width="{size}" height="{size}" rx="4" fill="{fill}"/>')
         text(x + size // 2, y + 28, state + "*" * (state in OPEN_HOMEOWNER), 18, 700, ink, "middle")

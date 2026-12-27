@@ -5,6 +5,9 @@
 <text x="218" y="126" font-size="17" font-weight="500" fill="#333" text-anchor="start">Cents, for a single homeowner who</text>
 <text x="218" y="147" font-size="17" font-weight="500" fill="#333" text-anchor="start">earns $100,000, itemizes and gives</text>
 <text x="218" y="168" font-size="17" font-weight="500" fill="#333" text-anchor="start">$5,000 in cash</text>
+<rect x="646" y="112" width="17" height="17" rx="3" fill="rgb(217,217,217)"/>
+<text x="671" y="126" font-size="17" font-weight="500" fill="#333" text-anchor="start">No income tax</text>
+<text x="671" y="147" font-size="17" font-weight="500" fill="#333" text-anchor="start">on wages</text>
 <text x="218" y="469" font-size="13.5" font-weight="500" fill="#333" text-anchor="start">* If these five states read</text>
 <text x="218" y="486" font-size="13.5" font-weight="500" fill="#333" text-anchor="start">their 2026 rules another way,</text>
 <text x="218" y="503" font-size="13.5" font-weight="500" fill="#333" text-anchor="start">their figures would move</text>
@@ -27,7 +30,7 @@
 <path fill-rule="evenodd" clip-rule="evenodd" d="M482.13 134.35V205.419H466.681V134.35H482.13Z" fill="#2C7A7B" fill-opacity="0.3"/>
 <path fill-rule="evenodd" clip-rule="evenodd" d="M528.479 1.48317L528.805 72.5516H513.03V1.48317H528.479Z" fill="#2C7A7B" fill-opacity="0.3"/>
 <path d="M1.52588e-05 88.0012V1.48316H36.523C43.8152 1.48316 49.6037 2.82213 53.8884 5.50008C58.1731 8.13682 61.2424 11.5357 63.0964 15.6968C64.9504 19.8168 65.8773 24.1221 65.8773 28.6128C65.8773 31.7439 65.3212 34.9162 64.2088 38.1297C63.1376 41.3021 61.4278 44.2272 59.0795 46.9051C56.7723 49.5419 53.7442 51.6842 49.9951 53.3322C46.2872 54.939 41.7965 55.7424 36.523 55.7424H16.0059V88.0012H1.52588e-05ZM16.0059 40.6635H37.2646C40.2309 40.6635 42.5999 40.0661 44.3714 38.8713C46.1842 37.6354 47.4819 36.0904 48.2647 34.2364C49.0475 32.3825 49.4389 30.5079 49.4389 28.6128C49.4389 26.8824 49.0681 25.0902 48.3265 23.2363C47.6261 21.3411 46.3902 19.755 44.6186 18.4778C42.8471 17.2006 40.3957 16.562 37.2646 16.562H16.0059V40.6635Z" fill="#2C7A7B"/></g>
-<rect x="218" y="38" width="64" height="64" rx="4" fill="rgb(230,239,239)"/>
+<rect x="218" y="38" width="64" height="64" rx="4" fill="rgb(217,217,217)"/>
 <text x="250" y="66" font-size="18" font-weight="700" fill="#000" text-anchor="middle">AK</text>
 <text x="250" y="88" font-size="18" font-weight="500" fill="#000" text-anchor="middle">0.0</text>
 <rect x="638" y="458" width="64" height="64" rx="4" fill="rgb(156,192,193)"/>
@@ -54,7 +57,7 @@
 <rect x="848" y="318" width="64" height="64" rx="4" fill="rgb(82,146,147)"/>
 <text x="880" y="346" font-size="18" font-weight="700" fill="#000" text-anchor="middle">DE</text>
 <text x="880" y="368" font-size="18" font-weight="500" fill="#000" text-anchor="middle">5.9</text>
-<rect x="708" y="528" width="64" height="64" rx="4" fill="rgb(230,239,239)"/>
+<rect x="708" y="528" width="64" height="64" rx="4" fill="rgb(217,217,217)"/>
 <text x="740" y="556" font-size="18" font-weight="700" fill="#000" text-anchor="middle">FL</text>
 <text x="740" y="578" font-size="18" font-weight="500" fill="#000" text-anchor="middle">0.0</text>
 <rect x="708" y="458" width="64" height="64" rx="4" fill="rgb(118,169,169)"/>
@@ -117,7 +120,7 @@
 <rect x="428" y="318" width="64" height="64" rx="4" fill="rgb(118,169,169)"/>
 <text x="460" y="346" font-size="18" font-weight="700" fill="#000" text-anchor="middle">NE</text>
 <text x="460" y="368" font-size="18" font-weight="500" fill="#000" text-anchor="middle">4.1</text>
-<rect x="918" y="108" width="64" height="64" rx="4" fill="rgb(230,239,239)"/>
+<rect x="918" y="108" width="64" height="64" rx="4" fill="rgb(217,217,217)"/>
 <text x="950" y="136" font-size="18" font-weight="700" fill="#000" text-anchor="middle">NH</text>
 <text x="950" y="158" font-size="18" font-weight="500" fill="#000" text-anchor="middle">0.0</text>
 <rect x="778" y="248" width="64" height="64" rx="4" fill="rgb(230,239,239)"/>
@@ -126,7 +129,7 @@
 <rect x="358" y="388" width="64" height="64" rx="4" fill="rgb(118,169,169)"/>
 <text x="390" y="416" font-size="18" font-weight="700" fill="#000" text-anchor="middle">NM</text>
 <text x="390" y="438" font-size="18" font-weight="500" fill="#000" text-anchor="middle">4.4</text>
-<rect x="288" y="248" width="64" height="64" rx="4" fill="rgb(230,239,239)"/>
+<rect x="288" y="248" width="64" height="64" rx="4" fill="rgb(217,217,217)"/>
 <text x="320" y="276" font-size="18" font-weight="700" fill="#000" text-anchor="middle">NV</text>
 <text x="320" y="298" font-size="18" font-weight="500" fill="#000" text-anchor="middle">0.0</text>
 <rect x="778" y="178" width="64" height="64" rx="4" fill="rgb(118,169,169)"/>
@@ -150,13 +153,13 @@
 <rect x="708" y="388" width="64" height="64" rx="4" fill="rgb(230,239,239)"/>
 <text x="740" y="416" font-size="18" font-weight="700" fill="#000" text-anchor="middle">SC</text>
 <text x="740" y="438" font-size="18" font-weight="500" fill="#000" text-anchor="middle">0.0</text>
-<rect x="428" y="248" width="64" height="64" rx="4" fill="rgb(230,239,239)"/>
+<rect x="428" y="248" width="64" height="64" rx="4" fill="rgb(217,217,217)"/>
 <text x="460" y="276" font-size="18" font-weight="700" fill="#000" text-anchor="middle">SD</text>
 <text x="460" y="298" font-size="18" font-weight="500" fill="#000" text-anchor="middle">0.0</text>
-<rect x="568" y="388" width="64" height="64" rx="4" fill="rgb(230,239,239)"/>
+<rect x="568" y="388" width="64" height="64" rx="4" fill="rgb(217,217,217)"/>
 <text x="600" y="416" font-size="18" font-weight="700" fill="#000" text-anchor="middle">TN</text>
 <text x="600" y="438" font-size="18" font-weight="500" fill="#000" text-anchor="middle">0.0</text>
-<rect x="428" y="528" width="64" height="64" rx="4" fill="rgb(230,239,239)"/>
+<rect x="428" y="528" width="64" height="64" rx="4" fill="rgb(217,217,217)"/>
 <text x="460" y="556" font-size="18" font-weight="700" fill="#000" text-anchor="middle">TX</text>
 <text x="460" y="578" font-size="18" font-weight="500" fill="#000" text-anchor="middle">0.0</text>
 <rect x="288" y="318" width="64" height="64" rx="4" fill="rgb(82,146,147)"/>
@@ -168,7 +171,7 @@
 <rect x="848" y="108" width="64" height="64" rx="4" fill="rgb(82,146,147)"/>
 <text x="880" y="136" font-size="18" font-weight="700" fill="#000" text-anchor="middle">VT*</text>
 <text x="880" y="158" font-size="18" font-weight="500" fill="#000" text-anchor="middle">5.0</text>
-<rect x="218" y="178" width="64" height="64" rx="4" fill="rgb(230,239,239)"/>
+<rect x="218" y="178" width="64" height="64" rx="4" fill="rgb(217,217,217)"/>
 <text x="250" y="206" font-size="18" font-weight="700" fill="#000" text-anchor="middle">WA</text>
 <text x="250" y="228" font-size="18" font-weight="500" fill="#000" text-anchor="middle">0.0</text>
 <rect x="568" y="108" width="64" height="64" rx="4" fill="rgb(82,146,147)"/>
@@ -177,7 +180,7 @@
 <rect x="638" y="318" width="64" height="64" rx="4" fill="rgb(230,239,239)"/>
 <text x="670" y="346" font-size="18" font-weight="700" fill="#000" text-anchor="middle">WV</text>
 <text x="670" y="368" font-size="18" font-weight="500" fill="#000" text-anchor="middle">0.0</text>
-<rect x="358" y="248" width="64" height="64" rx="4" fill="rgb(230,239,239)"/>
+<rect x="358" y="248" width="64" height="64" rx="4" fill="rgb(217,217,217)"/>
 <text x="390" y="276" font-size="18" font-weight="700" fill="#000" text-anchor="middle">WY</text>
 <text x="390" y="298" font-size="18" font-weight="500" fill="#000" text-anchor="middle">0.0</text>
 </svg>
