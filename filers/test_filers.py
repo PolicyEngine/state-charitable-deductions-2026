@@ -16,6 +16,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path[:0] = [str(ROOT / "filers"), str(ROOT / "filers" / "law")]
 import compare  # noqa: E402
+import law_gulf  # noqa: E402
+import law_midwest  # noqa: E402
 import other_readings  # noqa: E402
 import post  # noqa: E402
 import run  # noqa: E402
@@ -28,8 +30,8 @@ import run  # noqa: E402
 # cap falls between the two.
 WITHHOLDING = {("AL", "homeowner"): 9, ("HI", "homeowner"): 6, ("HI", "renter"): 7, ("ND", "homeowner"): 16,
                ("OR", "homeowner"): 54}
-# Below $50,000 the model also counts things the calculators leave out, and which matter only where a gift takes
-# the tax to about zero. For each, the most the two sides' savings differ by, in dollars, and the wages where they do.
+# Below $50,000 the model also counts credits and limits for people with low incomes that the calculators leave out.
+# They change how much of the gift's deduction turns into a saving. For each, the most the two sides' savings differ by, in dollars, and the wages where they do.
 BELOW_50K = {
     # Credits for people with low incomes: Kentucky's family size credit, Massachusetts's no-tax status and limited
     # income credit, New York's household credit, New Mexico's low-income rebate and exemption, and Delaware's choice
@@ -38,8 +40,6 @@ BELOW_50K = {
     ("MA", "homeowner"): (127, 5_000, 10_000), ("MA", "renter"): (127, 5_000, 10_000),
     ("NY", "homeowner"): (41, 25_000, 27_500), ("NM", "homeowner"): (27, 25_000, 32_500),
     ("DE", "renter"): (52, 12_500, 12_500),
-    # Wisconsin's school property tax credit, $300 for the homeowner.
-    ("WI", "homeowner"): (250, 17_500, 30_000),
     # Nebraska caps a filer's tax at their federal tax, which the gift lowers.
     ("NE", "renter"): (45, 17_500, 17_500),
     # The federal deduction for state tax: the model deducts withholding by formula, or the state sales tax if that
@@ -61,8 +61,7 @@ ARKANSAS = "AR"
 # estimate indexes the credit's income limits, and the model keeps them at the 2025 amounts.
 # Each entry is the model's saving minus the calculator's, in dollars.
 ARKANSAS_APART = {(50_000, "homeowner"): 25.0, (55_000, "homeowner"): -25.4,
-                  (15_000, "renter"): -53.8, (17_500, "renter"): -20.2, (30_000, "renter"): 37.6,
-                  (32_500, "renter"): -42.0}
+                  (30_000, "renter"): 37.6, (32_500, "renter"): -42.0}
 
 # Cents per $1 at $100,000 under each other reading: (state, switches, homeowner, renter), worked out by hand
 # from the law pages. A 0.5% floor leaves out $500 of the $5,000.
@@ -161,6 +160,32 @@ class Law(unittest.TestCase):
         self.assertEqual(set(apart), set(ARKANSAS_APART))
         for case, gap in apart.items():
             self.assertAlmostEqual(gap, ARKANSAS_APART[case], delta=1, msg=case)
+
+    def test_arkansas_low_income_table(self):
+        # 2025 AR1000F instructions p. 24, single. The renter's table tax, before the $29 and $60 credits.
+        table = law_gulf._ar_low_income_table
+        for income, tax in ((14_643, 0), (14_644, 29), (14_700, 29), (14_701, 33), (14_800, 33), (14_801, 40),
+                            (15_000, 47), (16_550, 159), (17_401, 222), (17_500, 222), (17_501, float("inf"))):
+            self.assertEqual(table(income, 14_643, 17_500), tax, income)
+
+    def test_wisconsin_standard_deduction_and_school_credit(self):
+        # 2026 Form 1 table pp. 35-37, single: the most is $13,960, and it starts to fall at $20,000.
+        for income, deduction in ((0, 13_960), (17_500, 13_960), (19_999, 13_960), (20_000, 13_944), (20_500, 13_884),
+                                  (136_499, 24), (136_500, 0)):
+            self.assertEqual(law_midwest.WI_standard(income), deduction, income)
+        # The homeowner's $300 credit leaves no tax for the gift to cut at $22,500, and $0.66 at $25,000.
+        for wages, saving in ((22_500, 0), (25_000, 0.66)):
+            by_law = law_midwest.WI(wages, "homeowner", 0) - law_midwest.WI(wages, "homeowner", run.GIFT)
+            self.assertAlmostEqual(by_law, saving, delta=0.005)
+
+    def test_homeowner_saves_nothing_at_low_earnings_in_25_states(self):
+        # By the model and by the law, of the 30 states where the homeowner saves at $100,000.
+        for side in ("model_saving", "law_saving"):
+            saving = {(r["state"], r["wages"]): r[side] for r in compare.compare() if r["filer"] == "homeowner"}
+            saves = {s for s in run.STATES if s != "DC" and saving[s, post.FEATURED] > 0}
+            self.assertEqual(len(saves), 30)
+            low = [w for w in run.WAGES if w <= 22_500]
+            self.assertEqual(sum(all(saving[s, w] == 0 for w in low) for s in saves), 25, side)
 
     def test_missouri_renter_owes_more(self):
         # The gift lowers the renter's federal tax, and Missouri deducts part of federal tax.

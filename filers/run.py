@@ -50,7 +50,9 @@ def situation(states, gifts, oregon_prior=None):
                     for g in groups:
                         out[g][key] = {"members": [key]}
                     # Left to itself, the model picks what lowers federal tax alone, which above $150,000 would
-                    # have the renter itemize in some places, and in DC pay more in total.
+                    # have the renter itemize in some places, and in DC pay more in total. And where both choices give
+                    # the same federal tax, the gift could switch the homeowner to the standard deduction, which
+                    # moves Colorado's tax by a dollar or two.
                     out["tax_units"][key]["tax_unit_itemizes"] = {YEAR: filer == "homeowner"}
                     out["households"][key]["state_code"] = {YEAR: state}
                     if state == "OR" and oregon_prior:

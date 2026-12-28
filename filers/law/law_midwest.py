@@ -50,17 +50,17 @@ def WI_standard(income, formula=False):
     """2026 standard deduction, single: $13,960 less 12% of income over $20,120 (2026 Form 1-ES instructions).
     Wis. Stat. 71.05(22)(dp)1. says the deduction "shall be determined" under DOR's table, which applies the
     formula at the middle of each $500 band of income and rounds to a dollar. The line below matches all
-    rows of the 2026 Form 1 table (pp. 35-37) from $20,000 to $136,500; the table gives $0 from there."""
+    rows of the 2026 Form 1 table (pp. 35-37), which gives $13,960 below $20,000 and $0 from $136,500."""
     if formula:
         return max(0.0, 13_960 - 0.12 * max(0.0, income - 20_120))
     middle = income // 500 * 500 + 250
-    return 0 if income >= 136_500 else int(max(0.0, 13_960 - 0.12 * (middle - 20_120)) + 0.5)
+    return 0 if income >= 136_500 else int(max(0.0, 13_960 - 0.12 * max(0.0, middle - 20_120)) + 0.5)
 
 
 def WI(wages, filer, gift, formula=False):
     """formula=True uses the exact standard deduction formula in place of the statute's table. It moves the
     tax by at most $1.61, and the saving by $1.52, only for a renter whose gift is larger than the deduction."""
-    interest, _ = FILERS[filer]
+    interest, property_tax = FILERS[filer]
     standard = WI_standard(wages, formula)
     # Exemption $700 (Wis. Stat. 71.05(23); 2026 Form 1 line 10a).
     tax = schedule(max(0.0, wages - standard - 700), WI_BRACKETS)
@@ -70,7 +70,11 @@ def WI(wages, filer, gift, formula=False):
     # Code (71.01(6)(n); 2026 Schedule I instructions, Part II item 4). The old section 68 cut starts at
     # $340,600 (same, item 1).
     credit = 0.05 * max(0.0, interest + min(gift, 0.5 * wages) - standard)
-    return max(0.0, tax - credit)
+    # School property tax credit: 12% of up to $2,500 of property tax on the home (Wis. Stat. 71.07(9); 2026 Form 1
+    # line 17b), $300 for the homeowner. It can't be refunded, so at low earnings it leaves the gift less tax to
+    # cut. Renters get one on rent, which run.py doesn't give these filers.
+    school = 0.12 * min(2_500, property_tax)
+    return max(0.0, tax - credit - school)
 
 
 # Iowa --------------------------------------------------------------------------------------------------
