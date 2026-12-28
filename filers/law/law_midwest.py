@@ -58,8 +58,9 @@ def WI_standard(income, formula=False):
 
 
 def WI(wages, filer, gift, formula=False):
-    """formula=True uses the exact standard deduction formula in place of the statute's table. It moves the
-    tax by at most $1.61, and the saving by $1.52, only for a renter whose gift is larger than the deduction."""
+    """formula=True uses the exact standard deduction formula in place of the statute's table. At the wages
+    in run.py it moves the tax by at most $1.61 and the saving by at most $1.52. It can also change the
+    homeowner's saving at low earnings."""
     interest, property_tax = FILERS[filer]
     standard = WI_standard(wages, formula)
     # Exemption $700 (Wis. Stat. 71.05(23); 2026 Form 1 line 10a).
