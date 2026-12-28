@@ -2,7 +2,8 @@
 
 Rev. Proc. 2025-32 (brackets, standard deduction); 26 U.S.C. 170(p) (deduction for filers who don't
 itemize), 170(b)(1)(I) (0.5% floor), 164(b)(6)-(7) (limit on state and local taxes, $40,400 for 2026).
-The filers sit below the income where 26 U.S.C. 68 limits itemized deductions.
+The filers sit below the income where 26 U.S.C. 68 limits itemized deductions. The homeowner itemizes and the
+renter takes the standard deduction at every income, as in filers/run.py.
 """
 
 STANDARD = 16_100
@@ -21,8 +22,8 @@ def schedule(income, brackets):
 
 
 def gift_above_floor(wages, gift):
-    """The gift an itemizer deducts: what exceeds 0.5% of adjusted gross income."""
-    return max(0.0, gift - 0.005 * wages)
+    """The gift an itemizer deducts: up to 60% of adjusted gross income (170(b)(1)(G)), less 0.5% of it."""
+    return max(0.0, min(gift, 0.6 * wages) - 0.005 * wages)
 
 
 def itemized(wages, filer, gift, state_tax):
@@ -35,7 +36,7 @@ def federal(wages, filer, gift, state_tax=0.0):
     """(itemizes, deductions, taxable income, tax)."""
     standard = STANDARD + min(gift, 1_000)
     own = itemized(wages, filer, gift, state_tax)
-    itemizes = own > standard
+    itemizes = filer == "homeowner"
     deductions = own if itemizes else standard
     taxable = max(0.0, wages - deductions)
     return itemizes, deductions, taxable, schedule(taxable, BRACKETS)

@@ -36,7 +36,8 @@ def MN(wages, filer, gift):
     # return (290.0132 subd. 19).
     standard = MN_STANDARD + 0.5 * max(0.0, counted - 500)
     # Alternative minimum tax (290.091; 2026 Schedule M1MT: 6.75% over a $73,100 exemption that shrinks above
-    # $112,500) stays below the regular tax: at $150,000 it is at most $5,824, against $8,000 or more.
+    # $112,500) stays below the regular tax: at $150,000 it is at most $5,824, against $8,000
+    # or more, and at $200,000 at most $10,042, against $11,800 or more.
     return schedule(max(0.0, wages - max(itemize, standard)), MN_BRACKETS)
 
 

@@ -2,22 +2,30 @@
 
 from federal import FILERS, STANDARD, federal, gift_above_floor, schedule
 
-FICA = 0.0765  # 26 U.S.C. 3101: 6.2% + 1.45%; every wage here is under the Social Security wage base
+
+def fica(wages):
+    """26 U.S.C. 3101: 6.2% up to the 2026 Social Security wage base of $184,500, and 1.45%."""
+    return 0.062 * min(wages, 184_500) + 0.0145 * wages
 
 
 # ---------------------------------------------------------------- Alabama
 AL_BRACKETS = [(0, 0.02), (500, 0.04), (3_000, 0.05)]  # Ala. Code 40-18-5, single; not indexed
 AL_EXEMPTION = 1_500  # Ala. Code 40-18-19(a)(8), as reprinted in 2026 HB341 enrolled
-AL_STANDARD = 2_500  # 2025 Form 40 booklet p. 9: single, Alabama AGI of $35,500 or more (no 2026 booklet yet)
+
+
+def al_standard(wages):
+    """2025 Form 40 booklet p. 9 (no 2026 booklet yet), single: $3,000, less $25 for each $500 of Alabama AGI
+    above $25,500, down to $2,500 from $35,500."""
+    return 2_500 + 25 * min(20, max(0, -(-(35_500 - wages) // 500)))
 
 
 def _al(wages, filer, gift, federal_tax):
     interest, property_tax = FILERS[filer]
     # 40-18-15(a): interest, real estate tax, FICA withheld (2025 booklet, Schedule A line 6), and gifts as
     # allowed under 26 U.S.C. 170, so above the 0.5% floor, taken on Alabama AGI (= wages here).
-    own = interest + property_tax + FICA * wages + gift_above_floor(wages, gift)
+    own = interest + property_tax + fica(wages) + gift_above_floor(wages, gift)
     # The federal tax deduction (Form 40 line 12) comes on top of either choice.
-    return schedule(max(0.0, wages - max(own, AL_STANDARD) - federal_tax - AL_EXEMPTION), AL_BRACKETS)
+    return schedule(max(0.0, wages - max(own, al_standard(wages)) - federal_tax - AL_EXEMPTION), AL_BRACKETS)
 
 
 def AL(wages, filer, gift, federal_paid=False):

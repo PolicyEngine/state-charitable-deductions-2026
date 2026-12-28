@@ -84,9 +84,10 @@ def HI(wages, filer, gift):
     # The filer itemizes for HI whatever the federal choice. The 0.5% floor applies to itemized gifts (2026 N-11
     # instructions, Worksheet A-4), and the standard deduction grows by gifts up to $1,000 (line 23 worksheet).
     # State income tax is deductible only if federal AGI is under $100,000 (Worksheet A-2, line 5).
-    # The 3% cut in itemized deductions starts at $166,800, out of range.
+    # Itemized deductions shrink by 3% of federal AGI above $166,800.
     def tax(gift, withheld):
         itemized = sum(FILERS[filer]) + gift_above_floor(wages, gift) + (withheld if wages < 100_000 else 0)
+        itemized -= 0.03 * max(0, wages - 166_800)
         taxable = max(0, wages - HI_EXEMPTION - max(HI_STANDARD + min(gift, 1_000), itemized))
         over, base, rate = [row for row in HI_TABLE if row[0] <= taxable][-1]
         return base + rate * (taxable - over)

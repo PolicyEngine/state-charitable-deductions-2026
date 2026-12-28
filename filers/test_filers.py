@@ -20,20 +20,49 @@ import other_readings  # noqa: E402
 import post  # noqa: E402
 import run  # noqa: E402
 
-# Where the model and the law calculators differ by more than $1, the most they differ by, in dollars.
+# From $50,000 of wages, where the model and the law calculators differ by more than $1, the most they differ by,
+# in dollars.
 # In all of these but Arkansas, the state tax takes in federal tax or the deduction for state tax
 # withheld, and the two sides estimate withholding differently: the model applies a withholding
 # formula, and the calculators withhold the year's own tax. The gap shows only where a bracket or a
 # cap falls between the two.
 WITHHOLDING = {("AL", "homeowner"): 9, ("HI", "homeowner"): 6, ("HI", "renter"): 7, ("ND", "homeowner"): 16,
                ("OR", "homeowner"): 54}
+# Below $50,000 the model also counts things the calculators leave out, and which matter only where a gift takes
+# the tax to about zero. For each, the most the two sides' savings differ by, in dollars, and the wages where they do.
+BELOW_50K = {
+    # Credits for people with low incomes: Kentucky's family size credit, Massachusetts's no-tax status and limited
+    # income credit, New York's household credit, New Mexico's low-income rebate and exemption, and Delaware's choice
+    # between a refundable and a larger nonrefundable earned income credit.
+    ("KY", "homeowner"): (62, 17_500, 20_000), ("KY", "renter"): (57, 7_500, 20_000),
+    ("MA", "homeowner"): (127, 5_000, 10_000), ("MA", "renter"): (127, 5_000, 10_000),
+    ("NY", "homeowner"): (41, 25_000, 27_500), ("NM", "homeowner"): (27, 25_000, 32_500),
+    ("DE", "renter"): (52, 12_500, 12_500),
+    # Wisconsin's school property tax credit, $300 for the homeowner.
+    ("WI", "homeowner"): (250, 17_500, 30_000),
+    # Nebraska caps a filer's tax at their federal tax, which the gift lowers.
+    ("NE", "renter"): (45, 17_500, 17_500),
+    # The federal deduction for state tax: the model deducts withholding by formula, or the state sales tax if that
+    # is larger, and Colorado and Montana add income tax back to a federal taxable income that is already zero.
+    ("AL", "homeowner"): (5, 27_500, 40_000), ("AZ", "homeowner"): (11, 25_000, 27_500),
+    ("CO", "homeowner"): (23, 25_000, 27_500), ("GA", "homeowner"): (36, 30_000, 32_500),
+    ("HI", "homeowner"): (26, 25_000, 47_500), ("IA", "homeowner"): (24, 25_000, 27_500),
+    ("MT", "homeowner"): (26, 25_000, 27_500), ("OR", "homeowner"): (14, 30_000, 42_500),
+    ("UT", "homeowner"): (52, 30_000, 32_500), ("ME", "homeowner"): (3, 30_000, 32_500),
+    # Federal tax after the earned income credit in Alabama's deduction for federal tax.
+    ("AL", "renter"): (6, 17_500, 17_500),
+    # Idaho's zero bracket: the calculator uses the 2025 amount, and the model indexes it.
+    ("ID", "homeowner"): (6, 30_000, 32_500),
+}
 # Arkansas indexes its tax table and standard deduction each year and hasn't published the 2026
 # amounts. The model indexes them; the calculator uses the amounts in Act 1 of 2026 by default.
 ARKANSAS = "AR"
-# At these two incomes the gift brings the homeowner's low-income credit into play. The calculator's
+# At these incomes the gift brings the filer's low-income credit into play. The calculator's
 # estimate indexes the credit's income limits, and the model keeps them at the 2025 amounts.
 # Each entry is the model's saving minus the calculator's, in dollars.
-ARKANSAS_APART = {(50_000, "homeowner"): 25.0, (55_000, "homeowner"): -25.4}
+ARKANSAS_APART = {(50_000, "homeowner"): 25.0, (55_000, "homeowner"): -25.4,
+                  (15_000, "renter"): -53.8, (17_500, "renter"): -20.2, (30_000, "renter"): 37.6,
+                  (32_500, "renter"): -42.0}
 
 # Cents per $1 at $100,000 under each other reading: (state, switches, homeowner, renter), worked out by hand
 # from the law pages. A 0.5% floor leaves out $500 of the $5,000.
@@ -78,7 +107,7 @@ class Filers(unittest.TestCase):
         self.assertEqual(set(cases), {(s, w, f) for s in run.STATES for w in run.WAGES for f in run.FILERS})
         self.assertEqual({r["policyengine_us"] for r in rows(f"filers-{post.VERSION}.csv")}, {post.VERSION})
 
-    def test_the_gift_never_changes_who_itemizes_federally(self):
+    def test_the_homeowner_itemizes_federally_and_the_renter_does_not(self):
         for r in rows(f"filers-{post.VERSION}.csv"):
             expected = "1" if r["filer"] == "homeowner" else "0"
             self.assertEqual((r["itemizes_without_gift"], r["itemizes_with_gift"]), (expected, expected), r)
@@ -95,12 +124,23 @@ class Law(unittest.TestCase):
     def test_model_matches_the_law(self):
         worst = defaultdict(float)
         for r in compare.compare():
-            if r["state"] != ARKANSAS and abs(r["model_minus_law"]) > 1:
+            if r["wages"] >= 50_000 and r["state"] != ARKANSAS and abs(r["model_minus_law"]) > 1:
                 key = r["state"], r["filer"]
                 worst[key] = max(worst[key], abs(r["model_minus_law"]))
         self.assertEqual(set(worst), set(WITHHOLDING))
         for key, gap in worst.items():
             self.assertLessEqual(gap, WITHHOLDING[key], key)
+
+    def test_low_earnings_differ_from_the_law_only_where_explained(self):
+        apart = defaultdict(list)
+        for r in compare.compare():
+            if r["wages"] < 50_000 and r["state"] != ARKANSAS and abs(r["model_minus_law"]) > 1:
+                apart[r["state"], r["filer"]].append((r["wages"], abs(r["model_minus_law"])))
+        self.assertEqual(set(apart), set(BELOW_50K))
+        for key, gaps in apart.items():
+            most, first, last = BELOW_50K[key]
+            self.assertEqual((gaps[0][0], gaps[-1][0]), (first, last), key)
+            self.assertLessEqual(max(gap for _, gap in gaps), most, key)
 
     def test_model_matches_the_law_at_100k(self):
         for r in compare.compare():
