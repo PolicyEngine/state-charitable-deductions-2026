@@ -2,22 +2,30 @@
 
 from federal import FILERS, STANDARD, federal, gift_above_floor, schedule
 
-FICA = 0.0765  # 26 U.S.C. 3101: 6.2% + 1.45%; every wage here is under the Social Security wage base
+
+def fica(wages):
+    """26 U.S.C. 3101: 6.2% up to the 2026 Social Security wage base of $184,500, and 1.45%."""
+    return 0.062 * min(wages, 184_500) + 0.0145 * wages
 
 
 # ---------------------------------------------------------------- Alabama
 AL_BRACKETS = [(0, 0.02), (500, 0.04), (3_000, 0.05)]  # Ala. Code 40-18-5, single; not indexed
 AL_EXEMPTION = 1_500  # Ala. Code 40-18-19(a)(8), as reprinted in 2026 HB341 enrolled
-AL_STANDARD = 2_500  # 2025 Form 40 booklet p. 9: single, Alabama AGI of $35,500 or more (no 2026 booklet yet)
+
+
+def al_standard(wages):
+    """2025 Form 40 booklet p. 9 (no 2026 booklet yet), single: $3,000, less $25 for each $500 of Alabama AGI
+    above $25,500, down to $2,500 from $35,500."""
+    return 2_500 + 25 * min(20, max(0, -(-(35_500 - wages) // 500)))
 
 
 def _al(wages, filer, gift, federal_tax):
     interest, property_tax = FILERS[filer]
     # 40-18-15(a): interest, real estate tax, FICA withheld (2025 booklet, Schedule A line 6), and gifts as
     # allowed under 26 U.S.C. 170, so above the 0.5% floor, taken on Alabama AGI (= wages here).
-    own = interest + property_tax + FICA * wages + gift_above_floor(wages, gift)
+    own = interest + property_tax + fica(wages) + gift_above_floor(wages, gift)
     # The federal tax deduction (Form 40 line 12) comes on top of either choice.
-    return schedule(max(0.0, wages - max(own, AL_STANDARD) - federal_tax - AL_EXEMPTION), AL_BRACKETS)
+    return schedule(max(0.0, wages - max(own, al_standard(wages)) - federal_tax - AL_EXEMPTION), AL_BRACKETS)
 
 
 def AL(wages, filer, gift, federal_paid=False):
@@ -44,7 +52,21 @@ AR_LOW_BAND = 4_700
 AR_ADJUSTMENT = 290  # for the first $100 step above AR_HIGH; $10 less each step, and 0 above $97,600
 AR_STANDARD = 2_470  # 2026 AR1000ES worksheet line 2; also the 2025 return's amount
 AR_PERSONAL_CREDIT = 29  # 2026 AR1000ES
+# Low-income tax table for single filers with total income up to $17,500 who take no itemized deductions (26-51-301;
+# 2025 AR1000F instructions p. 24, latest): $0 up to $14,643, $29 up to $14,700, then $33 for the first $100 step
+# and $7 more for each one after it.
+AR_TABLE_ZERO, AR_TABLE_TOP = 14_643, 17_500
 AR_LOW_CREDIT_TOP = 26_500  # 26-51-501(a)(6), 2025 AR1000F instructions p. 21 (latest): $60, less $5 per $100 above
+
+
+def _ar_low_income_table(income, zero, top):
+    """Tax from the low-income table; none applies above `top`."""
+    if income > top:
+        return float("inf")
+    if income <= zero:
+        return 0
+    step = -(-(income - -(-zero // 100) * 100) // 100)  # 0 for the short first row, then 1, 2, ...
+    return 29 if step <= 0 else 26 + 7 * step
 
 
 def AR(wages, filer, gift, indexed=False):
@@ -54,7 +76,8 @@ def AR(wages, filer, gift, indexed=False):
     amounts each year by inflation to August, at most 3%, and Act 1 puts the new table under that rule. DFA indexed
     the 2024 table within its first year (Act 1 of the 2024 2nd Extraordinary Session: $89,600; 2024 return:
     $92,300). BLS CPI-U rose about 3.1% to 3.3% (no October 2025 figure), so the 3% limit applies. DFA had posted no
-    indexed 2026 amounts by December 23, 2026.
+    indexed 2026 amounts by December 23, 2026. For the low-income table this raises the income limits and keeps the
+    2025 tax amounts.
     """
     up = (lambda x, unit=100: int(x * 1.03 / unit + 0.5) * unit) if indexed else (lambda x, unit=100: x)
     interest, property_tax = FILERS[filer]
@@ -67,6 +90,8 @@ def AR(wages, filer, gift, indexed=False):
     else:
         steps_passed = sum(net > up(AR_HIGH + 100 * i) for i in range(1, AR_ADJUSTMENT // 10 + 1))
         tax = schedule(net, [(0, 0.02), (up(AR_LOW_BAND), 0.037)]) - (AR_ADJUSTMENT - 10 * steps_passed)
+    # The filer may use the low-income table in place of the regular one, and then can't itemize.
+    tax = min(tax, _ar_low_income_table(wages, up(AR_TABLE_ZERO, 1), up(AR_TABLE_TOP)))
     # Low-income credit: whole $5 steps, one for each $100 or part of it above the limit.
     over = max(0.0, net - up(AR_LOW_CREDIT_TOP))
     low_credit = max(0, 60 - 5 * -(-over // 100))

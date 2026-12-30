@@ -19,11 +19,11 @@ Virginia starts from federal adjusted gross income and lets a resident itemize o
 
 ## Itemized deductions
 
-- **Allowed only for federal itemizers.** A resident who itemizes on the federal return must itemize for Virginia, and a resident who takes the federal standard deduction must take the Virginia standard deduction (Va. Code 58.1-322.03(1); Virginia Tax 2025 and draft 2026 Schedule A instructions).
+- **Allowed only for federal itemizers.** A resident who itemizes on the federal return must itemize for Virginia, and a resident who takes the federal standard deduction must take the Virginia standard deduction (Va. Code 58.1-322.03(1); Virginia Tax 2025 and 2026 Schedule A instructions).
 - **Standard deduction.** For tax year 2026 the Virginia standard deduction is a flat $8,750 for single filers and $17,500 for married couples (Va. Code 58.1-322.03(1)(b)). It has no charitable add-on. It rises to $9,200/$18,400 for 2027 and $9,300/$18,600 for 2028 and 2029.
 - **Basis.** Virginia itemized deductions are the amount allowable for federal itemized deductions, less state and local income taxes, plus a top-up that raises the charitable mileage rate to 18 cents a mile (Va. Code 58.1-322.03(1)(a)). Virginia Schedule A starts from the federal Schedule A line items and tells filers to report charitable gifts at the limited amount defined under federal law. Its Conformity Worksheet recomputes the charitable percentage limits using Virginia-adjusted federal adjusted gross income when a filer has conformity adjustments.
 - **Other Virginia differences.** Medical expenses count only above 10% of federal adjusted gross income (Va. Code 58.1-301(B)(6)). Real and personal property taxes are deductible without the federal state and local tax cap (Va. Code 58.1-322.03(16)).
-- **Pease limit.** Filers with federal adjusted gross income above a threshold cut affected itemized deductions by the smaller of 3% of the income above the threshold or 80% of those deductions. The limit does not reach medical expenses, investment interest, casualty losses or gambling losses. The 2026 thresholds on Virginia Tax's draft 2026 Schedule A are $408,900 for joint filers and surviving spouses, $374,800 for heads of household, $340,750 for single filers and $204,450 for married filing separately. On the Pease worksheet, state and local income taxes may not exceed the federal state and local tax cap for the year, including the federal reduction for modified adjusted gross income.
+- **Pease limit.** Filers with federal adjusted gross income above a threshold cut affected itemized deductions by the smaller of 3% of the income above the threshold or 80% of those deductions. The limit does not reach medical expenses, investment interest, casualty losses or gambling losses. The thresholds on Virginia Tax's 2026 Schedule A are $408,900 for joint filers and surviving spouses, $374,800 for heads of household, $340,750 for single filers and $204,450 for married filing separately. On the Pease worksheet, state and local income taxes may not exceed the federal state and local tax cap for the year, including the federal reduction for modified adjusted gross income.
 - **No deduction for federal income tax.** Virginia's subtractions and deductions (Va. Code 58.1-322.02 and 58.1-322.03) include none for federal income tax.
 
 ## The three federal changes for 2026
@@ -34,7 +34,7 @@ This deduction does not reach Virginia. Federal law takes it after adjusted gros
 
 ### The 0.5% floor (26 U.S.C. 170(b)(1)(I))
 
-The floor reaches Virginia. Virginia itemized deductions start from the amount allowable for federal itemized deductions (Va. Code 58.1-322.03(1)(a)), Virginia conforms to the Code as of December 31, 2025, and no conformity exception names section 170. Virginia Tax's 2025 and draft 2026 Schedule A both tell filers to report charitable gifts at the amount limited under federal law. A Virginia itemizer therefore deducts only gifts above 0.5% of the federal contribution base. No Virginia Tax publication found names the floor itself.
+The floor reaches Virginia. Virginia itemized deductions start from the amount allowable for federal itemized deductions (Va. Code 58.1-322.03(1)(a)), Virginia conforms to the Code as of December 31, 2025, and no conformity exception names section 170. Virginia Tax's 2025 and 2026 Schedule A both tell filers to report charitable gifts at the amount limited under federal law. A Virginia itemizer therefore deducts only gifts above 0.5% of the federal contribution base. No Virginia Tax publication found names the floor itself.
 
 ### The 2/37 limit (26 U.S.C. 68)
 
@@ -61,7 +61,7 @@ All three examples use tax year 2026 rules, cash gifts to public charities and n
 - A $1,000 gift adds nothing after the floor. Saving: $0 (2025: $1,000 × 5.75% = $57.50).
 - A $10,000 gift adds $9,000. Saving: $9,000 × 5.75% = $517.50 (2025: $575.00).
 
-**3. Single, $1,000,000 of wages, gifts rising from $100,000 to $110,000, no deductions other than gifts and state income tax.** The filer itemizes federally. The floor is 0.5% × $1,000,000 = $5,000, so the charitable line is $95,000, then $105,000. On the Pease worksheet, state income tax may not exceed the federal cap; at this income the federal reduction for modified adjusted gross income over $505,000 takes the $40,400 cap down to its $10,000 floor. The worksheet steps from the draft 2026 Schedule A:
+**3. Single, $1,000,000 of wages, gifts rising from $100,000 to $110,000, no deductions other than gifts and state income tax.** The filer itemizes federally. The floor is 0.5% × $1,000,000 = $5,000, so the charitable line is $95,000, then $105,000. On the Pease worksheet, state income tax may not exceed the federal cap; at this income the federal reduction for modified adjusted gross income over $505,000 takes the $40,400 cap down to its $10,000 floor. The worksheet steps from the 2026 Schedule A:
 
 | Worksheet line | $100,000 gift | $110,000 gift |
 |---|---|---|
@@ -77,7 +77,6 @@ Virginia itemized deductions rise by $9,840, so Virginia tax falls by $9,840 × 
 
 ## Not confirmed
 
-- **Final 2026 forms.** Virginia Tax has posted only early-release drafts of the 2026 Form 760 instructions, Schedule A and Schedule A instructions. Virginia Tax's early-release page says the drafts may change before their official release in December. The 2026 Pease thresholds and the worksheet steps in example 3 come from those drafts.
 - **No guidance naming the 2026 federal charitable changes.** No Virginia Tax bulletin, form or instruction found names section 170(p) or the 0.5% floor. The results above rest on the statute, Tax Bulletin 26-1's general statement on itemized deductions and the Schedule A instruction to report the federally limited amount. Virginia Tax's November 17, 2026 update for tax professionals is a video and was not reviewed.
 - **School construction fund gifts and the federal non-itemizer deduction.** Va. Code 58.1-322.03(8) bars the deduction for any amount claimed as a deduction on the federal return. Read literally, a 2026 non-itemizer who claims the federal $1,000/$2,000 deduction for a gift to the fund would lose the Virginia deduction for that amount. No Virginia Tax guidance on this was found.
 - **Credited gifts and the Virginia itemized deduction.** The text implies that the federal rule cutting the charitable deduction by a 65% Neighborhood Assistance Act or Education Improvement Scholarships credit also cuts the Virginia itemized deduction, since Virginia starts from the federal allowable amount. No Virginia Tax guidance stating this was found.
@@ -114,10 +113,9 @@ Virginia itemized deductions rise by $9,840, so Virginia tax falls by $9,840 × 
 - Virginia Tax, 2025 Virginia Schedule A, https://www.tax.virginia.gov/sites/default/files/taxforms/individual-income-tax/2025/schedule-2025.pdf: "Report the limited amount as defined under federal law."
 - Virginia Tax, 2025 Schedule A instructions, https://www.tax.virginia.gov/sites/default/files/vatax-pdf/2025-sch-a-instructions.pdf: "The SALT cap does not apply to this Virginia deduction"
 - Virginia Tax, "Important Update for Taxpayers Who Itemize Deductions on Tax Year 2025 Returns" (May 28, 2026), https://www.tax.virginia.gov/news/important-update-taxpayers-who-itemize-deductions-tax-year-2025-returns: "the phased-down amount based on modified adjusted gross income"
-- Virginia Tax, early-release forms page, https://www.tax.virginia.gov/early-release-forms: "Circumstances may require modification to these documents"
-- Virginia Tax, draft 2026 Virginia Schedule A (early release, Rev. 10/26), https://www.tax.virginia.gov/sites/default/files/taxforms/early-release/2026-individual/draft-2026-sch-a-early-release.pdf: "$340,750 if single"
-- Virginia Tax, draft 2026 Schedule A instructions (early release, Rev. 11/26), https://www.tax.virginia.gov/sites/default/files/taxforms/early-release/2026-individual/instructions/draft-2026-sch-a-instructions-early-release.pdf: "MAGI-based SALT cap reduction"
-- Virginia Tax, draft 2026 Form 760 instructions (early release, Rev. 11/26), https://www.tax.virginia.gov/sites/default/files/taxforms/early-release/2026-individual/instructions/draft-2026-760-instructions-early-release.pdf: "The standard deduction for Taxable Year 2026 is $8,750"
+- Virginia Tax, 2026 Virginia Schedule A (Rev. 10/26), https://www.tax.virginia.gov/sites/default/files/taxforms/individual-income-tax/2026/schedule-2026.pdf: "Report the limited amount as defined under federal law."
+- Virginia Tax, 2026 Schedule A instructions (Rev. 11/26), https://www.tax.virginia.gov/sites/default/files/vatax-pdf/2026-sch-a-instructions.pdf: "$340,750 if single"
+- Virginia Tax, 2026 Form 760 instructions (Rev. 12/26), https://www.tax.virginia.gov/sites/default/files/vatax-pdf/2026-760-instructions.pdf: "The standard deduction for Taxable Year 2026 is $8,750"
 - Virginia Tax, 2026 Form 760ES, https://www.tax.virginia.gov/sites/default/files/taxforms/individual-income-tax/2026/760es-2026.pdf
 - Virginia Tax, deductions page, https://www.tax.virginia.gov/deductions: "you must also itemize them on your Virginia return"
 - Virginia Tax, tax credits page, https://www.tax.virginia.gov/tax-credits
@@ -128,4 +126,4 @@ Virginia itemized deductions rise by $9,840, so Virginia tax falls by $9,840 × 
 - 26 U.S.C. 164, https://www.law.cornell.edu/uscode/text/26/164: "in the case of any taxable year beginning in calendar year 2026, $505,000"
 - 26 U.S.C. 170, https://www.law.cornell.edu/uscode/text/26/170: "exceeds 0.5 percent of the taxpayer's contribution base"
 
-Sources read between November 27 and November 28, 2026.
+Sources read between November 27 and November 28, 2026. The final 2026 Schedule A, its instructions and the 2026 Form 760 instructions were read on December 23, 2026.

@@ -3,7 +3,9 @@
 The filers are the same in every state: single, 45, no dependents, insurance through a job, and all
 income from wages. They differ in one thing. The homeowner pays $15,000 of mortgage interest and
 $8,000 of property tax, and itemizes on the federal return. The renter pays neither, and takes the
-federal standard deduction. Wages run from $50,000 to $150,000 in steps of $2,500. Neither takes
+federal standard deduction. Those choices hold at every income, though above $150,000 a renter with the
+gift could pay less by itemizing in California, Hawaii, Maryland and Oregon, where state income tax alone
+nearly fills the standard deduction. Wages run from $0 to $200,000 in steps of $2,500. Neither takes
 Alaska's Permanent Fund dividend, which the model otherwise adds to an Alaska resident's income.
 
 Writes results/filers-<policyengine-us version>.csv: one row per state, wage and filer, with each
@@ -20,7 +22,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 YEAR = 2026
 GIFT = 5_000
-WAGES = range(50_000, 150_001, 2_500)
+WAGES = range(0, 200_001, 2_500)
 FILERS = {"homeowner": (15_000, 8_000), "renter": (0, 0)}  # mortgage interest, property tax
 STATES = """AL AK AZ AR CA CO CT DE DC FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY
 NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY""".split()
@@ -47,6 +49,11 @@ def situation(states, gifts, oregon_prior=None):
                     }
                     for g in groups:
                         out[g][key] = {"members": [key]}
+                    # Left to itself, the model picks what lowers federal tax alone, which above $150,000 would
+                    # have the renter itemize in some places, and in DC pay more in total. And where both choices give
+                    # the same federal tax, the gift could switch the homeowner to the standard deduction, which
+                    # moves Colorado's tax by a dollar or two.
+                    out["tax_units"][key]["tax_unit_itemizes"] = {YEAR: filer == "homeowner"}
                     out["households"][key]["state_code"] = {YEAR: state}
                     if state == "OR" and oregon_prior:
                         prior = oregon_prior[(wages, filer)]

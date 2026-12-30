@@ -17,7 +17,7 @@ A gift can still raise New Jersey tax. A resident with New Jersey taxable income
 
 ## Itemized deductions
 
-New Jersey allows no itemized deductions and no standard deduction. N.J.S.A. 54A:3-1 grants personal exemptions: $1,000 for the filer and for a spouse, $1,500 per dependent, and added exemptions for age 65 or older, blindness or disability, and veterans ($6,000). Separate sections allow a fixed list of deductions: alimony (54A:3-2), medical expenses (54A:3-3), medical savings accounts (54A:3-4), self-employed health insurance (54A:3-5), qualified conservation contributions (54A:3-6), health enterprise zone amounts (54A:3-7 and 3-8), the alternative business calculation adjustment (54A:3-9), organ and bone marrow donation (54A:3-10), NJBEST contributions (54A:3-12), NJCLASS loans (54A:3-13) and tuition (54A:3-14). N.J.S.A. 54A:3A-17 adds a property tax deduction of up to $15,000. The 2025 Form NJ-1040 follows the same list (lines 30 to 38 and line 41).
+New Jersey allows no itemized deductions and no standard deduction. N.J.S.A. 54A:3-1 grants personal exemptions: $1,000 for the filer and for a spouse, $1,500 per dependent, and added exemptions for age 65 or older, blindness or disability, and veterans ($6,000). Separate sections allow a fixed list of deductions: alimony (54A:3-2), medical expenses (54A:3-3), medical savings accounts (54A:3-4), self-employed health insurance (54A:3-5), qualified conservation contributions (54A:3-6), health enterprise zone amounts (54A:3-7 and 3-8), the alternative business calculation adjustment (54A:3-9), organ and bone marrow donation (54A:3-10), NJBEST contributions (54A:3-12), NJCLASS loans (54A:3-13) and tuition (54A:3-14). N.J.S.A. 54A:3A-17 adds a property tax deduction of up to $15,000. The 2026 Form NJ-1040 follows the same list (lines 30 to 38 and line 41).
 
 None of these deductions covers a cash gift. Federal itemizing does not change New Jersey tax, except through the conservation deduction described below and the dependent care credit described in the summary. Some of the state's own deductions have income limits: the NJBEST, NJCLASS and tuition deductions apply only at gross income of $200,000 or less. None of these concerns gifts.
 
@@ -64,7 +64,7 @@ A5121 would raise rates on income over $2,000,000, but only from 2027.
 
 ## Worked examples (2026)
 
-Each example is a New Jersey resident with wage income only. New Jersey taxable income equals wages minus the personal exemption and any listed deduction. The gift is not deductible, so it changes neither taxable income nor tax. Rates come from the N.J.S.A. 54A:2-1 schedule.
+Each example is a New Jersey resident with wage income only. New Jersey taxable income equals wages minus the personal exemption and any listed deduction. The gift is not deductible, so it changes neither taxable income nor tax. Rates come from the N.J.S.A. 54A:2-1 schedule, which the 2026 NJ-1040 instructions repeat.
 
 | Household | Federal treatment of the gift | New Jersey taxable income, without and with the gift | New Jersey tax | New Jersey saving |
 |---|---|---|---|---|
@@ -76,11 +76,10 @@ For the first household, the tax is 1.4% of the first $20,000 ($280.00), plus 1.
 
 ## Not confirmed
 
-1. **2026 forms and instructions.** The Division had not posted the 2026 Form NJ-1040 or its instructions when these sources were read. This page relies on the statutes, the 2025 form and instructions, and the Division's guidance pages, last updated December 1, 2025.
-2. **How the 0.5% floor and the section 68 limit carry into the conservation deduction.** N.J.S.A. 54A:3-6 copies the amount allowed under section 170 in computing federal taxable income. No Division guidance or form instruction read here says how the new floor or the section 68 limit changes that amount. This affects only gifts of land interests, not cash.
-3. **Whether any local charitable fund operates in 2026.** The statute lets a municipality, county or school district set up a fund. No source read here shows that any local unit runs one in 2026.
-4. **The credit percentage for local charitable funds.** The statute sets 90% unless the Director sets a different percentage. The Director's rules were not read, so the percentage in use is not confirmed.
-5. **Federal scholarship credit election.** Pending measures (bills A4777 and S4121 and resolution SR20) would have New Jersey opt into the federal scholarship granting organization credit (26 U.S.C. 25F) for taxable years beginning after December 31, 2026. No source read here shows whether the state has opted in by other means. That credit is federal, and New Jersey allows no deduction for federal tax, so it would not change New Jersey income tax directly.
+1. **How the 0.5% floor and the section 68 limit carry into the conservation deduction.** N.J.S.A. 54A:3-6 copies the amount allowed under section 170 in computing federal taxable income. The 2026 NJ-1040 instructions (line 33) set the deduction at the amount allowed in calculating federal taxable income. They don't say how the new floor or the section 68 limit changes that amount, and no other Division guidance read here does. This affects only gifts of land interests, not cash.
+2. **Whether any local charitable fund operates in 2026.** The statute lets a municipality, county or school district set up a fund. No source read here shows that any local unit runs one in 2026.
+3. **The credit percentage for local charitable funds.** The statute sets 90% unless the Director sets a different percentage. The Director's rules were not read, so the percentage in use is not confirmed.
+4. **Federal scholarship credit election.** Pending measures (bills A4777 and S4121 and resolution SR20) would have New Jersey opt into the federal scholarship granting organization credit (26 U.S.C. 25F) for taxable years beginning after December 31, 2026. No source read here shows whether the state has opted in by other means. That credit is federal, and New Jersey allows no deduction for federal tax, so it would not change New Jersey income tax directly.
 
 ## Sources
 
@@ -103,8 +102,8 @@ For the first household, the tax is 1.4% of the first $20,000 ($280.00), plus 1.
 - Division of Taxation, One Big Beautiful Bill Act (OBBBA) and the New Jersey Gross Income Tax: https://www.nj.gov/treasury/taxation/individuals/obbba.shtml ("is not computed based on federal adjusted gross income")
 - Division of Taxation, One Big Beautiful Bill Act (OBBBA) - Changes to Charitable Contribution Deductions: https://www.nj.gov/treasury/taxation/cbt/obbba-charitable-contribution-deduction.shtml ("no provision similar to the Federal Internal Revenue Code allowing charitable deductions")
 - Division of Taxation, technical bulletins list: https://www.nj.gov/treasury/taxation/tech-pubs.shtml
-- Division of Taxation, 2025 Form NJ-1040: https://www.nj.gov/treasury/taxation/pdf/current/1040.pdf ("Qualified Conservation Contribution")
-- Division of Taxation, 2025 Form NJ-1040 instructions: https://www.nj.gov/treasury/taxation/pdf/current/1040i.pdf ("will reduce your refund or increase your balance due")
+- Division of Taxation, 2026 Form NJ-1040: https://www.nj.gov/treasury/taxation/pdf/current/1040.pdf ("Qualified Conservation Contribution")
+- Division of Taxation, 2026 Form NJ-1040 instructions: https://www.nj.gov/treasury/taxation/pdf/current/1040i.pdf ("will reduce your refund or increase your balance due")
 - Department of Community Affairs, Neighborhood Revitalization Tax Credit program: https://www.nj.gov/dca/dhcr/offices/nrtc.shtml ("A total of $15 million per year is available in tax credits")
 - Assembly Bill A3163 (2026), as introduced: https://pub.njleg.gov/Bills/2026/A3500/3163_I1.HTM ("regardless of whether the federal itemized deduction is taken")
 - Assembly Bill A4773 (2026), as introduced: https://pub.njleg.gov/Bills/2026/A5000/4773_I1.HTM
@@ -129,4 +128,4 @@ For the first household, the tax is 1.4% of the first $20,000 ($280.00), plus 1.
 - Assembly Bill A5121 (2026), as introduced: https://pub.njleg.gov/Bills/2026/A5500/5121_I1.HTM ("taxable years beginning on and after January 1, 2027")
 - New Jersey Legislature, bill histories (example for A3163): https://www.njleg.state.nj.us/api/billDetail/billHistory/A3163/2026
 
-Sources read between November 27 and November 28, 2026.
+Sources read between November 27 and November 28, 2026. The 2026 Form NJ-1040 and its instructions were read on December 23, 2026.

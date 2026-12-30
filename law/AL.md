@@ -26,7 +26,7 @@ Filers choose between Alabama itemized deductions and the Alabama optional stand
 
 ## The three federal changes for 2026
 
-All three changes also act on Alabama tax through one indirect channel. Ala. Code 40-18-15(c) allows a deduction for federal income tax paid or accrued in the year. Itemizers and standard-deduction filers both take it, on Form 40 line 12, apart from the itemized or standard deduction on line 11. The 2025 worksheet starts from federal income tax plus net investment income tax, minus refundable federal credits. Nonresidents prorate it by their Alabama share of AGI. A federal rule that changes federal tax moves this deduction the same way and Alabama tax the other way. For a filer in Alabama's 5% bracket, each $100 of federal tax saved raises Alabama tax by $5.
+All three changes also act on Alabama tax through one indirect channel. Ala. Code 40-18-15(c) allows a deduction for federal income tax paid or accrued in the year. Itemizers and standard-deduction filers both take it, on Form 40 line 12, apart from the itemized or standard deduction on line 11. The 2025 worksheet starts from federal income tax for the year plus net investment income tax, minus refundable federal credits, and has no line for tax paid. ALDOR Rule 810-3-15-.20(2)(a) also lets a cash-basis filer deduct the federal tax paid in the year instead, but the same rule says ALDOR "chooses the accrual basis" (see "Not confirmed"). Nonresidents prorate it by their Alabama share of AGI. A federal rule that changes federal tax moves this deduction the same way and Alabama tax the other way. For a filer in Alabama's 5% bracket, each $100 of federal tax saved raises Alabama tax by $5.
 
 ### Non-itemizer deduction (26 U.S.C. 170(p))
 
@@ -50,7 +50,7 @@ The section 68 limit does not reach the Alabama total. Alabama itemized deductio
 
 ## Worked examples
 
-Each example uses a single filer with only wage income in 2026, so Alabama AGI equals federal AGI equals wages. Each filer is in Alabama's 5% bracket. Each gift is cash to a public charity that earns no state credit. Each filer itemizes in Alabama: FICA withheld alone ($5,737.50 on $75,000 of wages) exceeds the $2,500 optional standard deduction that the 2025 chart gives a single filer with Alabama AGI of $35,500 or more. The federal marginal rates used are 22%, 24% and 37%. The Alabama saving is the state deduction times 5%, minus 5% of the federal tax saved, because the federal saving shrinks Alabama's federal income tax deduction.
+Each example uses a single filer with only wage income in 2026, so Alabama AGI equals federal AGI equals wages. Each filer is in Alabama's 5% bracket. Each gift is cash to a public charity that earns no state credit. Each filer itemizes in Alabama: FICA withheld alone ($5,737.50 on $75,000 of wages) exceeds the $2,500 optional standard deduction that the 2025 chart gives a single filer with Alabama AGI of $35,500 or more. The federal marginal rates used are 22%, 24% and 37%. The Alabama saving is the state deduction times 5%, minus 5% of the federal tax saved, because the federal saving shrinks Alabama's federal income tax deduction. The examples deduct the federal tax owed for the year, as the 2025 worksheet does.
 
 **$75,000 of wages, $1,000 gift, standard deduction on the federal return.**
 - Alabama charitable deduction: $1,000 minus the floor of 0.5% x $75,000 ($375) = $625. Saving: $625 x 5% = $31.25.
@@ -71,6 +71,7 @@ Each example uses a single filer with only wage income in 2026, so Alabama AGI e
 ## Not confirmed
 
 - **2026 forms.** No 2026 Form 40, Schedule A or instructions were found on ALDOR's site when these sources were read. How the 0.5% floor appears on the 2026 Schedule A is not confirmed. The floor treatment above rests on 40-18-15(a)(10), 40-18-1.1, Rule 810-3-15-.17 and ALDOR's preliminary summary.
+- **Federal tax paid instead of tax owed.** ALDOR Rule 810-3-15-.20(2)(a) lets a cash-basis filer deduct federal tax on the cash basis (tax paid, including tax withheld) or the accrual basis (tax owed for the year), and requires the same method every year unless ALDOR approves a change. Paragraph (3)(c)2 of the rule lets ALDOR select the method for tax years after 1998 and says it "chooses the accrual basis." The 2025 Form 40 worksheet provides only for tax owed. Whether a filer may still use the cash basis is not confirmed. On the cash basis, a gift that does not change the federal tax paid in 2026 would not shrink the 2026 deduction, so the $75,000 example would save $31.25 for 2026 instead of $20.25. A later federal refund counts as Alabama income if the filer deducted the tax and got a tax benefit from it.
 - **Status of ALDOR's summary.** ALDOR calls its summary of the federal law preliminary and subject to revision, and says the summary does not provide tax guidance. Its tied and not-tied labels could change.
 - **Rural hospital gifts and the deduction.** No Alabama statute or rule found says whether a gift that earns the rural hospital credit may also be deducted on Schedule A. ALDOR's scholarship credit rule and the Growing Alabama statute each bar the deduction expressly; the rural hospital law does not. Whether federal section 170 rules on gifts that earn state credits reduce the Alabama deduction, through 40-18-15(a)(10), is not confirmed.
 - **Rural hospital 2026 cap.** The Alabama Hospital Association, a secondary source, reported that the $20 million 2026 statewide cap was fully reserved by February 4, 2026. ALDOR's page gives no usage figures, so this is not confirmed from a primary source.
@@ -84,6 +85,7 @@ Each example uses a single filer with only wage income in 2026, so Alabama AGI e
 - Code of Alabama 40-18-14.2, adjusted gross income: https://alison.legislature.state.al.us/code-of-alabama?section=40-18-14.2
 - Code of Alabama 40-18-15, deductions for individuals: https://alison.legislature.state.al.us/code-of-alabama?section=40-18-15
 - Ala. Admin. Code ch. 810-3-15, including r. 810-3-15-.17 (charitable contributions) and r. 810-3-15-.20 (federal income tax deduction): https://admincode.legislature.state.al.us/api/chapter/810-3-15
+- Ala. Admin. Code r. 810-3-15-.20, federal income tax deduction: https://admincode.legislature.state.al.us/api/rule/810-3-15-.20 ("may allocate his federal income tax deduction on the cash basis or accrual basis")
 - ALDOR, One, Big, Beautiful Bill Act analysis and tax provisions, executive summary (October 31, 2025; updated November 10, 2025): https://www.revenue.alabama.gov/wp-content/uploads/2025/11/OBBBA-Executive-Summary_FinalwAppendixA_10.31.25.pdf
 - ALDOR, One, Big, Beautiful Bill Act page and questions: https://www.revenue.alabama.gov/tax-policy/obbba/
 - ALDOR, 2025 Form 40 booklet: https://www.revenue.alabama.gov/wp-content/uploads/2026/01/25f40bk.pdf
@@ -107,4 +109,4 @@ Each example uses a single filer with only wage income in 2026, so Alabama AGI e
 - 2026 HB175 as introduced: https://alison.legislature.state.al.us/files/pdf/SearchableInstruments/2026RS/HB175-int.pdf
 - ALISON bill search (sessions and bill status, including the 2026 First Special Session): https://alison.legislature.state.al.us/bill-search
 
-Sources read between November 27 and November 28, 2026.
+Sources read between November 27 and November 28, 2026. Rule 810-3-15-.20 and the 2025 Form 40 booklet were read again on December 23, 2026.

@@ -67,7 +67,7 @@ def GA(wages, filer, gift, salt_cap=10_000):
     if filer == "renter":
         # O.C.G.A. 48-7-27(a)(1)(B), HB 463; 2026 IT-511, line 11: a federal standard deduction means Georgia's. HB 1199
         # rejects the federal deduction for non-itemizers. No personal exemption for the filer.
-        return rate * (wages - 15_000)
+        return rate * max(0.0, wages - 15_000)
     credit = 300  # eligible itemizer credit: O.C.G.A. 48-7-27.1 (SB 56, 2023); 2026 IT-511, line 19
 
     def owed(gift, withheld):
@@ -90,4 +90,4 @@ def NC(wages, filer, gift):
     # so above the 0.5% floor. For the renter it could instead be $1,000 (section 170(p)); either is far below the
     # standard deduction. 105-153.5(a)(2)b: mortgage interest plus property tax, at most $20,000.
     own = min(20_000, itemized(wages, filer, 0, 0)) + itemized(wages, filer, gift, 0) - itemized(wages, filer, 0, 0)
-    return 0.0399 * (wages - max(standard, own))  # G.S. 105-153.7(a), S.L. 2026-41: 3.99% for 2026
+    return 0.0399 * max(0.0, wages - max(standard, own))  # G.S. 105-153.7(a), S.L. 2026-41: 3.99% for 2026

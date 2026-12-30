@@ -77,14 +77,15 @@ def VT(wages, filer, gift, floor=False, cap=False):
     non-itemizers in 170(p). Default: the whole gift counts. The department's 2025 IN-111 instructions, line 11, ask
     for "the amount contributed to qualified charities", and the statute gives the credit whether or not the filer
     itemizes. No 2026 instructions or guidance found.
-    floor=True: only gifts above 0.5% of federal AGI count, for both filers.
+    floor=True: only gifts above 0.5% of federal AGI count for the homeowner. The floor doesn't reach the renter: the
+    federal deduction for non-itemizers is figured without it (P.L. 119-21, section 70425(a)(3)).
     cap=True: the renter, who takes the federal standard deduction, counts at most $1,000, with no floor (170(p)).
     """
     taxable = max(0, wages - 5_400 - 2 * 3_925)  # exemption and standard deduction, 32 V.S.A. 5811(21)(C)
     tax = schedule(taxable, VT_BRACKETS)
     if wages > 150_000:  # 32 V.S.A. 5822(a)(6): at least 3% of federal AGI
         tax = max(tax, 0.03 * wages)
-    counted = gift_above_floor(wages, gift) if floor else gift
+    counted = gift_above_floor(wages, gift) if floor and filer == "homeowner" else gift
     if cap and filer == "renter":
         counted = min(gift, 1_000)
     return max(0, tax - 0.05 * min(20_000, counted))

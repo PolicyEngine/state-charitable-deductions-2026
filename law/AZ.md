@@ -13,40 +13,40 @@ Arizona starts from federal adjusted gross income and taxes income at 2.5%, so a
 - **Enacting law.** Laws 2026, chapter 140 (HB 4168) set that date. The governor approved it on June 13, 2026. Its section 35 applies the changes to ARS 43-105 and 43-1041 to taxable years beginning after December 31, 2024, and the changes to ARS 43-1042 to taxable years beginning after December 31, 2025.
 - **P.L. 119-21 reaches the adopted Code for 2026.** Congress enacted P.L. 119-21 in July 2025, before the conformity date. The Code Arizona adopts for 2026 therefore contains the non-itemizer deduction (section 170(p)), the 0.5% floor (section 170(b)(1)(I)) and the 2/37 limit (section 68). Whether each one changes Arizona tax depends on where it sits in the federal computation, as the next sections explain.
 - **Earlier 2026 bills.** The governor vetoed three earlier 2026 bills that carried the same $1,000/$2,000 charitable add-on: SB 1106 on January 16, HB 2785 on February 12 and HB 4152 on May 5. The governor also vetoed SB 1142 on April 13; it would have opted Arizona into the federal scholarship-granting-organization credit. Chapter 140 contains no such opt-in.
-- **Agency guidance.** The Arizona Department of Revenue (ADOR) conformity page lists 2024 as its latest entry. ADOR had not published a 2026 Form 140 or a 2026 Arizona Schedule A when these sources were read.
-- **Tax rate.** ARS 43-1011(A)(9) sets the tax at "2.5% of taxable income," and ADOR's 2025 Form 140 multiplies taxable income by 2.5%. ARS 43-1013 still prints a 3.5% surcharge (Proposition 208) on taxable income above $250,000 for single filers and $500,000 for joint filers. ADOR's 2025 Form 140 does not apply it; its status appears under "Not confirmed."
+- **Agency guidance.** The Arizona Department of Revenue (ADOR) conformity page lists 2024 as its latest entry. ADOR has posted the 2026 Form 140, its instructions and the 2026 Arizona Schedule A. Page 3 of the form is a worksheet for the charitable add-on, which goes on line 44.
+- **Tax rate.** ARS 43-1011(A)(9) sets the tax at "2.5% of taxable income," and ADOR's 2026 Form 140 multiplies taxable income by 2.5%. ARS 43-1013 still prints a 3.5% surcharge (Proposition 208) on taxable income above $250,000 for single filers and $500,000 for joint filers. ADOR's 2025 and 2026 forms do not apply it; its status appears under "Not confirmed."
 
 ## Itemized deductions
 
 - **Allowed, on a federal basis.** In place of the standard deduction, a filer may take the itemized deductions allowable under parts VI and VII of the Code, "subject to the limits prescribed by sections 67, 68 and 274" (ARS 43-1042(A)). Section 170 sits in part VI, so charitable gifts follow the federal rules for 2026.
 - **Arizona changes to the federal amount.**
   - Full medical expenses, without the federal floor (ARS 43-1042(B)).
-  - No deduction for a gift for which the filer claims an Arizona credit (ARS 43-1042(C)). ADOR's 2025 Arizona Schedule A removes gifts claimed on the credit forms.
+  - No deduction for a gift for which the filer claims an Arizona credit (ARS 43-1042(C)). Line 9 of ADOR's 2026 Arizona Schedule A removes gifts claimed on the credit forms.
   - State and local taxes capped at $10,000 for taxable years beginning after December 31, 2025, in place of the federal section 164(b)(7) amount (ARS 43-1042(D)).
   - An addition for mortgage interest equal to the federal section 25 credit (ARS 43-1042(E)).
-- **Federal itemizing not required.** ADOR's 2025 Form 140 instructions let a filer itemize on the Arizona return "even if you take a standard deduction on your federal return." The filer starts from federal Schedule A amounts and adjusts them on Arizona Schedule A.
-- **One or the other.** The standard deduction, with its charitable add-on, replaces all itemized deductions (ARS 43-1041(B)). A filer elects one or the other (ARS 43-1041(A), 43-1042(A)).
+- **Federal itemizing not required.** ADOR's 2026 Form 140 instructions let a filer itemize on the Arizona return "even if you take a standard deduction on your federal return." The filer starts from federal Schedule A amounts and adjusts them on Arizona Schedule A.
+- **One or the other.** The standard deduction, with its charitable add-on, replaces all itemized deductions (ARS 43-1041(B)). A filer elects one or the other (ARS 43-1041(A), 43-1042(A)). The 2026 standard deduction, before the add-on, is $16,100 for single filers and married persons filing separately, $24,150 for heads of household and $32,200 for joint filers.
 - **No deduction for federal income tax.** Section 275(a)(1) of the Code bars a deduction for federal income taxes, Arizona's itemized deductions follow the Code, and ARS 43-1022 lists no subtraction for federal income tax.
 
 ## The three federal changes for 2026
 
 ### Deduction for non-itemizers (26 U.S.C. 170(p))
 
-The federal deduction does not reach Arizona. Section 170(p) reduces federal taxable income, not adjusted gross income, so it leaves Arizona's starting point unchanged. Section 63(d)(2) also keeps it out of itemized deductions, the amount ARS 43-1042(A) adopts. Arizona instead wrote its own rule. Chapter 140 added ARS 43-1041(I)(2), which raises the standard deduction by "the total amount of a taxpayer's charitable contributions as defined in section 170(c)." The increase may not exceed $1,000 for a single filer or a married person filing separately, or $2,000 for a joint return. It replaces the 2019–2025 rule, which raised the standard deduction by a percentage of the charitable deduction the filer would have taken by itemizing; ADOR's 2025 Form 140 set that percentage at 34%. The text of the new rule differs from section 170(p): it does not limit the add-on to cash gifts or to gifts to public charities. The statute names no cap for heads of household.
+The federal deduction does not reach Arizona. Section 170(p) reduces federal taxable income, not adjusted gross income, so it leaves Arizona's starting point unchanged. Section 63(d)(2) also keeps it out of itemized deductions, the amount ARS 43-1042(A) adopts. Arizona instead wrote its own rule. Chapter 140 added ARS 43-1041(I)(2), which raises the standard deduction by "the total amount of a taxpayer's charitable contributions as defined in section 170(c)." The increase may not exceed $1,000 for a single filer or a married person filing separately, or $2,000 for a joint return. It replaces the 2019–2025 rule, which raised the standard deduction by a percentage of the charitable deduction the filer would have taken by itemizing; ADOR's 2025 Form 140 set that percentage at 34%. The text of the new rule differs from section 170(p): it does not limit the add-on to cash gifts or to gifts to public charities. The statute names no cap for heads of household; ADOR's 2026 Form 140 gives them $1,000 (page 3, line 7C). The form subtracts gifts for which the filer claims an Arizona credit before it applies the cap (line 5C).
 
 ### The 0.5% floor (26 U.S.C. 170(b)(1)(I))
 
-The floor reaches Arizona itemizers. ARS 43-1042(A) adopts the deductions allowable under the Code as of January 1, 2026, and section 170 now allows charitable gifts only to the extent they exceed 0.5% of the contribution base (generally AGI). Chapter 140 added no Arizona adjustment for the floor. The standard-deduction add-on counts contributions as defined in section 170(c), not the deduction section 170 allows, so its text carries no floor. ADOR has not yet published a 2026 Schedule A that shows the computation.
+The floor reaches Arizona itemizers. ARS 43-1042(A) adopts the deductions allowable under the Code as of January 1, 2026, and section 170 now allows charitable gifts only to the extent they exceed 0.5% of the contribution base (generally AGI). Chapter 140 added no Arizona adjustment for the floor. The standard-deduction add-on counts contributions as defined in section 170(c), not the deduction section 170 allows, so its text carries no floor, and the 2026 Form 140 worksheet has no line for one. For itemizers, the 2026 Arizona Schedule A starts from the total on the federal Schedule A (line 14), which a filer must complete first "even if you did not itemize on your federal return." It has no line that adds back the gifts the floor removes.
 
 ### The 2/37 limit (26 U.S.C. 68)
 
-The limit reaches Arizona itemizers. ARS 43-1042(A) makes itemized deductions subject to sections 67, 68 and 274, and chapter 140 kept that cross-reference. The Code Arizona adopts for 2026 carries section 68 as P.L. 119-21 amended it: itemized deductions fall by 2/37 of the lesser of those deductions or the amount by which taxable income, before itemized deductions, exceeds the start of the 37% bracket. ADOR has not said whether Arizona filers compute the limit with federal or Arizona figures. The limit does not apply to the standard-deduction add-on.
+The limit reaches Arizona itemizers. ARS 43-1042(A) makes itemized deductions subject to sections 67, 68 and 274, and chapter 140 kept that cross-reference. The Code Arizona adopts for 2026 carries section 68 as P.L. 119-21 amended it: itemized deductions fall by 2/37 of the lesser of those deductions or the amount by which taxable income, before itemized deductions, exceeds the start of the 37% bracket. The 2026 Arizona Schedule A starts from the federal total and does not mention section 68; ADOR has not said whether Arizona filers compute the limit with federal or Arizona figures. The limit does not apply to the standard-deduction add-on.
 
 ## Arizona's own credits and deductions for gifts
 
-The cash-gift credits below (QCO, QFCO, both STO credits, public school and military family relief fund) reduce tax by the amount given, up to each cap, and ARS 43-1042(C) bars itemizing a gift claimed for any of them. The QCO, QFCO, STO and public school credit statutes also say each credit replaces any section 170 deduction for the same gift. For those credits, a calendar-year filer may count a gift made by April 15 toward the prior year and may carry unused credit forward up to five years.
+The cash-gift credits below (QCO, QFCO, both STO credits, public school and military family relief fund) reduce tax by the amount given, up to each cap, and ARS 43-1042(C) bars itemizing a gift claimed for any of them. The 2026 Form 140 also leaves such a gift out of the standard-deduction add-on. The QCO, QFCO, STO and public school credit statutes also say each credit replaces any section 170 deduction for the same gift. For those credits, a calendar-year filer may count a gift made by April 15 toward the prior year and may carry unused credit forward up to five years.
 
-- **Charitable increase to the standard deduction** (ARS 43-1041(I)(2)). Adds charitable contributions as defined in section 170(c) to the standard deduction for filers who do not itemize. Cap: $1,000 for single filers and married persons filing separately; $2,000 for joint returns; heads of household not named.
+- **Charitable increase to the standard deduction** (ARS 43-1041(I)(2)). Adds charitable contributions as defined in section 170(c) to the standard deduction for filers who do not itemize. Cap: $1,000 for single filers, married persons filing separately and, on the 2026 Form 140, heads of household, whom the statute does not name; $2,000 for joint returns.
 - **Qualifying charitable organization (QCO) credit** (ARS 43-1088(A); Form 321). Credit for voluntary cash gifts to a 501(c)(3) charity or community action agency that spends at least half its budget on Arizona residents who receive TANF, have household income below 150% of the federal poverty level, or have a chronic illness or physical disability. The statute excludes organizations that provide or pay for abortions. Cap for 2026, per ADOR: $506 single or head of household; $1,009 joint. The statutory base of $400/$800 rises with the Phoenix consumer price index.
 - **Qualifying foster care charitable organization (QFCO) credit** (ARS 43-1088(B); Form 352). Separate credit for cash gifts to a qualifying charity that serves at least 200 foster children and current or former foster youth in Arizona each year and spends at least half its budget on them. Cap for 2026, per ADOR: $632 single or head of household; $1,262 joint (statutory base $500/$1,000, indexed).
 - **Original school tuition organization (STO) credit** (ARS 43-1089; Form 323). Credit for cash gifts to a certified school tuition organization. No credit for a gift designated for the filer's own dependent. Cap for 2026, per ADOR: $787 single or head of household; $1,570 joint (statutory base $500/$1,000, indexed).
@@ -72,7 +72,7 @@ Each example assumes a cash gift to a general charity that does not qualify for 
 
 ### Single filer, $200,000 AGI, itemizes, $1,000 or $10,000 gift
 
-- Before any gift, itemized deductions total $30,000: $20,000 of mortgage interest plus state and local taxes held to Arizona's $10,000 cap. That beats the standard deduction plus the $1,000 add-on (the base standard deduction is $15,750 before 2026 indexing).
+- Before any gift, itemized deductions total $30,000: $20,000 of mortgage interest plus state and local taxes held to Arizona's $10,000 cap. That beats the standard deduction plus the $1,000 add-on (the 2026 standard deduction is $16,100).
 - The floor equals 0.5% × $200,000 = $1,000.
 - A $1,000 gift adds no deduction, so tax falls by **$0**.
 - A $10,000 gift adds $9,000 of deduction, so tax falls by 2.5% × $9,000 = **$225.00**.
@@ -90,14 +90,10 @@ Each example assumes a cash gift to a general charity that does not qualify for 
 
 ## Not confirmed
 
-1. **Head of household cap for the add-on.** ARS 43-1041(I)(2) names caps only for single filers and married persons filing separately ($1,000) and joint returns ($2,000). It does not name heads of household, and ADOR has not published the 2026 Form 140 that would show the amount it uses.
-2. **Credit-claimed gifts and the add-on.** ARS 43-1042(C) bars itemizing a gift claimed for an Arizona credit, and the QCO, QFCO, STO and public school credit statutes say each credit replaces a section 170 deduction. Whether a gift claimed for a QCO, QFCO, STO, public school or military family relief fund credit also counts toward the standard-deduction add-on is not confirmed; ADOR has not published 2026 forms.
-3. **How Arizona computes section 68.** ADOR has not said whether Arizona itemizers apply the 2/37 limit to federal or Arizona figures. The two methods can differ when Arizona itemized deductions differ from federal ones, for example because of Arizona's $10,000 cap on state and local taxes.
-4. **The floor on the 2026 Arizona Schedule A.** The law applies the 0.5% floor to Arizona itemizers, but ADOR has not published 2026 forms showing how it will compute it, including for a filer who itemizes only on the Arizona return.
-5. **2026 standard deduction amounts.** ARS 43-1041(H) indexes the $15,750 single, $23,625 head of household and $31,500 joint base amounts in the same way as the federal basic standard deduction. ADOR has not published the 2026 figures.
-6. **Proposition 208 surcharge.** ARS 43-1013 still prints the 3.5% surcharge. ADOR's 2025 Form 140 does not apply it, and news coverage reports a 2022 court ruling against it, but its legal status is not confirmed from a court record. If it applied, the $1,000,000 example would change.
-7. **Overall limit on military family relief fund credits.** ARS 43-1086 caps each filer's credit. Whether the fund statute (ARS 41-608.04) also limits total credits is not confirmed.
-8. **S corporation pass-through STO credits.** The caps and terms of ARS 43-1089.04 are not confirmed.
+1. **How Arizona computes section 68.** The 2026 Arizona Schedule A starts from the total itemized deductions allowed on the federal return, which points to federal figures, but neither the form nor its instructions mention section 68. ADOR has not said whether Arizona itemizers apply the 2/37 limit to federal or Arizona figures. The two methods can differ when Arizona itemized deductions differ from federal ones, for example because of Arizona's $10,000 cap on state and local taxes.
+2. **Proposition 208 surcharge.** ARS 43-1013 still prints the 3.5% surcharge. ADOR's 2025 and 2026 Forms 140 do not apply it, and news coverage reports a 2022 court ruling against it, but its legal status is not confirmed from a court record. If it applied, the $1,000,000 example would change.
+3. **Overall limit on military family relief fund credits.** ARS 43-1086 caps each filer's credit. Whether the fund statute (ARS 41-608.04) also limits total credits is not confirmed.
+4. **S corporation pass-through STO credits.** The caps and terms of ARS 43-1089.04 are not confirmed.
 
 ## Sources
 
@@ -127,6 +123,10 @@ Arizona statutes and session law (Arizona Legislature):
 
 Arizona Department of Revenue:
 
+- 2026 Form 140 instructions: https://azdor.gov/sites/default/files/document/FORMS_INDIVIDUAL_2026_140_i.pdf ("up to $1,000 if single, head of household, married filing separate")
+- 2026 Form 140, with the add-on worksheet on page 3: https://azdor.gov/sites/default/files/document/FORMS_INDIVIDUAL_2026_140_f.pdf
+- 2026 Arizona Schedule A (Form 140): https://azdor.gov/sites/default/files/document/FORMS_INDIVIDUAL_2026_140SCHA_f.pdf
+- 2026 Arizona Schedule A (Form 140) instructions: https://azdor.gov/sites/default/files/document/FORMS_INDIVIDUAL_2026_140SCHA_i.pdf
 - 2025 Form 140 instructions: https://azdor.gov/sites/default/files/document/FORMS_INDIVIDUAL_2025_140i.pdf
 - 2025 Form 140: https://azdor.gov/sites/default/files/document/FORMS_INDIVIDUAL_2025_140_f.pdf
 - Itemized deduction adjustments (Arizona Schedule A): https://azdor.gov/forms/individual/itemized-deduction-adjustments-form
@@ -143,4 +143,4 @@ Federal law:
 - 26 U.S.C. 275: https://www.law.cornell.edu/uscode/text/26/275
 - IRS Revenue Procedure 2025-32 (2026 tax brackets): https://www.irs.gov/pub/irs-drop/rp-25-32.pdf
 
-Sources read between November 27 and November 28, 2026.
+Sources read between November 27 and November 28, 2026. The 2026 Form 140, Arizona Schedule A and their instructions were read on December 23, 2026.

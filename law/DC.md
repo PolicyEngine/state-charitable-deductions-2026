@@ -36,7 +36,7 @@ DC allows each itemized deduction that the Code allows on the federal return, an
 
 The 2025 D-40 (Calculation F) follows this method. It starts from the federal Schedule A total, subtracts the state and local tax line, adds back real estate and other taxes, and then applies the 5% reduction.
 
-DC's standard deduction for 2025 through 2029 equals the DC basic standard deduction plus the federal additional amount for age or blindness under section 63(c)(3). The basic amount for 2025 is $15,000 for single or separate filers, $22,500 for heads of household and $30,000 for joint filers. The statute indexes these amounts for 2026 through 2029. DC's standard deduction includes no amount for gifts.
+DC's standard deduction for 2025 through 2029 equals the DC basic standard deduction plus the federal additional amount for age or blindness under section 63(c)(3). The basic amount for 2025 is $15,000 for single or separate filers, $22,500 for heads of household and $30,000 for joint filers. The amounts for 2026 are the same: OTR's notice of October 1, 2026 lists them for tax year 2026. The statute indexes the amounts from 2026 through 2029, but it measures the 2026 adjustment from 2025 prices to 2025 prices, so the adjustment is zero (47-1801.04(3A)(B) and (11)). DC's standard deduction includes no amount for gifts.
 
 ## Federal changes for 2026
 
@@ -46,7 +46,7 @@ This deduction does not reach DC. For tax years 2025 through 2029, D.C. Code 47-
 
 ### 0.5% floor (section 170(b)(1)(I))
 
-The floor reaches DC. DC allows deductions as computed on the federal return, and the floor sits inside section 170, so the DC charitable deduction equals the federal amount after the floor. No DC law excludes the floor. The Chief Financial Officer's list of federal changes DC will not recognize omits it. The 2026 draft federal Schedule A carries the amount after the floor (line 13) into its total. OTR has not posted the 2026 D-40, and its guidance does not mention the floor.
+The floor reaches DC. DC allows deductions as computed on the federal return, and the floor sits inside section 170, so the DC charitable deduction equals the federal amount after the floor. No DC law excludes the floor. The Chief Financial Officer's list of federal changes DC will not recognize omits it. The 2026 draft federal Schedule A carries the amount after the floor (line 15) into its total. OTR has not posted the 2026 D-40, and its guidance does not mention the floor.
 
 ### 2/37 limit (section 68)
 
@@ -100,7 +100,6 @@ Saving: $922.30. Without section 68, the saving would be $975. The 2/37 limit cu
 ## Not confirmed
 
 - **2026 form mechanics.** OTR has not posted the 2026 D-40 or its Calculation F, and its published guidance does not mention the 0.5% floor or section 68. The treatment of both rests on the statute and the 2025 form. How the 2026 form will remove income taxes from a federal total already reduced under section 68 remains open. That choice changes the DC tax level for high-income itemizers, but not the saving per dollar of gift in the $1,000,000 example.
-- **2026 DC basic standard deduction.** The statute increases the 2025 amounts by a cost-of-living adjustment for 2026 through 2029. OTR's notice lists the 2025 amounts ($15,000, $22,500 and $30,000) for 2026. No 2026 form or table settles which figures apply. The answer does not change any gift saving, since DC standard-deduction filers get no deduction for gifts.
 - **Pending legislation.** A search found no pending DC bill that would add a credit for gifts or a deduction for non-itemizers. That search did not cover the Council's full legislative database.
 
 ## Sources
@@ -125,4 +124,4 @@ Saving: $922.30. Without section 68, the saving would be $975. The 2/37 limit cu
 - IRS, 2026 Schedule A (Form 1040), draft: https://www.irs.gov/pub/irs-dft/f1040sa--dft.pdf
 - OTR, 2017 D-40 booklet (archived copy): https://taxsim.nber.org/historical_state_tax_forms/DC/2017/2017%20FINAL%20D-40%20D-40EZ_BOOK%2010.31.17.pdf
 
-Sources read between November 27 and November 28, 2026.
+Sources read between November 27 and November 28, 2026. D.C. Code 47-1801.04, OTR's October 1, 2026 notice and the draft 2026 Schedule A were read again on December 23, 2026.

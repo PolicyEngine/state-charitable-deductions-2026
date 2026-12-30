@@ -53,7 +53,7 @@ New Mexico has no charitable deduction, subtraction or general credit for cash g
 
 ## Worked examples
 
-Each example is a single filer who gives cash to a public charity. The saving is the drop in New Mexico income tax from the gift. The examples use the rates in NMSA 7-2-7 for taxable years beginning on or after January 1, 2025, which no 2026 act changed. For a single filer, the marginal rate is 4.9 percent on taxable income from $100,000 to $210,000 and 5.9 percent above $210,000.
+Each example is a single filer who gives cash to a public charity. The saving is the drop in New Mexico income tax from the gift. The examples use the rates in NMSA 7-2-7 for taxable years beginning on or after January 1, 2025, which no 2026 act changed. For a single filer, the marginal rate is 4.9 percent on taxable income over $66,500 and up to $210,000, and 5.9 percent above $210,000.
 
 ### Single filer, $75,000 AGI, federal standard deduction, $1,000 gift
 
@@ -99,7 +99,7 @@ In 2025, with no floor and no section 68 limit, New Mexico taxable income fell b
 - NMSA 7-2-18.10 (unofficial copy): https://codes.findlaw.com/nm/chapter-7-taxation/nm-st-sect-7-2-18-10/ ("carried over for a maximum of twenty consecutive taxable years")
 - NMSA 7-9I-3 (unofficial copy): https://codes.findlaw.com/nm/chapter-7-taxation/nm-st-sect-7-9i-3/ ("fifty percent of the amount of cash invested"); TRD's compilation of the Affordable Housing Tax Credit Act (revised July 1, 2015): https://www.tax.newmexico.gov/all-nm-taxes/statutes-with-regulations/
 - NMSA 7-9I-5 (unofficial copy): https://codes.findlaw.com/nm/chapter-7-taxation/nm-st-sect-7-9i-5/ ("carried forward for up to five years")
-- HB 252 (2024), final text, setting the 7-2-7 rates from 2025: https://www.nmlegis.gov/Sessions/24%20Regular/final/HB0252.pdf; archived copy: http://web.archive.org/web/20261011211332/https://www.nmlegis.gov/Sessions/24%20Regular/final/HB0252.pdf
+- HB 252 (2024), final text, setting the 7-2-7 rates from 2025 ("Over $66,500 but not over $210,000"): https://www.nmlegis.gov/Sessions/24%20Regular/final/HB0252.pdf; archived copy: http://web.archive.org/web/20261011211332/https://www.nmlegis.gov/Sessions/24%20Regular/final/HB0252.pdf
 - SB 151 (2026), Laws 2026, chapter 69, final text: https://www.nmlegis.gov/Sessions/26%20Regular/final/SB0151.PDF; archived copy: http://web.archive.org/web/20260616065709/https://www.nmlegis.gov/Sessions/26%20Regular/final/SB0151.PDF
 - HB 291 (2026), Laws 2026, chapter 31, final text: https://www.nmlegis.gov/Sessions/26%20Regular/final/HB0291.PDF; archived copy: http://web.archive.org/web/20260608083208/https://www.nmlegis.gov/Sessions/26%20Regular/final/HB0291.PDF
 - Office of the Governor, release of March 11, 2026: https://www.governor.state.nm.us/2026/03/11/governor-signs-state-budget-capital-outlay-bills-and-tax-package/ ("Decouples components of New Mexico's corporate income tax")
@@ -124,4 +124,4 @@ In 2025, with no floor and no section 68 limit, New Mexico taxable income fell b
 - IRS, draft 2026 Schedule A: https://www.irs.gov/pub/irs-dft/f1040sa--dft.pdf
 - IRS, Revenue Procedure 2025-32 (2026 brackets and standard deduction): https://www.irs.gov/pub/irs-drop/rp-25-32.pdf
 
-Sources read between November 27 and November 28, 2026. NMSA 7-2-18.1, the 2025 PIT-RC instructions and 26 U.S.C. 26 were read on December 22, 2026.
+Sources read between November 27 and November 28, 2026. NMSA 7-2-18.1, the 2025 PIT-RC instructions and 26 U.S.C. 26 were read on December 22, 2026, and HB 252 (2024) was read again on December 23, 2026.

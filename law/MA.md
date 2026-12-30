@@ -4,7 +4,7 @@ This page covers gifts a filer makes with their own cash or property. Gifts sent
 
 ## Summary
 
-A cash gift to a charity lowers Massachusetts income tax in 2026 through a state charitable deduction that any filer can take, whether or not they itemize on the federal return. The deduction follows federal section 170 as it stood on January 1, 2024, so the 2026 federal non-itemizer cap and 0.5% floor do not apply to it. A DOR rule keeps the federal section 68 limit, including the new 2/37 limit, off it. The deduction reduces Part B income, which includes wages and which Massachusetts taxes at 5.0%. Massachusetts also gives a refundable credit of 50% for cash gifts of at least $1,000 to community partners that hold a state credit allocation, and credits for donations of conservation land and of farm food.
+A cash gift to a charity lowers Massachusetts income tax in 2026 through a state charitable deduction that any filer can take, whether or not they itemize on the federal return. The deduction follows federal section 170 as it stood on January 1, 2024, so by law the 2026 federal non-itemizer cap and 0.5% floor do not apply to it. DOR's draft 2026 Form 1 instructions conflict with that: they take the amount from a federal line that comes after the floor (see Not confirmed). A DOR rule keeps the federal section 68 limit, including the new 2/37 limit, off it. The deduction reduces Part B income, which includes wages and which Massachusetts taxes at 5.0%. Massachusetts also gives a refundable credit of 50% for cash gifts of at least $1,000 to community partners that hold a state credit allocation, and credits for donations of conservation land and of farm food.
 
 ## Starting point and federal conformity
 
@@ -24,7 +24,7 @@ Massachusetts has no itemized deductions. DOR states that Massachusetts does not
 
 The charitable deduction is one of them (s. 3(B)(a)(13)). It equals the charitable contribution deduction allowed or allowable under section 170, with that section's requirements and limits, under the January 1, 2024 Code. Its main rules:
 
-- Filers "shall not be required to itemize" on the federal return. A non-itemizer starts from the amount they would have reported for federal purposes had they itemized (830 CMR 62.3.2(4)(b)). DOR's 2025 Form 1 instructions point to federal Schedule A, line 14, for that amount.
+- Filers "shall not be required to itemize" on the federal return. A non-itemizer starts from the amount they would have reported for federal purposes had they itemized (830 CMR 62.3.2(4)(b)). DOR's 2025 Form 1 instructions point to federal Schedule A, line 14, for that amount; its draft 2026 instructions point to line 15 (see the 0.5% floor below).
 - It excludes gifts of household goods and used clothing.
 - It applies only if the Part B tax rate in the prior tax year was 5%. DOR's 2025 Form 1 taxes Part B income at 5.0%, so the condition is met for 2026 (see Not confirmed on the source of that rate).
 - It reduces Part B income only. It cannot reduce capital gain, dividend or interest income other than interest from Massachusetts banks (2025 Form 1 instructions).
@@ -41,7 +41,7 @@ Massachusetts allows no deduction for federal income tax. It allows a deduction 
 
 **Deduction for non-itemizers (26 U.S.C. 170(p)).** P.L. 119-21 section 70424 lets federal non-itemizers deduct up to $1,000 of cash gifts ($2,000 on a joint return) for tax years beginning after December 31, 2025. TIR 26-4 states that Massachusetts does not conform to section 70424. Under the January 1, 2024 Code, section 170(p) covered tax years beginning in 2021 only. Massachusetts has its own rule instead: every filer, itemizer or not, deducts the full section 170 amount from Part B income, with no $1,000 or $2,000 cap.
 
-**0.5% floor (26 U.S.C. 170(b)(1)(I)).** P.L. 119-21 section 70425 allows an individual's charitable deduction only to the extent gifts exceed 0.5% of the contribution base, for tax years beginning after December 31, 2025. The January 1, 2024 Code has no such floor. DOR's rule applies section 170 as in effect under s. 1(c) (830 CMR 62.3.2(4)(a)), and TIR 26-4 states that Massachusetts does not conform to section 70425. St. 2026, c. 101 did not change this. The floor therefore does not reduce the Massachusetts deduction in 2026. DOR has not yet published 2026 Form 1 instructions, so its line instructions for this are not yet confirmed (see below).
+**0.5% floor (26 U.S.C. 170(b)(1)(I)).** P.L. 119-21 section 70425 allows an individual's charitable deduction only to the extent gifts exceed 0.5% of the contribution base, for tax years beginning after December 31, 2025. The January 1, 2024 Code has no such floor. DOR's rule applies section 170 as in effect under s. 1(c) (830 CMR 62.3.2(4)(a)), and TIR 26-4 states that Massachusetts does not conform to section 70425. St. 2026, c. 101 did not change this. By law, the floor therefore does not reduce the Massachusetts deduction in 2026. DOR's draft 2026 Form 1 instructions, dated December 3, 2026, conflict with this. For Schedule Y, line 9c, they tell filers to enter federal Schedule A, line 15, or what they would have entered there had they itemized. On the IRS draft 2026 Schedule A, line 15 is the gift amount after the 0.5% floor. The same draft instructions say that Massachusetts generally does not conform to Code changes made after January 1, 2024, and send filers to TIR 26-4. This page follows the statute and the TIR (see Not confirmed).
 
 **2/37 limit (26 U.S.C. 68).** P.L. 119-21 section 70111 reduces itemized deductions by 2/37 of the lesser of those deductions or the amount by which taxable income plus those deductions exceeds the start of the 37% bracket. Massachusetts has no itemized deductions. DOR's rule says the federal section 68 limit "does not apply" to the Massachusetts charitable deduction (830 CMR 62.3.2(4)(c)). Under the January 1, 2024 Code, the older section 68 limit, suspended for 2018 through 2025, would return for 2026; the same rule keeps it off the Massachusetts deduction. No section 68 limit reaches Massachusetts.
 
@@ -58,7 +58,7 @@ Each example covers a cash gift to a public charity in 2026 by a Massachusetts r
 
 **Single filer, $75,000 wages, $1,000 gift, federal standard deduction.** Federally, the filer can take the new non-itemizer deduction of up to $1,000. Massachusetts does not use that deduction; its own deduction counts the full gift. The Massachusetts deduction is $1,000, and tax falls by $1,000 × 5% = $50.00.
 
-**Single filer, $200,000 wages, itemizes federally.** Federally, the 0.5% floor removes the first $1,000 of gifts (0.5% × $200,000). Massachusetts applies no floor.
+**Single filer, $200,000 wages, itemizes federally.** Federally, the 0.5% floor removes the first $1,000 of gifts (0.5% × $200,000). Massachusetts law applies no floor.
 
 - A $1,000 gift leaves no federal deduction after the floor. In Massachusetts it gives a $1,000 deduction, and tax falls by $1,000 × 5% = $50.00.
 - A $10,000 gift gives a $10,000 Massachusetts deduction, and tax falls by $10,000 × 5% = $500.00.
@@ -69,7 +69,7 @@ By contrast, a $1,000 cash gift that qualifies for the community investment tax 
 
 ## Not confirmed
 
-- **2026 filing instructions.** DOR has not yet published 2026 Form 1 instructions. Its list of draft 2026 forms carries forms but no Form 1 instructions. The 2025 instructions tell filers to enter the amount from federal Schedule A, line 14, or what they would have entered there. For 2026, the federal deduction is subject to the 0.5% floor. The law applies no floor to the Massachusetts deduction, but how DOR will tell filers to leave the floor out is not confirmed.
+- **2026 filing instructions.** The statute and TIR 26-4 apply no floor, but DOR's draft 2026 Form 1 instructions (December 3, 2026, marked subject to change) take the deduction from federal Schedule A, line 15. On the IRS draft 2026 Schedule A, that amount comes after the 0.5% floor. The 2025 instructions used line 14. DOR has not posted final 2026 instructions, so which line they will use is not confirmed. If the final instructions keep line 15, a filer who follows them saves less than the worked examples show: $31.25 instead of $50.00 on the $1,000 gift at $75,000 of wages, and at $200,000 of wages $0 instead of $50.00 on a $1,000 gift and $450.00 instead of $500.00 on a $10,000 gift. The $1,000,000 example's extra $10,000 still saves $500.00, because the first $100,000 already clears the floor.
 - **2026 cash limit.** Under the January 1, 2024 Code, the 60% limit for cash gifts to public charities (60% of the contribution base, which is generally AGI) applies only to tax years beginning before January 1, 2026. P.L. 119-21 section 70425 made that limit permanent federally, and Massachusetts does not conform to section 70425. This points to a 50% limit for Massachusetts in 2026. DOR has not said so; this rests on the statute text alone. It matters only for gifts above half of AGI.
 - **Source of the 5.0% rate.** The deduction requires a 5% Part B rate in the prior year. DOR's 2025 Form 1 and draft 2026 Form 1 apply 5.0%. The codified text of G.L. c. 62, s. 4(b) still reads 5.3%, and the session-law rate triggers that set the 5.0% rate were not read.
 - **Current statute text.** The legislature's website could not be reached. Except for G.L. c. 62C, s. 90, which comes from an unofficial Trial Court Law Libraries copy, statute and session-law text on this page comes from Internet Archive copies of the legislature's pages, captured between March and November 2026. The August 2026 copy of s. 1 does not yet show the change made by St. 2026, c. 101, s. 7; the session law governs. An amendment after a copy's date would not show.
@@ -99,9 +99,12 @@ By contrast, a $1,000 cash gift that qualifies for the community investment tax 
 - 2025 Schedule Y: https://www.mass.gov/doc/2025-schedule-y-other-deductions/download
 - DOR, draft 2026 personal income tax forms and instructions: https://www.mass.gov/lists/draft-2026-personal-income-tax-forms-and-instructions
 - Draft 2026 Form 1: https://www.mass.gov/doc/draft-2026-form-1-massachusetts-resident-income-tax-return/download
+- Draft 2026 Form 1 instructions (December 3, 2026): https://www.mass.gov/doc/draft-2026-form-1-instructions/download ("Schedule A, line 15, excluding the value of household goods or used clothing")
 - Draft 2026 Schedule Y: https://www.mass.gov/doc/draft-2026-schedule-y-other-deductions/download
+- IRS, draft 2026 Schedule A (Form 1040): https://www.irs.gov/pub/irs-dft/f1040sa--dft.pdf
+- IRS, draft 2026 instructions for Schedule A, Charitable Contribution Limitation Worksheet: https://www.irs.gov/pub/irs-dft/i1040sca--dft.pdf ("This is your 0.5% floor")
 - P.L. 119-21: https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm
 - 26 U.S.C. 170, 2023 edition (the Code before P.L. 119-21): https://www.govinfo.gov/content/pkg/USCODE-2023-title26/html/USCODE-2023-title26-subtitleA-chap1-subchapB-partVI-sec170.htm
 - 26 U.S.C. 68, 2023 edition: https://www.govinfo.gov/content/pkg/USCODE-2023-title26/html/USCODE-2023-title26-subtitleA-chap1-subchapB-partI-sec68.htm
 
-Sources read between November 27 and November 28, 2026.
+Sources read between November 27 and November 28, 2026; the draft 2026 Form 1 instructions, TIR 26-4 (again) and the IRS drafts of the 2026 Schedule A and its instructions on December 23, 2026.

@@ -4,7 +4,7 @@ This page covers gifts a filer makes with their own cash or property. Gifts sent
 
 ## Summary
 
-Georgia taxes 2026 income at a flat 4.99% and starts from federal adjusted gross income. A cash gift to a charity that earns no Georgia credit lowers Georgia tax only when the taxpayer itemizes on the federal return. Georgia allows the federal itemized deduction for the gift and does not adopt the new federal deduction for non-itemizers. Read by its text, Georgia law also carries the new federal 0.5% floor and, for top-bracket filers, the 2/37 limit into the Georgia deduction; the Georgia Department of Revenue (DOR) has issued no 2026 guidance on either. Gifts to certain state-approved organizations can instead earn a dollar-for-dollar Georgia credit within caps, and Georgia then adds back any federal deduction taken for the credited gift.
+Georgia taxes 2026 income at a flat 4.99% and starts from federal adjusted gross income. A cash gift to a charity that earns no Georgia credit lowers Georgia tax only when the taxpayer itemizes on the federal return. Georgia allows the federal itemized deduction for the gift and does not adopt the new federal deduction for non-itemizers. Read by its text, Georgia law also carries the new federal 0.5% floor and, for top-bracket filers, the 2/37 limit into the Georgia deduction; the Georgia Department of Revenue (DOR) has issued no guidance that names either. Gifts to certain state-approved organizations can instead earn a dollar-for-dollar Georgia credit within caps, and Georgia then adds back any federal deduction taken for the credited gift.
 
 ## Starting point and federal conformity
 
@@ -22,19 +22,19 @@ HB 1199 treats a list of Code sections as not in effect, among them sections 63(
 
 **Allowed.** Georgia allows itemized deductions. Under O.C.G.A. 48-7-27(a)(1)(A), a taxpayer may subtract the sum of "itemized nonbusiness deductions used in computing such taxpayer's federal taxable income." HB 463 left this wording unchanged. Georgia itemized deductions therefore start from the federal Schedule A total, after federal limits.
 
-**Adjustments.** The 2025 Georgia instructions (IT-511) adjust the federal amount for income taxes paid to other states and for investment interest expense tied to income Georgia does not tax. Georgia also adds back the federal deduction for any gift that earns a Georgia donation credit (see below).
+**Adjustments.** The 2026 Georgia instructions (IT-511) adjust the federal amount for income taxes paid to other states and for investment interest expense tied to income Georgia does not tax. They also apply "Georgia's limit of $10,000" to state and local taxes ($5,000 for married filing separately): a filer subtracts any amount over it from the federal itemized deductions. HB 1437 (2022), section 2-4, set a $10,000 limit in O.C.G.A. 48-7-27(b)(3), but its text reaches only income taxes imposed by other jurisdictions (see "Not confirmed"). Georgia also adds back the federal deduction for any gift that earns a Georgia donation credit (see below).
 
-**Federal itemizing required.** Yes. The 2025 instructions tie the Georgia choice to the federal one. A taxpayer who takes the federal standard deduction must take the Georgia standard deduction. A taxpayer who itemizes federally must itemize for Georgia, as must a married-filing-separately filer whose spouse itemizes. The 2026 instructions are not yet published.
+**Federal itemizing required.** Yes. The 2026 instructions tie the Georgia choice to the federal one. A taxpayer who takes the federal standard deduction must take the Georgia standard deduction. A taxpayer who itemizes federally must itemize for Georgia, as must a married-filing-separately filer whose spouse itemizes.
 
-**Eligible itemizer credit.** Georgia's 2024 and 2025 instructions offer residents who itemize a nonrefundable credit of up to $300 per taxpayer, capped at tax liability, with no carryforward. The credit does not grow with a gift, but a gift that makes a filer start itemizing can bring it. Its statute and its availability for 2026 are not confirmed (see "Not confirmed").
+**Eligible itemizer credit.** Georgia gives residents who itemize a nonrefundable credit of $300 per taxpayer, capped at tax liability, with no carryforward (O.C.G.A. 48-7-27.1, added by SB 56 in 2023 for tax years from 2024, with no end date). The 2026 Form 500 has it on line 19. The credit does not grow with a gift, but a gift that makes a filer start itemizing can bring it.
 
 ## The three federal changes for 2026
 
 **Deduction for non-itemizers ($1,000 single, $2,000 joint; 26 U.S.C. 170(p)).** This deduction does not reach Georgia. HB 1199 holds section 170(p) to its form before P.L. 119-21, and DOR describes the bill as including "conformity exceptions to the charitable contribution deduction for non-itemizers." The federal deduction also sits below federal adjusted gross income, Georgia's starting point. A Georgia taxpayer who does not itemize takes the fixed Georgia standard deduction, which a gift does not change.
 
-**0.5% floor (26 U.S.C. 170(b)(1)(I)).** The floor reaches Georgia through the itemized deduction. HB 1199 makes no exception for it, and Georgia itemizers start from the deductions used in computing federal taxable income. The part of a gift that the floor removes from the federal deduction is therefore also not deductible in Georgia. This reading rests on statute text; DOR has issued no 2026 forms or guidance that address the floor.
+**0.5% floor (26 U.S.C. 170(b)(1)(I)).** The floor reaches Georgia through the itemized deduction. HB 1199 makes no exception for it, and Georgia itemizers start from the deductions used in computing federal taxable income. The part of a gift that the floor removes from the federal deduction is therefore also not deductible in Georgia. This reading rests on statute text. The 2026 Form 500 takes the itemized deductions from the federal Schedule A on line 12a, and neither it nor its instructions mention the floor.
 
-**2/37 limit (26 U.S.C. 68).** The limit reaches Georgia the same way. HB 1199 makes no exception for section 68, so the federal itemized total after the section 68 reduction flows into the Georgia return. A top-bracket itemizer's gift saves 4.99% of the reduced deduction. This reading also rests on statute text; DOR has issued no 2026 guidance on section 68.
+**2/37 limit (26 U.S.C. 68).** The limit reaches Georgia the same way. HB 1199 makes no exception for section 68, so the federal itemized total after the section 68 reduction flows into the Georgia return. A top-bracket itemizer's gift saves 4.99% of the reduced deduction. This reading also rests on statute text; the 2026 instructions do not mention section 68.
 
 ## Georgia's own credits and deductions for gifts
 
@@ -65,7 +65,7 @@ These examples use cash gifts to ordinary charities that do not earn a Georgia c
 
 **Single filer, $75,000 income, standard deduction, $1,000 gift.** The filer takes the federal standard deduction, so Georgia requires the Georgia standard deduction ($15,000 in 2026). That amount does not change with the gift, and Georgia does not allow the federal non-itemizer deduction. Georgia taxable income does not change, so the gift saves no Georgia tax in 2025 or 2026. A married couple with $150,000 income giving $2,000 gets the same result.
 
-**Single filer, $200,000 income, itemizes, $1,000 or $10,000 gift.** The filer itemizes federally (mortgage interest of $20,000 plus state and local taxes of at least $8,000), so Georgia uses the federal itemized total.
+**Single filer, $200,000 income, itemizes, $1,000 or $10,000 gift.** The filer itemizes federally (mortgage interest of $20,000 plus state and local taxes of at least $8,000), so Georgia uses the federal itemized total, less any state and local taxes over $10,000. That adjustment does not change with the gift.
 
 - In 2025, the full gift is deductible: $1,000 × 5.19% = $51.90, and $10,000 × 5.19% = $519.00.
 - In 2026, the 0.5% floor is 0.5% × $200,000 = $1,000. A $1,000 gift adds nothing to federal itemized deductions, so it saves no Georgia tax. A $10,000 gift adds $9,000, so it saves $9,000 × 4.99% = $449.10. Without the floor, the saving would be $499.00; the floor costs this filer $49.90. The filer's income sits below the 37% bracket, so the 2/37 limit does not apply.
@@ -75,14 +75,13 @@ These examples use cash gifts to ordinary charities that do not earn a Georgia c
 - In 2025, the extra $10,000 is fully deductible: $10,000 × 5.19% = $519.00.
 - In 2026, the floor is 0.5% × $1,000,000 = $5,000 in both cases, so the extra $10,000 sits fully above it. Itemized deductions rise from $105,000 to $115,000. The filer's income above the start of the 37% bracket ($640,600 for single filers) exceeds total itemized deductions, so section 68 cuts itemized deductions by 2/37. The extra gift adds $10,000 × 35/37 = $9,459.46 to the federal deduction, and the Georgia saving is $9,459.46 × 4.99% = $472.03. Without the 2/37 limit, the saving would be $499.00.
 
-The $300 eligible itemizer credit, where it applies, is the same with or without the gift, so it does not change these savings.
+The $300 eligible itemizer credit is the same with or without the gift, so it does not change these savings.
 
 ## Not confirmed
 
-1. **2026 forms and DOR guidance.** As of November 28, 2026, DOR has not published the 2026 Form 500 or IT-511 instructions. DOR's federal tax changes page has no entry for HB 1199 or P.L. 119-21. The treatment of the 0.5% floor and the 2/37 limit on this page rests on the statute text, not on DOR guidance. The rule that federal itemizing decides Georgia itemizing comes from the 2025 instructions.
+1. **DOR guidance on the floor and the 2/37 limit.** The 2026 IT-511 booklet says Georgia "has adopted most of the federal tax law changes" in P.L. 119-21, apart from the exceptions in HB 1199. It does not name the 0.5% floor or section 68, and DOR's federal tax changes page has no entry for HB 1199 or P.L. 119-21. The treatment of both on this page rests on the statute text and on line 12a of the 2026 Form 500, not on DOR guidance.
 2. **Add-back proration under the new limits.** DOR's rules prorate the add-back for credited gifts when federal adjusted gross income above a threshold limits itemized deductions. That language fits the earlier income-based limit on itemized deductions. Whether and how DOR applies it to the new 0.5% floor and the 2/37 limit, which works off taxable income, is not confirmed; DOR has published nothing on this.
-3. **State and local tax cap in Georgia itemized deductions.** HB 1199 makes no exception for section 164, so Georgia appears to follow the higher federal cap. The 2025 instructions, written before HB 1199, still prorate other-state income taxes using a $10,000 cap. How the Georgia adjustment for other-state income taxes will work for 2026 is not confirmed. This point does not change the worked examples.
-4. **Eligible itemizer credit statute and 2026 availability.** DOR's 2024 and 2025 instructions describe the $300 credit but do not cite a statute. The posted text of SB 56 (2023) adds O.C.G.A. 48-7-27.1, which gives the credit to resident itemizers for tax years beginning on or after January 1, 2024, and sets no end date. The Legislative Counsel's summaries of recent sessions do not mention the credit, and DOR has not published 2026 instructions. Whether 48-7-27.1 is the governing statute and whether the credit applies for 2026 are therefore not confirmed.
+3. **State and local tax cap in Georgia itemized deductions.** The 2026 instructions take all state and local taxes over $10,000 out of the federal total. The statute reads more narrowly: O.C.G.A. 48-7-27(b)(3), as HB 1437 (2022) wrote it, adds back only income taxes over $10,000 imposed by a jurisdiction "except the State of Georgia," and HB 1199 makes no exception for section 164, which sets the higher federal cap. The instructions cite no statute for the wider limit. The current codified text of paragraph (b)(3) was not read. This point can change a filer's tax, but not the saving from a gift.
 
 ## Sources
 
@@ -93,13 +92,15 @@ The $300 eligible itemizer credit, where it applies, is the same with or without
 - SB 111 (2026), Act 462, signed text: https://gov.georgia.gov/document/2026-signed-legislation/sb-111/download
 - HB 136 (2025), Act 182, signed text: https://gov.georgia.gov/document/2025-signed-legislation/hb-136/download
 - HB 266 (2025), Act 181, signed text: https://gov.georgia.gov/document/2025-signed-legislation/hb-266/download
-- SB 56 (2023), signed text (cited for the eligible itemizer credit; see "Not confirmed"): https://gov.georgia.gov/document/2023-signed-legislation/sb-56/download
+- HB 1437 (2022), signed text, section 2-4: https://gov.georgia.gov/document/2022-signed-legislation/hb-1437/download ("except the State of Georgia")
+- SB 56 (2023), signed text (eligible itemizer credit, O.C.G.A. 48-7-27.1): https://gov.georgia.gov/document/2023-signed-legislation/sb-56/download
 - HB 517 (2022), Act 722, enrolled text: https://www.legis.ga.gov/api/legislation/document/20212022/212226
 - HB 1339 (2024), Act 384, enrolled text: https://www.legis.ga.gov/api/legislation/document/20232024/228450
 - Office of Legislative Counsel, Summary of General Statutes Enacted at the 2026 Session: https://www.legis.ga.gov/api/document/docs/default-source/legislative-counsel-document-library/sumdoc2026-edit.pdf?sfvrsn=6257533e_2
 - Office of the Governor, March 20, 2026 signing release (HB 1199): https://gov.georgia.gov/press-releases/2026-03-20/gov-kemp-signs-major-tax-relief-bills-hardworking-georgians
 - Office of the Governor, May 11, 2026 signing release (HB 463, HB 328, SB 111): https://gov.georgia.gov/press-releases/2026-05-11/gov-kemp-signs-legislation-lowering-taxes-and-supporting-economic-growth
 - Georgia DOR, 2026 Summary of Enacted Legislation: https://dor.georgia.gov/document/document/2026-legislative-summary/download ("conformity exceptions to the charitable contribution deduction for non-itemizers")
+- Georgia DOR, 2026 IT-511 Individual Income Tax Booklet, with the 2026 Form 500: https://dor.georgia.gov/document/document/2026-it-511-individual-income-tax-booklet/download ("over Georgia's limit of $10,000")
 - Georgia DOR, 2025 IT-511 Individual Income Tax Booklet: https://dor.georgia.gov/document/document/2025-it-511-individual-income-tax-booklet/download ("you must itemize deductions on your Georgia return")
 - Georgia DOR, 2024 IT-511 Individual Income Tax Booklet: https://dor.georgia.gov/document/document/2024-it-511-individual-income-tax-booklet/download
 - Georgia DOR, IT-511 booklet index: https://dor.georgia.gov/it-511-individual-income-tax-instruction-booklet
@@ -116,4 +117,4 @@ The $300 eligible itemizer credit, where it applies, is the same with or without
 - 26 U.S.C. 68, overall limitation on itemized deductions: https://www.law.cornell.edu/uscode/text/26/68
 - IRS Revenue Procedure 2025-32 (2026 tax brackets): https://www.irs.gov/pub/irs-drop/rp-25-32.pdf
 
-Sources read between November 27 and November 28, 2026.
+Sources read between November 27 and November 28, 2026. The 2026 IT-511 booklet and HB 1437 were read, and SB 56 and DOR's federal tax changes page read again, on December 23, 2026.

@@ -25,7 +25,7 @@ CA_EXEMPTION_CREDIT = 158  # same; its phase-out starts above $252,203 (2025), o
 
 def CA(wages, filer, gift):
     # The Code as of 1/1/2025 (RTC 17024.5(a)(1)(Q)): no 0.5% floor and no 170(p) deduction (also RTC 17250.2).
-    # State income tax isn't deductible. The filer itemizes for CA whatever the federal choice (RTC 17073.5).
+    # State income tax isn't deductible. The filer may itemize for CA whatever the federal choice (RTC 17073.5).
     # The cut in itemized deductions (RTC 17077) starts above $252,203 (2025), out of range.
     itemized = sum(FILERS[filer]) + min(gift, 0.5 * wages)  # 50% limit, RTC 17250.1(b)
     taxable = max(0, wages - max(CA_STANDARD, itemized))
@@ -81,12 +81,13 @@ HI_EXEMPTION = 1_144  # 2026 Form N-11 instructions, line 25
 
 
 def HI(wages, filer, gift):
-    # The filer itemizes for HI whatever the federal choice. The 0.5% floor applies to itemized gifts (2026 N-11
+    # The filer may itemize for HI whatever the federal choice. The 0.5% floor applies to itemized gifts (2026 N-11
     # instructions, Worksheet A-4), and the standard deduction grows by gifts up to $1,000 (line 23 worksheet).
     # State income tax is deductible only if federal AGI is under $100,000 (Worksheet A-2, line 5).
-    # The 3% cut in itemized deductions starts at $166,800, out of range.
+    # Itemized deductions shrink by 3% of federal AGI above $166,800.
     def tax(gift, withheld):
         itemized = sum(FILERS[filer]) + gift_above_floor(wages, gift) + (withheld if wages < 100_000 else 0)
+        itemized -= 0.03 * max(0, wages - 166_800)
         taxable = max(0, wages - HI_EXEMPTION - max(HI_STANDARD + min(gift, 1_000), itemized))
         over, base, rate = [row for row in HI_TABLE if row[0] <= taxable][-1]
         return base + rate * (taxable - over)
@@ -101,8 +102,8 @@ AZ_STANDARD = 16_100  # 2026 Form 140 instructions, line 43
 
 
 def AZ(wages, filer, gift):
-    # The filer itemizes for AZ whatever the federal choice (2026 Form 140 instructions, line 43). Itemized deductions
-    # are the federal ones, with the 0.5% floor (ARS 43-1042(A)), and state and local taxes, Arizona's included, up
+    # The filer may itemize for AZ whatever the federal choice (2026 Form 140 instructions, line 43). Itemized
+    # deductions are the federal ones, with the 0.5% floor (ARS 43-1042(A)), and state and local taxes, Arizona's included, up
     # to $10,000 (ARS 43-1042(D); 2026 Schedule A, lines 1-3). The standard deduction grows by gifts up to $1,000
     # (ARS 43-1041(I)(2); 2026 Form 140, line 44).
     interest, property_tax = FILERS[filer]

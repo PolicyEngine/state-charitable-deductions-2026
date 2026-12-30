@@ -71,4 +71,5 @@ jobs:
           python -I scripts/post_table.py
           python -I filers/compare.py
           python -I filers/post.py
+          python -I filers/other_readings.py
           git diff --exit-code
