@@ -1,9 +1,9 @@
 """The post's figures: what a $5,000 gift saves two filers in state income tax, 2026.
 
-Reads results/filers-<version>.csv (filers/run.py), filers/renter-rules.csv and filers/homeowner-rules.csv, and
-writes:
+Reads results/filers-<version>.csv (filers/run.py), filers/renter-rules.csv, filers/homeowner-rules.csv and
+filers/earnings-notes.json, and writes:
   results/filers-by-state-2026.csv       both filers at $100,000 of wages, one row per state
-  results/filers-table-2026.md           the post's table
+  results/filers-table-2026.md           both filers' savings and rules in one table, which the post links to
   results/post-charts/filers-map.json    state tile map with a view per filer
   results/post-charts/filers-by-income.json  line chart with a view per state
   results/post-charts/filers-cover.svg   the cover image, from the map's homeowner view
@@ -40,6 +40,7 @@ CENTS = {"decimals": 1, "suffix": "¢"}
 OPEN_HOMEOWNER = {"KS", "KY", "MA", "MS", "VT"}
 # The map shades states that don't tax wages gray, apart from states that do but save the filer nothing.
 NO_WAGE_TAX = "No income tax on wages"
+NO_PROVISION = "No general deduction or credit for gifts"
 GRAY = "rgb(217,217,217)"  # the website's SET_APART: 15 percent black in white
 NAMES = json.loads((ROOT / "filers" / "state-names.json").read_text())
 
@@ -79,17 +80,27 @@ def map_spec(savings):
     return {
         "type": "stateMap",
         "title": "State income tax saved per $1 given, 2026",
-        "subtitle": "Single filer earning $100,000 who gives $5,000 in cash",
+        "subtitle": "Single filer earning $100,000 who gives $5,000 in cash. Hover over or tap a state to see what they can claim.",
         "stateKey": "state",
         "select": {"label": "Filer", "default": "homeowner"},
-        "views": [{"key": k, "name": n} for k, n in FILERS.items()],
+        "views": [{"key": k, "name": n, "detailKey": f"{k}Rule"} for k, n in FILERS.items()],
         "bins": BINS,
         "setApart": {"label": NO_WAGE_TAX, "states": [s for s, r in sorted(rules().items()) if r["group"] == "no tax"]},
-        "data": [{"state": s, **{f: cents(savings[s, FEATURED, f]["state"]) for f in FILERS}}
+        "data": [{"state": s, **{f: cents(savings[s, FEATURED, f]["state"]) for f in FILERS}, **claims(s)}
                  for s in sorted(NAMES, key=NAMES.get)],
         "format": CENTS,
         "source": SOURCE,
     }
+
+
+def claims(state):
+    """What each filer can claim, for the map's tooltips. The map's gray label covers states that don't tax wages."""
+    rule = rules()[state]
+    if rule["group"] == "no tax":
+        return {}
+    if rule["group"] == "no provision":
+        return {f"{f}Rule": NO_PROVISION for f in FILERS}
+    return {"homeownerRule": homeowner_claim(homeowner_rules()[state]), "renterRule": rule["renter"]}
 
 
 def saves_somewhere(savings):
@@ -98,7 +109,13 @@ def saves_somewhere(savings):
             if any(abs(cents(v["state"])) > 0 for (st, _, _), v in savings.items() if st == s)]
 
 
+def earnings_notes():
+    """{state: why its lines on the earnings chart rise and fall}."""
+    return json.loads((ROOT / "filers" / "earnings-notes.json").read_text())
+
+
 def income_spec(savings):
+    notes = earnings_notes()
     wages = sorted({w for _, w, _ in savings})
     return {
         "type": "line",
@@ -110,7 +127,8 @@ def income_spec(savings):
         "series": [{"key": "homeowner", "name": "Homeowner", "color": "primary"},
                    {"key": "renter", "name": "Renter", "color": "quinary"}],
         "views": [{"key": s, "name": NAMES[s],
-                   "data": [{"wages": w, **{f: cents(savings[s, w, f]["state"]) for f in FILERS}} for w in wages]}
+                   "data": [{"wages": w, **{f: cents(savings[s, w, f]["state"]) for f in FILERS}} for w in wages],
+                   "note": notes[s]}
                   for s in saves_somewhere(savings)],
         "yLabel": "Cents per $1 given",
         "format": CENTS,
@@ -143,18 +161,24 @@ def table(savings):
     """One row per state with a saving, largest homeowner saving first; the rest share two rows."""
     rule, home_rule = rules(), homeowner_rules()
     assert set(rule) == set(NAMES), set(rule) ^ set(NAMES)
-    lines = ["| State | Homeowner saves per $1 | What the homeowner can claim | Renter saves per $1 | What the renter can claim |",
+    lines = ["# What a $5,000 gift saves two filers in state income tax, 2026", "",
+             "Two single filers who each earn $100,000 and give $5,000 in cash. The homeowner itemizes on the federal return, "
+             "and the renter takes the standard deduction. Cents saved per $1 given, from PolicyEngine US " + VERSION + ".", "",
+             "| State | Homeowner saves per $1 | What the homeowner can claim | Renter saves per $1 | What the renter can claim |",
              "| --- | --- | --- | --- | --- |"]
     shown = [s for s in NAMES if rule[s]["group"] == "saves"]
     for s in sorted(shown, key=lambda s: (-cents(savings[s, FEATURED, "homeowner"]["state"], 2), NAMES[s])):
         home, rent = (cents(savings[s, FEATURED, f]["state"]) for f in FILERS)
-        lines.append(f"| {NAMES[s]}{rule[s]['mark']} | {home:.1f}¢ | {homeowner_claim(home_rule[s])} | "
+        lines.append(f"| {NAMES[s]}{'*' if rule[s]['mark'] else ''} | {home:.1f}¢ | {homeowner_claim(home_rule[s])} | "
                      f"{rent:.1f}¢ | {rule[s]['renter']} |")
-    for group, label in (("no provision", "No general deduction or credit for gifts"),
+    for group, label in (("no provision", NO_PROVISION),
                          ("no tax", NO_WAGE_TAX)):
         states = [s for s in sorted(NAMES, key=NAMES.get) if rule[s]["group"] == group]
         assert all(cents(savings[s, FEATURED, f]["state"]) == 0 for s in states for f in FILERS), group
         lines.append(f"| {', '.join(NAMES[s] for s in states)} | 0.0¢ | {label} | 0.0¢ | {label} |")
+    lines += ["", "\\* The state hasn't settled some of its rules or amounts for 2026. "
+              "[Other readings](filers-other-readings-2026.md) covers all of these states but Arkansas, whose final tax "
+              "brackets aren't published yet."]
     return "\n".join(lines) + "\n"
 
 

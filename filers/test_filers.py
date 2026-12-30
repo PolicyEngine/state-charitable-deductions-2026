@@ -313,6 +313,27 @@ class Figures(unittest.TestCase):
                       "3.5¢ for the homeowner and 4.3¢ for the renter"):
             self.assertIn(words, note)
 
+    def test_earnings_notes_match_the_chart(self):
+        """Every saving that a state's note gives at some earnings is on that state's lines."""
+        savings = post.load()
+        notes = post.earnings_notes()
+        self.assertEqual(set(notes), set(post.saves_somewhere(savings)))
+
+        def shown(state, wages):
+            return {f: post.cents(savings[state, wages, f]["state"]) for f in post.FILERS}
+
+        number = lambda text: int(text.replace(",", ""))
+        for state, note in notes.items():
+            with self.subTest(state=state):
+                for saved, wages in re.findall(r"([\d.]+) cents at \$([\d,]+)", note):
+                    self.assertIn(float(saved), shown(state, number(wages)).values())
+                for wages in re.findall(r"nothing (?:at|from) \$([\d,]+)", note):
+                    self.assertIn(0, shown(state, number(wages)).values())
+                for saved, wages in re.findall(r"([\d.]+) cents (?:at any earnings )?from \$([\d,]+)", note):
+                    start = number(wages)
+                    flat = [f for f in post.FILERS if all(shown(state, w)[f] == float(saved) for w in run.WAGES if w >= start)]
+                    self.assertTrue(flat)
+
     def test_homeowner_rules_give_the_table_savings(self):
         """The amount and rate printed for the homeowner multiply to the saving printed beside them."""
         rules, renter = post.homeowner_rules(), post.rules()
