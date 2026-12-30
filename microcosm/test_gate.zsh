@@ -301,6 +301,11 @@ done
 cp microcosm/gate.zsh $T/gt/ || exit 2
 print -r -- 'window_block_reason() { exit 0; }' >> $T/gt/gate.zsh || exit 2
 broken_gate "window_block_reason exiting 0"
+for check in mem_block_reason config_disk_reason file_block_reason; do
+  cp microcosm/gate.zsh $T/gt/ || exit 2
+  print -r -- "$check() { exit 0; }" >> $T/gt/gate.zsh || exit 2
+  broken_gate "$check exiting 0"
+done
 cp microcosm/gate.zsh $T/gt/ || exit 2
 print -r -- 'ask() { return 1; }' >> $T/gt/cutoff.zsh || exit 2
 broken_gate "ask itself failing"

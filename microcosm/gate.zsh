@@ -128,7 +128,15 @@ full_write_line() {
 first_reason() {
   local c r
   for c in "$@"; do
-    r=$($c) || r=${r:-"$c failed"}
+    # An exit 0 in the subshell skips the marker. Only a normal return can clear.
+    if (( ! ${+functions[$c]} )); then
+      r="$c failed"
+    elif r=$("$c" && print -r -- $'\ndone') && [[ $r == *$'\ndone' ]]; then
+      r=${r%$'\ndone'}
+      r=${r%$'\n'}
+    else
+      r=${r:-"$c failed"}
+    fi
     [ -n "$r" ] && { print -r -- "$r"; return 0; }
   done
   return 0
