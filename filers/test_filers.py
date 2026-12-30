@@ -191,6 +191,9 @@ class Law(unittest.TestCase):
         # The gift lowers the renter's federal tax, and Missouri deducts part of federal tax.
         self.assertAlmostEqual(post.load()["MO", post.FEATURED, "renter"]["state"], -1.55, delta=0.005)
         self.assertIn("owes $1.55 more", post.rules()["MO"]["renter"])
+        most = min(s["state"] for (state, _, f), s in post.load().items() if (state, f) == ("MO", "renter"))
+        self.assertAlmostEqual(most, -1.58, delta=0.005)
+        self.assertIn("up to $1.58 more", post.earnings_notes()["MO"])
 
     def test_calculators_cover_every_state_that_gives_something(self):
         group = {s: r["group"] for s, r in post.rules().items()}

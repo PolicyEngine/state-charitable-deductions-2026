@@ -1,6 +1,6 @@
 # Other readings of states' 2026 rules
 
-Nine states have a rule or an amount for 2026 gifts that wasn't settled when we ran the post's figures, on December 23, 2026. The post uses the reading we think each state's law best supports. This table gives the state income tax each filer would save per $1 given under the others. Both filers are single, earn $100,000 and give $5,000 in cash; at another gift size, the savings per $1 would differ. The pages in [`law/`](../law) give the sources and list other open points. `filers/other_readings.py` writes this file.
+Nine states have a rule or an amount for 2026 gifts that wasn't settled when we checked the states' guidance, on December 23, 2026. The post uses the reading we think each state's law best supports. This table gives the state income tax each filer would save per $1 given under the others. Both filers are single, earn $100,000 and give $5,000 in cash; at another gift size, the savings per $1 would differ. The pages in [`law/`](../law) give the sources and list other open points. `filers/other_readings.py` writes this file.
 
 | State | What the state does under the other reading | Homeowner: post | Homeowner: other | Renter: post | Renter: other |
 | --- | --- | --- | --- | --- | --- |
