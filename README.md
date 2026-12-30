@@ -64,7 +64,7 @@ Several functions take a second reading of an unsettled rule as an argument (`fl
 ```
 python -I filers/run.py       # results/filers-2.239.23.csv; needs filers/requirements-2.239.23.txt
 python -I filers/compare.py   # results/filers-law-vs-model.csv
-python -I filers/post.py      # the table, map, line chart and cover
+python -I filers/post.py      # the table, map, line chart and map picture
 python -I filers/other_readings.py  # results/filers-other-readings-2026.md
 python -I filers/test_filers.py
 ```

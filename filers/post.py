@@ -13,7 +13,7 @@ The two chart specs follow the website's chart blocks (policyengine-app-v2,
 website/src/components/blog/BlogStateMap.tsx and BlogLineChart.tsx).
 
 Run: python -I filers/post.py
-Then draw the cover, with Inter Medium and Bold in FONTS:
+To draw the map picture, with Inter Medium and Bold in FONTS:
   resvg --skip-system-fonts --use-fonts-dir FONTS results/post-charts/filers-cover.svg cover.png
   cwebp -q 90 cover.png -o cover.webp
 """
