@@ -354,6 +354,9 @@ def child(config, name):
 def main(config, only_next=False):
     if free_gb() < START_AT_GB:
         log(f"{config}: free disk {free_gb():.2f} GB < {START_AT_GB}; not starting")
+        # Signal the runner just as gate_then.zsh does. Exit 2 alone isn't retryable.
+        if marker := os.environ.get("GATE_REFUSED_FILE"):
+            Path(marker).touch()
         sys.exit(2)
     if os.path.exists(os.path.expanduser("~/reviews/fleet-ops/WRITE_STOP")):
         log(f"{config}: Fleet ops' WRITE_STOP is up; not starting")

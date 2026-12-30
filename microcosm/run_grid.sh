@@ -18,14 +18,13 @@
 # while the one-minute load average is LOAD_MAX (110) or more (or unreadable). heavy_run.sh can queue
 # for a slot, so microcosm/gate_then.zsh checks the gate and STOP again once the slot is ours.
 # WAIT_UNTIL bounds waiting: a configuration that waited at the gate, or was refused at its
-# slot, gives up at the first check after it passes. The runner checks it after each wait (so
-# at most GRID_SLEEP_S late), just before each slot request, and gate_then.zsh checks it once
+# slot, gives up at the deadline. The runner caps each sleep at the time left, checks again
+# just before each slot request, and gate_then.zsh checks the deadline once
 # heavy_run.sh grants the slot. The runner can't see heavy_run.sh's own queue, so a ticket
 # still queued at the deadline stays there until its slot comes; then it runs nothing and the
 # batch ends. A configuration that found the gate clear starts however late it is.
 # GRID_SLEEP_S (default 300) is the wait between checks, at least 1. Free disk can still fall
-# between gate_then.zsh's check and grid.py's own: grid.py then exits before writing meta.json
-# and the batch ends, as for any failed configuration.
+# between gate_then.zsh's check and grid.py's own. Both mark a disk refusal for retry.
 # Each request declares HEAVY_DISK_GB=0.01, above the 1 to 8 MB a run writes, so
 # heavy_run.sh also checks the fleet's current small-writer lines (disk_lines.py) before the
 # ticket, at the slot and every 10 seconds while the configuration runs.
@@ -59,10 +58,17 @@ fi
 check_deadline() {
   local now
   now=$(epoch_now) && [[ $now == <-> ]] || clock_error
-  if (( now >= WAIT_UNTIL )); then
+  wait_left=$(( WAIT_UNTIL - now ))
+  if (( wait_left <= 0 )); then
     print -r -- "$(date -u +%FT%TZ) gave up waiting before $c ($1)"
     exit 1
   fi
+}
+wait_for_retry() {
+  check_deadline "$1"
+  sleep $(( GRID_SLEEP_S < wait_left ? GRID_SLEEP_S : wait_left )) ||
+    { print -r -- "$(date -u +%FT%TZ) sleep failed; ending before $c"; exit 1; }
+  waited=1
 }
 # Why the next configuration can't ask for a slot yet (empty when it can). The batch cutoff
 # (out/NO_START_AFTER) comes first; past it, cutoff_reason touches STOP, which ends the batch.
@@ -102,9 +108,8 @@ for c in "$@"; do
       reason=$(why_wait) || { print -r -- "gate ask failed before $c; ending the batch" >&2; exit 1; }
       [[ -n $reason ]] || break
       [ -e microcosm/out/STOP ] && { print -r -- "$(date -u +%FT%TZ) STOP file present; ending before $c ($reason)"; exit 0; }
-      check_deadline "$reason"
       print -r -- "$(date -u +%FT%TZ) waiting before $c: $reason"
-      sleep $GRID_SLEEP_S || { print -r -- "$(date -u +%FT%TZ) sleep failed; ending before $c"; exit 1; }; waited=1
+      wait_for_retry "$reason"
     done
     print -r -- "$(date -u +%FT%TZ) $c ready at policyengine-us $VER (free $(free_gb) GB); asking for a heavy slot"
     # gate_then.zsh checks the gate again once heavy_run.sh hands over a slot; if it has
@@ -129,10 +134,10 @@ for c in "$@"; do
     # heavy_run.sh exits 69, running nothing, when the fleet's disk lines or its write-stop refuse.
     if { [ -e "$GATE_REFUSED_FILE" ] || [ $rc = 69 ]; } && ! complete; then
       rm -f "$GATE_REFUSED_FILE"
-      print -r -- "$(date -u +%FT%TZ) gate closed when the heavy slot came free; $c waits again"; waited=1
+      print -r -- "$(date -u +%FT%TZ) gate closed when the heavy slot came free; $c waits again"
       [ -e microcosm/out/STOP ] && { print -r -- "$(date -u +%FT%TZ) STOP file present; ending before $c"; exit 0; }
-      check_deadline "gate closed at the slot"
-      sleep $GRID_SLEEP_S || { print -r -- "$(date -u +%FT%TZ) sleep failed; ending before $c"; exit 1; }; continue
+      wait_for_retry "gate closed at the slot"
+      continue
     fi
     # A national configuration with scenarios left asks for its next slot.
     if (( $#next && rc == 0 && have > had && have < $#expected )); then

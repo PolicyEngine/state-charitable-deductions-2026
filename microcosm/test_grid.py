@@ -109,4 +109,8 @@ with tempfile.TemporaryDirectory() as d:
     r, rows = run("actual-2025", "zero_share")
     m = re.search(r"peak footprint ([\d.]+) GiB", r.stderr)
     check("and stays small without it", bool(m) and float(m[1]) < 0.8, r.stderr[-300:])
+    marker = d / "refused"
+    r, rows = run("state-CA", T_FREE="60", GATE_REFUSED_FILE=str(marker))
+    check("a pre-start disk refusal marks the slot for retry",
+          r.returncode == 2 and not rows and marker.is_file(), (r.returncode, rows))
 sys.exit(1 if fails else 0)

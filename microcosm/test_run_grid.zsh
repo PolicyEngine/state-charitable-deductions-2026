@@ -54,6 +54,8 @@ case ${GRID_MODE:-ok} in
       print "{}" > $d/meta.json || exit 1
       [[ ${LATE_AFTER_RUN:-0} = 1 ]] && touch $STUB_DIR/late
       [[ ${STOP_DURING_RUN:-0} = 1 ]] && touch microcosm/out/STOP ;;
+  exit2) exit 2 ;;
+  disk_refusal) : > "$GATE_REFUSED_FILE"; exit 2 ;;
   exit79) exit 79 ;;
   steps) # One scenario per call, leaving any stale marker in place until the last.
       [[ $4 == --next ]] || exit 5
@@ -92,6 +94,7 @@ if [[ $n = 1 ]]; then
   fi
   [[ ${HANG_AT_SLOT:-0} = 1 ]] && { /bin/sleep 300 & print $! > $STUB_DIR/child.pid; /bin/sleep 300; }
   [[ ${EXIT69_FIRST:-0} = 1 ]] && exit 69
+  [[ ${DISK_REFUSAL_FIRST:-0} = 1 ]] && export GRID_MODE=disk_refusal
   [[ ${STOP_CLEAR_GATE:-0} = 1 ]] && touch microcosm/out/STOP
   [[ ${SLOT_MAKES_LATE:-0} = 1 ]] && touch $STUB_DIR/late
   if [[ ${REFUSE_FIRST:-0} = 1 ]]; then
@@ -108,6 +111,7 @@ EOF
 # the hold file, SLEEP_FAILS=1 exits 1. Past 10 sleeps it first touches STOP, so a gate
 # stuck closed, or a loop that ignores a failed sleep, ends the test.
 print sleep >> $STUB_DIR/events
+print -r -- "$@" >> $STUB_DIR/sleeps
 (( $(grep -c sleep $STUB_DIR/events) > 10 )) && touch microcosm/out/STOP
 [[ ${SLEEP_FAILS:-0} = 1 ]] && exit 1
 [[ ${SLEEP_TOUCHES_STOP:-0} = 1 ]] && touch microcosm/out/STOP
@@ -294,4 +298,19 @@ setup; run HANG_AT_SLOT=1
 [[ $rc = 137 && $secs -lt 15 && $out == *"test timeout"* && -s $T/child.pid ]] && ! kill -0 $(<$T/child.pid) 2>/dev/null
 expect "the time limit ends a hung runner and its background child" $?
 limit=60
+setup; touch $T/HOLD; run HOLD=$T/HOLD WAIT_UNTIL=$(( epoch + 1 )) SLEEP_MAKES_LATE=1
+[[ $rc = 1 && $ev == sleep && $(<$T/sleeps) == 1 && $out == *"gave up waiting"* ]]
+expect "an initial hold sleeps only the remaining second (slept $(<$T/sleeps))" $?
+setup; run EXIT69_FIRST=1 WAIT_UNTIL=$(( epoch + 1 )) SLEEP_MAKES_LATE=1
+[[ $rc = 1 && $ev == "slot sleep" && $(<$T/sleeps) == 1 && $out == *"gave up waiting"* ]]
+expect "a refused slot sleeps only the remaining second (slept $(<$T/sleeps))" $?
+setup; run DISK_REFUSAL_FIRST=1 WAIT_UNTIL=$(soon)
+[[ $rc = 0 && $ev == "slot sleep slot" && $(<$T/sleeps) == 300 ]] && meta
+expect "grid's pre-start disk refusal waits and retries" $?
+setup; run DISK_REFUSAL_FIRST=1 WAIT_UNTIL=1
+[[ $rc = 1 && $ev == slot && $out == *"gave up waiting"* ]] && ! meta
+expect "grid's disk refusal past the deadline ends the batch" $?
+setup; run GRID_MODE=exit2
+[[ $rc = 1 && $ev == slot && $out == *"FAILED"* ]] && ! meta
+expect "an unrelated exit 2 fails without retry" $?
 (( fail )) && { print "FAILED"; exit 1; } || print "all passed"
