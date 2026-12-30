@@ -32,6 +32,7 @@ VERSION = "2.239.23"
 GIFT = 5_000
 FEATURED = 100_000
 FILERS = {"homeowner": "Homeowner", "renter": "Renter"}
+MEASURES = {"state": "State", "total": "State + federal"}
 SOURCE = f"Source: PolicyEngine US {VERSION}"
 BINS = [{"below": 0.05, "label": "Taxed, saves 0¢"}, {"below": 2, "label": "Under 2¢"},
         {"below": 4, "label": "2¢ to 3.9¢"}, {"below": 5, "label": "4¢ to 4.9¢"}, {"below": 6, "label": "5¢ to 5.9¢"}, {"label": "6¢ and up"}]
@@ -114,24 +115,33 @@ def earnings_notes():
     return json.loads((ROOT / "filers" / "earnings-notes.json").read_text())
 
 
+def by_measure(savings, state, wages):
+    """Both filers' savings in cents, for the earnings chart's switch between state tax and both taxes together."""
+    out = {}
+    for f in FILERS:
+        s = savings[state, wages, f]
+        out |= {f"{f}_state": cents(s["state"]), f"{f}_total": cents(s["state"] + s["federal"])}
+    return out
+
+
 def income_spec(savings):
     notes = earnings_notes()
     wages = sorted({w for _, w, _ in savings})
     return {
         "type": "line",
-        "title": "State income tax saved per $1 given, by earnings, 2026",
-        "subtitle": "Single filer who gives $5,000 in cash. Neither filer saves anything in the 20 states not listed.",
+        "title": "Income tax saved per $1 given, by earnings, 2026",
+        "subtitle": "Single filer who gives $5,000 in cash. Neither filer saves state tax in the 20 states not listed.",
         "xKey": "wages",
         "xLabel": "Earnings",
         "select": {"label": "State", "default": "CA"},
         "series": [{"key": "homeowner", "name": "Homeowner", "color": "primary"},
                    {"key": "renter", "name": "Renter", "color": "quinary"}],
+        "measureSelect": {"label": "Tax", "default": "state"},
+        "measures": [{"key": k, "name": n, "yLabel": "Cents per $1 given", "format": CENTS} for k, n in MEASURES.items()],
         "views": [{"key": s, "name": NAMES[s],
-                   "data": [{"wages": w, **{f: cents(savings[s, w, f]["state"]) for f in FILERS}} for w in wages],
+                   "data": [{"wages": w, **by_measure(savings, s, w)} for w in wages],
                    "note": notes[s]}
                   for s in saves_somewhere(savings)],
-        "yLabel": "Cents per $1 given",
-        "format": CENTS,
         "xFormat": {"prefix": "$", "decimals": 0, "separator": True},
         "source": SOURCE,
     }

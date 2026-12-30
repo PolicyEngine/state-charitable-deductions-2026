@@ -216,7 +216,9 @@ class Figures(unittest.TestCase):
             self.assertEqual([r["wages"] for r in v["data"]], list(run.WAGES))
             for r in v["data"]:
                 for f in post.FILERS:
-                    self.assertEqual(Decimal(str(r[f])), shown(savings[v["key"], r["wages"], f]["state"]), (v["key"], r))
+                    saved = savings[v["key"], r["wages"], f]
+                    self.assertEqual(Decimal(str(r[f"{f}_state"])), shown(saved["state"]), (v["key"], r))
+                    self.assertEqual(Decimal(str(r[f"{f}_total"])), shown(saved["state"] + saved["federal"]), (v["key"], r))
 
     def test_map_and_cover_set_apart_the_states_that_do_not_tax_wages(self):
         # The nine states law/no-wage-income-tax.md covers.
