@@ -313,6 +313,24 @@ class Figures(unittest.TestCase):
                       "3.5¢ for the homeowner and 4.3¢ for the renter"):
             self.assertIn(words, note)
 
+    def test_homeowner_rules_give_the_table_savings(self):
+        """The amount and rate printed for the homeowner multiply to the saving printed beside them."""
+        rules, renter = post.homeowner_rules(), post.rules()
+        self.assertEqual(set(rules), {s for s, r in renter.items() if r["group"] == "saves"})
+        savings = post.load()
+        for state, rule in rules.items():
+            saved = savings[state, post.FEATURED, "homeowner"]
+            amount, rates = float(rule["amount"]), [float(r) / 100 for r in rule["rate"].removeprefix("about ").split(" and ")]
+            with self.subTest(state=state):
+                if len(rates) == 2:  # California: the gift reaches across two brackets
+                    self.assertTrue(amount * rates[0] < saved["state"] < amount * rates[1])
+                    continue
+                if rule["also_deducts"]:  # the gift's federal saving shrinks the deduction for federal tax
+                    share = {"AL": 1, "MO": law_midwest.MO_federal_share(post.FEATURED)}[state]
+                    amount -= share * saved["federal"]
+                # Arkansas: the model's tax for this filer moves $3 less than the rate gives.
+                self.assertAlmostEqual(amount * rates[0], saved["state"], delta=3.01 if state == ARKANSAS else 0.06)
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

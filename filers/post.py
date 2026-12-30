@@ -1,6 +1,7 @@
 """The post's figures: what a $5,000 gift saves two filers in state income tax, 2026.
 
-Reads results/filers-<version>.csv (filers/run.py) and filers/renter-rules.csv, and writes:
+Reads results/filers-<version>.csv (filers/run.py), filers/renter-rules.csv and filers/homeowner-rules.csv, and
+writes:
   results/filers-by-state-2026.csv       both filers at $100,000 of wages, one row per state
   results/filers-table-2026.md           the post's table
   results/post-charts/filers-map.json    state tile map with a view per filer
@@ -123,20 +124,37 @@ def rules():
         return {r["state"]: r for r in csv.DictReader(f)}
 
 
+def homeowner_rules():
+    """How much of the gift counts for the homeowner at $100,000, and the state's rate on it."""
+    with (ROOT / "filers" / "homeowner-rules.csv").open() as f:
+        return {r["state"]: r for r in csv.DictReader(f)}
+
+
+def homeowner_claim(rule):
+    """The table's words for a row of homeowner-rules.csv, such as "$4,500 deduction at 5.75%"."""
+    rate = " and ".join(f"{r}%" for r in rule["rate"].split(" and "))
+    amount = f"${int(rule['amount']):,}"
+    if rule["kind"] == "credit":
+        return f"{rate} credit on {amount}"
+    return f"{amount} deduction at {rate}" + (", partly offset by a smaller federal tax deduction" if rule["also_deducts"] else "")
+
+
 def table(savings):
     """One row per state with a saving, largest homeowner saving first; the rest share two rows."""
-    rule = rules()
+    rule, home_rule = rules(), homeowner_rules()
     assert set(rule) == set(NAMES), set(rule) ^ set(NAMES)
-    lines = ["| State | Homeowner saves per $1 | Renter saves per $1 | What the renter can claim |", "| --- | --- | --- | --- |"]
+    lines = ["| State | Homeowner saves per $1 | What the homeowner can claim | Renter saves per $1 | What the renter can claim |",
+             "| --- | --- | --- | --- | --- |"]
     shown = [s for s in NAMES if rule[s]["group"] == "saves"]
     for s in sorted(shown, key=lambda s: (-cents(savings[s, FEATURED, "homeowner"]["state"], 2), NAMES[s])):
         home, rent = (cents(savings[s, FEATURED, f]["state"]) for f in FILERS)
-        lines.append(f"| {NAMES[s]}{rule[s]['mark']} | {home:.1f}¢ | {rent:.1f}¢ | {rule[s]['renter']} |")
+        lines.append(f"| {NAMES[s]}{rule[s]['mark']} | {home:.1f}¢ | {homeowner_claim(home_rule[s])} | "
+                     f"{rent:.1f}¢ | {rule[s]['renter']} |")
     for group, label in (("no provision", "No general deduction or credit for gifts"),
                          ("no tax", NO_WAGE_TAX)):
         states = [s for s in sorted(NAMES, key=NAMES.get) if rule[s]["group"] == group]
         assert all(cents(savings[s, FEATURED, f]["state"]) == 0 for s in states for f in FILERS), group
-        lines.append(f"| {', '.join(NAMES[s] for s in states)} | 0.0¢ | 0.0¢ | {label} |")
+        lines.append(f"| {', '.join(NAMES[s] for s in states)} | 0.0¢ | {label} | 0.0¢ | {label} |")
     return "\n".join(lines) + "\n"
 
 
