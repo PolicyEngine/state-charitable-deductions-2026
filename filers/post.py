@@ -82,13 +82,16 @@ def map_spec(savings):
     return {
         "type": "stateMap",
         "title": "State income tax saved per $1 given, 2026",
-        "subtitle": "Average over a $5,000 cash gift from a single filer earning $100,000. Hover over or tap a state to see what they can claim.",
+        "subtitle": "Average over a $5,000 cash gift from a single filer earning $100,000. Hover over or tap a state to see what they can claim, and their savings with federal tax included.",
         "stateKey": "state",
         "select": {"label": "Filer", "default": "homeowner"},
-        "views": [{"key": k, "name": n, "detailKey": f"{k}Rule"} for k, n in FILERS.items()],
+        "views": [{"key": k, "name": n, "detailKey": f"{k}Rule",
+                   "tooltip": [{"key": k, "label": MEASURES["state"]}, {"key": f"{k}Total", "label": MEASURES["total"]}]}
+                  for k, n in FILERS.items()],
         "bins": BINS,
         "setApart": {"label": NO_WAGE_TAX, "states": [s for s, r in sorted(rules().items()) if r["group"] == "no tax"]},
-        "data": [{"state": s, **{f: cents(savings[s, FEATURED, f]["state"]) for f in FILERS}, **claims(s)}
+        "data": [{"state": s, **{f: cents(savings[s, FEATURED, f]["state"]) for f in FILERS},
+                  **{f"{f}Total": by_measure(savings, s, FEATURED)[f"{f}_total"] for f in FILERS}, **claims(s)}
                  for s in sorted(NAMES, key=NAMES.get)],
         "format": CENTS,
         "source": SOURCE,

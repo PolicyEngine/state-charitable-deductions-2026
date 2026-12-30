@@ -210,7 +210,9 @@ class Figures(unittest.TestCase):
         self.assertEqual(len(chart["data"]), 51)
         for r in chart["data"]:
             for f in post.FILERS:
-                self.assertEqual(Decimal(str(r[f])), shown(savings[r["state"], post.FEATURED, f]["state"]), r)
+                saved = savings[r["state"], post.FEATURED, f]
+                self.assertEqual(Decimal(str(r[f])), shown(saved["state"]), r)
+                self.assertEqual(Decimal(str(r[f"{f}Total"])), shown(saved["state"] + saved["federal"]), r)
         lines = json.loads((ROOT / "results/post-charts/filers-by-income.json").read_text())
         listed = {v["key"] for v in lines["views"]}
         self.assertEqual(listed, set(compare.calculators()))
