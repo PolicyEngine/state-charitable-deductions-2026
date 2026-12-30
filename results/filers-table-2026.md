@@ -38,4 +38,4 @@ Two single filers who each earn $100,000 and give $5,000 in cash. The homeowner 
 | Connecticut, Illinois, Indiana, Louisiana, Michigan, New Jersey, Ohio, Pennsylvania, Rhode Island, South Carolina, West Virginia | 0.0¢ | No general deduction or credit for gifts | 0.0¢ | No general deduction or credit for gifts |
 | Alaska, Florida, Nevada, New Hampshire, South Dakota, Tennessee, Texas, Washington, Wyoming | 0.0¢ | No income tax on wages | 0.0¢ | No income tax on wages |
 
-\* The state hasn't settled some of its rules or amounts for 2026. [Other readings](filers-other-readings-2026.md) covers all of these states but Arkansas, whose final tax brackets aren't published yet.
+\* The state hasn't settled some of its rules or amounts for 2026. [Other readings](filers-other-readings-2026.md) gives each filer's savings under the alternatives. Arkansas hasn't published its final tax brackets, so we estimate them.

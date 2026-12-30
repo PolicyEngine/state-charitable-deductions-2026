@@ -33,6 +33,7 @@ GIFT = 5_000
 FEATURED = 100_000
 FILERS = {"homeowner": "Homeowner", "renter": "Renter"}
 MEASURES = {"state": "State", "total": "State + federal"}
+STATE_ONLY = "The figures in this note are for state income tax only. The lines above add federal income tax."
 SOURCE = f"Source: PolicyEngine US {VERSION}"
 BINS = [{"below": 0.05, "label": "Taxed, saves 0¢"}, {"below": 2, "label": "Under 2¢"},
         {"below": 4, "label": "2¢ to 3.9¢"}, {"below": 5, "label": "4¢ to 4.9¢"}, {"below": 6, "label": "5¢ to 5.9¢"}, {"label": "6¢ and up"}]
@@ -137,7 +138,8 @@ def income_spec(savings):
         "series": [{"key": "homeowner", "name": "Homeowner", "color": "primary"},
                    {"key": "renter", "name": "Renter", "color": "quinary"}],
         "measureSelect": {"label": "Tax", "default": "state"},
-        "measures": [{"key": k, "name": n, "yLabel": "Cents per $1 given", "format": CENTS} for k, n in MEASURES.items()],
+        "measures": [{"key": k, "name": n, "yLabel": "Cents per $1 given", "format": CENTS,
+                      **({"note": STATE_ONLY} if k == "total" else {})} for k, n in MEASURES.items()],
         "views": [{"key": s, "name": NAMES[s],
                    "data": [{"wages": w, **by_measure(savings, s, w)} for w in wages],
                    "note": notes[s]}
@@ -186,9 +188,9 @@ def table(savings):
         states = [s for s in sorted(NAMES, key=NAMES.get) if rule[s]["group"] == group]
         assert all(cents(savings[s, FEATURED, f]["state"]) == 0 for s in states for f in FILERS), group
         lines.append(f"| {', '.join(NAMES[s] for s in states)} | 0.0¢ | {label} | 0.0¢ | {label} |")
-    lines += ["", "\\* The state hasn't settled some of its rules or amounts for 2026. "
-              "[Other readings](filers-other-readings-2026.md) covers all of these states but Arkansas, whose final tax "
-              "brackets aren't published yet."]
+    lines += ["", "\\* The state hasn't settled some of its rules or amounts for 2026. [Other readings]"
+              "(filers-other-readings-2026.md) gives each filer's savings under the alternatives. Arkansas hasn't published "
+              "its final tax brackets, so we estimate them."]
     return "\n".join(lines) + "\n"
 
 
