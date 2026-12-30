@@ -53,6 +53,7 @@ jobs:
           python -I scripts/test_sweep.py
           python -I scripts/test_post_facts.py
           python -I scripts/test_law_tables.py
+          python -I filers/test_filers.py
       - name: Test the Mac start gate, runner scenario names and launch settings
         run: |
           zsh -f microcosm/test_gate.zsh
@@ -68,4 +69,6 @@ jobs:
           python -I microcosm/check_chart_values.py 2.229.6 --parts-from "$parts"
           python -I scripts/post_facts.py 2.229.6
           python -I scripts/post_table.py
+          python -I filers/compare.py
+          python -I filers/post.py
           git diff --exit-code
