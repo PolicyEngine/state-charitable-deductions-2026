@@ -6,7 +6,7 @@ filers/earnings-notes.json, and writes:
   results/filers-table-2026.md           both filers' savings and rules in one table, which the post links to
   results/post-charts/filers-map.json    state tile map with a view per filer
   results/post-charts/filers-by-income.json  line chart with a view per state
-  results/post-charts/filers-cover.svg   the cover image, from the map's homeowner view
+  results/post-charts/filers-cover.svg   a picture of the map for the homeowner
 
 The saving is the tax without the gift minus the tax with it, over $5,000: cents per $1 given.
 The two chart specs follow the website's chart blocks (policyengine-app-v2,
@@ -33,7 +33,7 @@ GIFT = 5_000
 FEATURED = 100_000
 FILERS = {"homeowner": "Homeowner", "renter": "Renter"}
 MEASURES = {"state": "State", "total": "State + federal"}
-STATE_ONLY = "The figures in this note are for state income tax only. The lines above add federal income tax."
+STATE_ONLY = "This note describes savings on state income tax only. The lines above also include federal income tax."
 SOURCE = f"Source: PolicyEngine US {VERSION}"
 BINS = [{"below": 0.05, "label": "Taxed, saves 0¢"}, {"below": 2, "label": "Under 2¢"},
         {"below": 4, "label": "2¢ to 3.9¢"}, {"below": 5, "label": "4¢ to 4.9¢"}, {"below": 6, "label": "5¢ to 5.9¢"}, {"label": "6¢ and up"}]
@@ -82,7 +82,7 @@ def map_spec(savings):
     return {
         "type": "stateMap",
         "title": "State income tax saved per $1 given, 2026",
-        "subtitle": "Single filer earning $100,000 who gives $5,000 in cash. Hover over or tap a state to see what they can claim.",
+        "subtitle": "Average over a $5,000 cash gift from a single filer earning $100,000. Hover over or tap a state to see what they can claim.",
         "stateKey": "state",
         "select": {"label": "Filer", "default": "homeowner"},
         "views": [{"key": k, "name": n, "detailKey": f"{k}Rule"} for k, n in FILERS.items()],
@@ -131,7 +131,7 @@ def income_spec(savings):
     return {
         "type": "line",
         "title": "Income tax saved per $1 given, by earnings, 2026",
-        "subtitle": "Single filer who gives $5,000 in cash. Neither filer saves state tax in the 20 states not listed.",
+        "subtitle": "Average over a $5,000 cash gift from a single filer. Neither filer saves state tax in the 20 states not listed.",
         "xKey": "wages",
         "xLabel": "Earnings",
         "select": {"label": "State", "default": "CA"},
