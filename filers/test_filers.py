@@ -328,7 +328,8 @@ class Figures(unittest.TestCase):
                 if rule["also_deducts"]:  # the gift's federal saving shrinks the deduction for federal tax
                     share = {"AL": 1, "MO": law_midwest.MO_federal_share(post.FEATURED)}[state]
                     amount -= share * saved["federal"]
-                # Arkansas: the model's tax for this filer moves $3 less than the rate gives.
+                # Arkansas: the model reads tax from rows $100 wide, taxed at the row's midpoint in whole dollars,
+                # so its tax for this filer moves $3 less than the rate gives.
                 self.assertAlmostEqual(amount * rates[0], saved["state"], delta=3.01 if state == ARKANSAS else 0.06)
 
 

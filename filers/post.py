@@ -136,7 +136,7 @@ def homeowner_claim(rule):
     amount = f"${int(rule['amount']):,}"
     if rule["kind"] == "credit":
         return f"{rate} credit on {amount}"
-    return f"{amount} deduction at {rate}" + (", partly offset by a smaller federal tax deduction" if rule["also_deducts"] else "")
+    return f"{amount} deduction at {rate}" + (", partly offset by a smaller deduction for federal income tax" if rule["also_deducts"] else "")
 
 
 def table(savings):
