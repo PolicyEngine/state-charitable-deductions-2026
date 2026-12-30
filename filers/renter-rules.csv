@@ -1,7 +1,7 @@
 state,group,renter,mark
 AK,no tax,,
-AL,saves,Itemized deduction,
-AR,saves,Itemized deduction,[^open]
+AL,saves,Itemized deduction (payroll taxes already make itemizing worthwhile),
+AR,saves,Itemized deduction (7.1¢ with the tax brackets the state has printed so far),[^open]
 AZ,saves,"Deduction for up to $1,000",
 CA,saves,"None: $5,900 standard deduction is worth more",
 CO,saves,Deduction for the whole gift,

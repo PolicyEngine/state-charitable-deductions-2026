@@ -187,6 +187,13 @@ class Law(unittest.TestCase):
             low = [w for w in run.WAGES if w <= 22_500]
             self.assertEqual(sum(all(saving[s, w] == 0 for w in low) for s in saves), 25, side)
 
+    def test_arkansas_label_and_note_give_the_other_figure(self):
+        """The map's label and the chart's note give the renter's savings under the amounts printed so far."""
+        (figures,) = [f for state, _, f in other_readings.rows() if state == "AR"]
+        post_figure, other = (f"{x:.1f}" for x in figures["renter"])
+        self.assertIn(f"({other}¢ with", post.rules()["AR"]["renter"])
+        self.assertIn(f"would save {other} cents instead of {post_figure}", post.earnings_notes()["AR"])
+
     def test_missouri_renter_owes_more(self):
         # The gift lowers the renter's federal tax, and Missouri deducts part of federal tax.
         self.assertAlmostEqual(post.load()["MO", post.FEATURED, "renter"]["state"], -1.55, delta=0.005)
